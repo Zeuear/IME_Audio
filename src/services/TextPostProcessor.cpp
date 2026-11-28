@@ -1,5 +1,6 @@
 #include "TextPostProcessor.h"
 #include "TermsLibraryManager.h"
+#include <QRegularExpression>
 
 TextPostProcessor::TextPostProcessor(QObject *parent) : QObject(parent) {}
 
@@ -15,10 +16,28 @@ QString TextPostProcessor::postProcess(const QString& rawText) {
     QString text = rawText;
     text = TermsLibraryManager::applyReplaceRules(text, m_replaceRules);
     if (m_fuzzyEnabled) text = m_fuzzy.apply(text);
+    const bool dictatedChinese = m_autoPunctuation && m_language == QStringLiteral("zh");
+    if (dictatedChinese) text = removeChineseFillers(text);
     if (m_autoPunctuation) {
         text = addAutoPunctuation(text, m_language);
     }
     return text.trimmed();
+}
+
+QString TextPostProcessor::removeChineseFillers(const QString& text) {
+    static const QRegularExpression kFiller(QStringLiteral("[嗯呃]+[，、,]?"));
+    static const QRegularExpression kStandaloneAh(QStringLiteral("(?<![\\p{L}\\p{N}])啊+(?:[，、,。]|$)"));
+    static const QRegularExpression kRepeatedComma(QStringLiteral("([，、])[，、]+"));
+    static const QRegularExpression kCommaBeforeStop(QStringLiteral("[，、]+([。！？])"));
+    static const QRegularExpression kLeadingPunct(QStringLiteral("^[\\s，、,。]+"));
+
+    QString out = text;
+    out.remove(kFiller);
+    out.remove(kStandaloneAh);
+    out.replace(kRepeatedComma, QStringLiteral("\\1"));
+    out.replace(kCommaBeforeStop, QStringLiteral("\\1"));
+    out.remove(kLeadingPunct);
+    return out;
 }
 
 QString TextPostProcessor::addAutoPunctuation(const QString& text, const QString& language) {

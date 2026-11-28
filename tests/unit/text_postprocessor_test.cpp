@@ -114,3 +114,41 @@ TEST_F(TextPostProcessorTest, AutoPunctuationOnIsDefault) {
     proc.setLanguage("zh");
     EXPECT_EQ(proc.postProcess("今天天气很好"), "今天天气很好。");
 }
+
+TEST_F(TextPostProcessorTest, FillerRemovalSkippedInFileMode) {
+    TextPostProcessor file;
+    file.setAutoPunctuation(false);
+    file.setLanguage("zh");
+    EXPECT_EQ(file.postProcess("嗯，今天天气很好。"), "嗯，今天天气很好。");
+}
+
+TEST_F(TextPostProcessorTest, ChineseDictationRemovesFillerWords) {
+    TextPostProcessor proc;
+    proc.setLanguage("zh");
+    EXPECT_EQ(proc.postProcess("嗯，今天天气很好。"), "今天天气很好。");
+    EXPECT_EQ(proc.postProcess("今天，嗯，天气很好。"), "今天，天气很好。");
+    EXPECT_EQ(proc.postProcess("呃呃我觉得可以。"), "我觉得可以。");
+    EXPECT_EQ(proc.postProcess("好的嗯。"), "好的。");
+    EXPECT_EQ(proc.postProcess("啊，我知道了。"), "我知道了。");
+    EXPECT_EQ(proc.postProcess("好的，啊。"), "好的，");
+}
+
+TEST_F(TextPostProcessorTest, ChineseFillerRemovalKeepsRealWords) {
+    TextPostProcessor proc;
+    proc.setLanguage("zh");
+    EXPECT_EQ(proc.postProcess("是啊，没错。"), "是啊，没错。");
+    EXPECT_EQ(proc.postProcess("啊这个方案不错。"), "啊这个方案不错。");
+    EXPECT_EQ(proc.postProcess("太棒了啊！"), "太棒了啊！");
+}
+
+TEST_F(TextPostProcessorTest, FillerRemovalOnlyForChinese) {
+    TextPostProcessor proc;
+    proc.setLanguage("ja");
+    EXPECT_EQ(proc.postProcess("嗯、今日は天気がいい。"), "嗯、今日は天気がいい。");
+}
+
+TEST_F(TextPostProcessorTest, PureFillerBecomesEmpty) {
+    TextPostProcessor proc;
+    proc.setLanguage("zh");
+    EXPECT_TRUE(proc.postProcess("嗯。").isEmpty());
+}

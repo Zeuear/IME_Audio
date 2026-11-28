@@ -581,6 +581,7 @@ void TranscriptionService::dispatchFileTranslation(const QString& text, Translat
 QString TranscriptionService::postProcess(const QString &rawText, bool fileMode) {
 
     m_textProcessor->setReplaceRules(m_config.replaceRules);
+    m_textProcessor->setLanguage(LanguageCatalog::codeOf(m_config.sherpa.languageModel));
     m_textProcessor->setAutoPunctuation(!fileMode);
     return m_textProcessor->postProcess(rawText);
 }
