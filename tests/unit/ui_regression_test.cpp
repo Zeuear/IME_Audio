@@ -1,6 +1,9 @@
 #include <gtest/gtest.h>
 #include <QApplication>
 #include <QClipboard>
+#include <QCursor>
+#include <QGuiApplication>
+#include <QScreen>
 #include <QElapsedTimer>
 #include <QScrollBar>
 #include <QEnterEvent>
@@ -338,6 +341,11 @@ struct OverlayFixture {
     LiveOverlay ov;
     LiveCaptionModel caption;
     OverlayFixture() {
+        // 真实鼠标停在悬浮窗上会让系统送来真实的进入/离开事件，盖掉测试合成的悬停状态：
+        // 「悬停前按钮不可点」会因真实进入而误触发，「悬停后点隐藏」又会被真实离开清掉悬停。
+        // 悬浮窗出现在鼠标所在屏幕的底部居中，所以先把鼠标停到该屏幕左上角，离窗口最远
+        if (QScreen* s = QGuiApplication::screenAt(QCursor::pos())) QCursor::setPos(s->geometry().topLeft() + QPoint(2, 2));
+        pump(50);
         ov.setCaptionModel(&caption);
         ov.setListening();
         ov.showOnScreen();
@@ -505,6 +513,17 @@ TEST(SharedPages, TranscriptPageKeepsToolbarWhenOtherTabsAreTaller) {
     ASSERT_GT(contents->height(), area.viewport()->height());   // 复现：别的页把外层撑高了
 
     tabs->setCurrentWidget(live);
+    // 与 MainWin::eventFilter 一致：视口一变就重新钉高度。macOS 字体更宽，内容最小宽度 601 > 视口 600，
+    // 横向滚动条会在钉高之后才冒出来吃掉 15px 高度；不重钉必然差 15px（线上由 MainWin 重钉，测试需自己补）
+    struct RepinOnResize : QObject {
+        QScrollArea* host = nullptr;
+        bool eventFilter(QObject*, QEvent* e) override {
+            if (e->type() == QEvent::Resize) LiveTranscriptWidget::fitHostScrolling(host, true);
+            return false;
+        }
+    } repin;
+    repin.host = &area;
+    area.viewport()->installEventFilter(&repin);
     LiveTranscriptWidget::fitHostScrolling(&area, true);
     pump(80);
     // 布局在慢机器上要几轮事件才稳定，固定等 80ms 不可靠；最多再等 3 秒，成立就继续
@@ -521,6 +540,7 @@ TEST(SharedPages, TranscriptPageKeepsToolbarWhenOtherTabsAreTaller) {
     ASSERT_NE(list, nullptr);
     EXPECT_LT(list->height(), area.viewport()->height());
 
+    area.viewport()->removeEventFilter(&repin);   // 切回设置页后 MainWin 不再钉高度
     LiveTranscriptWidget::fitHostScrolling(&area, false);
     pump(80);
     EXPECT_GT(contents->height(), area.viewport()->height());   // 切回设置页，外层还能继续滚
