@@ -151,6 +151,16 @@ SHERPA_ONNX_API const char *SherpaOnnxGetGitSha1();
 SHERPA_ONNX_API const char *SherpaOnnxGetGitDate();
 
 /**
+ * @brief Return the onnxruntime version string used by the library.
+ *
+ * The returned pointer refers to statically allocated memory owned by the
+ * library. Do not free it and do not modify it.
+ *
+ * @return Onnxruntime version string, for example `"1.22.0"`.
+ */
+SHERPA_ONNX_API const char *SherpaOnnxGetOnnxruntimeVersionStr();
+
+/**
  * @brief Check whether a file exists.
  *
  * @param filename File path to test.
@@ -3826,6 +3836,13 @@ SHERPA_ONNX_API int32_t SherpaOnnxLinearResamplerResampleGetOutputSampleRate(
 typedef struct SherpaOnnxOfflineSpeakerSegmentationPyannoteModelConfig {
   /** Segmentation model filename. */
   const char *model;
+  /**
+   * Sliding-window shift as a fraction of the model window size.
+   *
+   * Must be in (0, 1]. Set to 0 (or a negative value) to use the default of
+   * 0.1.
+   */
+  float window_shift_ratio;
 } SherpaOnnxOfflineSpeakerSegmentationPyannoteModelConfig;
 
 /**
@@ -3858,6 +3875,8 @@ typedef struct SherpaOnnxFastClusteringConfig {
   int32_t num_clusters;
   /** Distance threshold used when the number of speakers is unknown. */
   float threshold;
+  /** When non-zero, per-segment confidence values are computed. */
+  int32_t compute_confidence;
 } SherpaOnnxFastClusteringConfig;
 
 /**
@@ -3948,6 +3967,12 @@ typedef struct SherpaOnnxOfflineSpeakerDiarizationSegment {
   float end;
   /** Speaker label, typically an integer cluster ID. */
   int32_t speaker;
+  /**
+   * Per-segment confidence in [-1, 1] (higher is more confident), or -2 if
+   * unavailable (compute_confidence disabled, or the score could not be
+   * computed for this segment).
+   */
+  float confidence;
 } SherpaOnnxOfflineSpeakerDiarizationSegment;
 
 /**
@@ -4088,6 +4113,15 @@ typedef struct SherpaOnnxOfflineSpeechDenoiserGtcrnModelConfig {
 typedef struct SherpaOnnxOfflineSpeechDenoiserDpdfNetModelConfig {
   /** Model filename. */
   const char *model;
+  /**
+   * Offline attenuation limit in dB.
+   *
+   * Values greater than 0 limit suppression by blending aligned noisy spectra
+   * into the enhanced spectra with a noisy-signal weight of
+   * `10^(-limit_db / 20)`. The maximum finite value is 100. Set to 0 or
+   * infinity to disable the limit.
+   */
+  float attenuation_limit_db;
 } SherpaOnnxOfflineSpeechDenoiserDpdfNetModelConfig;
 
 /**

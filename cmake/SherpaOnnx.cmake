@@ -5,6 +5,7 @@
 
 set(SHERPA_ONNX_ROOT "${CMAKE_SOURCE_DIR}/third_party/sherpa-onnx")
 # 升级 sherpa-onnx 只改这里：版本号 + Windows CUDA 包名里的 ORT 后缀。
+# 头文件（third_party/sherpa-onnx/include）下载时自动从包里同步，升级后记得把它们一起提交。
 # 版本号会经 IMEAUDIO_SHERPA_VERSION 传给 C++（GPU 安装器据此下载同版本的 CUDA provider），
 # 不要在别处再写死。榜单里的 "sherpa_onnx" 是 asr_bench 测量时的实际版本，不跟随这里。
 set(SHERPA_ONNX_VERSION "1.13.8")
@@ -111,6 +112,17 @@ if(NOT EXISTS "${SHERPA_ONNX_STAMP_FILE}")
     if(NOT EXISTS "${_sherpa_inner_root}/lib")
         message(FATAL_ERROR "Unexpected sherpa-onnx archive structure, expected lib/ under ${_sherpa_inner_root}")
     endif()
+
+    # 头文件必须和库同一版：结构体布局不一致会让 C API 悄悄错位。仓库里只放平铺的两份，
+    # cxx-api.h 的包含路径要从上游的 sherpa-onnx/c-api/c-api.h 改成同目录的 c-api.h
+    set(_sherpa_header_src "${_sherpa_inner_root}/include/sherpa-onnx/c-api")
+    if(NOT EXISTS "${_sherpa_header_src}/c-api.h" OR NOT EXISTS "${_sherpa_header_src}/cxx-api.h")
+        message(FATAL_ERROR "sherpa-onnx archive has no c-api.h / cxx-api.h under ${_sherpa_header_src}")
+    endif()
+    file(COPY "${_sherpa_header_src}/c-api.h" DESTINATION "${SHERPA_ONNX_ROOT}/include")
+    file(READ "${_sherpa_header_src}/cxx-api.h" _sherpa_cxx_header)
+    string(REPLACE "#include \"sherpa-onnx/c-api/c-api.h\"" "#include \"c-api.h\"" _sherpa_cxx_header "${_sherpa_cxx_header}")
+    file(WRITE "${SHERPA_ONNX_ROOT}/include/cxx-api.h" "${_sherpa_cxx_header}")
 
     file(REMOVE_RECURSE "${SHERPA_ONNX_ROOT}/lib/${_sherpa_platform_dir}")
     file(MAKE_DIRECTORY "${SHERPA_ONNX_ROOT}/lib/${_sherpa_platform_dir}")
