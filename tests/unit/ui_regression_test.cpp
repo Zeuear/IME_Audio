@@ -20,6 +20,7 @@
 #include <QVBoxLayout>
 #include <QTemporaryDir>
 
+#include "../support/pump_until.h"
 #include "config/ConfigManager.h"
 #include "services/WorkflowManager.h"
 #include "services/interfaces/workflow_interfaces.h"
@@ -466,12 +467,12 @@ struct OverlayFixture {
         ov.setCaptionModel(&caption);
         ov.setListening();
         ov.showOnScreen();
-        pump(700);   // 等入场动画和窗口尺寸落定
+        pumpUntil([this] { return ov.isVisible() && ov.isSettled(); }, 2000);   // 等入场动画和窗口尺寸落定
     }
     void hover() {
         QEnterEvent e(QPointF(ov.cardRect().center()), QPointF(ov.cardRect().center()), QPointF(ov.mapToGlobal(ov.cardRect().center().toPoint())));
         QApplication::sendEvent(&ov, &e);
-        pump(400);   // 按钮淡入
+        pumpUntil([this] { return ov.buttonOpacity() >= 0.99; }, 1000);   // 按钮淡入
     }
 };
 } // namespace
@@ -525,7 +526,7 @@ TEST(OverlayButtons, LayoutIsHorizontalOnThePillAndVerticalOnATallCaptionCard) {
 
     f.caption.setSpeaking(true);
     f.caption.setPartial(f.caption.epoch(), "This is a fairly long caption sentence that has to wrap onto a second line of the card for sure yes.");
-    pump(900);
+    pumpUntil([&] { return f.ov.isSettled(); }, 2000);
     EXPECT_TRUE(f.ov.buttonsAreVertical());
     EXPECT_NEAR(f.ov.hideButtonRect().center().x(), f.ov.dragButtonRect().center().x(), 0.5);
     EXPECT_GT(f.ov.dragButtonRect().top(), f.ov.hideButtonRect().bottom());
@@ -564,7 +565,7 @@ TEST(OverlayButtons, DragMovesTheWindowReportsThePlacementAndDoubleClickResets) 
     const int bottomLine = f.ov.y() + f.ov.height() - 30;
     f.caption.setSpeaking(true);
     f.caption.setPartial(f.caption.epoch(), "A longer caption so the card grows a lot more than before to wrap to several lines of text here.");
-    pump(900);
+    pumpUntil([&] { return f.ov.isSettled(); }, 2000);
     EXPECT_NEAR(f.ov.y() + f.ov.height() - 30, bottomLine, 2);
     const QRect geo = f.ov.screen()->availableGeometry();
     const QRect expected = CaptionPlacement::cardRect(geo, f.ov.targetCardSize().toSize(), f.ov.placement());
@@ -586,7 +587,7 @@ TEST(OverlayButtons, UpperPlacementPinsTheTopEdgeWhileTheCardGrows) {
     const int topLine = f.ov.y() + 30;
     f.caption.setSpeaking(true);
     f.caption.setPartial(f.caption.epoch(), "A longer caption so the card grows a lot more than before to wrap to several lines of text here.");
-    pump(900);
+    pumpUntil([&] { return f.ov.isSettled(); }, 2000);
     EXPECT_NEAR(f.ov.y() + 30, topLine, 2);
 }
 

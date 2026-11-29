@@ -39,6 +39,7 @@ public:
     QRectF cardRect() const;
     QSizeF targetCardSize() const { return QSizeF(m_targetW, m_targetH); }
     bool isSettled() const;
+    qreal buttonOpacity() const { return m_btnOpacity; }
 
     bool userHidden() const { return m_userHidden; }
     void setHideButtonEnabled(bool enabled) { m_hideButtonEnabled = enabled; }

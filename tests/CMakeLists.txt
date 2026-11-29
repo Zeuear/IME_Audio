@@ -283,6 +283,12 @@ endforeach()
 
 add_executable(imeaudio_tests ${TEST_SOURCES} ${TEST_DEPS})
 
+# 与主程序共用同一份预编译头（Qt 公共头）：测试把 src/ 里一大批源文件又编了一遍，
+# 每个 cpp 重复解析 Qt 头是最大的开销。IMEAUDIO_USE_PCH 在 src/CMakeLists.txt 里定义，这里沿用开关。
+if(IMEAUDIO_USE_PCH AND COMMAND target_precompile_headers)
+    target_precompile_headers(imeaudio_tests PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:${CMAKE_SOURCE_DIR}/src/pch.h>")
+endif()
+
 
 if(WIN32)
     target_link_libraries(imeaudio_tests 

@@ -7,6 +7,7 @@
 #include <QScreen>
 #include <QThread>
 
+#include "../support/pump_until.h"
 #include "ui/controls/CaptionPositionPicker.h"
 #include "ui/controls/CaptionPreview.h"
 #include "ui/controls/LiveOverlay.h"
@@ -437,7 +438,7 @@ TEST(CaptionPositionPicker, StretchesHorizontallyAndMinimumWidthStaysSmall) {
 TEST(LiveOverlayPlacement, CardFollowsThePlacementWithinTheScreen) {
     LiveOverlay o;
     o.showOnScreen();
-    pump(700);
+    pumpUntil([&] { return o.isVisible() && o.isSettled(); }, 2000);
     ASSERT_NE(o.screen(), nullptr);
     const QRect geo = o.screen()->availableGeometry();
     for (const QPointF p : { QPointF(0, 1), QPointF(0.5, 1), QPointF(1, 1), QPointF(0, 0), QPointF(0.5, 0), QPointF(1, 0),
@@ -456,7 +457,7 @@ TEST(LiveOverlayPlacement, CardFollowsThePlacementWithinTheScreen) {
 TEST(LiveOverlayPlacement, PresetPlacementsHugTheScreenEdges) {
     LiveOverlay o;
     o.showOnScreen();
-    pump(700);
+    pumpUntil([&] { return o.isVisible() && o.isSettled(); }, 2000);
     const QRect geo = o.screen()->availableGeometry();
     auto cardLeft = [&]() { return o.x() + (o.width() - o.targetCardSize().width()) / 2.0; };
     o.setPlacement(QPointF(0, 1));
@@ -472,7 +473,7 @@ TEST(CaptionPreview, SitsExactlyWhereTheRealCaptionCardWillBe) {
     // 预览和真实悬浮窗必须落在同一点，否则「所见即所得」就是假的
     LiveOverlay o;
     o.showOnScreen();
-    pump(700);
+    pumpUntil([&] { return o.isVisible() && o.isSettled(); }, 2000);
     const QRect geo = o.screen()->availableGeometry();
     for (const QPointF p : { QPointF(0.5, 1), QPointF(0, 0), QPointF(1, 1), QPointF(0.35, 0.55) }) {
         o.setPlacement(p);
