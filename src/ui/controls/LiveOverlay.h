@@ -108,6 +108,7 @@ private:
     Theme m_theme = Theme::Dark;
     qreal m_fontPt = 12;
     bool m_atTop = false;
+    qreal m_topInset = 30.0;   // 贴上沿时卡片离窗口顶边的距离，默认等于 kEdgeInset，macOS 上可能被收小
     QPointF m_placement{ 0.5, 1.0 };
     qreal m_level = 0.0;
     QVector<float> m_levels;

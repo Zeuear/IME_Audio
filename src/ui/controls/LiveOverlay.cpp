@@ -175,7 +175,13 @@ void LiveOverlay::positionOnScreen()
     const QSize card(int(std::ceil(m_targetW)), int(std::ceil(m_targetH)));
     const QRect rect = CaptionPlacement::cardRect(screen->availableGeometry(), card, m_placement);
     const int x = rect.left() + rect.width() / 2 - width() / 2;
-    const int y = m_atTop ? rect.top() - int(kEdgeInset) : rect.bottom() + 1 - height() + int(kEdgeInset);
+    m_topInset = kEdgeInset;
+#ifdef Q_OS_MACOS
+    // macOS 不允许窗口探出可用区域上沿（菜单栏），会被系统夹回去，卡片就比预览低 5px；
+    // 所以贴上沿时缩小窗口顶部留白，让窗口顶边恰好落在可用区域内，卡片位置不变
+    if (m_atTop) m_topInset = std::min<qreal>(kEdgeInset, rect.top() - screen->availableGeometry().top());
+#endif
+    const int y = m_atTop ? rect.top() - int(m_topInset) : rect.bottom() + 1 - height() + int(kEdgeInset);
     move(x, y);
 }
 
@@ -198,7 +204,7 @@ void LiveOverlay::setPlacement(const QPointF& placement)
 
 qreal LiveOverlay::cardTop(qreal cardH) const
 {
-    return m_atTop ? kEdgeInset : height() - kEdgeInset - cardH;
+    return m_atTop ? m_topInset : height() - kEdgeInset - cardH;
 }
 
 void LiveOverlay::showOnScreen()
