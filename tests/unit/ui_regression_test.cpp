@@ -560,15 +560,16 @@ TEST(OverlayButtons, DragMovesTheWindowReportsThePlacementAndDoubleClickResets) 
     EXPECT_LT(dragged.x(), 0.5);
     EXPECT_LT(dragged.y(), 1.0);
 
-    // 窗口随字幕变大后，卡片贴边的那条线不动（这时在屏幕下半，贴下沿），横向仍按同一个位置比例落位
+    // 窗口随字幕变大后，卡片仍按同一个位置比例落位（这时在屏幕下半，贴下沿）。
+    // 纵向是按移动范围比例的，只有 y=1 时下沿才不动；0<y<1 时下沿会随卡片变高挪动 (1-y)*增量，
+    // 屏幕越小 y 离 1 越远，挪得越多，所以不能断言下沿固定，要和公式算出的落点比
     ASSERT_FALSE(f.ov.atTop());
-    const int bottomLine = f.ov.y() + f.ov.height() - 30;
     f.caption.setSpeaking(true);
     f.caption.setPartial(f.caption.epoch(), "A longer caption so the card grows a lot more than before to wrap to several lines of text here.");
     pumpUntil([&] { return f.ov.isSettled(); }, 2000);
-    EXPECT_NEAR(f.ov.y() + f.ov.height() - 30, bottomLine, 2);
     const QRect geo = f.ov.screen()->availableGeometry();
     const QRect expected = CaptionPlacement::cardRect(geo, f.ov.targetCardSize().toSize(), f.ov.placement());
+    EXPECT_NEAR(f.ov.y() + f.ov.height() - 30, expected.bottom() + 1, 2);
     const QRect real = f.ov.cardRect().toAlignedRect().translated(f.ov.pos());
     EXPECT_NEAR(real.x(), expected.x(), 3);
 
