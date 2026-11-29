@@ -177,8 +177,6 @@ void LiveOverlay::positionOnScreen()
     const int x = rect.left() + rect.width() / 2 - width() / 2;
     m_topInset = kEdgeInset;
 #ifdef Q_OS_MACOS
-    // macOS 不允许窗口探出可用区域上沿（菜单栏），会被系统夹回去，卡片就比预览低 5px；
-    // 所以贴上沿时缩小窗口顶部留白，让窗口顶边恰好落在可用区域内，卡片位置不变
     if (m_atTop) m_topInset = std::min<qreal>(kEdgeInset, rect.top() - screen->availableGeometry().top());
 #endif
     const int y = m_atTop ? rect.top() - int(m_topInset) : rect.bottom() + 1 - height() + int(kEdgeInset);

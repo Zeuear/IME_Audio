@@ -46,8 +46,6 @@ struct Harness {
     }
 };
 
-// Linux 上 QHotkey 只能走 X11 抓键；CI 的 offscreen 平台（以及 Wayland）没有显示连接，登记必然失败，
-// 这时「登记成功」的断言没有意义，改为跳过
 bool osHotkeyAvailable() {
 #ifdef Q_OS_LINUX
     return QGuiApplication::platformName() == QLatin1String("xcb");

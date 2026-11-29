@@ -132,7 +132,6 @@ quint32 QHotkeyPrivateX11::nativeKeycode(Qt::Key keycode, bool &ok)
 
 #if QT_VERSION >= QT_VERSION_CHECK(6, 2, 0)
 	const QNativeInterface::QX11Application *x11Interface = qGuiApp->nativeInterface<QNativeInterface::QX11Application>();
-	// 非 X11 平台（Wayland / offscreen）下 nativeInterface 返回 nullptr，直接解引用会段错误
 	Display *display = x11Interface ? x11Interface->display() : nullptr;
 #else
 	const bool x11Interface = QX11Info::isPlatformX11();
@@ -167,7 +166,6 @@ bool QHotkeyPrivateX11::registerShortcut(QHotkey::NativeShortcut shortcut)
 {
 #if QT_VERSION >= QT_VERSION_CHECK(6, 2, 0)
 	const QNativeInterface::QX11Application *x11Interface = qGuiApp->nativeInterface<QNativeInterface::QX11Application>();
-	// 非 X11 平台（Wayland / offscreen）下 nativeInterface 返回 nullptr，直接解引用会段错误
 	Display *display = x11Interface ? x11Interface->display() : nullptr;
 #else
 	const bool x11Interface = QX11Info::isPlatformX11();
