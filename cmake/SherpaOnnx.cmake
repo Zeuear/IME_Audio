@@ -114,15 +114,20 @@ if(NOT EXISTS "${SHERPA_ONNX_STAMP_FILE}")
     endif()
 
     # 头文件必须和库同一版：结构体布局不一致会让 C API 悄悄错位。仓库里只放平铺的两份，
-    # cxx-api.h 的包含路径要从上游的 sherpa-onnx/c-api/c-api.h 改成同目录的 c-api.h
+    # cxx-api.h 的包含路径要从上游的 sherpa-onnx/c-api/c-api.h 改成同目录的 c-api.h。
+    # 只有 Windows 的 CUDA 包带 include/；macOS / Linux 的 static-no-tts-lib 包里根本没有头文件，
+    # 这两个平台直接用仓库里已提交的那份（升级版本时在 Windows 上配置一次，把同步出来的头文件一起提交）
     set(_sherpa_header_src "${_sherpa_inner_root}/include/sherpa-onnx/c-api")
-    if(NOT EXISTS "${_sherpa_header_src}/c-api.h" OR NOT EXISTS "${_sherpa_header_src}/cxx-api.h")
-        message(FATAL_ERROR "sherpa-onnx archive has no c-api.h / cxx-api.h under ${_sherpa_header_src}")
+    if(EXISTS "${_sherpa_header_src}/c-api.h" AND EXISTS "${_sherpa_header_src}/cxx-api.h")
+        file(COPY "${_sherpa_header_src}/c-api.h" DESTINATION "${SHERPA_ONNX_ROOT}/include")
+        file(READ "${_sherpa_header_src}/cxx-api.h" _sherpa_cxx_header)
+        string(REPLACE "#include \"sherpa-onnx/c-api/c-api.h\"" "#include \"c-api.h\"" _sherpa_cxx_header "${_sherpa_cxx_header}")
+        file(WRITE "${SHERPA_ONNX_ROOT}/include/cxx-api.h" "${_sherpa_cxx_header}")
+    elseif(EXISTS "${SHERPA_ONNX_ROOT}/include/c-api.h" AND EXISTS "${SHERPA_ONNX_ROOT}/include/cxx-api.h")
+        message(STATUS "sherpa-onnx archive ships no headers, using the committed ones in ${SHERPA_ONNX_ROOT}/include")
+    else()
+        message(FATAL_ERROR "sherpa-onnx archive has no c-api.h / cxx-api.h under ${_sherpa_header_src}, and third_party/sherpa-onnx/include has none either")
     endif()
-    file(COPY "${_sherpa_header_src}/c-api.h" DESTINATION "${SHERPA_ONNX_ROOT}/include")
-    file(READ "${_sherpa_header_src}/cxx-api.h" _sherpa_cxx_header)
-    string(REPLACE "#include \"sherpa-onnx/c-api/c-api.h\"" "#include \"c-api.h\"" _sherpa_cxx_header "${_sherpa_cxx_header}")
-    file(WRITE "${SHERPA_ONNX_ROOT}/include/cxx-api.h" "${_sherpa_cxx_header}")
 
     file(REMOVE_RECURSE "${SHERPA_ONNX_ROOT}/lib/${_sherpa_platform_dir}")
     file(MAKE_DIRECTORY "${SHERPA_ONNX_ROOT}/lib/${_sherpa_platform_dir}")
