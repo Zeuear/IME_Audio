@@ -1607,7 +1607,7 @@ void MainWin::updateAiEngineUi() {
     setVisible({ ui->label_16, ui->api_url_edit, ui->label_14, ui->ai_model_row, ui->check_connection_btn }, !local);
     setVisible({ ui->label_13, ui->api_key_edit }, !local && engine != 2);
     ui->api_url_edit->setPlaceholderText(engine == 2 ? tr("Leave empty to use the default (http://localhost:11434)")
-                                         : openWebUi ? tr("Open WebUI address, e.g. http://127.0.0.1:8081")
+                                         : openWebUi ? tr("Open WebUI address, e.g. https://127.0.0.1:8081")
                                                      : QString());
     ui->allow_self_signed_checkbox->setVisible(openWebUi);
     setEnabled({ ui->ai_model_comb, ui->label_14 }, caps.canFetchModels);

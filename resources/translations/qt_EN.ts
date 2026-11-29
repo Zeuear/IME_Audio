@@ -2692,8 +2692,8 @@
     </message>
     <message>
         <location filename="../../src/app/MainWin.cpp" line="1610"/>
-        <source>Open WebUI address, e.g. http://127.0.0.1:8081</source>
-        <translation>Open WebUI address, e.g. http://127.0.0.1:8081</translation>
+        <source>Open WebUI address, e.g. https://127.0.0.1:8081</source>
+        <translation>Open WebUI address, e.g. https://127.0.0.1:8081</translation>
     </message>
     <message>
         <location filename="../../src/app/MainWin.cpp" line="1640"/>

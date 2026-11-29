@@ -47,7 +47,7 @@ struct SherpaConfig {
 inline constexpr int kLocalTranslationEngine = 3;
 inline constexpr int kOpenWebUiEngine = 4;
 // 本机 Open WebUI 后端的默认地址：首次切到该引擎且没填过地址时自动带入
-inline const QString kOpenWebUiDefaultUrl = QStringLiteral("http://127.0.0.1:8081");
+inline const QString kOpenWebUiDefaultUrl = QStringLiteral("https://127.0.0.1:8081");
 
 struct PolishConfig {
     int aiEngineIndex = 0;  // 0 = Gemini, 1 = OpenAI兼容(本地/自訂), 2 = Ollama(本地), 3 = 本地离线翻译, 4 = Open WebUI(只翻译)
