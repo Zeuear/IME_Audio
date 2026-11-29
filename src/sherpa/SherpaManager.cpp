@@ -638,7 +638,7 @@ void SherpaInstaller::ensureVadModel()
     if (isInstalling(vadGroup)) return;
 
     QDir().mkpath(QFileInfo(path).absolutePath());
-    LOG_INFO("VAD model (silero_vad.onnx) missing, auto-downloading...");
+    LOG_INFO("VAD model (silero_vad_v6.onnx) missing, auto-downloading...");
 
     const QString displayName = tr("VAD Voice Activity Model");
     m_downloadManager->addGroupTask(vadGroup, displayName, QUrl(ModelRegistry::VadModel::archiveUrl), path);

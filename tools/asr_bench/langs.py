@@ -80,19 +80,19 @@ LANGS: dict[str, Lang] = {
     # ---- 软件新增语种（对照 LanguageTables）：多语言模型组合 ----
     "Bulgarian":  Lang("bg_bg", "wer", _EU, new=True),
     "Czech":      Lang("cs_cz", "wer", _EU, new=True),
-    "Danish":     Lang("da_dk", "wer", _EU, new=True),
+    "Danish":     Lang("da_dk", "wer", ["parakeet-rnnt-da"] + _EU, new=True),
     "Greek":      Lang("el_gr", "wer", _EU, new=True),
     "Estonian":   Lang("et_ee", "wer", _EU, new=True),
     "Finnish":    Lang("fi_fi", "wer", _EU, new=True),
     "Hungarian":  Lang("hu_hu", "wer", _EU, new=True),
-    "Lithuanian": Lang("lt_lt", "wer", _EU, new=True),
+    "Lithuanian": Lang("lt_lt", "wer", ["parakeet-tdt-lt"] + _EU, new=True),
     "Latvian":    Lang("lv_lv", "wer", _EU, new=True),
     "Maltese":    Lang("mt_mt", "wer", _EU, new=True),
     "Romanian":   Lang("ro_ro", "wer", _EU, new=True),
     "Slovak":     Lang("sk_sk", "wer", _EU, new=True),
     "Slovenian":  Lang("sl_si", "wer", _EU, new=True),
-    "Swedish":    Lang("sv_se", "wer", _EU, new=True),
-    "Croatian":   Lang("hr_hr", "wer", ["parakeet-tdt-v3", "nemo-fc-20k"] + _FU + _OM + ["whisper-base"], new=True),
+    "Swedish":    Lang("sv_se", "wer", ["kb-whisper-small-sv"] + _EU, new=True),
+    "Croatian":   Lang("hr_hr", "wer", ["nemo-fc-hr", "parakeet-tdt-v3", "nemo-fc-20k"] + _FU + _OM + ["whisper-base"], new=True),
     "Belarusian": Lang("be_by", "wer", ["nemo-fc-20k"] + _WO, new=True),
     "Malay":      Lang("ms_my", "wer", _FU + _WO, new=True),
     "Irish":      Lang("ga_ie", "wer", _FU + _OM, new=True),
@@ -121,7 +121,7 @@ LANGS: dict[str, Lang] = {
     "Mongolian":  Lang("mn_mn", "wer", _WO, new=True),
     "Marathi":    Lang("mr_in", "wer", _WO, new=True),
     "Burmese":    Lang("my_mm", "cer", _WO, new=True),
-    "Nepali":     Lang("ne_np", "wer", _WO, new=True),
+    "Nepali":     Lang("ne_np", "wer", ["indic600-ne"] + _WO, new=True),
     "Norwegian":  Lang("nb_no", "wer", _WO, new=True),
     "Occitan":    Lang("oc_fr", "wer", _WO, new=True),
     "Punjabi":    Lang("pa_in", "wer", _WO, new=True),
@@ -207,6 +207,11 @@ def _tr(enc, dec, join, tokens="tokens.txt"):
 
 def _w(name):
     return {"encoder": f"{name}-encoder.int8.onnx", "decoder": f"{name}-decoder.int8.onnx", "tokens": f"{name}-tokens.txt"}
+
+
+def _w_plain():
+    # 自托管 Whisper 仓库：文件名没有 "<name>-" 前缀，与软件里 WhisperFiles{.name = ""} 一致
+    return {"encoder": "encoder.int8.onnx", "decoder": "decoder.int8.onnx", "tokens": "tokens.txt"}
 
 
 _TR_INT8 = _tr("encoder.int8.onnx", "decoder.int8.onnx", "joiner.int8.onnx")
@@ -312,6 +317,11 @@ MODELS: dict[str, Model] = {
                                            "joiner-epoch-75-avg-11-chunk-16-left-128.int8.onnx"),
                                        2, "Streaming Zipformer 8-lang"),
     "indic600-hi": Model("Sporer/sherpa-onnx-indic-conformer-600m-ctc-hi-int8", "nemo_ctc", _CTC_INT8, 4, "IndicConformer 600M CTC hi"),
+    "parakeet-rnnt-da": Model("Sporer/sherpa-onnx-parakeet-rnnt-110m-da-dk-int8", "transducer", _TR_INT8, 4, "Parakeet RNNT 110M da"),
+    "parakeet-tdt-lt": Model("Sporer/sherpa-onnx-parakeet-tdt-0.6b-lt-v4-int8", "transducer", _TR_INT8, 4, "Parakeet TDT 0.6B lt"),
+    "kb-whisper-small-sv": Model("Sporer/sherpa-onnx-kb-whisper-small-int8", "whisper", _w_plain(), 2, "KB-Whisper small sv"),
+    "nemo-fc-hr": Model("Sporer/sherpa-onnx-stt-hr-fastconformer-hybrid-large-pc-int8", "transducer", _TR_INT8, 4, "NeMo FastConformer hr"),
+    "indic600-ne": Model("Sporer/sherpa-onnx-indic-conformer-600m-ctc-ne-int8", "nemo_ctc", _CTC_INT8, 4, "IndicConformer 600M CTC ne"),
     "nemo-ctc-bn": Model("Sporer/sherpa-onnx-nemo-fastconformer-ctc-bn-int8", "nemo_ctc", _CTC_INT8, 2, "NeMo FastConformer CTC bn"),
     "shenava-rizeh-fa": Model("mah92/sherpa-onnx-nemo-ctc-fa-shenava-rizeh-v1.0-non-streaming-int8-2026-06-26", "nemo_ctc",
                               _CTC_INT8, 2, "Shenava Rizeh fa (32M)", in_app=False),

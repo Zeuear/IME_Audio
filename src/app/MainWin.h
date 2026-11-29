@@ -54,6 +54,7 @@ class QTimer;
 class DictationHistoryModel;
 class DocsBridge;
 class DocsSetupDialog;
+class CaptionPreview;
 
 
 namespace Ui {
@@ -101,7 +102,9 @@ private slots:
     void onUpdateDownloaded(const QString& filePath);
     void onLoadConfig();
     void onHotkeyPressed();
-    void onHotkeyReleased();
+    // 「输出」卡片：按钮亮灭、状态文字跟随 Google 文档的绑定状态
+    void refreshDocsOutputUi();
+    void openDocsSetup();
     void onStateChanged(WorkflowState newState);
     void onLocalModelActivated();
     void onComputeModeChanged(bool toGpu);
@@ -213,6 +216,7 @@ private:
     QTimer* m_saveTimer = nullptr;   
     DocsBridge* m_docsBridge = nullptr;
     DocsSetupDialog* m_docsDialog = nullptr;
+    CaptionPreview* m_captionPreview = nullptr;
     QElapsedTimer m_docsWarnTimer;
     DictationHistoryModel* m_history = nullptr;   
     bool m_indicatorRecording = false;  
@@ -227,8 +231,6 @@ private:
     bool m_detectionTimedOut = false;
     DownloadGroupProgress m_translateProgress; 
 
-    QElapsedTimer m_holdTimer;
-    bool m_holdStarted = false;
     bool isTriggered = false;
 
     QString style;

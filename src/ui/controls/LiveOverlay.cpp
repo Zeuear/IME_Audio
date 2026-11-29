@@ -1,5 +1,6 @@
 #include "LiveOverlay.h"
 #include "FloatingWindow.h"
+#include "ui/format/CaptionPlacement.h"
 #include "ui/models/LiveCaptionModel.h"
 #include "ToolIcon.h"
 #include <QEnterEvent>
@@ -33,7 +34,8 @@ constexpr qreal kIconHoldSec = 1.5;
 constexpr int kSideGutter = 64;           // 卡片左右各留的空白，悬停按钮画在右侧；左右对称，卡片才保持居中
 constexpr qreal kBtnSize = 24.0, kBtnGap = 4.0, kBtnOffset = 8.0;
 constexpr qreal kBtnVerticalNeed = 2 * kBtnSize + kBtnGap + 16.0;
-const QString kPosGroup = QStringLiteral("LiveOverlay");
+// 悬浮窗的 kEdgeInset 比卡片离屏幕边的距离多 5：窗口自己上下各探出屏幕边 5px
+static_assert(int(kEdgeInset) - 5 == CaptionPlacement::kEdgeMargin, "overlay inset must match CaptionPlacement::kEdgeMargin");
 
 qreal approach(qreal cur, qreal target, qreal tauSec, qreal dtSec)
 {
@@ -166,24 +168,15 @@ QScreen *LiveOverlay::targetScreen() const
 
 void LiveOverlay::positionOnScreen()
 {
-    if (m_anchor) {
-        QScreen *screen = QGuiApplication::screenAt(*m_anchor);
-        if (!screen) screen = targetScreen();
-        if (!screen) return;
-        const QRect geo = screen->availableGeometry();
-        // 用户拖过的位置：锚点是窗口中线与卡片贴边那条线的交点，窗口大小变化时锚点不动，卡片就不会跳
-        const int nx = std::clamp(m_anchor->x() - width() / 2, geo.left(), std::max(geo.left(), geo.right() - width() + 1));
-        const int ay = m_atTop ? m_anchor->y() - int(kEdgeInset) : m_anchor->y() - height() + int(kEdgeInset);
-        const int ny = std::clamp(ay, geo.top() - int(kEdgeInset), std::max(geo.top(), geo.bottom() - height() + int(kEdgeInset) + 1));
-        move(nx, ny);
-        return;
-    }
     QScreen *screen = targetScreen();
     if (!screen) return;
-    QRect geo = screen->availableGeometry();
-    constexpr int margin = -5;
-    const int y = m_atTop ? geo.top() + margin : geo.bottom() - height() - margin;
-    move(geo.center().x() - width() / 2, y);
+    // 卡片落点由比例坐标决定（预览和设置页缩略图用同一个函数）；窗口再按卡片在窗口里的位置反推：
+    // 水平居中，竖直贴上沿或下沿。用目标大小而不是动画中的大小，字幕变长时贴边那条线才不会跟着动
+    const QSize card(int(std::ceil(m_targetW)), int(std::ceil(m_targetH)));
+    const QRect rect = CaptionPlacement::cardRect(screen->availableGeometry(), card, m_placement);
+    const int x = rect.left() + rect.width() / 2 - width() / 2;
+    const int y = m_atTop ? rect.top() - int(kEdgeInset) : rect.bottom() + 1 - height() + int(kEdgeInset);
+    move(x, y);
 }
 
 void LiveOverlay::setCaptionFontSize(int pt)
@@ -193,9 +186,12 @@ void LiveOverlay::setCaptionFontSize(int pt)
     update();
 }
 
-void LiveOverlay::setAtTop(bool atTop)
+void LiveOverlay::setPlacement(const QPointF& placement)
 {
-    m_atTop = atTop;
+    const QPointF p = CaptionPlacement::clamped(placement);
+    if (p == m_placement) return;
+    m_placement = p;
+    m_atTop = CaptionPlacement::atTop(p);
     if (isVisible()) positionOnScreen();
     update();
 }
@@ -451,21 +447,6 @@ LiveOverlay::Btn LiveOverlay::buttonAt(const QPointF &pos) const
     return Btn::None;
 }
 
-QPoint LiveOverlay::currentAnchor() const
-{
-    return QPoint(x() + width() / 2, m_atTop ? y() + int(kEdgeInset) : y() + height() - int(kEdgeInset));
-}
-
-void LiveOverlay::loadSavedPosition()
-{
-    m_anchor.reset();
-    const auto saved = FloatingWindow::loadPosition(kPosGroup);
-    if (!saved) return;
-    for (const QRect &s : FloatingWindow::availableScreens()) {
-        if (s.contains(*saved)) { m_anchor = saved; return; }   // 屏幕拔掉了就回默认位置
-    }
-}
-
 void LiveOverlay::restoreFromUserHide()
 {
     m_userHidden = false;
@@ -490,8 +471,16 @@ void LiveOverlay::leaveEvent(QEvent *event)
 void LiveOverlay::mouseMoveEvent(QMouseEvent *event)
 {
     if (m_dragging) {
-        m_anchor = m_dragStartAnchor + (event->globalPosition().toPoint() - m_dragStartGlobal);
+        // 鼠标走到哪块屏幕，字幕就跟到哪块屏幕；比例坐标按那块屏幕的可用区域换算
+        const QPoint center = m_dragStartCenter + (event->globalPosition().toPoint() - m_dragStartGlobal);
+        if (QScreen *s = QGuiApplication::screenAt(center)) m_screen = s;
+        if (QScreen *s = targetScreen()) {
+            const QSize card(int(std::ceil(m_targetW)), int(std::ceil(m_targetH)));
+            m_placement = CaptionPlacement::fromCardCenter(s->availableGeometry(), card, center);
+            m_atTop = CaptionPlacement::atTop(m_placement);
+        }
         positionOnScreen();
+        update();
         return;
     }
     const Btn b = buttonAt(event->position());
@@ -507,8 +496,7 @@ void LiveOverlay::mouseReleaseEvent(QMouseEvent *event)
 {
     if (m_dragging && event->button() == Qt::LeftButton) {
         m_dragging = false;
-        m_anchor = currentAnchor();
-        FloatingWindow::savePosition(kPosGroup, *m_anchor);
+        emit placementChanged(m_placement);
         setCursor(m_hoverBtn == Btn::Drag ? Qt::SizeAllCursor : Qt::PointingHandCursor);
         return;
     }
@@ -529,9 +517,8 @@ void LiveOverlay::mouseDoubleClickEvent(QMouseEvent *event)
 {
     if (event->button() == Qt::LeftButton && buttonAt(event->position()) == Btn::Drag) {
         m_dragging = false;
-        m_anchor.reset();
-        FloatingWindow::clearPosition(kPosGroup);
-        positionOnScreen();
+        setPlacement(CaptionPlacement::defaultPlacement());
+        emit placementChanged(m_placement);
         return;
     }
     QWidget::mouseDoubleClickEvent(event);
@@ -544,7 +531,7 @@ void LiveOverlay::mousePressEvent(QMouseEvent *event)
         if (m_pressBtn == Btn::Drag) {
             m_dragging = true;
             m_dragStartGlobal = event->globalPosition().toPoint();
-            m_dragStartAnchor = currentAnchor();
+            m_dragStartCenter = mapToGlobal(cardRect().center().toPoint());
             setCursor(Qt::ClosedHandCursor);
             return;
         }

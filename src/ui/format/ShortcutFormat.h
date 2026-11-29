@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QRegularExpression>
+#include <QtCore/qnamespace.h>
 #include <QString>
 #include <QStringList>
 
@@ -46,6 +47,17 @@ inline bool isSupportedKeyName(const QString& key) {
     static const QRegularExpression pattern(
         QStringLiteral("^([A-Z0-9]|F([1-9]|1[0-9]|2[0-4])|Space)$"));
     return pattern.match(key).hasMatch();
+}
+
+// 录制快捷键时把 Qt 按键码翻成存储用的按键名；只认 isSupportedKeyName 那几类，
+// 其余（方向键、符号键、Tab 等）返回空串，由调用方忽略这次按键。
+inline QString keyNameFromQtKey(int key) {
+    if ((key >= Qt::Key_A && key <= Qt::Key_Z) || (key >= Qt::Key_0 && key <= Qt::Key_9))
+        return QString(QChar(key));
+    if (key >= Qt::Key_F1 && key <= Qt::Key_F24)
+        return QStringLiteral("F") + QString::number(key - Qt::Key_F1 + 1);
+    if (key == Qt::Key_Space) return QStringLiteral("Space");
+    return QString();
 }
 
 inline QString formatShortcut(const ShortcutParts& parts) {

@@ -6,6 +6,7 @@
 #include "sherpa/SherpaManager.h"
 #include "utils/Logger.h"
 #include "ui/controls/SettingsBinder.h"
+#include "ui/format/CaptionPlacement.h"
 #include "ui/pages/FileTranscribeWidget.h"
 #include "ui/controls/ControlBar.h"
 #include "ui/controls/ExpandPanel.h"
@@ -74,8 +75,8 @@ void MainWin::registerSettings()
         [](AppConfig& c, int v) { c.audio.minRecordMs = v; },
         Opt{ Apply::OnCommit, kRecorder });
     s->bind(ui->longest_recording_spin,
-        [](const AppConfig& c) { return c.audio.maxRecordMs; },
-        [](AppConfig& c, int v) { c.audio.maxRecordMs = v; },
+        [](const AppConfig& c) { return c.audio.maxSegmentMs; },
+        [](AppConfig& c, int v) { c.audio.maxSegmentMs = v; },
         Opt{ Apply::OnCommit, kRecorder });
 
     s->bind(ui->live_caption_checkbox,
@@ -86,15 +87,15 @@ void MainWin::registerSettings()
         [](const AppConfig& c) { return c.liveCaptionFontSize; },
         [](AppConfig& c, int v) { c.liveCaptionFontSize = v; },
         Opt{ Apply::OnCommit, kCaption });
-    s->bindIndex(ui->live_caption_position_comb,
-        [](const AppConfig& c) { return c.liveCaptionAtTop ? 1 : 0; },
-        [](AppConfig& c, int v) { c.liveCaptionAtTop = v == 1; },
-        Opt{ Apply::Instant, kCaption });
+    // 位置选择器不是标准输入控件，读写由这里负责
+    connect(ui->caption_position_picker, &CaptionPositionPicker::placementChosen, this, [this](const QPointF& p) {
+        if (m_loadingSettings) return;
+        AppConfig& cfg = ConfigManager::instance().config();
+        cfg.liveCaptionX = p.x();
+        cfg.liveCaptionY = p.y();
+        applySettings(kCaption);
+    });
 
-    s->bindIndex(ui->hotkey_mode_comb,
-        [](const AppConfig& c) { return c.hotkeyHold ? 1 : 0; },
-        [](AppConfig& c, int v) { c.hotkeyHold = v == 1; },
-        Opt{ Apply::Instant, 0, true });
     s->bind(ui->inject_checkbox,
         [](const AppConfig& c) { return c.injectToForeground; },
         [](AppConfig& c, const bool& v) { c.injectToForeground = v; },

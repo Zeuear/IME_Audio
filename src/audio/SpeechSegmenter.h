@@ -51,7 +51,6 @@ private:
     void emitSentence(const std::vector<float>& samples, int64_t carrySamples = 0);
     void resetState();
 
-    static constexpr int kMaxSegmentMs = 20000;
     static constexpr int kCutSearchMs = 10000;
     static constexpr int kPauseSilenceMs = 150;   // 找切点时，多长的静音算一次停顿
 

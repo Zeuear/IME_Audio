@@ -35,6 +35,8 @@
 #include "services/ForegroundWindow.h"
 #include "services/docs/DocsBridge.h"
 #include "ui/controls/DocsSetupDialog.h"
+#include "ui/controls/CaptionPreview.h"
+#include "ui/format/CaptionPlacement.h"
 #include "snippets/SnippetStore.h"
 #include "services/PrefixWatcher.h"
 #include "services/SnippetPaster.h"
@@ -126,6 +128,8 @@ void MainWin::alignSettingsCards()
                                ui->shortcut_card_layout })
         grid->setColumnMinimumWidth(2, 24);
 
+    alignColumns({ ui->device_card_layout, ui->recording_card_layout,
+                   ui->live_caption_card_layout, ui->shortcut_card_layout }, { 0 });
     alignColumns({ ui->ai_service_card_layout, ui->polish_card_layout, ui->translate_card_layout }, { 0, 2 });
 }
 
@@ -189,7 +193,14 @@ void MainWin::initialize() {
 
 
     m_liveOverlay = new LiveOverlay();
-    m_liveOverlay->loadSavedPosition();
+    // 在悬浮窗上拖动手柄、双击手柄恢复默认：位置写回配置，设置页的缩略图跟着动
+    connect(m_liveOverlay, &LiveOverlay::placementChanged, this, [this](const QPointF& p) {
+        AppConfig& cfg = ConfigManager::instance().config();
+        cfg.liveCaptionX = p.x();
+        cfg.liveCaptionY = p.y();
+        ui->caption_position_picker->setPlacement(p);
+        applySettings(SettingsBinder::LiveCaption);
+    });
     // 没有托盘的桌面隐藏后没有地方能再叫出来，那就不给隐藏按钮
     m_liveOverlay->setHideButtonEnabled(QSystemTrayIcon::isSystemTrayAvailable());
     connect(m_liveOverlay, &LiveOverlay::hiddenByUser, this, [this]() {
@@ -255,11 +266,23 @@ void MainWin::setupUiConnections(){
     ui->settingsScrollArea->viewport()->installEventFilter(this);
 
 	connect(ui->shortcut_edit, &ShortcutEdit::hotkeyActivated, this, &MainWin::onHotkeyPressed);
-	connect(ui->shortcut_edit, &ShortcutEdit::hotkeyReleased, this, &MainWin::onHotkeyReleased);
+	ui->shortcut_edit->setClearable(false);
+
+    // 在位置选择器里拖字幕条：在真实屏幕的对应位置画一条示例字幕，大小跟随当前字号（缩略图里的字幕条只是把手，大小固定）
+    m_captionPreview = new CaptionPreview(this);
+    auto syncCaptionCardSize = [this]() { m_captionPreview->setFontSize(ui->live_caption_font_spin->value()); };
+    syncCaptionCardSize();
+    connect(ui->live_caption_font_spin, &QSpinBox::valueChanged, this, syncCaptionCardSize);
+    connect(ui->caption_position_picker, &CaptionPositionPicker::previewRequested, this, [this](const QPointF& placement) {
+        QScreen* screen = ui->caption_position_picker->screen();
+        if (!screen) screen = QGuiApplication::primaryScreen();
+        m_captionPreview->showAt(screen->availableGeometry(), placement);
+    });
+    connect(ui->caption_position_picker, &CaptionPositionPicker::previewEnded, m_captionPreview, &QWidget::hide);
 
     connect(ui->live_caption_checkbox, &QCheckBox::toggled, this, [this](bool on) {
         const QList<QWidget*> options{ ui->label_live_caption_font, ui->live_caption_font_spin,
-                                       ui->label_live_caption_position, ui->live_caption_position_comb };
+                                       ui->label_live_caption_position, ui->caption_position_picker };
         for (QWidget* w : options) w->setEnabled(on);
     });
 
@@ -516,6 +539,7 @@ void MainWin::setupUiConnections(){
     ToggleLink::connect(m_controlBar->toggleButton(ControlBar::Toggle::Enhance), ui->enable_enhancement_checkbox);
     ToggleLink::connect(m_controlBar->toggleButton(ControlBar::Toggle::Translate), ui->translate_enabled_checkbox);
     ToggleLink::connect(m_controlBar->toggleButton(ControlBar::Toggle::Inject), ui->inject_checkbox);
+    ToggleLink::connect(ui->inject_toggle_btn, ui->inject_checkbox);
     ToggleLink::connect(m_transcriptWidget->injectCheckBox(), ui->inject_checkbox);
 
     connect(m_controlBar, &ControlBar::startRequested, this, [this]() { startDictation(); });
@@ -548,18 +572,31 @@ void MainWin::setupUiConnections(){
         notify(NotifyLevel::Warning, QStringLiteral("写入 Google 文档失败"),
                QStringLiteral("没写进去的句子已暂存，重新绑定文档后会自动补写。原因：%1").arg(reason));
     });
-    connect(m_controlBar, &ControlBar::docsRequested, this, [this]() {
-        if (!m_docsDialog) {
-            m_docsDialog = new DocsSetupDialog(this);
-            m_docsDialog->setBridge(m_docsBridge);
-            connect(m_docsDialog, &DocsSetupDialog::errorOccurred, this,
-                    [this](const QString& title, const QString& cause) { notify(NotifyLevel::Error, title, cause); });
-        }
-        m_docsDialog->show();
-        m_docsDialog->raise();
-        m_docsDialog->activateWindow();
-    });
+    connect(m_controlBar, &ControlBar::docsRequested, this, &MainWin::openDocsSetup);
     if (DocsBridge::hasToken()) m_docsBridge->setEnabled(true);
+
+    // 输出卡片里的 Google 文档开关：亮 = 已绑定文档、听写写进文档；点灭 = 停止输出，回到前台注入
+    connect(m_docsBridge, &DocsBridge::linkChanged, this, &MainWin::refreshDocsOutputUi);
+    connect(ui->docs_install_btn, &QPushButton::clicked, this, &MainWin::openDocsSetup);
+    connect(ui->docs_toggle_btn, &QPushButton::clicked, this, [this](bool wantOn) {
+        if (!wantOn) {
+            m_docsBridge->release();
+        } else if (m_docsBridge->isConnected()) {
+            m_docsBridge->requestBindActive();   // 扩展已连上：直接绑当前 Chrome 标签页，不用再开对话框
+        } else {
+            openDocsSetup();                     // 还没装扩展：先走安装步骤
+        }
+        // 绑定要等扩展回应；先按真实状态还原按钮，成功后 linkChanged 再点亮
+        refreshDocsOutputUi();
+    });
+    connect(m_docsBridge, &DocsBridge::bindFailed, this, [this](const QString& reason) {
+        if (m_docsDialog && m_docsDialog->isVisible()) return;   // 对话框里已有提示
+        notify(NotifyLevel::Warning, QStringLiteral("绑定 Google 文档失败"),
+               reason == QLatin1String("notDocs")
+                   ? QStringLiteral("当前 Chrome 标签页不是 Google 文档，请先在 Chrome 里打开要写入的文档")
+                   : QStringLiteral("原因：%1").arg(reason));
+    });
+    refreshDocsOutputUi();
     connect(m_controlBar, &ControlBar::alwaysOnTopToggled, this, [this](bool on) {
         ConfigManager::instance().config().barAlwaysOnTop = on;
         ConfigManager::instance().save();
@@ -786,7 +823,7 @@ void MainWin::syncLiveCaption()
     if (!m_captionEngine) return;
     const AppConfig& cfg = ConfigManager::instance().config();
     m_liveOverlay->setCaptionFontSize(cfg.liveCaptionFontSize);
-    m_liveOverlay->setAtTop(cfg.liveCaptionAtTop);
+    m_liveOverlay->setPlacement(QPointF(cfg.liveCaptionX, cfg.liveCaptionY));
 
     const QString repoId = ModelRegistry::StreamingModelFor(cfg.sherpa.languageModel);
     const bool on = cfg.liveCaptionEnabled.load() && !repoId.isEmpty()
@@ -990,8 +1027,24 @@ void MainWin::loadConfigToUI() {
     ConfigManager::instance().load();
     AppConfig& cfg = ConfigManager::instance().config();
 
+    // 老版本拖动字幕会把绝对坐标记在 ini 的 [LiveOverlay] 里；换成比例坐标一次，换完删掉，之后以配置为准。
+    // 找不到所在屏幕（屏幕拔了）就丢掉，字幕回到配置里的位置
+    if (const auto legacy = FloatingWindow::loadPosition(QStringLiteral("LiveOverlay"))) {
+        for (const QRect& area : FloatingWindow::availableScreens()) {
+            if (!area.contains(*legacy)) continue;
+            const bool wasAtTop = CaptionPlacement::atTop(QPointF(cfg.liveCaptionX, cfg.liveCaptionY));
+            const QPointF p = CaptionPlacement::fromLegacyAnchor(area, wasAtTop, *legacy);
+            cfg.liveCaptionX = p.x();
+            cfg.liveCaptionY = p.y();
+            break;
+        }
+        FloatingWindow::clearPosition(QStringLiteral("LiveOverlay"));
+        ConfigManager::instance().save();
+    }
+
     m_loadingSettings = true;
     m_settings->loadAll();
+    ui->caption_position_picker->setPlacement(QPointF(cfg.liveCaptionX, cfg.liveCaptionY));
     ui->shortcut_edit->setShortCut(cfg.hotkey);
     ui->gpu_backend_widget->setComputeMode(cfg.sherpa.useGpu ? GpuBackendWidget::ComputeMode::CUDA : GpuBackendWidget::ComputeMode::CPU);
     // 平台不可检测/后端未就绪时 runtime 会把模式锁回 CPU，配置要跟着回写
@@ -1201,7 +1254,49 @@ void fillCombo(QComboBox* combo, const ComboEntry (&entries)[N]) {
 
 } // namespace
 
+void MainWin::openDocsSetup()
+{
+    if (!m_docsDialog) {
+        m_docsDialog = new DocsSetupDialog(this);
+        m_docsDialog->setBridge(m_docsBridge);
+        connect(m_docsDialog, &DocsSetupDialog::errorOccurred, this,
+                [this](const QString& title, const QString& cause) { notify(NotifyLevel::Error, title, cause); });
+    }
+    m_docsDialog->show();
+    m_docsDialog->raise();
+    m_docsDialog->activateWindow();
+}
+
+void MainWin::refreshDocsOutputUi()
+{
+    if (!m_docsBridge) return;
+    const bool connected = m_docsBridge->isConnected();
+    const bool bound = m_docsBridge->isBound();
+    const bool lost = m_docsBridge->isLost();
+    {
+        const QSignalBlocker blocker(ui->docs_toggle_btn);
+        ui->docs_toggle_btn->setChecked(m_docsBridge->holdsOutput());
+    }
+    ui->docs_install_btn->setText(connected ? tr("Google Docs Setup...") : tr("Install Google Docs Extension..."));
+
+    QString status;
+    if (bound) {
+        const QString title = m_docsBridge->boundTitle();
+        status = title.isEmpty() ? tr("Writing to Google Docs; typing into the foreground window is paused")
+                                 : tr("Writing to \"%1\"; typing into the foreground window is paused").arg(title);
+    } else if (lost) {
+        status = tr("Disconnected: results are held until you bind a document again");
+    } else if (connected) {
+        status = tr("Extension connected. Click Google Docs to use the current Chrome tab");
+    }
+    // 状态不再占一行：未安装时没有额外说明（安装按钮自己就说明了），其余状态放进悬停提示
+    QString tip = tr("Write the result into a Google Docs tab in Chrome. Lit = on");
+    if (!status.isEmpty()) tip += QLatin1Char('\n') + status;
+    ui->docs_toggle_btn->setToolTip(tip);
+}
+
 void MainWin::retranslateDynamicItems() {
+    refreshDocsOutputUi();
     // AnimatedCheckBox 构造时固定 30x30，只能用 setLabelText 按文字宽度重设，.ui 里写文字会被裁掉
     ui->allow_self_signed_checkbox->setLabelText(tr("Allow local self-signed certificate"));
     if (m_formSwitchBtn) {
@@ -1688,29 +1783,8 @@ void MainWin::setLanguage(const QString& key, bool persist) {
 
 void MainWin::onHotkeyPressed() {
     LOG_DEBUG(QString("Activated:" + ui->shortcut_edit->getShortCut()));
-    const bool idle = m_workflow->state() == WorkflowState::Idle;
-    if (ConfigManager::instance().config().hotkeyHold) {
-        if (idle && startDictation()) {
-            m_holdStarted = true;
-            m_holdTimer.start();
-        }
-        return;
-    }
-    if (idle) startDictation();
+    if (m_workflow->state() == WorkflowState::Idle) startDictation();
     else stopDictation();
-}
-
-void MainWin::onHotkeyReleased() {
-    if (!m_holdStarted) return;
-    m_holdStarted = false;
-    constexpr qint64 kMinHoldMs = 300;
-    if (m_holdTimer.elapsed() < kMinHoldMs) {
-        LOG_DEBUG("Hotkey hold too short, recording discarded");
-        m_workflow->cancel();
-        setDictationIndicator(false);
-        return;
-    }
-    stopDictation();
 }
 
 void MainWin::setDictationIndicator(bool recording) {

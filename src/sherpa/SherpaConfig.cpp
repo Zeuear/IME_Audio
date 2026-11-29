@@ -174,9 +174,11 @@ sherpa_onnx::cxx::OfflineRecognizerConfig ModelConfigFactory::buildWhisper(
     sherpa_onnx::cxx::OfflineRecognizerConfig config;
     if (!languageCode.isEmpty() && !name.endsWith(QLatin1String(".en")))
         config.model_config.whisper.language = languageCode.toStdString();
-    config.model_config.tokens = getModelPath(repoId, "", name + "-tokens.txt").toStdString();
-    config.model_config.whisper.encoder = getModelPath(repoId, "", name + "-encoder.int8.onnx").toStdString();
-    config.model_config.whisper.decoder = getModelPath(repoId, "", name + "-decoder.int8.onnx").toStdString();
+    // 官方仓库的文件名带 "<name>-" 前缀；自托管的微调模型（如 KB-Whisper）用 encoder.int8.onnx 等朴素文件名，name 留空
+    const QString prefix = name.isEmpty() ? QString() : name + QLatin1Char('-');
+    config.model_config.tokens = getModelPath(repoId, "", prefix + "tokens.txt").toStdString();
+    config.model_config.whisper.encoder = getModelPath(repoId, "", prefix + "encoder.int8.onnx").toStdString();
+    config.model_config.whisper.decoder = getModelPath(repoId, "", prefix + "decoder.int8.onnx").toStdString();
     config.model_config.num_threads = numThreads;
     return config;
 }
@@ -426,6 +428,21 @@ namespace {
 const std::pair<QString, ModelDescriptor> kParakeetV3 =
     {"csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8",
         {ModelArch::NemoTransducer, "Nemo Transducer (多语言)"}};
+// 以下四个是各语言专用模型，FLEURS test 实测（sherpa-onnx 1.13.8）均明显超过 Omnilingual 1B：
+// 丹麦语 90.6 / 80.6、立陶宛语 91.5 / 77.2、瑞典语 92.1 / 82.1、克罗地亚语 81.7 / 68.9。
+// 仓库由本项目托管（int8 导出 + 词表 + 许可证说明）；丹麦语 parakeet 的许可证是 NVIDIA Open Model License，随仓库附全文
+const std::pair<QString, ModelDescriptor> kParakeetDanish =
+    {"Sporer/sherpa-onnx-parakeet-rnnt-110m-da-dk-int8",
+        {ModelArch::NemoTransducer, "NeMo Parakeet RNNT 110M (丹麦语)"}};
+const std::pair<QString, ModelDescriptor> kParakeetLithuanian =
+    {"Sporer/sherpa-onnx-parakeet-tdt-0.6b-lt-v4-int8",
+        {ModelArch::NemoTransducer, "Parakeet TDT 0.6B (立陶宛语)"}};
+const std::pair<QString, ModelDescriptor> kKbWhisperSmallSwedish =
+    {"Sporer/sherpa-onnx-kb-whisper-small-int8",
+        {ModelArch::Whisper, WhisperFiles{.name = ""}, "KB-Whisper small (瑞典语)"}};
+const std::pair<QString, ModelDescriptor> kFastConformerCroatian =
+    {"Sporer/sherpa-onnx-stt-hr-fastconformer-hybrid-large-pc-int8",
+        {ModelArch::NemoTransducer, "NeMo FastConformer (克罗地亚语)"}};
 const std::pair<QString, ModelDescriptor> kNemoFastConformer10Lang =
     {"csukuangfj/sherpa-onnx-nemo-fast-conformer-transducer-be-de-en-es-fr-hr-it-pl-ru-uk-20k",
         {ModelArch::NemoTransducer,
@@ -997,6 +1014,19 @@ const std::vector<std::pair<QString, ModelDescriptor>>& IndonesianModels() {
     return table;
 }
 
+// 尼泊尔语：同一个 IndicConformer 600M 的尼泊尔语烘焙版，FLEURS 实测 WER 23.8%，Omnilingual 1B 为 33.3%。
+// 同样需要 sherpa-onnx 1.13.5 及以上
+const std::vector<std::pair<QString, ModelDescriptor>>& NepaliModels() {
+    static const std::vector<std::pair<QString, ModelDescriptor>> table = {
+        {"Sporer/sherpa-onnx-indic-conformer-600m-ctc-ne-int8",
+            {ModelArch::NemoCtc, SingleFileModelFiles{.modelFile = "model.int8.onnx"}, "IndicConformer CTC (Nepali)"}},
+        kOmnilingual1B,
+        kOmnilingual300M,
+        kWhisperBase,
+    };
+    return table;
+}
+
 // 印地语：IndicConformer 600M 的 CTC 分支（已烘焙印地语词表掩码），FLEURS 实测 WER 10.9%，Omnilingual 1B 为 18.4%。
 // 需要 sherpa-onnx 1.13.5 及以上，1.13.4 上部分句子会因归一化精度问题整句输出为空
 const std::vector<std::pair<QString, ModelDescriptor>>& HindiModels() {
@@ -1045,6 +1075,34 @@ const std::vector<std::pair<QString, ModelDescriptor>>& EuropeanMultiModels() {
     return table;
 }
 
+// 丹麦语 / 立陶宛语 / 瑞典语：专用模型排在欧洲多语言模型前面（界面默认选第一行）
+const std::vector<std::pair<QString, ModelDescriptor>>& DanishModels() {
+    static const std::vector<std::pair<QString, ModelDescriptor>> table = [] {
+        auto t = EuropeanMultiModels();
+        t.insert(t.begin(), kParakeetDanish);
+        return t;
+    }();
+    return table;
+}
+
+const std::vector<std::pair<QString, ModelDescriptor>>& LithuanianModels() {
+    static const std::vector<std::pair<QString, ModelDescriptor>> table = [] {
+        auto t = EuropeanMultiModels();
+        t.insert(t.begin(), kParakeetLithuanian);
+        return t;
+    }();
+    return table;
+}
+
+const std::vector<std::pair<QString, ModelDescriptor>>& SwedishModels() {
+    static const std::vector<std::pair<QString, ModelDescriptor>> table = [] {
+        auto t = EuropeanMultiModels();
+        t.insert(t.begin(), kKbWhisperSmallSwedish);
+        return t;
+    }();
+    return table;
+}
+
 // 希腊语：欧洲多语言模型 + Cohere（Cohere 不支持共用该表的其它语种）
 const std::vector<std::pair<QString, ModelDescriptor>>& GreekModels() {
     static const std::vector<std::pair<QString, ModelDescriptor>> table = [] {
@@ -1065,6 +1123,7 @@ const std::vector<std::pair<QString, ModelDescriptor>>& WhisperOnlyModels() {
 
 const std::vector<std::pair<QString, ModelDescriptor>>& CroatianModels() {
     static const std::vector<std::pair<QString, ModelDescriptor>> table = {
+        kFastConformerCroatian,
         kParakeetV3,
         kNemoFastConformer10Lang,
         kFunasrSenseVoice,
@@ -1147,7 +1206,7 @@ const QVector<ModelRegistry::LanguageTableEntry>& LanguageTables() {
         {"Catalan",                &WhisperOmniModels},
         {"Czech",                  &EuropeanMultiModels},
         {"Welsh",                  &WhisperOmniModels},
-        {"Danish",                 &EuropeanMultiModels},
+        {"Danish",                 &DanishModels},
         {"Greek",                  &GreekModels},
         {"Estonian",               &EuropeanMultiModels},
         {"Basque",                 &WhisperOmniModels},
@@ -1170,7 +1229,7 @@ const QVector<ModelRegistry::LanguageTableEntry>& LanguageTables() {
         {"Luxembourgish",          &WhisperOmniModels},
         {"Lingala",                &WhisperOmniModels},
         {"Lao",                    &WhisperOmniModels},
-        {"Lithuanian",             &EuropeanMultiModels},
+        {"Lithuanian",             &LithuanianModels},
         {"Latvian",                &EuropeanMultiModels},
         {"Malagasy",               &WhisperOmniModels},
         {"Maori",                  &WhisperOmniModels},
@@ -1181,7 +1240,7 @@ const QVector<ModelRegistry::LanguageTableEntry>& LanguageTables() {
         {"Malay",                  &MalayModels},
         {"Maltese",                &EuropeanMultiModels},
         {"Burmese",                &WhisperOmniModels},
-        {"Nepali",                 &WhisperOmniModels},
+        {"Nepali",                 &NepaliModels},
         {"Norwegian Nynorsk",      &WhisperOnlyModels},
         {"Norwegian",              &WhisperOmniModels},
         {"Occitan",                &WhisperOmniModels},
@@ -1198,7 +1257,7 @@ const QVector<ModelRegistry::LanguageTableEntry>& LanguageTables() {
         {"Albanian",               &WhisperOmniModels},
         {"Serbian",                &WhisperOmniModels},
         {"Sundanese",              &WhisperOmniModels},
-        {"Swedish",                &EuropeanMultiModels},
+        {"Swedish",                &SwedishModels},
         {"Swahili",                &WhisperOmniModels},
         {"Tamil",                  &WhisperOmniModels},
         {"Telugu",                 &WhisperOmniModels},

@@ -90,3 +90,29 @@ TEST(ShortcutFormat, ModifiersOnlyProduceNoSequence) {
     parts.alt = true;
     EXPECT_TRUE(formatShortcut(parts).isEmpty());
 }
+
+TEST(ShortcutFormat, KeyNameFromQtKeyCoversExactlyTheSupportedKeys) {
+    // 录制控件靠它把按键事件翻成名字；它产出的名字必须全部能通过 isSupportedKeyName，
+    // 否则录进去的键会在 formatShortcut 里被静默丢掉。
+    EXPECT_EQ(keyNameFromQtKey(Qt::Key_A), QString("A"));
+    EXPECT_EQ(keyNameFromQtKey(Qt::Key_Z), QString("Z"));
+    EXPECT_EQ(keyNameFromQtKey(Qt::Key_0), QString("0"));
+    EXPECT_EQ(keyNameFromQtKey(Qt::Key_9), QString("9"));
+    EXPECT_EQ(keyNameFromQtKey(Qt::Key_F1), QString("F1"));
+    EXPECT_EQ(keyNameFromQtKey(Qt::Key_F24), QString("F24"));
+    EXPECT_EQ(keyNameFromQtKey(Qt::Key_Space), QString("Space"));
+    // 可打印键区和特殊键区各扫一遍
+    for (const int base : { 0, 0x01000000 }) {
+        for (int key = base; key < base + 0x100; ++key) {
+            const QString name = keyNameFromQtKey(key);
+            if (!name.isEmpty()) EXPECT_TRUE(isSupportedKeyName(name)) << "key=" << key;
+        }
+    }
+}
+
+TEST(ShortcutFormat, KeyNameFromQtKeyIgnoresUnsupportedKeys) {
+    for (int key : { int(Qt::Key_Left), int(Qt::Key_Tab), int(Qt::Key_Comma), int(Qt::Key_Escape),
+                     int(Qt::Key_Control), int(Qt::Key_Shift), int(Qt::Key_Meta), int(Qt::Key_F25) }) {
+        EXPECT_TRUE(keyNameFromQtKey(key).isEmpty()) << "key=" << key;
+    }
+}

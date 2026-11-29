@@ -64,6 +64,8 @@ set(TEST_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/bergamot_worker_client_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/workflow_manager_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/shortcut_format_test.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/unit/shortcut_edit_test.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/unit/caption_position_picker_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/subtitle_format_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/single_instance_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/live_caption_model_test.cpp
@@ -250,6 +252,12 @@ set(TEST_DEPS
     # 展开面板（Q_OBJECT）：实时转录、词典与文件转录页由外部传入
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/ExpandPanel.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/ExpandPanel.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/ShortcutEdit.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/ShortcutEdit.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/CaptionPositionPicker.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/CaptionPositionPicker.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/CaptionPreview.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/CaptionPreview.h
     # 话术表格导入：CSV / 表格解析是静态纯函数；xlsx 解压用到 QtCorePrivate 的 QZipReader
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/snippets/GoogleSheetsService.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/snippets/GoogleSheetsService.h
@@ -289,6 +297,7 @@ if(WIN32)
         Qt6::CorePrivate
         Qt6::Svg
         kissfft
+        qhotkey
         imeaudio_archive
         imm32
     )
@@ -306,6 +315,7 @@ elseif(APPLE)
         Qt6::CorePrivate
         Qt6::Svg
         kissfft
+        qhotkey
         imeaudio_archive
         "-framework ApplicationServices"
         "-framework AVFoundation"
@@ -326,6 +336,7 @@ else()
         Qt6::CorePrivate
         Qt6::Svg
         kissfft
+        qhotkey
         imeaudio_archive
     )
 endif()

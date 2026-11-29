@@ -27,7 +27,10 @@ public:
     State state() const { return m_state; }
     void setTheme(Theme theme);
     void setCaptionFontSize(int pt);
-    void setAtTop(bool atTop);
+    // 字幕位置：屏幕可用区域里的比例坐标，含义见 CaptionPlacement.h；拖动手柄松手或双击手柄时发 placementChanged
+    void setPlacement(const QPointF& placement);
+    QPointF placement() const { return m_placement; }
+    // 卡片贴屏幕上沿（向下长）还是下沿（向上长），由位置决定
     bool atTop() const { return m_atTop; }
 
     void setCaptionModel(LiveCaptionModel *model);
@@ -43,7 +46,6 @@ public:
     QRectF hideButtonRect() const { return buttonRect(Btn::Hide); }
     QRectF dragButtonRect() const { return buttonRect(Btn::Drag); }
     bool buttonsAreVertical() const { return buttonsVertical(); }
-    void loadSavedPosition();
 
 public slots:
     void setSpectrumLevels(const QVector<float>& bands);
@@ -62,6 +64,7 @@ public slots:
     void onVoiceStopped();
 
 signals:
+    void placementChanged(const QPointF& placement);
     void sphereClicked();
     void hiddenByUser();
 
@@ -99,12 +102,12 @@ private:
     void paintButtons(QPainter &p) const;
     QImage buttonIcon(Btn b, const QColor &color, int px) const;
     void updateInputMask();
-    QPoint currentAnchor() const;
 
     State m_state = Loading;
     Theme m_theme = Theme::Dark;
     qreal m_fontPt = 12;
     bool m_atTop = false;
+    QPointF m_placement{ 0.5, 1.0 };
     qreal m_level = 0.0;
     QVector<float> m_levels;
 
@@ -130,8 +133,7 @@ private:
     Btn m_hoverBtn = Btn::None;
     Btn m_pressBtn = Btn::None;
     bool m_dragging = false;
-    QPoint m_dragStartGlobal, m_dragStartAnchor;
-    std::optional<QPoint> m_anchor;
+    QPoint m_dragStartGlobal, m_dragStartCenter;   // 起拖时的鼠标位置、卡片中心（都是屏幕坐标）
     bool m_userHidden = false;
     bool m_hideButtonEnabled = true;
     QRect m_lastMaskRect;

@@ -34,7 +34,7 @@ void SpeechSegmenter::reloadDetector()
     vadConfig.silero_vad.min_speech_duration = static_cast<float>(m_config.audio.minRecordMs) / 1000;
     // 比我们自己的分段上限多留 5 秒：强制切段由 cutIfTooLong 负责，
     // 不能让 VAD 先到顶、按它自己的规则硬切
-    const int segmentLimitMs = qMin(m_config.audio.maxRecordMs, kMaxSegmentMs);
+    const int segmentLimitMs = m_config.audio.maxSegmentMs;
     vadConfig.silero_vad.max_speech_duration = static_cast<float>(segmentLimitMs) / 1000 + 5.0f;
     vadConfig.sample_rate = m_config.audio.sampleRate;
 
@@ -46,7 +46,7 @@ void SpeechSegmenter::reloadDetector()
     std::unique_ptr<sherpa_onnx::cxx::VoiceActivityDetector> newVad;
     try {
         newVad = std::make_unique<sherpa_onnx::cxx::VoiceActivityDetector>(
-            sherpa_onnx::cxx::VoiceActivityDetector::Create(vadConfig, static_cast<float>(m_config.audio.maxRecordMs) / 1000.0f + 5.0f));
+            sherpa_onnx::cxx::VoiceActivityDetector::Create(vadConfig, static_cast<float>(segmentLimitMs) / 1000.0f + 5.0f));
         m_pauseVad = std::make_unique<sherpa_onnx::cxx::VoiceActivityDetector>(
             sherpa_onnx::cxx::VoiceActivityDetector::Create(pauseConfig, pauseConfig.silero_vad.max_speech_duration));
     }
@@ -136,8 +136,7 @@ void SpeechSegmenter::cutIfTooLong()
 
 int64_t SpeechSegmenter::segmentLimitSamples() const
 {
-    const int segmentLimitMs = qMin(m_config.audio.maxRecordMs, kMaxSegmentMs);
-    return static_cast<int64_t>(segmentLimitMs) * m_sampleRate / 1000;
+    return static_cast<int64_t>(m_config.audio.maxSegmentMs) * m_sampleRate / 1000;
 }
 
 void SpeechSegmenter::cutAtPause(const std::vector<float>& segment)

@@ -105,11 +105,11 @@ QString translationModelsDir()
 
 QString vadModelFile()
 {
-    const QString bundled = QDir(resourceDir()).absoluteFilePath("sherpa/vad/silero_vad.onnx");
+    const QString bundled = QDir(resourceDir()).absoluteFilePath("sherpa/vad/silero_vad_v6.onnx");
 #ifdef Q_OS_MACOS
     // VAD 模型构建时拷进 bundle Resources，缺失时下载到数据目录（bundle 内不可写），两处都要认。
     if (!QFile::exists(bundled)) {
-        return QDir(sherpaRoot()).absoluteFilePath("vad/silero_vad.onnx");
+        return QDir(sherpaRoot()).absoluteFilePath("vad/silero_vad_v6.onnx");
     }
 #endif
     return bundled;

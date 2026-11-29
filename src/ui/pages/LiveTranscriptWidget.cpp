@@ -63,9 +63,7 @@ void LiveTranscriptWidget::setupUi()
     m_exportBtn = new QPushButton(this);
     m_clearBtn = new QPushButton(this);
     bar->addWidget(m_toggleBtn);
-    bar->addSpacing(8);
     m_injectCheck->hide();
-    bar->addWidget(m_timestampCheck);
     auto* pill = new QFrame(this);
     m_langPill = pill;
     pill->setObjectName(QStringLiteral("lang_pill"));
@@ -105,12 +103,19 @@ void LiveTranscriptWidget::setupUi()
     connect(m_sourceBtn, &QPushButton::clicked, this, &LiveTranscriptWidget::pickSourceLanguage);
     connect(m_swapBtn, &QPushButton::clicked, this, &LiveTranscriptWidget::swapLanguagesRequested);
     connect(m_targetBtn, &QPushButton::clicked, this, &LiveTranscriptWidget::pickTargetLanguage);
-    bar->addSpacing(8);
-    bar->addWidget(m_copyOriginalBtn);
     bar->addStretch();
-    bar->addWidget(m_copyTranslationBtn);
-    bar->addWidget(m_exportBtn);
-    bar->addWidget(m_clearBtn);
+
+    // 对结果的操作放在列表下方靠右：顶栏只管「怎么识别」，底栏管「怎么处理结果」；
+    // 时间戳是列表的显示选项，放在最右
+    auto* footer = new QHBoxLayout;
+    footer->setSpacing(10);
+    footer->addStretch();
+    footer->addWidget(m_copyOriginalBtn);
+    footer->addWidget(m_copyTranslationBtn);
+    footer->addWidget(m_exportBtn);
+    footer->addWidget(m_clearBtn);
+    footer->addSpacing(8);
+    footer->addWidget(m_timestampCheck);
 
     m_saveTimer = new QTimer(this);
     m_saveTimer->setSingleShot(true);
@@ -162,6 +167,7 @@ void LiveTranscriptWidget::setupUi()
 
     layout->addLayout(bar);
     layout->addWidget(m_list, 1);
+    layout->addLayout(footer);
 
     connect(m_toggleBtn, &QPushButton::clicked, this, [this]() {
         if (m_recording) emit stopRequested();

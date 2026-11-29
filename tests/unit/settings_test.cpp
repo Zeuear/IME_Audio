@@ -30,10 +30,10 @@ TEST(ConfigRoundTrip, EveryUserSettingSurvivesSaveAndLoad) {
     w.backend = AsrBackendKind::Groq;
     w.groqKey = "groq"; w.gladiaKey = "gladia"; w.geminiKey = "gemini";
     w.continuousMode = true;
-    w.liveCaptionEnabled = false; w.liveCaptionFontSize = 21; w.liveCaptionAtTop = true;
-    w.hotkey = "Ctrl+Shift+K"; w.hotkeyHold = true;
+    w.liveCaptionEnabled = false; w.liveCaptionFontSize = 21; w.liveCaptionX = 0.25; w.liveCaptionY = 0.4;
+    w.hotkey = "Ctrl+Shift+K";
     w.audio.deviceId = 3; w.audio.deviceName = "mic";
-    w.audio.voiceThreshold = 901; w.audio.silenceTimeoutMs = 1234; w.audio.minRecordMs = 456; w.audio.maxRecordMs = 7890;
+    w.audio.voiceThreshold = 901; w.audio.silenceTimeoutMs = 1234; w.audio.minRecordMs = 456; w.audio.maxSegmentMs = 7890;
     w.sherpa.useGpu = true; w.sherpa.threads = 7; w.sherpa.languageModel = "Spanish"; w.sherpa.localModelRepoId = "a/b";
     w.polish.aiEngineIndex = 2; w.polish.enableAiEnhancement = true; w.polish.apiKey = "k"; w.polish.apiUrl = "u";
     w.polish.model = "m"; w.polish.prompt = "p"; w.polish.aiStyle = "s"; w.polish.targetLang = "t";
@@ -49,11 +49,11 @@ TEST(ConfigRoundTrip, EveryUserSettingSurvivesSaveAndLoad) {
     EXPECT_EQ(r.backend, AsrBackendKind::Groq);
     EXPECT_EQ(r.groqKey, "groq"); EXPECT_EQ(r.gladiaKey, "gladia"); EXPECT_EQ(r.geminiKey, "gemini");
     EXPECT_TRUE(r.continuousMode.load());
-    EXPECT_FALSE(r.liveCaptionEnabled.load()); EXPECT_EQ(r.liveCaptionFontSize, 21); EXPECT_TRUE(r.liveCaptionAtTop);
-    EXPECT_EQ(r.hotkey, "Ctrl+Shift+K"); EXPECT_TRUE(r.hotkeyHold);
+    EXPECT_FALSE(r.liveCaptionEnabled.load()); EXPECT_EQ(r.liveCaptionFontSize, 21); EXPECT_DOUBLE_EQ(r.liveCaptionX, 0.25); EXPECT_DOUBLE_EQ(r.liveCaptionY, 0.4);
+    EXPECT_EQ(r.hotkey, "Ctrl+Shift+K");
     EXPECT_EQ(r.audio.deviceId, 3); EXPECT_EQ(r.audio.deviceName, "mic");
     EXPECT_EQ(r.audio.voiceThreshold, 901); EXPECT_EQ(r.audio.silenceTimeoutMs, 1234);
-    EXPECT_EQ(r.audio.minRecordMs, 456); EXPECT_EQ(r.audio.maxRecordMs, 7890);
+    EXPECT_EQ(r.audio.minRecordMs, 456); EXPECT_EQ(r.audio.maxSegmentMs, 7890);
     EXPECT_TRUE(r.sherpa.useGpu); EXPECT_EQ(r.sherpa.threads, 7);
     EXPECT_EQ(r.sherpa.languageModel, "Spanish"); EXPECT_EQ(r.sherpa.localModelRepoId, "a/b");
     EXPECT_EQ(r.polish.aiEngineIndex, 2); EXPECT_TRUE(r.polish.enableAiEnhancement);
@@ -67,7 +67,7 @@ TEST(ConfigRoundTrip, EveryUserSettingSurvivesSaveAndLoad) {
     // 赋值运算符同样要拷贝全部字段
     AppConfig copy;
     copy = r;
-    EXPECT_EQ(copy.geminiKey, "gemini"); EXPECT_TRUE(copy.hotkeyHold); EXPECT_EQ(copy.liveCaptionFontSize, 21);
+    EXPECT_EQ(copy.geminiKey, "gemini"); EXPECT_EQ(copy.liveCaptionFontSize, 21);
     EXPECT_FALSE(copy.injectToForeground);
     EXPECT_FALSE(copy.barAlwaysOnTop);
     EXPECT_TRUE(copy.barMode);
@@ -263,8 +263,8 @@ TEST_F(SettingsBinderTest, OnlyMarkedWidgetsLockWhileDictating) {
     binder.bind(&locked, [](const AppConfig& c) { return c.continuousMode.load(); },
                 [](AppConfig& c, bool v) { c.continuousMode = v; },
                 { SettingsBinder::Apply::Instant, SettingsBinder::NoEffect, true });
-    binder.bind(&free, [](const AppConfig& c) { return c.liveCaptionAtTop; },
-                [](AppConfig& c, bool v) { c.liveCaptionAtTop = v; }, {});
+    binder.bind(&free, [](const AppConfig& c) { return c.barAlwaysOnTop; },
+                [](AppConfig& c, bool v) { c.barAlwaysOnTop = v; }, {});
     binder.setDictating(true);
     EXPECT_FALSE(locked.isEnabled());
     EXPECT_TRUE(free.isEnabled());

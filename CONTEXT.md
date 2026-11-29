@@ -7,7 +7,7 @@
 - **AudioRecorderService** — 管理麦克风捕获、VAD 分段、频谱可视化的 Qt 服务类。
   不是录音文件（AudioFile），而是实时流式采集。
 - **VAD (Voice Activity Detection)** — 语音活动检测。本项目使用 sherpa-onnx
-  的 Silero VAD。用于判断"当前有人在说话"，驱动录音段的开始/结束。
+  的 Silero VAD（v6.3，文件 silero_vad_v6.onnx）。用于判断"当前有人在说话"，驱动录音段的开始/结束。
   VAD ≠ ASR：VAD 仅检测有无语音，ASR 负责识别内容。
 - **SpeechSegment** — VAD 检测到语音段后，由 `SpeechSegmenter`（连续模式断句器）输出的、
   裁剪好的 PCM 音频块。每个 SpeechSegment 代表一句话(utterance)。

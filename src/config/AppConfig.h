@@ -31,7 +31,7 @@ struct AudioConfig {
     int voiceThreshold = 500;
     int silenceTimeoutMs = 800;
     int minRecordMs = 300;
-    int maxRecordMs = 60000;
+    int maxSegmentMs = 20000;   // 自动监听时单句最长时长，超过就强制切句
 };
 
 struct SherpaConfig {
@@ -115,7 +115,9 @@ struct AppConfig {
     std::atomic<bool> autoStopEnabled { true };
     std::atomic<bool> liveCaptionEnabled { true };
     int liveCaptionFontSize = 12;  
-    bool liveCaptionAtTop = false;
+    // 字幕位置：屏幕可用区域里的比例坐标（含义见 CaptionPlacement.h），默认下方居中
+    double liveCaptionX = 0.5;
+    double liveCaptionY = 1.0;
     // 听写结果是否同时输入到前台窗口；关掉后结果只进"实时转录"稿子。默认开
     bool injectToForeground = true;
     bool barAlwaysOnTop = true;
@@ -123,7 +125,6 @@ struct AppConfig {
     bool barMode = false;
 
     QString hotkey;
-    bool hotkeyHold = false;    
 
     QString style;
     QString Language;
@@ -147,12 +148,12 @@ struct AppConfig {
         autoStopEnabled.store(other.autoStopEnabled.load());
         liveCaptionEnabled.store(other.liveCaptionEnabled.load());
         liveCaptionFontSize = other.liveCaptionFontSize;
-        liveCaptionAtTop = other.liveCaptionAtTop;
+        liveCaptionX = other.liveCaptionX;
+        liveCaptionY = other.liveCaptionY;
         injectToForeground = other.injectToForeground;
         barAlwaysOnTop = other.barAlwaysOnTop;
         barMode = other.barMode;
         hotkey = other.hotkey;
-        hotkeyHold = other.hotkeyHold;
         style = other.style;
         Language = other.Language;
         skipUpdateReminder = other.skipUpdateReminder;

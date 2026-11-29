@@ -1,3 +1,4 @@
+#include <algorithm>
 #include "ConfigManager.h"
 #include <QSettings>
 #include <QFile>
@@ -55,7 +56,7 @@ void ConfigManager::applyDefaults() {
     m_config.audio.voiceThreshold = 500;
     m_config.audio.silenceTimeoutMs = 800;
     m_config.audio.minRecordMs = 300;
-    m_config.audio.maxRecordMs = 60000;
+    m_config.audio.maxSegmentMs = 20000;
 
     m_config.sherpa.threads = 4;
     m_config.sherpa.useGpu = false;
@@ -81,7 +82,6 @@ bool ConfigManager::load() {
     // 缺键或存成空串都回到默认：空快捷键等于听写无法触发，且之后任何一次保存都会把空值固化下来
     m_config.hotkey = s.value("hotkey", kDefaultHotkey).toString();
     if (m_config.hotkey.isEmpty()) m_config.hotkey = kDefaultHotkey;
-    m_config.hotkeyHold = s.value("hotkeyHold", false).toBool();
     m_config.backend = static_cast<AsrBackendKind>(s.value("backend").toInt());
     m_config.groqKey = s.value("groqKey").toString();
     m_config.replaceRules = s.value("replaceRules").toString();
@@ -89,7 +89,14 @@ bool ConfigManager::load() {
     m_config.autoStopEnabled = s.value("autoStopEnabled", true).toBool();
     m_config.liveCaptionEnabled = s.value("liveCaptionEnabled", true).toBool();
     m_config.liveCaptionFontSize = s.value("liveCaptionFontSize", 12).toInt();
-    m_config.liveCaptionAtTop = s.value("liveCaptionAtTop", false).toBool();
+    if (s.contains("liveCaptionX")) {
+        m_config.liveCaptionX = std::clamp(s.value("liveCaptionX", 0.5).toDouble(), 0.0, 1.0);
+        m_config.liveCaptionY = std::clamp(s.value("liveCaptionY", 1.0).toDouble(), 0.0, 1.0);
+    } else {
+        // 老版本只有「上/下 × 左/中/右」六个预设：x = 0/0.5/1、y = 0/1 与预设落点完全一致（CaptionPlacement.h）
+        m_config.liveCaptionX = std::clamp(s.value("liveCaptionAlign", 1).toInt(), 0, 2) / 2.0;
+        m_config.liveCaptionY = s.value("liveCaptionAtTop", false).toBool() ? 0.0 : 1.0;
+    }
     m_config.injectToForeground = s.value("injectToForeground", true).toBool();
     m_config.barAlwaysOnTop = s.value("barAlwaysOnTop", true).toBool();
     m_config.barMode = s.value("barMode", false).toBool();
@@ -107,7 +114,8 @@ bool ConfigManager::load() {
     m_config.audio.voiceThreshold = s.value("voiceThreshold", 500).toInt();
     m_config.audio.silenceTimeoutMs = s.value("silenceTimeoutMs", 800).toInt();
     m_config.audio.minRecordMs = s.value("minRecordMs", 300).toInt();
-    m_config.audio.maxRecordMs = s.value("maxRecordMs", 60000).toInt();
+    // 旧键 maxRecordMs 默认 60000 但实际被写死的 20 秒截断，从未生效；换新键名，旧值不沿用
+    m_config.audio.maxSegmentMs = s.value("maxSegmentMs", 20000).toInt();
     s.endGroup();
 
     s.beginGroup("sherpa");
@@ -184,14 +192,16 @@ bool ConfigManager::save() {
     QSettings s(m_configPath, QSettings::IniFormat);
 
     s.setValue("hotkey", m_config.hotkey);
-    s.setValue("hotkeyHold", m_config.hotkeyHold);
     s.setValue("backend", static_cast<int>(m_config.backend));
     s.setValue("replaceRules", m_config.replaceRules);
     s.setValue("continuousMode", m_config.continuousMode.load());
     s.setValue("autoStopEnabled", m_config.autoStopEnabled.load());
     s.setValue("liveCaptionEnabled", m_config.liveCaptionEnabled.load());
     s.setValue("liveCaptionFontSize", m_config.liveCaptionFontSize);
-    s.setValue("liveCaptionAtTop", m_config.liveCaptionAtTop);
+    s.setValue("liveCaptionX", m_config.liveCaptionX);
+    s.setValue("liveCaptionY", m_config.liveCaptionY);
+    s.remove("liveCaptionAtTop");   // 已迁移成比例坐标，旧键不再保留
+    s.remove("liveCaptionAlign");
     s.setValue("injectToForeground", m_config.injectToForeground);
     s.setValue("barAlwaysOnTop", m_config.barAlwaysOnTop);
     s.setValue("barMode", m_config.barMode);
@@ -209,7 +219,7 @@ bool ConfigManager::save() {
     s.setValue("voiceThreshold", m_config.audio.voiceThreshold);
     s.setValue("silenceTimeoutMs", m_config.audio.silenceTimeoutMs);
     s.setValue("minRecordMs", m_config.audio.minRecordMs);
-    s.setValue("maxRecordMs", m_config.audio.maxRecordMs);
+    s.setValue("maxSegmentMs", m_config.audio.maxSegmentMs);
     s.endGroup();
 
     s.beginGroup("sherpa");

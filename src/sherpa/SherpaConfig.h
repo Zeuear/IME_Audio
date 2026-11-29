@@ -433,8 +433,9 @@ public:
     struct VadModel {
         inline static const QString repoId = QStringLiteral("silero-vad");
         inline static const QString archiveUrl =
-            "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx";
-        inline static const QString localPath = ModelConfigFactory::getSherpaRoot() + "/vad/silero_vad.onnx";
+            "https://github.com/snakers4/silero-vad/raw/v6.3/src/silero_vad/data/silero_vad.onnx";
+        // 文件名带版本：旧版本（v4）下载的 silero_vad.onnx 不能被当成已就绪
+        inline static const QString localPath = ModelConfigFactory::getSherpaRoot() + "/vad/silero_vad_v6.onnx";
 
     };
 

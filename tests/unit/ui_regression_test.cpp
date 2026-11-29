@@ -27,6 +27,7 @@
 #include "ui/models/TranscriptLineModel.h"
 #include "ui/controls/ExpandPanel.h"
 #include "ui/controls/LiveOverlay.h"
+#include "ui/format/CaptionPlacement.h"
 #include "ui/delegates/TranscriptLineDelegate.h"
 #include "ui/models/LiveCaptionModel.h"
 #include "ui/pages/LiveTranscriptWidget.h"
@@ -95,6 +96,48 @@ TEST(ConfigMigration, OldSingleModelBelongsToTheEngineThatWasSelected) {
     EXPECT_EQ(p.apiKeyByEngine.value(1), "kk");
     EXPECT_EQ(p.model, "qwen3:8b");
     EXPECT_FALSE(p.modelByEngine.contains(2));   // 没选过的引擎不凭空得到值
+}
+
+TEST(ConfigMigration, OldCaptionPresetKeysBecomeAPlacementAndAreDropped) {
+    TempConfig tc;
+    {
+        QSettings s(tc.path(), QSettings::IniFormat);
+        s.setValue("liveCaptionAtTop", true);
+        s.setValue("liveCaptionAlign", 2);
+    }
+    ConfigManager m;
+    ASSERT_TRUE(m.load());
+    EXPECT_DOUBLE_EQ(m.config().liveCaptionX, 1.0);   // 右
+    EXPECT_DOUBLE_EQ(m.config().liveCaptionY, 0.0);   // 上
+    ASSERT_TRUE(m.save());
+    QSettings s(tc.path(), QSettings::IniFormat);
+    EXPECT_FALSE(s.contains("liveCaptionAtTop"));
+    EXPECT_FALSE(s.contains("liveCaptionAlign"));
+    EXPECT_DOUBLE_EQ(s.value("liveCaptionX").toDouble(), 1.0);
+    EXPECT_DOUBLE_EQ(s.value("liveCaptionY").toDouble(), 0.0);
+}
+
+TEST(ConfigMigration, NewCaptionPlacementWinsOverLeftoverOldKeysAndIsClamped) {
+    TempConfig tc;
+    {
+        QSettings s(tc.path(), QSettings::IniFormat);
+        s.setValue("liveCaptionAtTop", true);
+        s.setValue("liveCaptionAlign", 0);
+        s.setValue("liveCaptionX", 0.3);
+        s.setValue("liveCaptionY", 7.0);
+    }
+    ConfigManager m;
+    ASSERT_TRUE(m.load());
+    EXPECT_DOUBLE_EQ(m.config().liveCaptionX, 0.3);
+    EXPECT_DOUBLE_EQ(m.config().liveCaptionY, 1.0);   // 越界收回 [0,1]
+}
+
+TEST(ConfigMigration, NoCaptionKeysMeansBottomCenter) {
+    TempConfig tc;
+    ConfigManager m;
+    m.load();
+    EXPECT_DOUBLE_EQ(m.config().liveCaptionX, 0.5);
+    EXPECT_DOUBLE_EQ(m.config().liveCaptionY, 1.0);
 }
 
 TEST(ConfigMigration, LeftoverGeminiModelIsNotHandedToOllama) {
@@ -424,32 +467,67 @@ TEST(OverlayButtons, OnlyCardAndButtonsReceiveMouse) {
     EXPECT_FALSE(m.contains(QPoint(3, f.ov.height() / 2)));   // 左侧留白不挡下面的窗口
 }
 
-TEST(OverlayButtons, DragMovesTheWindowSavesAndDoubleClickResets) {
+TEST(OverlayButtons, DragMovesTheWindowReportsThePlacementAndDoubleClickResets) {
     OverlayFixture f;
     f.hover();
+    SignalCount changed(&f.ov, &LiveOverlay::placementChanged);
     const QPoint before = f.ov.pos();
     const QPointF grab = f.ov.dragButtonRect().center();
     const QPointF g0 = f.ov.mapToGlobal(grab.toPoint());
     mouse(&f.ov, QEvent::MouseButtonPress, grab, Qt::LeftButton, {}, g0);
     mouse(&f.ov, QEvent::MouseMove, grab, Qt::LeftButton, {}, g0 + QPointF(-120, -60));
+    EXPECT_EQ(changed.count(), 0) << "拖的过程中不写配置，松手才发";
     mouse(&f.ov, QEvent::MouseButtonRelease, grab, Qt::LeftButton, {}, g0 + QPointF(-120, -60));
-    EXPECT_EQ(f.ov.pos(), before + QPoint(-120, -60));
-    ASSERT_TRUE(FloatingWindow::loadPosition("LiveOverlay").has_value());
+    EXPECT_NEAR(f.ov.pos().x(), before.x() - 120, 2);
+    EXPECT_NEAR(f.ov.pos().y(), before.y() - 60, 2);
+    ASSERT_EQ(changed.count(), 1);
+    const QPointF dragged = f.ov.placement();
+    EXPECT_LT(dragged.x(), 0.5);
+    EXPECT_LT(dragged.y(), 1.0);
 
-    // 窗口随字幕变大后卡片贴边的那条线不动
+    // 窗口随字幕变大后，卡片贴边的那条线不动（这时在屏幕下半，贴下沿），横向仍按同一个位置比例落位
+    ASSERT_FALSE(f.ov.atTop());
+    const int bottomLine = f.ov.y() + f.ov.height() - 30;
     f.caption.setSpeaking(true);
     f.caption.setPartial(f.caption.epoch(), "A longer caption so the card grows a lot more than before to wrap to several lines of text here.");
     pump(900);
-    const auto saved = FloatingWindow::loadPosition("LiveOverlay");
-    EXPECT_NEAR(f.ov.x() + f.ov.width() / 2, saved->x(), 1);          // 中线不动
-    EXPECT_NEAR(f.ov.y() + f.ov.height() - 30, saved->y(), 2);        // 贴边那条线不动
+    EXPECT_NEAR(f.ov.y() + f.ov.height() - 30, bottomLine, 2);
+    const QRect geo = f.ov.screen()->availableGeometry();
+    const QRect expected = CaptionPlacement::cardRect(geo, f.ov.targetCardSize().toSize(), f.ov.placement());
+    const QRect real = f.ov.cardRect().toAlignedRect().translated(f.ov.pos());
+    EXPECT_NEAR(real.x(), expected.x(), 3);
 
     f.hover();
     const QPointF g1 = f.ov.mapToGlobal(f.ov.dragButtonRect().center().toPoint());
     mouse(&f.ov, QEvent::MouseButtonDblClick, f.ov.dragButtonRect().center(), Qt::LeftButton, {}, g1);
-    EXPECT_FALSE(FloatingWindow::loadPosition("LiveOverlay").has_value());
+    EXPECT_EQ(changed.count(), 2);
+    EXPECT_EQ(f.ov.placement(), CaptionPlacement::defaultPlacement());
 }
 
+TEST(OverlayButtons, UpperPlacementPinsTheTopEdgeWhileTheCardGrows) {
+    OverlayFixture f;
+    f.ov.setPlacement(QPointF(0.5, 0.3));
+    pump(100);
+    ASSERT_TRUE(f.ov.atTop());
+    const int topLine = f.ov.y() + 30;
+    f.caption.setSpeaking(true);
+    f.caption.setPartial(f.caption.epoch(), "A longer caption so the card grows a lot more than before to wrap to several lines of text here.");
+    pump(900);
+    EXPECT_NEAR(f.ov.y() + 30, topLine, 2);
+}
+
+TEST(OverlayButtons, DraggingAcrossTheMidlineFlipsWhichEdgeIsPinned) {
+    OverlayFixture f;
+    f.hover();
+    const QPointF grab = f.ov.dragButtonRect().center();
+    const QPointF g0 = f.ov.mapToGlobal(grab.toPoint());
+    const QRect geo = f.ov.screen()->availableGeometry();
+    mouse(&f.ov, QEvent::MouseButtonPress, grab, Qt::LeftButton, {}, g0);
+    mouse(&f.ov, QEvent::MouseMove, grab, Qt::LeftButton, {}, QPointF(g0.x(), geo.top() + 100));   // 拖到屏幕上部
+    mouse(&f.ov, QEvent::MouseButtonRelease, grab, Qt::LeftButton, {}, QPointF(g0.x(), geo.top() + 100));
+    EXPECT_TRUE(f.ov.atTop());
+    EXPECT_LT(f.ov.placement().y(), 0.5);
+}
 
 // ---------- 三个页面在横条面板与设置窗口之间来回借用 ----------
 TEST(SharedPages, BorrowedBackAndForthKeepsInstancesAndOrder) {
