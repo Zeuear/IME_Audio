@@ -138,7 +138,7 @@ quint32 QHotkeyPrivateX11::nativeKeycode(Qt::Key keycode, bool &ok)
 	Display *display = QX11Info::display();
 #endif
 
-	if(x11Interface) {
+	if(x11Interface && display) {
 		auto res = XKeysymToKeycode(display, keysym);
 		if(res != 0)
 			ok = true;
