@@ -132,7 +132,7 @@ bool ConfigManager::load() {
     m_config.polish.apiUrl = s.value("apiUrl").toString();
     m_config.polish.projectId = s.value("projectId").toString();
     m_config.polish.model = s.value("model").toString();
-    for (int engine = 0; engine <= 2; ++engine) {
+    for (int engine = 0; engine <= kOpenWebUiEngine; ++engine) {
         const QString url = s.value(QStringLiteral("apiUrl_%1").arg(engine)).toString();
         const QString key = s.value(QStringLiteral("apiKey_%1").arg(engine)).toString();
         if (!url.isEmpty()) m_config.polish.apiUrlByEngine[engine] = url;
@@ -143,7 +143,7 @@ bool ConfigManager::load() {
         m_config.polish.apiUrlByEngine[m_config.polish.aiEngineIndex] = m_config.polish.apiUrl;
     if (!m_config.polish.apiKeyByEngine.contains(m_config.polish.aiEngineIndex))
         m_config.polish.apiKeyByEngine[m_config.polish.aiEngineIndex] = m_config.polish.apiKey;
-    for (int engine = 0; engine <= 3; ++engine) {
+    for (int engine = 0; engine <= kOpenWebUiEngine; ++engine) {
         const QString saved = s.value(QStringLiteral("model_%1").arg(engine)).toString();
         if (!saved.isEmpty()) m_config.polish.modelByEngine[engine] = saved;
     }
@@ -166,7 +166,7 @@ bool ConfigManager::load() {
     m_config.polish.translateSourceLang = s.value("translateSourceLang", "auto").toString();
     m_config.polish.translateModel = s.value("translateModel", "").toString();
     m_config.polish.allowSelfSigned = s.value("allowSelfSigned", true).toBool();
-    for (int engine = 1; engine <= 2; ++engine) {
+    for (int engine = 1; engine <= kOpenWebUiEngine; ++engine) {
         const QString saved = s.value(QStringLiteral("translateModel_%1").arg(engine)).toString();
         if (!saved.isEmpty()) m_config.polish.translateModelByEngine[engine] = saved;
     }

@@ -99,6 +99,31 @@ TEST(ConfigMigration, OldSingleModelBelongsToTheEngineThatWasSelected) {
     EXPECT_FALSE(p.modelByEngine.contains(2));   // 没选过的引擎不凭空得到值
 }
 
+TEST(ConfigPersistence, OpenWebUiKeyUrlAndModelSurviveWhileAnotherEngineIsSelected) {
+    TempConfig tc;
+    {
+        ConfigManager w;
+        ASSERT_TRUE(w.load());
+        PolishConfig& p = w.config().polish;
+        p.aiEngineIndex = kOpenWebUiEngine;
+        p.apiUrl = "https://127.0.0.1:8081";
+        p.apiKey = "owui-key";
+        p.model = "llama3";
+        w.save();
+        p.aiEngineIndex = 0;   // 用户之后又切回别的引擎再退出
+        p.apiUrl.clear();
+        p.apiKey = "gem-key";
+        p.model = "gemini-2.5-flash";
+        w.save();
+    }
+    ConfigManager r;
+    ASSERT_TRUE(r.load());
+    const PolishConfig& p = r.config().polish;
+    EXPECT_EQ(p.apiKeyByEngine.value(kOpenWebUiEngine), "owui-key");
+    EXPECT_EQ(p.apiUrlByEngine.value(kOpenWebUiEngine), "https://127.0.0.1:8081");
+    EXPECT_EQ(p.modelByEngine.value(kOpenWebUiEngine), "llama3");
+}
+
 TEST(ConfigMigration, OldCaptionPresetKeysBecomeAPlacementAndAreDropped) {
     TempConfig tc;
     {
