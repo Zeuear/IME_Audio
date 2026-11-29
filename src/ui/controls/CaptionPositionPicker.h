@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QColor>
 #include <QPointF>
 #include <QRect>
 #include <QSize>
@@ -12,12 +13,16 @@
 // 位置是比例坐标，含义见 CaptionPlacement.h。
 class CaptionPositionPicker : public QWidget {
     Q_OBJECT
+    // 输入框底色：由主题 QSS 设置（qproperty-fieldColor），和 QLineEdit/QSpinBox 同色；不设置时退回 palette Base
+    Q_PROPERTY(QColor fieldColor READ fieldColor WRITE setFieldColor)
 public:
     explicit CaptionPositionPicker(QWidget* parent = nullptr);
 
     // 不发信号：给「配置 → 控件」回填用
     void setPlacement(const QPointF& placement);
     QPointF placement() const { return m_placement; }
+    QColor fieldColor() const { return m_fieldColor; }
+    void setFieldColor(const QColor& c) { m_fieldColor = c; update(); }
     // 缩略屏幕代表的屏幕可用区域；不设置时取本控件所在的屏幕
     void setScreenGeometry(const QRect& geo);
     QRect screenGeometry() const;
@@ -59,6 +64,7 @@ protected:
     void changeEvent(QEvent* event) override;
 
 private:
+    QColor m_fieldColor;
     void fitHeight();
     double scale() const;                       // 缩略图像素 / 真实屏幕像素
     QSize handleSize() const;                   // 把手的大小，换算成真实屏幕像素（和 CaptionPlacement 用同一套坐标）

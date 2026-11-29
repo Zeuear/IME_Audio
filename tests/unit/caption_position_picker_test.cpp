@@ -1,4 +1,5 @@
 #include <gtest/gtest.h>
+#include <cstdlib>
 #include <QApplication>
 #include <QElapsedTimer>
 #include <QGuiApplication>
@@ -21,6 +22,13 @@ using namespace CaptionPlacement;
 
 const QRect kGeo(0, 0, 1920, 1040);   // 1080p 去掉任务栏后的可用区域
 const QSize kCard(300, 80);
+
+// 悬浮窗的卡片是否已经落在比例坐标 p 对应的位置（误差 1px 内）
+bool cardAt(LiveOverlay& o, const QRect& geo, const QPointF& p) {
+    const QRect real = o.cardRect().toAlignedRect().translated(o.pos());
+    const QRect want = CaptionPlacement::cardRect(geo, o.targetCardSize().toSize(), p);
+    return o.isSettled() && std::abs(real.x() - want.x()) <= 1 && std::abs(real.y() - want.y()) <= 1;
+}
 
 void pump(int ms) {
     QElapsedTimer t;
@@ -444,7 +452,8 @@ TEST(LiveOverlayPlacement, CardFollowsThePlacementWithinTheScreen) {
     for (const QPointF p : { QPointF(0, 1), QPointF(0.5, 1), QPointF(1, 1), QPointF(0, 0), QPointF(0.5, 0), QPointF(1, 0),
                              QPointF(0.3, 0.6), QPointF(0.7, 0.35) }) {
         o.setPlacement(p);
-        pump(30);
+        // 不睡固定时长：窗口挪到位是动画，机器忙时 30ms 不够；等到位置收敛（或超时由下面的断言报真实偏差）
+        pumpUntil([&] { return cardAt(o, geo, p); }, 1500);
         const QRect real = o.cardRect().toAlignedRect().translated(o.pos());
         const QRect expected = CaptionPlacement::cardRect(geo, o.targetCardSize().toSize(), p);
         EXPECT_NEAR(real.x(), expected.x(), 3) << p.x() << "," << p.y();
@@ -477,7 +486,7 @@ TEST(CaptionPreview, SitsExactlyWhereTheRealCaptionCardWillBe) {
     const QRect geo = o.screen()->availableGeometry();
     for (const QPointF p : { QPointF(0.5, 1), QPointF(0, 0), QPointF(1, 1), QPointF(0.35, 0.55) }) {
         o.setPlacement(p);
-        pump(30);
+        pumpUntil([&] { return cardAt(o, geo, p); }, 1500);
         const QRect real = o.cardRect().toAlignedRect().translated(o.pos());
         const QRect preview = CaptionPlacement::cardRect(geo, o.targetCardSize().toSize(), p);
         EXPECT_NEAR(preview.x(), real.x(), 3) << p.x() << "," << p.y();

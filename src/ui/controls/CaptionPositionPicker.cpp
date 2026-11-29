@@ -138,7 +138,7 @@ void CaptionPositionPicker::paintEvent(QPaintEvent*)
     const QRectF s = screenRect();
 
     p.setPen(QPen(hasFocus() ? pal.color(QPalette::Highlight) : pal.color(QPalette::Mid), 1));
-    p.setBrush(pal.color(QPalette::Base));
+    p.setBrush(m_fieldColor.isValid() ? m_fieldColor : pal.color(QPalette::Base));
     p.drawRoundedRect(s, kScreenRadius, kScreenRadius);
 
     // 吸附时画出对齐线，让人看出是吸在了哪里

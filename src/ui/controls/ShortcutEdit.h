@@ -34,6 +34,8 @@ private:
 // 对外接口沿用旧版（getShortCut/setShortCut、三个信号），存储格式不变（如 "Ctrl+Alt+Y"）。
 class ShortcutEdit : public QWidget {
     Q_OBJECT
+    // 输入框底色：由主题 QSS 设置（qproperty-fieldColor），和 QLineEdit/QSpinBox 同色；不设置时退回 palette Base
+    Q_PROPERTY(QColor fieldColor READ fieldColor WRITE setFieldColor)
 public:
     explicit ShortcutEdit(QWidget* parent = nullptr);
     ~ShortcutEdit() override;
@@ -45,6 +47,8 @@ public:
     bool isRecording() const { return m_recording; }
     // 组合键被别的程序占用，注册失败
     bool hasConflict() const { return m_conflict; }
+    QColor fieldColor() const { return m_fieldColor; }
+    void setFieldColor(const QColor& c) { m_fieldColor = c; update(); }
     void setClearable(bool on);
 
     QSize sizeHint() const override;
@@ -82,6 +86,7 @@ private:
     QHotkey* m_hotkey = nullptr;
     bool m_recording = false;
     bool m_conflict = false;
+    QColor m_fieldColor;
     bool m_clearable = true;
     bool m_hoverClear = false;
     Qt::KeyboardModifiers m_held;   // 录制中当前按住的修饰键，用来实时预览

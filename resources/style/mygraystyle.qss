@@ -616,6 +616,15 @@ QFrame[card="true"] ShortcutEdit {
     background-color: transparent;
 }
 
+/* 卡片里的自绘输入类控件、输出位置分段按钮：底色与 QLineEdit / QSpinBox 一致 */
+QFrame[card="true"] ShortcutEdit,
+QFrame[card="true"] CaptionPositionPicker {
+    qproperty-fieldColor: rgb(210, 210, 210);
+}
+QWidget#output_seg QPushButton {
+    background-color: rgb(210, 210, 210);
+}
+
 /* ==========================================================================
    GRAY THEME (中间灰色模式)
    ========================================================================== */

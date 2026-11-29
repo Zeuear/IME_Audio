@@ -152,7 +152,7 @@ void ShortcutEdit::paintEvent(QPaintEvent*)
         border = pal.color(QPalette::Highlight);
     }
     p.setPen(QPen(border, borderWidth));
-    p.setBrush(pal.color(QPalette::Base));
+    p.setBrush(m_fieldColor.isValid() ? m_fieldColor : pal.color(QPalette::Base));
     p.drawRoundedRect(QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5), 6, 6);
 
     const QFontMetrics fm(font());
