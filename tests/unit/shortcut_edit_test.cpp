@@ -1,5 +1,6 @@
 #include <gtest/gtest.h>
 #include <QApplication>
+#include <QGuiApplication>
 #include <QFocusEvent>
 #include <QKeyEvent>
 #include <QMouseEvent>
@@ -44,6 +45,16 @@ struct Harness {
         QApplication::sendEvent(&edit, &e);
     }
 };
+
+// Linux 上 QHotkey 只能走 X11 抓键；CI 的 offscreen 平台（以及 Wayland）没有显示连接，登记必然失败，
+// 这时「登记成功」的断言没有意义，改为跳过
+bool osHotkeyAvailable() {
+#ifdef Q_OS_LINUX
+    return QGuiApplication::platformName() == QLatin1String("xcb");
+#else
+    return true;
+#endif
+}
 
 void pump(int ms) {
     QElapsedTimer t;
@@ -178,6 +189,7 @@ TEST(ShortcutEdit, NonClearableIgnoresBackspaceAndHidesClearButton) {
 }
 
 TEST(ShortcutEdit, RegistersWithTheOperatingSystem) {
+    if (!osHotkeyAvailable()) GTEST_SKIP() << "no X11 connection for global hotkeys";
     Harness h;
     h.edit.setShortCut("Ctrl+Shift+Alt+F22");
     EXPECT_FALSE(h.edit.hasConflict());
@@ -275,7 +287,7 @@ TEST(ShortcutEdit, RecordedComboSurvivesSaveAndRestart) {
     Harness restarted;
     restarted.edit.setShortCut(reader.config().hotkey);
     EXPECT_EQ(restarted.edit.getShortCut(), QString("Ctrl+Shift+Alt+F23"));
-    EXPECT_FALSE(restarted.edit.hasConflict());
+    if (osHotkeyAvailable()) EXPECT_FALSE(restarted.edit.hasConflict());
     EXPECT_TRUE(restarted.changes.isEmpty());
     ConfigManager::setConfigFilePath(oldPath);
 }
