@@ -458,8 +458,17 @@
                </item>
                <item row="1" column="3" alignment="Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop">
                 <widget class="QLabel" name="label_live_caption_font">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>28</height>
+                  </size>
+                 </property>
                  <property name="text">
                   <string>Caption Font Size</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
                  </property>
                 </widget>
                </item>
@@ -556,29 +565,6 @@
                  </item>
                 </layout>
                </item>
-               <item row="0" column="3">
-                <widget class="QLabel" name="label_hotkey">
-                 <property name="text">
-                  <string>Shortcut Key</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="0" column="4">
-                <widget class="ShortcutEdit" name="shortcut_edit" native="true">
-                 <property name="sizePolicy">
-                  <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
-                   <horstretch>0</horstretch>
-                   <verstretch>0</verstretch>
-                  </sizepolicy>
-                 </property>
-                 <property name="minimumSize">
-                  <size>
-                   <width>0</width>
-                   <height>30</height>
-                  </size>
-                 </property>
-                </widget>
-               </item>
                <item row="1" column="0">
                 <widget class="QLabel" name="label_output">
                  <property name="text">
@@ -598,6 +584,7 @@
                     <string notr="true">QWidget#output_seg QPushButton { border: 1px solid palette(mid); border-radius: 0; padding: 4px 8px; min-height: 20px; }
 QWidget#output_seg QPushButton:hover { background: rgba(128, 128, 128, 45); }
 QWidget#output_seg QPushButton:checked { background: #1b60d2; color: white; border-color: #1b60d2; }
+QWidget#output_seg QPushButton[seg=&quot;first&quot;]:checked { border-right: 1px solid rgba(255, 255, 255, 140); }
 QWidget#output_seg QPushButton[seg=&quot;first&quot;] { border-right: none; border-top-left-radius: 6px; border-bottom-left-radius: 6px; }
 QWidget#output_seg QPushButton[seg=&quot;last&quot;] { border-top-right-radius: 6px; border-bottom-right-radius: 6px; }
 </string>
@@ -663,6 +650,9 @@ QWidget#output_seg QPushButton[seg=&quot;last&quot;] { border-top-right-radius: 
                       <property name="toolTip">
                        <string>Write the result into a Google Docs tab in Chrome. Lit = on</string>
                       </property>
+                      <property name="contextMenuPolicy">
+                       <enum>Qt::ContextMenuPolicy::CustomContextMenu</enum>
+                      </property>
                       <property name="text">
                        <string>Google Docs</string>
                       </property>
@@ -678,27 +668,27 @@ QWidget#output_seg QPushButton[seg=&quot;last&quot;] { border-top-right-radius: 
                   </widget>
                </item>
                <item row="1" column="3">
-                <widget class="QLabel" name="label_docs_extension">
+                <widget class="QLabel" name="label_hotkey">
                  <property name="text">
-                  <string>Extension</string>
+                  <string>Shortcut Key</string>
                  </property>
                 </widget>
                </item>
                <item row="1" column="4">
-                <widget class="QPushButton" name="docs_install_btn">
-                   <property name="sizePolicy">
-                    <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
-                     <horstretch>0</horstretch>
-                     <verstretch>0</verstretch>
-                    </sizepolicy>
-                   </property>
-                   <property name="cursor">
-                    <cursorShape>PointingHandCursor</cursorShape>
-                   </property>
-                   <property name="text">
-                    <string>Install Google Docs Extension...</string>
-                   </property>
-                  </widget>
+                <widget class="ShortcutEdit" name="shortcut_edit" native="true">
+                 <property name="sizePolicy">
+                  <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
+                   <horstretch>0</horstretch>
+                   <verstretch>0</verstretch>
+                  </sizepolicy>
+                 </property>
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>30</height>
+                  </size>
+                 </property>
+                </widget>
                </item>
                <item row="2" column="0">
                 <widget class="AnimatedCheckBox" name="inject_checkbox">

@@ -212,7 +212,10 @@ TEST(CaptionPlacementGeometry, LegacyAnchorKeepsTheCardWhereItWas) {
 
 TEST(CaptionPositionPicker, HeightFollowsTheScreenAspectAndIsCapped) {
     Harness h;
-    EXPECT_NEAR(h.picker.idealHeight(300), 300.0 * kGeo.height() / kGeo.width(), 3);
+    // 控件外围有黑边，所以比较的是里面那块屏幕的宽高比，而不是整个控件
+    h.picker.resize(300, h.picker.idealHeight(300));
+    const QRectF screen = h.picker.screenRect();
+    EXPECT_NEAR(screen.height() / screen.width(), double(kGeo.height()) / kGeo.width(), 0.01);
     h.picker.setScreenGeometry(QRect(0, 0, 1080, 1920));   // 竖屏：缩略屏幕不无限长高
     EXPECT_LE(h.picker.idealHeight(300), 220);
 }

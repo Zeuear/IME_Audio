@@ -27,7 +27,6 @@ void Application::Initialize() {
 	Diagnostics::install();
 	Diagnostics::logEnvironment();
 
-
 	LOG_DEBUG(QString("Path | data dir : %1").arg(AppPaths::dataDir()));
 	LOG_DEBUG(QString("Path | resources: %1").arg(AppPaths::resourceDir()));
 	LOG_DEBUG(QString("Path | config   : %1").arg(AppPaths::configFile()));
@@ -43,7 +42,6 @@ void Application::Initialize() {
 		configManager.applyDefaults();
 		configManager.save();
 	}
-
 
 	InforBarManager::registerManager<TopInforBarManager>(InforBarPosition::I_TOP);
 	InforBarManager::registerManager<TopRightInfoBarManager>(InforBarPosition::I_TOP_RIGHT);

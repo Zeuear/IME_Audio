@@ -577,7 +577,12 @@ void MainWin::setupUiConnections(){
 
     // 输出卡片里的 Google 文档开关：亮 = 已绑定文档、听写写进文档；点灭 = 停止输出，回到前台注入
     connect(m_docsBridge, &DocsBridge::linkChanged, this, &MainWin::refreshDocsOutputUi);
-    connect(ui->docs_install_btn, &QPushButton::clicked, this, &MainWin::openDocsSetup);
+    connect(ui->docs_toggle_btn, &QWidget::customContextMenuRequested, this, [this](const QPoint& pos) {
+        QMenu menu(ui->docs_toggle_btn);
+        menu.addAction(m_docsBridge->isConnected() ? tr("Google Docs Setup...") : tr("Install Google Docs Extension..."),
+                       this, &MainWin::openDocsSetup);
+        menu.exec(ui->docs_toggle_btn->mapToGlobal(pos));
+    });
     connect(ui->docs_toggle_btn, &QPushButton::clicked, this, [this](bool wantOn) {
         if (!wantOn) {
             m_docsBridge->release();
@@ -1277,7 +1282,6 @@ void MainWin::refreshDocsOutputUi()
         const QSignalBlocker blocker(ui->docs_toggle_btn);
         ui->docs_toggle_btn->setChecked(m_docsBridge->holdsOutput());
     }
-    ui->docs_install_btn->setText(connected ? tr("Google Docs Setup...") : tr("Install Google Docs Extension..."));
 
     QString status;
     if (bound) {
@@ -1289,9 +1293,10 @@ void MainWin::refreshDocsOutputUi()
     } else if (connected) {
         status = tr("Extension connected. Click Google Docs to use the current Chrome tab");
     }
-    // 状态不再占一行：未安装时没有额外说明（安装按钮自己就说明了），其余状态放进悬停提示
+    // 状态不再占一行，放进悬停提示；安装入口在按钮右键菜单里，提示末尾写明
     QString tip = tr("Write the result into a Google Docs tab in Chrome. Lit = on");
     if (!status.isEmpty()) tip += QLatin1Char('\n') + status;
+    tip += QLatin1Char('\n') + (connected ? tr("Right-click for extension setup") : tr("Right-click to install the Chrome extension"));
     ui->docs_toggle_btn->setToolTip(tip);
 }
 

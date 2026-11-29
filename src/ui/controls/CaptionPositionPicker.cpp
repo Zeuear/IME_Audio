@@ -13,7 +13,9 @@
 
 namespace {
 
-constexpr qreal kScreenRadius = 6;
+constexpr qreal kScreenRadius = 3;
+constexpr qreal kBezel = 9;               // 显示器黑边的宽度
+constexpr qreal kBezelRadius = 11;
 constexpr int kMaxHeight = 220;           // 竖屏或很宽的控件上缩略屏幕也不会无限长高
 constexpr double kSnapPx = 7;             // 缩略图上的磁吸距离
 constexpr double kNudgeFraction = 0.02;   // 方向键每次移动屏幕的 2%
@@ -60,7 +62,8 @@ int CaptionPositionPicker::idealHeight(int w) const
 {
     const QRect g = screenGeometry();
     const double aspect = double(g.height()) / std::max(1, g.width());
-    return std::min(kMaxHeight, int(std::lround((w - 2) * aspect)) + 2);
+    const double frame = 2 + 2 * kBezel;   // 外框线加两侧黑边
+    return std::min(kMaxHeight, int(std::lround((w - frame) * aspect + frame)));
 }
 
 QSize CaptionPositionPicker::sizeHint() const
@@ -89,7 +92,7 @@ void CaptionPositionPicker::showEvent(QShowEvent* event)
 QRectF CaptionPositionPicker::screenRect() const
 {
     // 在控件内尽量放大、保持屏幕宽高比，靠左上：和左边的标签、旁边的输入框对齐
-    const QRectF avail = QRectF(rect()).adjusted(1, 1, -1, -1);
+    const QRectF avail = QRectF(rect()).adjusted(1 + kBezel, 1 + kBezel, -1 - kBezel, -1 - kBezel);
     const QRect g = screenGeometry();
     const double aspect = double(g.height()) / std::max(1, g.width());
     const double w = std::min(avail.width(), avail.height() / aspect);
@@ -137,7 +140,12 @@ void CaptionPositionPicker::paintEvent(QPaintEvent*)
     const QPalette& pal = palette();
     const QRectF s = screenRect();
 
-    p.setPen(QPen(hasFocus() ? pal.color(QPalette::Highlight) : pal.color(QPalette::Mid), 1));
+    // 显示器：黑边外壳里是屏幕，屏幕底色和输入框一致
+    const QRectF body = s.adjusted(-kBezel, -kBezel, kBezel, kBezel);
+    p.setPen(QPen(hasFocus() ? pal.color(QPalette::Highlight) : QColor(255, 255, 255, 40), 1));
+    p.setBrush(QColor(22, 23, 26));
+    p.drawRoundedRect(body.adjusted(0.5, 0.5, -0.5, -0.5), kBezelRadius, kBezelRadius);
+    p.setPen(Qt::NoPen);
     p.setBrush(m_fieldColor.isValid() ? m_fieldColor : pal.color(QPalette::Base));
     p.drawRoundedRect(s, kScreenRadius, kScreenRadius);
 
