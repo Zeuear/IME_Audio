@@ -96,13 +96,31 @@ TEST(CaptionPlacementGeometry, CardAlwaysStaysOnScreen) {
     EXPECT_EQ(big.topLeft(), QPoint(kSideMargin, kEdgeMargin));
 }
 
-TEST(CaptionPlacementGeometry, EdgeLineStaysPutWhenTheCardGrows) {
-    // 字幕逐字变长时贴边的那条线不能动，否则卡片会抖
-    const QPointF upper(0.5, 0.3), lower(0.5, 0.8);
+TEST(CaptionPlacementGeometry, EdgeLineStaysPutWhenTheCardGrowsAtTheTwoEnds) {
+    // 贴上沿/下沿时，字幕逐字变长贴边的那条线不能动，否则卡片会抖
+    const QPointF upper(0.5, 0.0), lower(0.5, 1.0);
     EXPECT_TRUE(atTop(upper));
     EXPECT_FALSE(atTop(lower));
     EXPECT_EQ(cardRect(kGeo, QSize(300, 60), upper).top(), cardRect(kGeo, QSize(300, 140), upper).top());
     EXPECT_EQ(cardRect(kGeo, QSize(300, 60), lower).bottom(), cardRect(kGeo, QSize(300, 140), lower).bottom());
+}
+
+TEST(CaptionPlacementGeometry, YIsTheShareOfTheTravelRangeSoMiddleIsCenteredForAnyCardHeight) {
+    // 缩略图把手比真实字幕高得多：y=0.5 必须在任何卡片高度下都落在屏幕正中，不能偏高半个高度差
+    const double midY = kGeo.top() + kGeo.height() / 2.0;
+    for (const int hgt : { 40, 120, 290, 600 }) {
+        const QRect r = cardRect(kGeo, QSize(400, hgt), QPointF(0.5, 0.5));
+        EXPECT_NEAR(r.center().y() + 0.5, midY, 1.5) << hgt;
+        for (double y = 0.0; y <= 1.0; y += 0.1) {
+            const QRect q = cardRect(kGeo, QSize(400, hgt), QPointF(0.5, y));
+            EXPECT_NEAR(fromCardCenter(kGeo, QSize(400, hgt), QPointF(960, q.center().y() + 0.5)).y(), y, 0.01) << hgt << " " << y;
+        }
+    }
+    // 把手和真实字幕在同一个比例下，中心落点只差一个高度差的（非线性）插值，居中时完全一致
+    const QRect handle = cardRect(kGeo, QSize(700, 290), QPointF(0.5, 0.5));
+    const QRect real = cardRect(kGeo, QSize(440, 120), QPointF(0.5, 0.5));
+    EXPECT_NEAR(handle.center().y(), real.center().y(), 1.5);
+    EXPECT_NEAR(handle.center().x(), real.center().x(), 1.5);
 }
 
 TEST(CaptionPlacementGeometry, FromCardCenterRoundTrips) {

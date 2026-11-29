@@ -1873,7 +1873,7 @@
 <context>
     <name>MainWin</name>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1305"/>
+        <location filename="../../src/app/MainWin.ui" line="1312"/>
         <source>Theme</source>
         <translation>Theme</translation>
     </message>
@@ -1923,11 +1923,6 @@
         <translation>Auto monitoring only: a sentence longer than this is cut and recognized in pieces</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="585"/>
-        <source>Output To</source>
-        <translation>Output To</translation>
-    </message>
-    <message>
         <location filename="../../src/app/MainWin.ui" line="636"/>
         <source>Type the result into the window you are working in. Lit = on</source>
         <translation>Type the result into the window you are working in. Lit = on</translation>
@@ -1944,18 +1939,18 @@
         <translation>Google Docs</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="692"/>
+        <location filename="../../src/app/MainWin.ui" line="699"/>
         <location filename="../../src/app/MainWin.cpp" line="1280"/>
         <source>Install Google Docs Extension...</source>
         <translation>Install Google Docs Extension...</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="731"/>
+        <location filename="../../src/app/MainWin.ui" line="738"/>
         <source>Local Recognition</source>
         <translation type="unfinished">Local Recognition</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="783"/>
+        <location filename="../../src/app/MainWin.ui" line="790"/>
         <source>Open Path</source>
         <translation type="unfinished">Open Path</translation>
     </message>
@@ -1970,22 +1965,22 @@
         <translation type="unfinished">Gladia Key</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="875"/>
+        <location filename="../../src/app/MainWin.ui" line="882"/>
         <source>AI Enhancement</source>
         <translation type="unfinished">AI Enhancement</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="986"/>
+        <location filename="../../src/app/MainWin.ui" line="993"/>
         <source>Check Connection</source>
         <translation type="unfinished">Check Connection</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="932"/>
+        <location filename="../../src/app/MainWin.ui" line="939"/>
         <source>Model</source>
         <translation type="unfinished">Model</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1066"/>
+        <location filename="../../src/app/MainWin.ui" line="1073"/>
         <source>Custom Commands</source>
         <translation type="unfinished">Custom Commands</translation>
     </message>
@@ -1995,7 +1990,7 @@
         <translation type="unfinished">Identification Backend</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="966"/>
+        <location filename="../../src/app/MainWin.ui" line="973"/>
         <source>API Key</source>
         <translation type="unfinished">API Key</translation>
     </message>
@@ -2005,23 +2000,23 @@
         <translation>Allow local self-signed certificate</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="993"/>
+        <location filename="../../src/app/MainWin.ui" line="1000"/>
         <source>Only applies to localhost and loopback addresses</source>
         <translation>Only applies to localhost and loopback addresses</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1027"/>
+        <location filename="../../src/app/MainWin.ui" line="1034"/>
         <location filename="../../src/app/MainWin.cpp" line="1638"/>
         <source>Polishing</source>
         <translation>Polishing</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1046"/>
+        <location filename="../../src/app/MainWin.ui" line="1053"/>
         <source>Style</source>
         <translation type="unfinished">Style</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1056"/>
+        <location filename="../../src/app/MainWin.ui" line="1063"/>
         <source>AI vocabulary</source>
         <translation type="unfinished">AI vocabulary</translation>
     </message>
@@ -2048,38 +2043,38 @@
         <translation>Live Captions</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="976"/>
+        <location filename="../../src/app/MainWin.ui" line="983"/>
         <source>API Url</source>
         <translation type="unfinished">API Url</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="922"/>
+        <location filename="../../src/app/MainWin.ui" line="929"/>
         <source>AI Engine</source>
         <translation type="unfinished">AI Engine</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1103"/>
+        <location filename="../../src/app/MainWin.ui" line="1110"/>
         <location filename="../../src/app/MainWin.cpp" line="1639"/>
         <source>Translation</source>
         <translation>Translation</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1132"/>
+        <location filename="../../src/app/MainWin.ui" line="1139"/>
         <source>Source language</source>
         <translation>Source language</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1122"/>
+        <location filename="../../src/app/MainWin.ui" line="1129"/>
         <source>Target language</source>
         <translation>Target language</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1152"/>
+        <location filename="../../src/app/MainWin.ui" line="1159"/>
         <source>Download</source>
         <translation type="unfinished">Download</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="768"/>
+        <location filename="../../src/app/MainWin.ui" line="775"/>
         <source>Language Model</source>
         <translation type="unfinished">Language Model</translation>
     </message>
@@ -2089,7 +2084,7 @@
         <translation type="unfinished">Gemini Key</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="790"/>
+        <location filename="../../src/app/MainWin.ui" line="797"/>
         <source>Uninstall All</source>
         <translation type="unfinished">Uninstall All</translation>
     </message>
@@ -2120,17 +2115,27 @@
         <translation>Idle</translation>
     </message>
     <message>
+        <location filename="../../src/app/MainWin.ui" line="585"/>
+        <source>Output Location</source>
+        <translation>Output Location</translation>
+    </message>
+    <message>
         <location filename="../../src/app/MainWin.ui" line="639"/>
         <source>Foreground</source>
         <translation>Foreground</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1240"/>
+        <location filename="../../src/app/MainWin.ui" line="683"/>
+        <source>Extension</source>
+        <translation>Extension</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/MainWin.ui" line="1247"/>
         <source>Command Settings</source>
         <translation>Command Settings</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1295"/>
+        <location filename="../../src/app/MainWin.ui" line="1302"/>
         <source>Interface Language</source>
         <translation>Interface Language</translation>
     </message>
@@ -2160,22 +2165,22 @@
         <translation type="unfinished">Shortcut Key</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1191"/>
+        <location filename="../../src/app/MainWin.ui" line="1198"/>
         <source>Translation model</source>
         <translation>Translation model</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1250"/>
+        <location filename="../../src/app/MainWin.ui" line="1257"/>
         <source>Software Settings</source>
         <translation>Software Settings</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1353"/>
+        <location filename="../../src/app/MainWin.ui" line="1360"/>
         <source>Logs</source>
         <translation>Logs</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1367"/>
+        <location filename="../../src/app/MainWin.ui" line="1374"/>
         <source>About</source>
         <translation type="unfinished">About</translation>
     </message>

@@ -132,6 +132,80 @@ TEST(ConfigMigration, NewCaptionPlacementWinsOverLeftoverOldKeysAndIsClamped) {
     EXPECT_DOUBLE_EQ(m.config().liveCaptionY, 1.0);   // 越界收回 [0,1]
 }
 
+// 老版本的整份配置：载入再保存后，其它键一个都不能丢、不能变；其它模块（悬浮窗位置等）写进同一文件的分组也要原样留着
+TEST(ConfigMigration, LoadAndSaveAnOldFileKeepsEveryOtherKeyAndOtherModulesGroups) {
+    TempConfig tc;
+    const QStringList keys = { "hotkey", "backend", "groqKey", "geminiKey", "gladiaKey", "replaceRules", "injectToForeground",
+                               "audio/voiceThreshold", "audio/silenceTimeoutMs", "audio/maxSegmentMs", "audio/deviceName",
+                               "sherpa/languageModel", "sherpa/localModelRepoId", "sherpa/threads", "sherpa/useGpu",
+                               "gemini/apiKey", "gemini/apiUrl", "gemini/prompt", "gemini/vocab", "terms/path",
+                               "ControlBar/pos", "SomeFutureModule/answer" };
+    {
+        QSettings s(tc.path(), QSettings::IniFormat);
+        s.setValue("hotkey", "Ctrl+Shift+Space");
+        s.setValue("backend", 2);
+        s.setValue("groqKey", "gsk_secret");
+        s.setValue("geminiKey", "gem_secret");
+        s.setValue("gladiaKey", "gla_secret");
+        s.setValue("replaceRules", "a=b\nc=d");
+        s.setValue("injectToForeground", false);
+        s.setValue("liveCaptionAtTop", true);   // 旧键
+        s.setValue("liveCaptionAlign", 0);
+        s.setValue("triggerMode", 1);           // 已删除功能留下的旧键：不要求保留，但不能影响其它键
+        s.setValue("audio/voiceThreshold", 650);
+        s.setValue("audio/silenceTimeoutMs", 900);
+        s.setValue("audio/maxSegmentMs", 12345);
+        s.setValue("audio/deviceName", "Mic (USB)");
+        s.setValue("sherpa/languageModel", "zh-en");
+        s.setValue("sherpa/localModelRepoId", "repo/x");
+        s.setValue("sherpa/threads", 6);
+        s.setValue("sherpa/useGpu", true);
+        s.setValue("gemini/apiKey", "k");
+        s.setValue("gemini/apiUrl", "http://localhost:11434");
+        s.setValue("gemini/prompt", "多行\n提示词");
+        s.setValue("gemini/vocab", "词表");
+        s.setValue("terms/path", "C:/t.json");
+        s.setValue("ControlBar/pos", QPoint(12, 34));
+        s.setValue("SomeFutureModule/answer", 42);
+    }
+    QMap<QString, QVariant> before;
+    {
+        QSettings s(tc.path(), QSettings::IniFormat);
+        for (const QString& k : keys) before[k] = s.value(k);
+    }
+    ConfigManager m;
+    ASSERT_TRUE(m.load());
+    ASSERT_TRUE(m.save());
+    ASSERT_TRUE(m.save());   // 连续保存不能再变
+    QSettings s(tc.path(), QSettings::IniFormat);
+    for (const QString& k : keys) EXPECT_EQ(s.value(k), before[k]) << k.toStdString();
+    EXPECT_FALSE(s.contains("liveCaptionAtTop"));
+    EXPECT_DOUBLE_EQ(s.value("liveCaptionX").toDouble(), 0.0);   // 旧的「左 × 上」
+    EXPECT_DOUBLE_EQ(s.value("liveCaptionY").toDouble(), 0.0);
+    // 再载入一次，值与第一次一致
+    ConfigManager m2;
+    ASSERT_TRUE(m2.load());
+    EXPECT_EQ(m2.config().groqKey, "gsk_secret");
+    EXPECT_EQ(m2.config().audio.maxSegmentMs, 12345);
+    EXPECT_EQ(m2.config().sherpa.threads, 6);
+    EXPECT_FALSE(m2.config().injectToForeground);
+}
+
+TEST(ConfigMigration, CaptionPlacementSurvivesAnyDragPrecisely) {
+    TempConfig tc;
+    ConfigManager m;
+    m.load();
+    for (const double x : { 0.0, 0.123456789012, 0.3333333333333333, 0.5, 1.0 / 3.0 * 2.0, 1.0 }) {
+        m.config().liveCaptionX = x;
+        m.config().liveCaptionY = 1.0 - x;
+        ASSERT_TRUE(m.save());
+        ConfigManager r;
+        ASSERT_TRUE(r.load());
+        EXPECT_DOUBLE_EQ(r.config().liveCaptionX, x);
+        EXPECT_DOUBLE_EQ(r.config().liveCaptionY, 1.0 - x);
+    }
+}
+
 TEST(ConfigMigration, NoCaptionKeysMeansBottomCenter) {
     TempConfig tc;
     ConfigManager m;
@@ -506,7 +580,7 @@ TEST(OverlayButtons, DragMovesTheWindowReportsThePlacementAndDoubleClickResets) 
 
 TEST(OverlayButtons, UpperPlacementPinsTheTopEdgeWhileTheCardGrows) {
     OverlayFixture f;
-    f.ov.setPlacement(QPointF(0.5, 0.3));
+    f.ov.setPlacement(QPointF(0.5, 0.0));
     pump(100);
     ASSERT_TRUE(f.ov.atTop());
     const int topLine = f.ov.y() + 30;

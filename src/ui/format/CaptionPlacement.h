@@ -11,9 +11,10 @@
 //
 // x：卡片在「左右各留 kSideMargin 后能移动的范围」里的比例：0 贴左、0.5 居中、1 贴右，与卡片宽度无关。
 //    这样缩略图里画得比真实卡片大，两边的左/中/右仍然一一对应，中间位置也不会有拖不到的死区。
-// y：卡片贴边那条线的纵向比例。y < 0.5 时是卡片的上沿（向下长），否则是卡片的下沿（向上长）——
-//    字幕逐字变长时贴边的那条线不动，卡片就不会抖。
-// 因为总会被收进屏幕，x = 0 / 0.5 / 1、y = 0 / 1 正好就是原来的 左/中/右 × 上/下 六个预设，与卡片大小无关。
+// y：同理，卡片在「上下各留 kEdgeMargin 后能移动的范围」里的比例：0 贴上沿、0.5 居中、1 贴下沿，与卡片高度无关。
+//    缩略图把手比真实字幕高得多，如果记「贴边那条线」，拖到正中时真实字幕会偏高半个高度差；按范围比例则任何大小下都居中。
+//    y = 0 / 1 时字幕变高，上沿 / 下沿不动（卡片不抖）；0 到 1 之间字幕变高，卡片按比例上下挪动，0.5 时向两边对称长。
+// x = 0 / 0.5 / 1、y = 0 / 1 正好就是原来的 左/中/右 × 上/下 六个预设，与卡片大小无关。
 namespace CaptionPlacement {
 
 inline constexpr int kSideMargin = 48;   // 卡片靠左/右时离屏幕边（右侧还要给悬停按钮留位置）
@@ -44,24 +45,24 @@ inline QRect cardRect(const QRect& geo, const QSize& card, const QPointF& placem
     const int maxLeft = std::max(minLeft, geo.right() + 1 - kSideMargin - card.width());
     const int left = int(std::lround(minLeft + p.x() * (maxLeft - minLeft)));
 
-    const double line = geo.top() + p.y() * geo.height();
     const int minTop = geo.top() + kEdgeMargin;
     const int maxTop = std::max(minTop, geo.bottom() + 1 - kEdgeMargin - card.height());
-    const int top = std::clamp(int(std::lround(atTop(p) ? line : line - card.height())), minTop, maxTop);
+    const int top = int(std::lround(minTop + p.y() * (maxTop - minTop)));
     return QRect(QPoint(left, top), card);
 }
 
 // 反过来：卡片中心落在屏幕坐标 center 时对应的比例坐标（拖动时用）
 inline QPointF fromCardCenter(const QRect& geo, const QSize& card, const QPointF& center)
 {
-    const double h = std::max(1, geo.height());
-    const bool upper = center.y() < geo.top() + h / 2.0;
-    const double line = upper ? center.y() - card.height() / 2.0 : center.y() + card.height() / 2.0;
     const double minLeft = geo.left() + kSideMargin;
     const double maxLeft = std::max(minLeft, geo.right() + 1.0 - kSideMargin - card.width());
     const double slack = maxLeft - minLeft;
     const double x = slack > 0 ? (center.x() - card.width() / 2.0 - minLeft) / slack : 0.5;
-    return clamped(QPointF(x, (line - geo.top()) / h));
+    const double minTop = geo.top() + kEdgeMargin;
+    const double maxTop = std::max(minTop, geo.bottom() + 1.0 - kEdgeMargin - card.height());
+    const double slackY = maxTop - minTop;
+    const double y = slackY > 0 ? (center.y() - card.height() / 2.0 - minTop) / slackY : 0.5;
+    return clamped(QPointF(x, y));
 }
 
 // 老版本拖动记下的绝对锚点（卡片中线 × 贴边那条线）换成比例坐标；用一个常见大小的卡片估算中心
@@ -73,8 +74,6 @@ inline QPointF fromLegacyAnchor(const QRect& geo, bool wasAtTop, const QPoint& a
 }
 
 // 拖动时的磁吸：横向靠近 左/中/右、竖向靠近 上/中/下 就吸过去。
-// 竖向「中」是按传入的 card 大小把卡片摆到屏幕正中；纵向是按贴边的那条线记的，真实字幕比 card 高或矮时会差半个高度差，
-// 设置页拖动时屏幕上同步显示的示例是真实大小，所见即所得
 enum class SnapX { None, Left, Center, Right };
 enum class SnapY { None, Top, Middle, Bottom };
 struct SnapResult {
@@ -114,9 +113,7 @@ inline SnapResult snap(const QRect& geo, const QSize& card, const QPointF& place
     switch (r.y) {
     case SnapY::Top: r.placement.setY(0.0); break;
     case SnapY::Bottom: r.placement.setY(1.0); break;
-    case SnapY::Middle:
-        r.placement.setY(fromCardCenter(geo, card, QPointF(0, geo.top() + geo.height() / 2.0)).y());
-        break;
+    case SnapY::Middle: r.placement.setY(0.5); break;
     case SnapY::None: break;
     }
     return r;

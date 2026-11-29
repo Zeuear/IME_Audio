@@ -1873,7 +1873,7 @@
 <context>
     <name>MainWin</name>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1305"/>
+        <location filename="../../src/app/MainWin.ui" line="1312"/>
         <source>Theme</source>
         <translation>主题</translation>
     </message>
@@ -1923,11 +1923,6 @@
         <translation>仅自动监听时生效：单句超过这个时长会被切开分段识别</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="585"/>
-        <source>Output To</source>
-        <translation>输出到</translation>
-    </message>
-    <message>
         <location filename="../../src/app/MainWin.ui" line="636"/>
         <source>Type the result into the window you are working in. Lit = on</source>
         <translation>把结果打进你正在使用的窗口。亮起 = 开启</translation>
@@ -1944,18 +1939,18 @@
         <translation>Google 文档</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="692"/>
+        <location filename="../../src/app/MainWin.ui" line="699"/>
         <location filename="../../src/app/MainWin.cpp" line="1280"/>
         <source>Install Google Docs Extension...</source>
         <translation>安装 Google 文档插件...</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="731"/>
+        <location filename="../../src/app/MainWin.ui" line="738"/>
         <source>Local Recognition</source>
         <translation type="unfinished">本地识别</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="783"/>
+        <location filename="../../src/app/MainWin.ui" line="790"/>
         <source>Open Path</source>
         <translation type="unfinished">打开路径</translation>
     </message>
@@ -1970,22 +1965,22 @@
         <translation type="unfinished">Gladia Key</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="875"/>
+        <location filename="../../src/app/MainWin.ui" line="882"/>
         <source>AI Enhancement</source>
         <translation type="unfinished">AI 增强</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="986"/>
+        <location filename="../../src/app/MainWin.ui" line="993"/>
         <source>Check Connection</source>
         <translation type="unfinished">测试连接</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="932"/>
+        <location filename="../../src/app/MainWin.ui" line="939"/>
         <source>Model</source>
         <translation type="unfinished">模型</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1066"/>
+        <location filename="../../src/app/MainWin.ui" line="1073"/>
         <source>Custom Commands</source>
         <translation type="unfinished">自定义指令</translation>
     </message>
@@ -1995,7 +1990,7 @@
         <translation type="unfinished">识别后端</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="966"/>
+        <location filename="../../src/app/MainWin.ui" line="973"/>
         <source>API Key</source>
         <translation type="unfinished">API Key</translation>
     </message>
@@ -2005,23 +2000,23 @@
         <translation>允许本机自签名证书</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="993"/>
+        <location filename="../../src/app/MainWin.ui" line="1000"/>
         <source>Only applies to localhost and loopback addresses</source>
         <translation>仅对 localhost 和回环地址生效</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1027"/>
+        <location filename="../../src/app/MainWin.ui" line="1034"/>
         <location filename="../../src/app/MainWin.cpp" line="1638"/>
         <source>Polishing</source>
         <translation>润色</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1046"/>
+        <location filename="../../src/app/MainWin.ui" line="1053"/>
         <source>Style</source>
         <translation type="unfinished">风格</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1056"/>
+        <location filename="../../src/app/MainWin.ui" line="1063"/>
         <source>AI vocabulary</source>
         <translation type="unfinished">AI 词库</translation>
     </message>
@@ -2048,38 +2043,38 @@
         <translation>实时字幕</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="976"/>
+        <location filename="../../src/app/MainWin.ui" line="983"/>
         <source>API Url</source>
         <translation type="unfinished">API Url</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="922"/>
+        <location filename="../../src/app/MainWin.ui" line="929"/>
         <source>AI Engine</source>
         <translation type="unfinished">AI 引擎</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1103"/>
+        <location filename="../../src/app/MainWin.ui" line="1110"/>
         <location filename="../../src/app/MainWin.cpp" line="1639"/>
         <source>Translation</source>
         <translation>翻译</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1132"/>
+        <location filename="../../src/app/MainWin.ui" line="1139"/>
         <source>Source language</source>
         <translation>源语言</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1122"/>
+        <location filename="../../src/app/MainWin.ui" line="1129"/>
         <source>Target language</source>
         <translation>目标语言</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1152"/>
+        <location filename="../../src/app/MainWin.ui" line="1159"/>
         <source>Download</source>
         <translation type="unfinished">下载</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="768"/>
+        <location filename="../../src/app/MainWin.ui" line="775"/>
         <source>Language Model</source>
         <translation type="unfinished">语言模型</translation>
     </message>
@@ -2089,7 +2084,7 @@
         <translation type="unfinished">Gemini Key</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="790"/>
+        <location filename="../../src/app/MainWin.ui" line="797"/>
         <source>Uninstall All</source>
         <translation type="unfinished">卸载全部</translation>
     </message>
@@ -2120,17 +2115,27 @@
         <translation>空闲</translation>
     </message>
     <message>
+        <location filename="../../src/app/MainWin.ui" line="585"/>
+        <source>Output Location</source>
+        <translation>输出位置</translation>
+    </message>
+    <message>
         <location filename="../../src/app/MainWin.ui" line="639"/>
         <source>Foreground</source>
         <translation>前台窗口</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1240"/>
+        <location filename="../../src/app/MainWin.ui" line="683"/>
+        <source>Extension</source>
+        <translation>插件</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/MainWin.ui" line="1247"/>
         <source>Command Settings</source>
         <translation>指令设置</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1250"/>
+        <location filename="../../src/app/MainWin.ui" line="1257"/>
         <source>Software Settings</source>
         <translation>软件设置</translation>
     </message>
@@ -2160,22 +2165,22 @@
         <translation type="unfinished">快捷键</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1191"/>
+        <location filename="../../src/app/MainWin.ui" line="1198"/>
         <source>Translation model</source>
         <translation>翻译模型</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1295"/>
+        <location filename="../../src/app/MainWin.ui" line="1302"/>
         <source>Interface Language</source>
         <translation>界面语言</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1353"/>
+        <location filename="../../src/app/MainWin.ui" line="1360"/>
         <source>Logs</source>
         <translation>日志</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1367"/>
+        <location filename="../../src/app/MainWin.ui" line="1374"/>
         <source>About</source>
         <translation type="unfinished">关于</translation>
     </message>
