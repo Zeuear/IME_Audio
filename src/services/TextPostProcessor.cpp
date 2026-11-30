@@ -15,7 +15,6 @@ void TextPostProcessor::setLanguage(const QString& lang) {
 QString TextPostProcessor::postProcess(const QString& rawText) {
     QString text = rawText;
     text = TermsLibraryManager::applyReplaceRules(text, m_replaceRules);
-    if (m_fuzzyEnabled) text = m_fuzzy.apply(text);
     const bool dictatedChinese = m_autoPunctuation && m_language == QStringLiteral("zh");
     if (dictatedChinese) text = removeChineseFillers(text);
     if (m_autoPunctuation) {
