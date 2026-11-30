@@ -210,31 +210,63 @@ bool UpdateManager::launchUpdaterLinux(const QString& downloadedFilePath, QStrin
     return QProcess::startDetached("/bin/bash", { scriptPath });
 }
 
-bool UpdateManager::launchUpdaterMacOS(const QString& downloadedFilePath, QString* errorMessage) {
-    const qint64 pid = QCoreApplication::applicationPid();
-    QString targetApp = QDir::cleanPath(QCoreApplication::applicationDirPath() + "/../../..");
+QString UpdateManager::macUpdaterScript(qint64 pid, const QString& dmgPath, const QString& targetApp) {
+    // 脚本在本程序退出后才跑，没有任何界面可以报错；过去失败时一声不吭，最后 open 的是没被换掉的旧版本，
+    // 用户看到的就是「更新完还是旧版」。所以：全程写日志、先改名再换（失败能原样放回，不会留下半个 .app）、
+    // 自动替换不成就把 dmg 打开让用户手动拖进「应用程序」
+    return QString(R"SH(#!/bin/bash
+LOG="$HOME/Library/Logs/ImeAudio_update.log"
+mkdir -p "$HOME/Library/Logs"
+exec >>"$LOG" 2>&1
+echo "=== update $(date) ==="
+while kill -0 %1 2>/dev/null; do sleep 0.5; done
+DMG="%2"
+TARGET="%3"
+NEW="$TARGET.new"
+OLD="$TARGET.old"
+MOUNT=$(mktemp -d /tmp/voice_ime_update.XXXXXX)
+OK=0
+rm -rf "$NEW" "$OLD"
+if hdiutil attach "$DMG" -nobrowse -readonly -noautoopen -mountpoint "$MOUNT" >/dev/null; then
+    SRC=$(find "$MOUNT" -maxdepth 1 -name '*.app' -print -quit)
+    echo "source: $SRC"
+    if [ -n "$SRC" ] && ditto "$SRC" "$NEW"; then
+        if mv "$TARGET" "$OLD"; then
+            if mv "$NEW" "$TARGET"; then
+                OK=1
+            else
+                echo "move new app into place failed, restoring old one"
+                mv "$OLD" "$TARGET"
+            fi
+        else
+            echo "move old app aside failed (permission or App Management protection?)"
+        fi
+    else
+        echo "copy app out of dmg failed"
+    fi
+    hdiutil detach "$MOUNT" -quiet || hdiutil detach "$MOUNT" -force -quiet
+else
+    echo "hdiutil attach failed"
+fi
+rm -rf "$NEW"
+rmdir "$MOUNT" 2>/dev/null
+if [ "$OK" = 1 ]; then
+    echo "update ok"
+    rm -rf "$OLD"
+    rm -f "$DMG"
+else
+    echo "update FAILED, opening dmg for manual install"
+    osascript -e 'display notification "自动更新没有成功，请把 ImeAudio 拖进「应用程序」文件夹覆盖旧版本" with title "ImeAudio"'
+    open "$DMG"
+fi
+open "$TARGET"
+rm -- "$0"
+)SH").arg(pid).arg(dmgPath, targetApp);
+}
 
-    // 挂载 dmg 取 .app：先复制到临时路径，全部成功才替换，失败则保留旧版本并重新打开
-    QString script = QString(
-        "#!/bin/bash\n"
-        "while kill -0 %1 2>/dev/null; do sleep 0.5; done\n"
-        "DMG=\"%2\"\n"
-        "TARGET=\"%3\"\n"
-        "NEW=\"$TARGET.new\"\n"
-        "MOUNT=$(mktemp -d /tmp/voice_ime_update.XXXXXX)\n"
-        "rm -rf \"$NEW\"\n"
-        "if hdiutil attach \"$DMG\" -nobrowse -readonly -noautoopen -mountpoint \"$MOUNT\" >/dev/null; then\n"
-        "    SRC=$(find \"$MOUNT\" -maxdepth 1 -name '*.app' -print -quit)\n"
-        "    if [ -n \"$SRC\" ] && ditto \"$SRC\" \"$NEW\"; then\n"
-        "        rm -rf \"$TARGET\" && mv \"$NEW\" \"$TARGET\" && rm -f \"$DMG\"\n"
-        "    fi\n"
-        "    hdiutil detach \"$MOUNT\" -quiet || hdiutil detach \"$MOUNT\" -force -quiet\n"
-        "fi\n"
-        "rm -rf \"$NEW\"\n"
-        "rmdir \"$MOUNT\" 2>/dev/null\n"
-        "open \"$TARGET\"\n"
-        "rm -- \"$0\"\n"
-    ).arg(pid).arg(downloadedFilePath, targetApp);
+bool UpdateManager::launchUpdaterMacOS(const QString& downloadedFilePath, QString* errorMessage) {
+    const QString targetApp = QDir::cleanPath(QCoreApplication::applicationDirPath() + "/../../..");
+    const QString script = macUpdaterScript(QCoreApplication::applicationPid(), downloadedFilePath, targetApp);
 
     QString scriptPath;
     if (!writeUpdaterScript(script, &scriptPath)) {

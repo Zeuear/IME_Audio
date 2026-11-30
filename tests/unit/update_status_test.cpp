@@ -1,5 +1,12 @@
 #include <gtest/gtest.h>
 
+#include <QDir>
+#include <QFile>
+#include <QProcess>
+#include <QProcessEnvironment>
+#include <QStandardPaths>
+#include <QTemporaryDir>
+
 #include "services/UpdateManager.h"
 #include "ui/models/UpdateStatusModel.h"
 
@@ -180,4 +187,112 @@ TEST(UpdateStatus, CheckingAgainClearsThePreviousResult) {
     m.startCheck();
     EXPECT_EQ(m.state(), State::Checking);
     EXPECT_FALSE(m.view().installVisible);
+}
+
+
+// ---- macOS 更新脚本：用假的 hdiutil/ditto/open 在本机 bash 里真跑一遍成功和失败两条路 ----
+
+namespace {
+
+void writeStub(const QString& dir, const QString& name, const QString& body)
+{
+    QFile f(dir + "/" + name);
+    ASSERT_TRUE(f.open(QIODevice::WriteOnly));
+    f.write(("#!/bin/bash\n" + body + "\n").toUtf8());
+    f.close();
+    f.setPermissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+}
+
+struct MacUpdateRun {
+    QString targetVersion;   // 跑完后 .app 里的 VERSION 文件内容
+    QString opened;          // open 被调用的参数（每行一次）
+    QString log;
+    bool dmgKept = false;
+    bool oldLeft = false;
+};
+
+// failMoveAside：假的 mv 在「把旧 app 改名成 .old」时失败，模拟被系统拒绝修改应用包
+MacUpdateRun runMacUpdateScript(bool failMoveAside, bool* ran)
+{
+    *ran = false;
+    MacUpdateRun r;
+    const QString bash = QStandardPaths::findExecutable("bash");
+    if (bash.isEmpty()) return r;
+
+    QTemporaryDir root;
+    if (!root.isValid()) return r;
+    const QString base = root.path();
+    const QString stubs = base + "/stubs", home = base + "/home", target = base + "/ImeAudio.app";
+    QDir().mkpath(stubs);
+    QDir().mkpath(home);
+    QDir().mkpath(target);
+    QFile v(target + "/VERSION");
+    v.open(QIODevice::WriteOnly); v.write("old"); v.close();
+    const QString dmg = base + "/new.dmg";
+    QFile d(dmg); d.open(QIODevice::WriteOnly); d.write("dmg"); d.close();
+    const QString openLog = base + "/open.log";
+
+    // attach：在 -mountpoint 指定的目录里放一个新版 app
+    writeStub(stubs, "hdiutil",
+        "if [ \"$1\" = attach ]; then\n"
+        "  while [ $# -gt 0 ]; do [ \"$1\" = -mountpoint ] && MP=\"$2\"; shift; done\n"
+        "  mkdir -p \"$MP/ImeAudio.app\"; echo -n new > \"$MP/ImeAudio.app/VERSION\"\n"
+        "fi\nexit 0");
+    writeStub(stubs, "ditto", "cp -R \"$1\" \"$2\"");
+    writeStub(stubs, "open", "echo \"$@\" >> \"" + openLog + "\"");
+    writeStub(stubs, "osascript", "exit 0");
+    if (failMoveAside)
+        writeStub(stubs, "mv",
+            "case \"$2\" in *.old) echo 'mv: Operation not permitted' >&2; exit 1;; esac\n"
+            "PATH=${PATH#*:} mv \"$@\"");
+
+    const QString script = UpdateManager::macUpdaterScript(999999, dmg, target);
+    QFile sf(base + "/update.sh");
+    sf.open(QIODevice::WriteOnly); sf.write(script.toUtf8()); sf.close();
+
+    QProcess p;
+    QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+    env.insert("PATH", stubs + QDir::listSeparator() + env.value("PATH"));
+    env.insert("HOME", home);
+    p.setProcessEnvironment(env);
+    p.start(bash, { base + "/update.sh" });
+    if (!p.waitForFinished(20000)) { p.kill(); return r; }
+
+    *ran = true;
+    QFile tv(target + "/VERSION");
+    if (tv.open(QIODevice::ReadOnly)) r.targetVersion = QString::fromUtf8(tv.readAll());
+    QFile ol(openLog);
+    if (ol.open(QIODevice::ReadOnly)) r.opened = QString::fromUtf8(ol.readAll());
+    QFile lg(home + "/Library/Logs/ImeAudio_update.log");
+    if (lg.open(QIODevice::ReadOnly)) r.log = QString::fromUtf8(lg.readAll());
+    r.dmgKept = QFile::exists(dmg);
+    r.oldLeft = QFile::exists(target + ".old");
+    return r;
+}
+
+}
+
+TEST(MacUpdaterScript, ReplacesTheAppAndCleansUpWhenEverythingWorks) {
+    bool ran = false;
+    const MacUpdateRun r = runMacUpdateScript(false, &ran);
+    if (!ran) GTEST_SKIP() << "no bash";
+    EXPECT_EQ(r.targetVersion, "new");
+    EXPECT_FALSE(r.dmgKept);
+    EXPECT_FALSE(r.oldLeft);
+    EXPECT_TRUE(r.log.contains("update ok")) << qPrintable(r.log);
+    EXPECT_FALSE(r.opened.contains(".dmg"));
+    EXPECT_TRUE(r.opened.contains("ImeAudio.app"));
+}
+
+// 以前这条路一声不吭：旧版没被换掉，脚本照样 open 它，用户只看到「更新完还是旧版」
+TEST(MacUpdaterScript, WhenTheOldAppCannotBeMovedItIsKeptLoggedAndTheDmgIsOpened) {
+    bool ran = false;
+    const MacUpdateRun r = runMacUpdateScript(true, &ran);
+    if (!ran) GTEST_SKIP() << "no bash";
+    EXPECT_EQ(r.targetVersion, "old");
+    EXPECT_TRUE(r.dmgKept);
+    EXPECT_FALSE(r.oldLeft);
+    EXPECT_TRUE(r.log.contains("update FAILED")) << qPrintable(r.log);
+    EXPECT_TRUE(r.log.contains("Operation not permitted")) << qPrintable(r.log);
+    EXPECT_TRUE(r.opened.contains("new.dmg")) << qPrintable(r.opened);
 }

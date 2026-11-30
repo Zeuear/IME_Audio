@@ -29,6 +29,9 @@ public:
 
     bool launchUpdaterAndPrepareExit(const QString& downloadedFilePath, QString* errorMessage = nullptr);
 
+    // macOS 更新脚本正文（独立成静态函数，便于不在苹果机器上也能检查脚本语法和失败分支）
+    static QString macUpdaterScript(qint64 pid, const QString& dmgPath, const QString& targetApp);
+
     bool launchUpdaterMacOS(const QString& downloadedFilePath, QString* errorMessage);
     bool launchUpdaterLinux(const QString& downloadedFilePath, QString* errorMessage);
     bool launchUpdaterWindows(const QString& downloadedFilePath, QString* errorMessage);
