@@ -241,10 +241,15 @@ MacUpdateRun runMacUpdateScript(bool failMoveAside, bool* ran)
     writeStub(stubs, "ditto", "cp -R \"$1\" \"$2\"");
     writeStub(stubs, "open", "echo \"$@\" >> \"" + openLog + "\"");
     writeStub(stubs, "osascript", "exit 0");
-    if (failMoveAside)
-        writeStub(stubs, "mv",
-            "case \"$2\" in *.old) echo 'mv: Operation not permitted' >&2; exit 1;; esac\n"
-            "PATH=${PATH#*:} mv \"$@\"");
+    // 用 BASH_ENV 注入 shell 函数而不是 PATH 里放假 mv：Git for Windows 的 bash 启动时会把 /usr/bin 提到 PATH 最前，
+    // 真 mv.exe 排在桩目录前面，假 mv 根本不会被调用；函数优先级高于 PATH 查找，各平台行为一致
+    const QString bashEnv = base + "/bashenv.sh";
+    if (failMoveAside) {
+        QFile be(bashEnv);
+        be.open(QIODevice::WriteOnly);
+        be.write("mv() { case \"$2\" in *.old) echo 'mv: Operation not permitted' >&2; return 1;; esac; command mv \"$@\"; }\n");
+        be.close();
+    }
 
     const QString script = UpdateManager::macUpdaterScript(999999, dmg, target);
     QFile sf(base + "/update.sh");
@@ -254,6 +259,7 @@ MacUpdateRun runMacUpdateScript(bool failMoveAside, bool* ran)
     QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
     env.insert("PATH", stubs + QDir::listSeparator() + env.value("PATH"));
     env.insert("HOME", home);
+    if (failMoveAside) env.insert("BASH_ENV", bashEnv);
     p.setProcessEnvironment(env);
     p.start(bash, { base + "/update.sh" });
     if (!p.waitForFinished(20000)) { p.kill(); return r; }
