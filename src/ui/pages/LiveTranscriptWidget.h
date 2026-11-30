@@ -6,6 +6,8 @@
 #include <memory>
 
 
+class HoverMenuButton;
+class QAction;
 class QCheckBox;
 class QFrame;
 class QScrollArea;
@@ -72,6 +74,7 @@ signals:
 
 protected:
     void changeEvent(QEvent* event) override;
+    void resizeEvent(QResizeEvent* event) override;
     void showEvent(QShowEvent* event) override;
     bool eventFilter(QObject* watched, QEvent* event) override;
 
@@ -109,8 +112,10 @@ private:
     QString m_sourceKey;
     QList<LanguageChoice> m_targetChoices;
     QString m_targetKey;
-    QPushButton* m_copyOriginalBtn = nullptr;
-    QPushButton* m_copyTranslationBtn = nullptr;
+    // 顶栏右侧的「复制」：点按钮复制原文，悬停弹出原文/译文两项；名字和菜单项随选中行数更新
+    HoverMenuButton* m_copyBtn = nullptr;
+    QAction* m_copyOriginalAction = nullptr;
+    QAction* m_copyTranslationAction = nullptr;
     QPushButton* m_exportBtn = nullptr;
     QPushButton* m_clearBtn = nullptr;
     QListView* m_list = nullptr;

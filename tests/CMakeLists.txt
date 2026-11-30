@@ -43,7 +43,6 @@ set(TEST_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/dictionary_profiles_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/entry_check_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/glossary_import_test.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/unit/fuzzy_replacer_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/glossary_matcher_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/text_postprocessor_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/extract_progress_test.cpp
@@ -127,8 +126,6 @@ set(TEST_DEPS
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/DictionaryProfileDialog.h
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/dictionary/DictionaryLanguages.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/dictionary/DictionaryLanguages.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/dictionary/FuzzyReplacer.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/dictionary/FuzzyReplacer.h
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/dictionary/GlossaryMatcher.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/dictionary/GlossaryMatcher.h
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/dictionary/EntryCheck.h
@@ -209,6 +206,8 @@ set(TEST_DEPS
     # 悬浮窗悬停按钮、实时转录页选择行为的界面回归（Q_OBJECT，.h 交给 AUTOMOC）
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/LiveOverlay.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/LiveOverlay.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/HoverMenuButton.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/HoverMenuButton.h
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/pages/LiveTranscriptWidget.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/pages/LiveTranscriptWidget.h
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/ThemedIcon.cpp

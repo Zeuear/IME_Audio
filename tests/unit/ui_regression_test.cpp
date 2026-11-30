@@ -1,6 +1,7 @@
 #include <gtest/gtest.h>
 #include <QApplication>
 #include <QClipboard>
+#include <QCheckBox>
 #include <QCursor>
 #include <QGuiApplication>
 #include <QScreen>
@@ -31,6 +32,7 @@
 #include "ui/format/CaptionPlacement.h"
 #include "ui/delegates/TranscriptLineDelegate.h"
 #include "ui/models/LiveCaptionModel.h"
+#include "ui/controls/HoverMenuButton.h"
 #include "ui/pages/LiveTranscriptWidget.h"
 
 // 界面 / 配置回归：不连真机，用合成鼠标事件和临时 ini 验证本轮改动的行为。
@@ -458,23 +460,121 @@ TEST(LiveSelection, DoubleClickOnTextOpensTheEditor) {
     EXPECT_NE(f.list->viewport()->findChild<QPlainTextEdit*>(), nullptr);
 }
 
-TEST(LiveSelection, CopyButtonsCopyOnlySelectedRowsAndKeepSidesApart) {
+namespace {
+HoverMenuButton* copyButtonOf(LiveTranscriptWidget& live) { return live.findChild<HoverMenuButton*>("live_copy_button"); }
+QAction* actionStartingWith(HoverMenuButton* b, const QString& prefix) {
+    for (QAction* a : b->menuActions()) if (a->text().startsWith(prefix)) return a;
+    return nullptr;
+}
+} // namespace
+
+TEST(LiveSelection, CopyButtonCopiesOriginalAndMenuCopiesTranslationOnlyForSelectedRows) {
     LiveFixture f;
     SignalCount spy(&f.live, &LiveTranscriptWidget::copied);
     click(f.list->viewport(), f.textPoint(1));
     click(f.list->viewport(), f.textPoint(2), Qt::ControlModifier);
-    const auto buttons = f.live.findChildren<QPushButton*>();
-    QPushButton* copyOrig = nullptr; QPushButton* copyTr = nullptr;
-    for (auto* b : buttons) {
-        if (b->text().startsWith("Copy Original") || b->text().startsWith("复制原文")) copyOrig = b;
-        if (b->text().startsWith("Copy Translation") || b->text().startsWith("复制译文")) copyTr = b;
-    }
-    ASSERT_TRUE(copyOrig && copyTr);
-    copyOrig->click();
+    auto* copy = copyButtonOf(f.live);
+    ASSERT_NE(copy, nullptr);
+    copy->click();   // 点按钮本身 = 复制原文
     EXPECT_EQ(QApplication::clipboard()->text(), "sentence 1\nsentence 2");
-    copyTr->click();
+    QAction* tr = actionStartingWith(copy, "Copy Translation");
+    if (!tr) tr = actionStartingWith(copy, "复制译文");
+    ASSERT_NE(tr, nullptr);
+    tr->trigger();
     EXPECT_EQ(QApplication::clipboard()->text(), "译文 1\n译文 2");
     EXPECT_EQ(spy.count(), 2);
+}
+
+TEST(LiveTranscriptLayout, CopyButtonNameAndMenuItemsFollowTheSelection) {
+    LiveFixture f;
+    auto* copy = copyButtonOf(f.live);
+    ASSERT_NE(copy, nullptr);
+    EXPECT_FALSE(copy->text().contains("("));   // 没选中：只写「复制」，菜单项里写「全部」
+    const QString first = copy->menuActions().at(0)->text();
+    EXPECT_TRUE(first.contains("All") || first.contains("全部")) << first.toStdString();
+    const int widthBefore = copy->width();
+
+    click(f.list->viewport(), f.textPoint(0));
+    click(f.list->viewport(), f.textPoint(2), Qt::ControlModifier);
+    pump(30);
+    EXPECT_TRUE(copy->text().contains("(2)")) << copy->text().toStdString();
+    EXPECT_TRUE(copy->menuActions().at(0)->text().contains("(2)"));
+    EXPECT_TRUE(copy->menuActions().at(1)->text().contains("(2)"));
+    EXPECT_EQ(copy->width(), widthBefore);      // 数量变化不让右侧按钮跟着挪
+}
+
+TEST(LiveTranscriptLayout, TranslationMenuItemIsDisabledUntilThereIsATranslation) {
+    LiveTranscriptWidget live;
+    live.resize(900, 520);
+    live.show();
+    live.appendUtterance("only original");
+    pump(60);
+    auto* copy = copyButtonOf(live);
+    ASSERT_NE(copy, nullptr);
+    EXPECT_TRUE(copy->isEnabled());
+    EXPECT_TRUE(copy->menuActions().at(0)->isEnabled());
+    EXPECT_FALSE(copy->menuActions().at(1)->isEnabled());
+    live.appendUtterance("two", "译文");
+    pump(60);
+    EXPECT_TRUE(copy->menuActions().at(1)->isEnabled());
+}
+
+TEST(HoverMenuButtonTest, HoverOpensThePopupAfterTheDelayAndLeavingClosesIt) {
+    if (QScreen* s = QGuiApplication::screenAt(QCursor::pos())) QCursor::setPos(s->geometry().topLeft() + QPoint(2, 2));
+    LiveFixture f;
+    auto* copy = copyButtonOf(f.live);
+    ASSERT_NE(copy, nullptr);
+    SignalCount shown(copy, &HoverMenuButton::popupShown);
+    EXPECT_FALSE(copy->popupVisible());
+    QEnterEvent enter(QPointF(5, 5), QPointF(5, 5), QPointF(copy->mapToGlobal(QPoint(5, 5))));
+    QApplication::sendEvent(copy, &enter);
+    pump(HoverMenuButton::kOpenDelayMs / 3);
+    EXPECT_FALSE(copy->popupVisible());                 // 还没到延迟，划过按钮不弹
+    pumpUntil([&] { return shown.count() > 0; }, 1000);
+    EXPECT_EQ(shown.count(), 1);
+    // 真实光标停在窗口外，弹出后会被轮询收起
+    pumpUntil([&] { return !copy->popupVisible(); }, 2000);
+    EXPECT_FALSE(copy->popupVisible());
+}
+
+TEST(HoverMenuButtonTest, ClickingTheButtonHidesThePopup) {
+    LiveFixture f;
+    auto* copy = copyButtonOf(f.live);
+    copy->showPopup();
+    ASSERT_TRUE(copy->popupVisible());
+    copy->click();
+    EXPECT_FALSE(copy->popupVisible());
+}
+
+TEST(LiveTranscriptLayout, ToolbarHasMarginsAndPillStaysBetweenTheSideGroups) {
+    for (int width : { 900, 820 }) {
+        LiveFixture f;
+        f.live.resize(width, 520);
+        pump(80);
+        auto* pill = f.live.findChild<QFrame*>("lang_pill");
+        auto* copy = copyButtonOf(f.live);
+        ASSERT_TRUE(pill && copy);
+        const QPushButton* start = nullptr;
+        const QPushButton* clear = nullptr;
+        for (QPushButton* b : f.live.findChildren<QPushButton*>()) {
+            if (b->text() == "Start" || b->text() == "开始") start = b;
+            if (b->text() == "Clear" || b->text() == "清空") clear = b;
+        }
+        ASSERT_TRUE(start && clear);
+        EXPECT_GE(start->geometry().left(), 12) << width;                       // 开始不贴边
+        EXPECT_LE(clear->geometry().right(), f.live.width() - 12) << width;     // 清空也不贴边
+        const QRect pillRect(pill->mapTo(&f.live, QPoint(0, 0)), pill->size());
+        for (QWidget* w : f.live.findChildren<QWidget*>()) {
+            const bool side = w == start || w == clear || w == copy || w->objectName() == "timestamp";
+            if (!side || !w->isVisible()) continue;
+            EXPECT_FALSE(QRect(w->mapTo(&f.live, QPoint(0, 0)), w->size()).intersects(pillRect))
+                << w->objectName().toStdString() << " at width " << width;
+        }
+        for (QCheckBox* c : f.live.findChildren<QCheckBox*>()) {
+            if (!c->isVisible()) continue;   // 时间戳复选框也在左组里
+            EXPECT_FALSE(QRect(c->mapTo(&f.live, QPoint(0, 0)), c->size()).intersects(pillRect)) << width;
+        }
+    }
 }
 
 // ---------- 悬浮窗 ----------

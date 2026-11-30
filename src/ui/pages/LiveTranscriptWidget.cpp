@@ -2,6 +2,7 @@
 #include "ui/delegates/TranscriptLineDelegate.h"
 #include "ui/models/TranscriptLineModel.h"
 #include "ui/models/TranscriptStore.h"
+#include "ui/controls/HoverMenuButton.h"
 #include "ui/controls/ThemedIcon.h"
 #include <QAction>
 #include <QCheckBox>
@@ -14,6 +15,7 @@
 #include <QGuiApplication>
 #include <QFrame>
 #include <QHBoxLayout>
+#include <QResizeEvent>
 #include <QShowEvent>
 #include <QLabel>
 #include <QMenu>
@@ -31,6 +33,8 @@
 
 namespace {
 constexpr int kLanguageButtonWidth = 112;
+constexpr int kBarSideMargin = 12;   // 顶栏左右留白，按钮不贴窗口边
+constexpr int kBarGap = 10;          // 语言胶囊与左右两组按钮之间至少留的间隔
 constexpr int kSaveDelayMs = 2000;   // 说话时每句都在追加，合并成一次写入
 }
 
@@ -53,16 +57,22 @@ void LiveTranscriptWidget::setupUi()
 
     auto* bar = new QHBoxLayout;
     bar->setSpacing(10);
+    bar->setContentsMargins(kBarSideMargin, 0, kBarSideMargin, 0);
     m_toggleBtn = new QPushButton(this);
     m_toggleBtn->setCursor(Qt::PointingHandCursor);
     m_injectCheck = new AnimatedCheckBox(this);
     m_injectCheck->setChecked(true);
     m_timestampCheck = new AnimatedCheckBox(this);
-    m_copyOriginalBtn = new QPushButton(this);
-    m_copyTranslationBtn = new QPushButton(this);
+    m_copyBtn = new HoverMenuButton(this);
+    m_copyBtn->setObjectName(QStringLiteral("live_copy_button"));
+    m_copyOriginalAction = new QAction(this);
+    m_copyTranslationAction = new QAction(this);
+    m_copyBtn->addMenuAction(m_copyOriginalAction);
+    m_copyBtn->addMenuAction(m_copyTranslationAction);
     m_exportBtn = new QPushButton(this);
     m_clearBtn = new QPushButton(this);
     bar->addWidget(m_toggleBtn);
+    bar->addWidget(m_timestampCheck);
     m_injectCheck->hide();
     auto* pill = new QFrame(this);
     m_langPill = pill;
@@ -105,17 +115,11 @@ void LiveTranscriptWidget::setupUi()
     connect(m_targetBtn, &QPushButton::clicked, this, &LiveTranscriptWidget::pickTargetLanguage);
     bar->addStretch();
 
-    // 对结果的操作放在列表下方靠右：顶栏只管「怎么识别」，底栏管「怎么处理结果」；
-    // 时间戳是列表的显示选项，放在最右
-    auto* footer = new QHBoxLayout;
-    footer->setSpacing(10);
-    footer->addStretch();
-    footer->addWidget(m_copyOriginalBtn);
-    footer->addWidget(m_copyTranslationBtn);
-    footer->addWidget(m_exportBtn);
-    footer->addWidget(m_clearBtn);
-    footer->addSpacing(8);
-    footer->addWidget(m_timestampCheck);
+    // 顶栏：左边管「怎么开始、怎么显示」，中间是语言，右边管「怎么处理结果」；
+    // 语言胶囊不在布局里，由 positionLanguagePill 对齐列表分隔线并避开两侧按钮
+    bar->addWidget(m_copyBtn);
+    bar->addWidget(m_exportBtn);
+    bar->addWidget(m_clearBtn);
 
     m_saveTimer = new QTimer(this);
     m_saveTimer->setSingleShot(true);
@@ -145,7 +149,7 @@ void LiveTranscriptWidget::setupUi()
         QMenu menu(this);
         menu.addAction(tr("Copy Original"), this, &LiveTranscriptWidget::copyOriginal);
         QAction* copyTr = menu.addAction(tr("Copy Translation"), this, &LiveTranscriptWidget::copyTranslation);
-        copyTr->setEnabled(m_copyTranslationBtn->isEnabled());
+        copyTr->setEnabled(m_copyTranslationAction->isEnabled());
         menu.exec(m_list->viewport()->mapToGlobal(pos));
     });
 
@@ -167,7 +171,6 @@ void LiveTranscriptWidget::setupUi()
 
     layout->addLayout(bar);
     layout->addWidget(m_list, 1);
-    layout->addLayout(footer);
 
     connect(m_toggleBtn, &QPushButton::clicked, this, [this]() {
         if (m_recording) emit stopRequested();
@@ -180,8 +183,9 @@ void LiveTranscriptWidget::setupUi()
         m_list->viewport()->update();
         positionLanguagePill();
     });
-    connect(m_copyOriginalBtn, &QPushButton::clicked, this, &LiveTranscriptWidget::copyOriginal);
-    connect(m_copyTranslationBtn, &QPushButton::clicked, this, &LiveTranscriptWidget::copyTranslation);
+    connect(m_copyBtn, &QPushButton::clicked, this, &LiveTranscriptWidget::copyOriginal);
+    connect(m_copyOriginalAction, &QAction::triggered, this, &LiveTranscriptWidget::copyOriginal);
+    connect(m_copyTranslationAction, &QAction::triggered, this, &LiveTranscriptWidget::copyTranslation);
     connect(m_list->selectionModel(), &QItemSelectionModel::selectionChanged, this, &LiveTranscriptWidget::updateButtons);
     connect(m_exportBtn, &QPushButton::clicked, this, &LiveTranscriptWidget::exportText);
     connect(m_clearBtn, &QPushButton::clicked, this, &LiveTranscriptWidget::clearAll);
@@ -263,11 +267,14 @@ void LiveTranscriptWidget::updateButtons()
     m_toggleBtn->setText(m_recording ? tr("Stop") : tr("Start"));
     const bool has = m_model->rowCount() > 0;
     const int selected = selectedRowList().size();
-    m_copyOriginalBtn->setEnabled(has);
-    m_copyOriginalBtn->setText(selected > 0 ? tr("Copy Original (%1)").arg(selected) : tr("Copy Original"));
+    // 按钮名只写数量，原文还是译文写在菜单项里；点按钮本身复制原文
+    const QString arrow = QStringLiteral(" ▾");
+    m_copyBtn->setEnabled(has);
+    m_copyBtn->setText((selected > 0 ? tr("Copy (%1)").arg(selected) : tr("Copy")) + arrow);
+    m_copyOriginalAction->setText(selected > 0 ? tr("Copy Original (%1)").arg(selected) : tr("Copy Original (All)"));
     // 没开翻译、还没有译文时没有可复制的
-    m_copyTranslationBtn->setEnabled(has && m_model->hasTranslation());
-    m_copyTranslationBtn->setText(selected > 0 ? tr("Copy Translation (%1)").arg(selected) : tr("Copy Translation"));
+    m_copyTranslationAction->setEnabled(has && m_model->hasTranslation());
+    m_copyTranslationAction->setText(selected > 0 ? tr("Copy Translation (%1)").arg(selected) : tr("Copy Translation (All)"));
     m_exportBtn->setEnabled(has);
     m_clearBtn->setEnabled(has);
     m_placeholder->setVisible(!has);
@@ -467,7 +474,19 @@ void LiveTranscriptWidget::positionLanguagePill()
     m_langPill->adjustSize();
     const int dividerX = m_list->viewport()->mapTo(this, QPoint(m_delegate->dividerX(m_list->viewport()->width()), 0)).x();
     const QRect row = m_toggleBtn->geometry();
-    m_langPill->move(dividerX - m_langPill->width() / 2, row.center().y() - m_langPill->height() / 2);
+    // 夹在左边（开始、时间戳）和右边（复制、导出、清空）之间：尽量对齐分隔线，撞上就被推开；
+    // 两侧实在放不下整个胶囊时贴左，不与右侧重叠优先让位给左侧
+    const int minX = m_timestampCheck->geometry().right() + 1 + kBarGap;
+    const int maxRight = m_copyBtn->geometry().left() - kBarGap;
+    int x = dividerX - m_langPill->width() / 2;
+    x = maxRight - minX >= m_langPill->width() ? std::clamp(x, minX, maxRight - m_langPill->width()) : minX;
+    m_langPill->move(x, row.center().y() - m_langPill->height() / 2);
+}
+
+void LiveTranscriptWidget::resizeEvent(QResizeEvent* event)
+{
+    QWidget::resizeEvent(event);
+    positionLanguagePill();
 }
 
 void LiveTranscriptWidget::showEvent(QShowEvent* event)
@@ -546,8 +565,11 @@ void LiveTranscriptWidget::retranslateUi()
     m_injectCheck->setToolTip(tr("Turn off when you are typing yourself, so the transcript only goes here"));
     m_timestampCheck->setLabelText(tr("Timestamps"));
     m_timestampCheck->setToolTip(tr("Show the time of each line and include it when copying all or exporting"));
-    m_copyOriginalBtn->setToolTip(tr("Copy the original text of the selected lines, or of all lines when none are selected"));
-    m_copyTranslationBtn->setToolTip(tr("Copy the translation of the selected lines, or of all lines when none are selected"));
+    m_copyBtn->setToolTip(tr("Copy the original text of the selected lines, or of all lines when none are selected. Hover for the translation"));
+    // 选中行数从 1 位变到 3 位，按钮名变长会把右侧按钮推着动，先按最长的名字撑出宽度
+    m_copyBtn->setText(tr("Copy (%1)").arg(999) + QStringLiteral(" ▾"));
+    m_copyBtn->setMinimumWidth(0);
+    m_copyBtn->setMinimumWidth(m_copyBtn->sizeHint().width());
     m_exportBtn->setText(tr("Export"));
     m_clearBtn->setText(tr("Clear"));
     m_placeholder->setText(tr("Each sentence appears here on its own line as you speak. Click to select lines (Ctrl/Shift+click for several, drag a box on empty space), double-click a text to edit it, right-click to copy."));
