@@ -8,6 +8,8 @@
 #include <QJsonObject>
 #include <QBuffer>
 #include <QTimer>
+#include <QFutureWatcher>
+#include <QtConcurrent>
 #include "audio/AudioNormalizer.h"
 #include "sherpa/HotwordPrompt.h"
 #include "textpolish/AiStagePlan.h"
@@ -35,6 +37,7 @@ TranscriptionService::TranscriptionService(
       m_translationService(translationService),
       m_textProcessor(new TextPostProcessor(this))
 {
+    m_prepPool.setMaxThreadCount(1);   // 单线程才能保证先进先出，识别结果按提交顺序对号
     connect(m_textPolishService, &TextPolishService::connectionTested, this,
         [this](bool success, const QString& message) {
             if (!success) {
@@ -60,27 +63,48 @@ void TranscriptionService::transcribe(const QByteArray& rawPcm, int sampleRate, 
         return;
     }
 
+    if (m_config.backend == AsrBackendKind::Sherpa) {
+        m_sherpaTickets.enqueue(t);
+        const quint64 prepSeq = m_sherpaPrep.reserve();
+        // 文件转录没有实时字幕可参考，沿用全局热词
+        QString hint;
+        if (!t.fileMode && m_hotwordHint && m_hotwordSelector.entryCount() > 0 && m_sherpaManager->supportsUtteranceHotwords())
+            hint = m_hotwordHint();   // 字幕模型在界面线程，文字要在这里取
+        const bool normalize = channels == 1 && bitsPerSample == 16;
+        if (!normalize && hint.isEmpty()) {
+            m_sherpaPrep.complete(prepSeq, SherpaJob{ rawPcm, sampleRate, std::nullopt });
+            flushSherpaJobs();
+            return;
+        }
+        // 词典在计算期间可能被改：拷贝一份（内部数据隐式共享，不是深拷贝），后台线程只读这份
+        struct Prepared { QByteArray pcm; double gain = 1.0; std::optional<QStringList> picked; };
+        auto* watcher = new QFutureWatcher<Prepared>(this);
+        connect(watcher, &QFutureWatcher<Prepared>::finished, this, [this, watcher, prepSeq, sampleRate]() {
+            const Prepared r = watcher->result();
+            watcher->deleteLater();
+            if (r.gain > 1.0) LOG_DEBUG(QString("Audio normalized, gain x%1").arg(r.gain, 0, 'f', 1));
+            SherpaJob job{ r.pcm, sampleRate, std::nullopt };
+            if (r.picked) {
+                job.hotwords = HotwordPrompt::build(*r.picked);
+                LOG_DEBUG(QString("Hotwords picked for utterance: %1").arg(job.hotwords->isEmpty() ? QStringLiteral("(none)") : *job.hotwords));
+            }
+            m_sherpaPrep.complete(prepSeq, std::move(job));
+            flushSherpaJobs();
+        });
+        watcher->setFuture(QtConcurrent::run(&m_prepPool, [rawPcm, normalize, hint, selector = m_hotwordSelector]() {
+            Prepared r;
+            r.pcm = normalize ? AudioNormalizer::normalizePcm16(rawPcm, &r.gain) : rawPcm;
+            if (!hint.isEmpty()) r.picked = selector.select(hint);
+            return r;
+        }));
+        return;
+    }
+
     QByteArray pcmData = rawPcm;
     if (channels == 1 && bitsPerSample == 16) {
         double gain = 1.0;
         pcmData = AudioNormalizer::normalizePcm16(rawPcm, &gain);
         if (gain > 1.0) LOG_DEBUG(QString("Audio normalized, gain x%1").arg(gain, 0, 'f', 1));
-    }
-
-    if (m_config.backend == AsrBackendKind::Sherpa) {
-        m_sherpaTickets.enqueue(t);
-        // 文件转录没有实时字幕可参考，沿用全局热词
-        std::optional<QString> hotwords;
-        if (!t.fileMode && m_hotwordHint && m_hotwordSelector.entryCount() > 0 && m_sherpaManager->supportsUtteranceHotwords()) {
-            const QString hint = m_hotwordHint();
-            if (!hint.isEmpty()) {
-                const QStringList picked = m_hotwordSelector.select(hint);
-                hotwords = HotwordPrompt::build(picked);
-                LOG_DEBUG(QString("Hotwords picked for utterance: %1").arg(hotwords->isEmpty() ? QStringLiteral("(none)") : *hotwords));
-            }
-        }
-        m_sherpaManager->transcribeAsync(pcmData, sampleRate, hotwords);
-        return;
     }
 
     armTimeout(t);
@@ -91,6 +115,13 @@ void TranscriptionService::transcribe(const QByteArray& rawPcm, int sampleRate, 
     case AsrBackendKind::Gemini: transcribeGemini(wavBytes, t); break;
     default: finish(t, false, {}, QStringLiteral("未知的识别后端")); break;
     }
+}
+
+// 从队首开始放行：后面的句子先算完也要等前一句，保证提交顺序和 m_sherpaTickets 一致
+void TranscriptionService::flushSherpaJobs()
+{
+    for (const SherpaJob& job : m_sherpaPrep.takeReady())
+        m_sherpaManager->transcribeAsync(job.pcm, job.sampleRate, job.hotwords);
 }
 
 void TranscriptionService::onSherpaTranscribed(bool ok, const QString& text, const QString& err) {
