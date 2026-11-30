@@ -82,66 +82,114 @@
     </message>
     <message>
         <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="23"/>
-        <source>One entry per line: source =&gt; translation. Also accepted: -&gt;, =, tab, comma, &quot;source: translation&quot;, several rules on one line (a=&gt;b;c=&gt;d), JSON such as {&quot;source&quot;: &quot;translation&quot;}, and exported TSV. Separate several source words with commas or /.</source>
-        <translation>One entry per line: source =&gt; translation. Also accepted: -&gt;, =, tab, comma, &quot;source: translation&quot;, several rules on one line (a=&gt;b;c=&gt;d), JSON such as {&quot;source&quot;: &quot;translation&quot;}, and exported TSV. Separate several source words with commas or /.</translation>
+        <source>One entry per line: source =&gt; translation. Click &quot;Formats&quot; for more ways to write it.</source>
+        <translation>One entry per line: source =&gt; translation. Click &quot;Formats&quot; for more ways to write it.</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="26"/>
-        <source>One entry per line: heard as =&gt; write as. Also accepted: -&gt;, =, tab, comma, several rules on one line (a=&gt;b;c=&gt;d), JSON, and exported TSV. A line with a single word just teaches the recognizer that word. Separate several &quot;heard as&quot; words with commas or /.</source>
-        <translation>One entry per line: heard as =&gt; write as. Also accepted: -&gt;, =, tab, comma, several rules on one line (a=&gt;b;c=&gt;d), JSON, and exported TSV. A line with a single word just teaches the recognizer that word. Separate several &quot;heard as&quot; words with commas or /.</translation>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="24"/>
+        <source>One entry per line: heard as =&gt; write as. Click &quot;Formats&quot; for more ways to write it.</source>
+        <translation>One entry per line: heard as =&gt; write as. Click &quot;Formats&quot; for more ways to write it.</translation>
     </message>
     <message>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="31"/>
+        <source>One entry per line, with a separator between the source word and its translation:</source>
+        <translation>One entry per line, with a separator between the source word and its translation:</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="32"/>
         <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="37"/>
+        <source>basic (-&gt; = tab or comma also work)</source>
+        <translation>basic (-&gt; = tab or comma also work)</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="33"/>
+        <source>several source words: separate with / or comma</source>
+        <translation>several source words: separate with / or comma</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="34"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="40"/>
+        <source>several rules on one line: separate with ;</source>
+        <translation>several rules on one line: separate with ;</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="35"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="41"/>
+        <source>You can also paste JSON or an exported TSV.</source>
+        <translation>You can also paste JSON or an exported TSV.</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="36"/>
+        <source>One entry per line, &quot;heard as&quot; =&gt; &quot;write as&quot;:</source>
+        <translation>One entry per line, &quot;heard as&quot; =&gt; &quot;write as&quot;:</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="38"/>
+        <source>several ways it is heard: separate with / or comma</source>
+        <translation>several ways it is heard: separate with / or comma</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="39"/>
+        <source>a single word: only teaches the recognizer this word</source>
+        <translation>a single word: only teaches the recognizer this word</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="50"/>
         <source>Open File...</source>
         <translation>Open File...</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="38"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="51"/>
         <source>Swap the two columns</source>
         <translation>Swap the two columns</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="52"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="53"/>
+        <source>Formats</source>
+        <translation>Formats</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="77"/>
         <source>Import</source>
         <translation>Import</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="85"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="110"/>
         <source>Open File</source>
         <translation>Open File</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="86"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="111"/>
         <source>Dictionary files (*.json *.tsv *.csv *.txt);;All files (*)</source>
         <translation>Dictionary files (*.json *.tsv *.csv *.txt);;All files (*)</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="108"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="133"/>
         <source>%1 entries recognised</source>
         <translation>%1 entries recognised</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="109"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="134"/>
         <source> · %1 lines skipped</source>
         <translation> · %1 lines skipped</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="110"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="135"/>
         <source> · columns will be swapped</source>
         <translation> · columns will be swapped</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="115"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="140"/>
         <source>Line %1: %2 (%3)</source>
         <translation>Line %1: %2 (%3)</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="116"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="141"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="118"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="143"/>
         <source>... and %1 more</source>
         <translation>... and %1 more</translation>
     </message>
@@ -2019,7 +2067,7 @@
     </message>
     <message>
         <location filename="../../src/app/MainWin.ui" line="1024"/>
-        <location filename="../../src/app/MainWin.cpp" line="1643"/>
+        <location filename="../../src/app/MainWin.cpp" line="1640"/>
         <source>Polishing</source>
         <translation>Polishing</translation>
     </message>
@@ -2067,7 +2115,7 @@
     </message>
     <message>
         <location filename="../../src/app/MainWin.ui" line="1100"/>
-        <location filename="../../src/app/MainWin.cpp" line="1644"/>
+        <location filename="../../src/app/MainWin.cpp" line="1641"/>
         <source>Translation</source>
         <translation>Translation</translation>
     </message>
@@ -2123,7 +2171,7 @@
     </message>
     <message>
         <location filename="../../src/app/MainWin.ui" line="549"/>
-        <location filename="../../src/app/MainWin.cpp" line="1798"/>
+        <location filename="../../src/app/MainWin.cpp" line="1795"/>
         <source>Idle</source>
         <translation>Idle</translation>
     </message>
@@ -2148,12 +2196,12 @@
         <translation>Interface Language</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1748"/>
+        <location filename="../../src/app/MainWin.cpp" line="1745"/>
         <source>Light</source>
         <translation>Light</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1750"/>
+        <location filename="../../src/app/MainWin.cpp" line="1747"/>
         <source>Dark</source>
         <translation>Dark</translation>
     </message>
@@ -2163,7 +2211,7 @@
         <translation>English</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1749"/>
+        <location filename="../../src/app/MainWin.cpp" line="1746"/>
         <source>Gray</source>
         <translation>Gray</translation>
     </message>
@@ -2571,17 +2619,17 @@
     </message>
     <message>
         <location filename="../../src/app/MainWin.cpp" line="1312"/>
-        <location filename="../../src/app/MainWin.cpp" line="2103"/>
+        <location filename="../../src/app/MainWin.cpp" line="2100"/>
         <source>Live Transcript</source>
         <translation>Live Transcript</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1614"/>
+        <location filename="../../src/app/MainWin.cpp" line="1611"/>
         <source>Leave empty to use the default (http://localhost:11434)</source>
         <translation>Leave empty to use the default (http://localhost:11434)</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1642"/>
+        <location filename="../../src/app/MainWin.cpp" line="1639"/>
         <source>Recognition</source>
         <translation>Recognition</translation>
     </message>
@@ -2652,13 +2700,13 @@
     </message>
     <message>
         <location filename="../../src/app/MainWin.cpp" line="1313"/>
-        <location filename="../../src/app/MainWin.cpp" line="2104"/>
+        <location filename="../../src/app/MainWin.cpp" line="2101"/>
         <source>Dictionary</source>
         <translation>Dictionary</translation>
     </message>
     <message>
         <location filename="../../src/app/MainWin.cpp" line="1314"/>
-        <location filename="../../src/app/MainWin.cpp" line="2105"/>
+        <location filename="../../src/app/MainWin.cpp" line="2102"/>
         <source>File Transcription</source>
         <translation>File Transcription</translation>
     </message>
@@ -2673,143 +2721,143 @@
         <translation>Auto</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1526"/>
+        <location filename="../../src/app/MainWin.cpp" line="1523"/>
         <source>Source and target are the same language</source>
         <translation>Source and target are the same language</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1529"/>
+        <location filename="../../src/app/MainWin.cpp" line="1526"/>
         <source>Cannot detect the source language; choose one manually</source>
         <translation>Cannot detect the source language; choose one manually</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1530"/>
+        <location filename="../../src/app/MainWin.cpp" line="1527"/>
         <source>This language pair is not supported</source>
         <translation>This language pair is not supported</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1533"/>
+        <location filename="../../src/app/MainWin.cpp" line="1530"/>
         <source>Model ready</source>
         <translation>Model ready</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1539"/>
-        <location filename="../../src/app/MainWin.cpp" line="1539"/>
+        <location filename="../../src/app/MainWin.cpp" line="1536"/>
+        <location filename="../../src/app/MainWin.cpp" line="1536"/>
         <source>Downloading model...</source>
         <translation>Downloading model...</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1543"/>
+        <location filename="../../src/app/MainWin.cpp" line="1540"/>
         <source>Model download required: %1 MB</source>
         <translation>Model download required: %1 MB</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1601"/>
+        <location filename="../../src/app/MainWin.cpp" line="1598"/>
         <source>Not available in this version yet</source>
         <translation>Not available in this version yet</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1615"/>
+        <location filename="../../src/app/MainWin.cpp" line="1612"/>
         <source>Open WebUI address, e.g. https://127.0.0.1:8081</source>
         <translation>Open WebUI address, e.g. https://127.0.0.1:8081</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1645"/>
+        <location filename="../../src/app/MainWin.cpp" line="1642"/>
         <source>Output</source>
         <translation>Output</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1652"/>
+        <location filename="../../src/app/MainWin.cpp" line="1649"/>
         <source>Not available with the local translation engine</source>
         <translation>Not available with the local translation engine</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1653"/>
+        <location filename="../../src/app/MainWin.cpp" line="1650"/>
         <source>Not available with the Open WebUI engine</source>
         <translation>Not available with the Open WebUI engine</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1745"/>
+        <location filename="../../src/app/MainWin.cpp" line="1742"/>
         <source>Follow system</source>
         <translation>Follow system</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1798"/>
+        <location filename="../../src/app/MainWin.cpp" line="1795"/>
         <source>Recording</source>
         <translation>Recording</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1814"/>
+        <location filename="../../src/app/MainWin.cpp" line="1811"/>
         <source>本地模型未安装</source>
         <translation>Local model not installed</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1814"/>
+        <location filename="../../src/app/MainWin.cpp" line="1811"/>
         <source>请先在&quot;本地识别&quot;页下载当前语言的模型</source>
         <translation>Download the model for the current language on the Local Recognition page first</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1820"/>
+        <location filename="../../src/app/MainWin.cpp" line="1817"/>
         <source>模型正在下载</source>
         <translation>Model is downloading</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1820"/>
+        <location filename="../../src/app/MainWin.cpp" line="1817"/>
         <source>下载完成后即可开始听写</source>
         <translation>You can start dictating once the download finishes</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1968"/>
+        <location filename="../../src/app/MainWin.cpp" line="1965"/>
         <source>Update Available</source>
         <translation type="unfinished">Update Available</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1969"/>
+        <location filename="../../src/app/MainWin.cpp" line="1966"/>
         <source>A new version (%1) is available!</source>
         <translation type="unfinished">A new version (%1) is available!</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1970"/>
+        <location filename="../../src/app/MainWin.cpp" line="1967"/>
         <source>Would you like to download and install it now?</source>
         <translation type="unfinished">Would you like to download and install it now?</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1978"/>
+        <location filename="../../src/app/MainWin.cpp" line="1975"/>
         <source>Do not remind me again</source>
         <translation type="unfinished">Do not remind me again</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1996"/>
+        <location filename="../../src/app/MainWin.cpp" line="1993"/>
         <source>Restart Required</source>
         <translation type="unfinished">Restart Required</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1997"/>
+        <location filename="../../src/app/MainWin.cpp" line="1994"/>
         <source>Update downloaded successfully. The application will now close and restart to apply the update. Continue?</source>
         <translation type="unfinished">Update downloaded successfully. The application will now close and restart to apply the update. Continue?</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="2006"/>
+        <location filename="../../src/app/MainWin.cpp" line="2003"/>
         <source>更新失败</source>
         <translation type="unfinished">Update failed</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="2044"/>
+        <location filename="../../src/app/MainWin.cpp" line="2041"/>
         <source>隐藏</source>
         <translation>Hide</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="2044"/>
+        <location filename="../../src/app/MainWin.cpp" line="2041"/>
         <source>显示</source>
         <translation>Show</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="2046"/>
+        <location filename="../../src/app/MainWin.cpp" line="2043"/>
         <source>Show dictation window</source>
         <translation>Show dictation window</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="2051"/>
+        <location filename="../../src/app/MainWin.cpp" line="2048"/>
         <source>退出</source>
         <translation>Quit</translation>
     </message>

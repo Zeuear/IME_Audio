@@ -19,13 +19,26 @@ BatchImportDialog::BatchImportDialog(bool translation, const QString& langA, con
     auto* hint = new QLabel(this);
     hint->setWordWrap(true);
     hint->setEnabled(false);
-    hint->setText(translation
-        ? tr("One entry per line: source => translation. Also accepted: ->, =, tab, comma, \"source: translation\", "
-             "several rules on one line (a=>b;c=>d), JSON such as {\"source\": \"translation\"}, and exported TSV. "
-             "Separate several source words with commas or /.")
-        : tr("One entry per line: heard as => write as. Also accepted: ->, =, tab, comma, several rules on one line "
-             "(a=>b;c=>d), JSON, and exported TSV. A line with a single word just teaches the recognizer that word. "
-             "Separate several \"heard as\" words with commas or /."));
+    // 顶部只留一行，免得挤占输入框；完整写法放在「写法示例」弹出层里
+    hint->setText(translation ? tr("One entry per line: source => translation. Click \"Formats\" for more ways to write it.")
+                              : tr("One entry per line: heard as => write as. Click \"Formats\" for more ways to write it."));
+
+    // 弹出层：先给一句话规则，再列几种写法，每种配一个能直接照抄的例子；示例是数据，不走翻译
+    const auto row = [](const QString& example, const QString& desc) {
+        return QStringLiteral("<br>&nbsp;&nbsp;<code>%1</code> &nbsp;— %2").arg(example.toHtmlEscaped(), desc.toHtmlEscaped());
+    };
+    const QString formatsHtml = (translation
+        ? tr("One entry per line, with a separator between the source word and its translation:")
+              + row(QStringLiteral("GPU => 显卡"), tr("basic (-> = tab or comma also work)"))
+              + row(QStringLiteral("neural network / NN => 神经网络"), tr("several source words: separate with / or comma"))
+              + row(QStringLiteral("GPU=>显卡; CPU=>处理器"), tr("several rules on one line: separate with ;"))
+              + QStringLiteral("<br>") + tr("You can also paste JSON or an exported TSV.")
+        : tr("One entry per line, \"heard as\" => \"write as\":")
+              + row(QStringLiteral("k8s => Kubernetes"), tr("basic (-> = tab or comma also work)"))
+              + row(QStringLiteral("k8s / 开八斯 => Kubernetes"), tr("several ways it is heard: separate with / or comma"))
+              + row(QStringLiteral("Aurapro"), tr("a single word: only teaches the recognizer this word"))
+              + row(QStringLiteral("a=>b; c=>d"), tr("several rules on one line: separate with ;"))
+              + QStringLiteral("<br>") + tr("You can also paste JSON or an exported TSV."));
 
     m_edit = new QPlainTextEdit(this);
     // 示例是数据而不是界面文字，不走翻译
@@ -37,8 +50,20 @@ BatchImportDialog::BatchImportDialog(bool translation, const QString& langA, con
     auto* openBtn = new QPushButton(tr("Open File..."), this);
     m_swap = new QCheckBox(tr("Swap the two columns"), this);
     m_swap->setVisible(translation);
+    auto* formatsBtn = new QPushButton(tr("Formats"), this);
+    // Qt::Popup：点弹出层以外任何地方自动收起，不用管关闭
+    auto* formatsPopup = new QLabel(formatsHtml, this, Qt::Popup);
+    formatsPopup->setTextFormat(Qt::RichText);
+    formatsPopup->setFrameShape(QFrame::StyledPanel);
+    formatsPopup->setMargin(10);
+    connect(formatsBtn, &QPushButton::clicked, this, [formatsBtn, formatsPopup]() {
+        formatsPopup->adjustSize();
+        formatsPopup->move(formatsBtn->mapToGlobal(QPoint(0, formatsBtn->height() + 2)));
+        formatsPopup->show();
+    });
     auto* tools = new QHBoxLayout;
     tools->addWidget(openBtn);
+    tools->addWidget(formatsBtn);
     tools->addWidget(m_swap);
     tools->addStretch();
 

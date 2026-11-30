@@ -82,66 +82,114 @@
     </message>
     <message>
         <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="23"/>
-        <source>One entry per line: source =&gt; translation. Also accepted: -&gt;, =, tab, comma, &quot;source: translation&quot;, several rules on one line (a=&gt;b;c=&gt;d), JSON such as {&quot;source&quot;: &quot;translation&quot;}, and exported TSV. Separate several source words with commas or /.</source>
-        <translation>每行一条：源词 =&gt; 译文。也支持 -&gt;、=、制表符、逗号、「源词: 译文」、一行写多条规则（a=&gt;b;c=&gt;d）、JSON（如 {&quot;源词&quot;: &quot;译文&quot;}）和导出的 TSV。多个源词用逗号或 / 分隔。</translation>
+        <source>One entry per line: source =&gt; translation. Click &quot;Formats&quot; for more ways to write it.</source>
+        <translation>每行一条：源词 =&gt; 译文。点「写法」查看更多写法。</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="26"/>
-        <source>One entry per line: heard as =&gt; write as. Also accepted: -&gt;, =, tab, comma, several rules on one line (a=&gt;b;c=&gt;d), JSON, and exported TSV. A line with a single word just teaches the recognizer that word. Separate several &quot;heard as&quot; words with commas or /.</source>
-        <translation>每行一条：听成 =&gt; 写成。也支持 -&gt;、=、制表符、逗号、一行写多条规则（a=&gt;b;c=&gt;d）、JSON 和导出的 TSV。只写一个词表示只让识别器认识这个词。多个「听成」用逗号或 / 分隔。</translation>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="24"/>
+        <source>One entry per line: heard as =&gt; write as. Click &quot;Formats&quot; for more ways to write it.</source>
+        <translation>每行一条：听成 =&gt; 写成。点「写法」查看更多写法。</translation>
     </message>
     <message>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="31"/>
+        <source>One entry per line, with a separator between the source word and its translation:</source>
+        <translation>每行一条，源词和译文之间用符号隔开：</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="32"/>
         <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="37"/>
+        <source>basic (-&gt; = tab or comma also work)</source>
+        <translation>基本写法（-&gt; = 制表符、逗号也行）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="33"/>
+        <source>several source words: separate with / or comma</source>
+        <translation>一个词有多种说法：用 / 或逗号隔开</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="34"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="40"/>
+        <source>several rules on one line: separate with ;</source>
+        <translation>一行写多条：用分号隔开</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="35"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="41"/>
+        <source>You can also paste JSON or an exported TSV.</source>
+        <translation>也可以直接粘贴 JSON 或导出的 TSV。</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="36"/>
+        <source>One entry per line, &quot;heard as&quot; =&gt; &quot;write as&quot;:</source>
+        <translation>每行一条，「听成」 =&gt; 「写成」：</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="38"/>
+        <source>several ways it is heard: separate with / or comma</source>
+        <translation>一个词有多种听法：用 / 或逗号隔开</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="39"/>
+        <source>a single word: only teaches the recognizer this word</source>
+        <translation>只写一个词：只让识别器认识这个词</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="50"/>
         <source>Open File...</source>
         <translation>打开文件...</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="38"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="51"/>
         <source>Swap the two columns</source>
         <translation>对调两栏</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="52"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="53"/>
+        <source>Formats</source>
+        <translation>写法</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="77"/>
         <source>Import</source>
         <translation>导入</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="85"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="110"/>
         <source>Open File</source>
         <translation>打开文件</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="86"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="111"/>
         <source>Dictionary files (*.json *.tsv *.csv *.txt);;All files (*)</source>
         <translation>词典文件 (*.json *.tsv *.csv *.txt);;所有文件 (*)</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="108"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="133"/>
         <source>%1 entries recognised</source>
         <translation>识别出 %1 条</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="109"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="134"/>
         <source> · %1 lines skipped</source>
         <translation> · 跳过 %1 行</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="110"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="135"/>
         <source> · columns will be swapped</source>
         <translation> · 将对调两栏</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="115"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="140"/>
         <source>Line %1: %2 (%3)</source>
         <translation>第 %1 行：%2（%3）</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="116"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="141"/>
         <source>%1 (%2)</source>
         <translation>%1（%2）</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="118"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="143"/>
         <source>... and %1 more</source>
         <translation>……还有 %1 条</translation>
     </message>
@@ -2019,7 +2067,7 @@
     </message>
     <message>
         <location filename="../../src/app/MainWin.ui" line="1024"/>
-        <location filename="../../src/app/MainWin.cpp" line="1643"/>
+        <location filename="../../src/app/MainWin.cpp" line="1640"/>
         <source>Polishing</source>
         <translation>润色</translation>
     </message>
@@ -2067,7 +2115,7 @@
     </message>
     <message>
         <location filename="../../src/app/MainWin.ui" line="1100"/>
-        <location filename="../../src/app/MainWin.cpp" line="1644"/>
+        <location filename="../../src/app/MainWin.cpp" line="1641"/>
         <source>Translation</source>
         <translation>翻译</translation>
     </message>
@@ -2123,7 +2171,7 @@
     </message>
     <message>
         <location filename="../../src/app/MainWin.ui" line="549"/>
-        <location filename="../../src/app/MainWin.cpp" line="1798"/>
+        <location filename="../../src/app/MainWin.cpp" line="1795"/>
         <source>Idle</source>
         <translation>空闲</translation>
     </message>
@@ -2148,12 +2196,12 @@
         <translation>软件设置</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1748"/>
+        <location filename="../../src/app/MainWin.cpp" line="1745"/>
         <source>Light</source>
         <translation>亮色</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1750"/>
+        <location filename="../../src/app/MainWin.cpp" line="1747"/>
         <source>Dark</source>
         <translation>暗色</translation>
     </message>
@@ -2163,7 +2211,7 @@
         <translation>英文</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1749"/>
+        <location filename="../../src/app/MainWin.cpp" line="1746"/>
         <source>Gray</source>
         <translation>灰色</translation>
     </message>
@@ -2571,17 +2619,17 @@
     </message>
     <message>
         <location filename="../../src/app/MainWin.cpp" line="1312"/>
-        <location filename="../../src/app/MainWin.cpp" line="2103"/>
+        <location filename="../../src/app/MainWin.cpp" line="2100"/>
         <source>Live Transcript</source>
         <translation>实时转录</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1614"/>
+        <location filename="../../src/app/MainWin.cpp" line="1611"/>
         <source>Leave empty to use the default (http://localhost:11434)</source>
         <translation>留空则使用默认地址（http://localhost:11434）</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1642"/>
+        <location filename="../../src/app/MainWin.cpp" line="1639"/>
         <source>Recognition</source>
         <translation>声音识别</translation>
     </message>
@@ -2652,13 +2700,13 @@
     </message>
     <message>
         <location filename="../../src/app/MainWin.cpp" line="1313"/>
-        <location filename="../../src/app/MainWin.cpp" line="2104"/>
+        <location filename="../../src/app/MainWin.cpp" line="2101"/>
         <source>Dictionary</source>
         <translation>词典</translation>
     </message>
     <message>
         <location filename="../../src/app/MainWin.cpp" line="1314"/>
-        <location filename="../../src/app/MainWin.cpp" line="2105"/>
+        <location filename="../../src/app/MainWin.cpp" line="2102"/>
         <source>File Transcription</source>
         <translation>文件转录</translation>
     </message>
@@ -2673,143 +2721,143 @@
         <translation>自动</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1526"/>
+        <location filename="../../src/app/MainWin.cpp" line="1523"/>
         <source>Source and target are the same language</source>
         <translation>源语言和目标语言相同</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1529"/>
+        <location filename="../../src/app/MainWin.cpp" line="1526"/>
         <source>Cannot detect the source language; choose one manually</source>
         <translation>无法确定源语言，请手动选择</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1530"/>
+        <location filename="../../src/app/MainWin.cpp" line="1527"/>
         <source>This language pair is not supported</source>
         <translation>不支持该语言方向</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1533"/>
+        <location filename="../../src/app/MainWin.cpp" line="1530"/>
         <source>Model ready</source>
         <translation>模型已就绪</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1539"/>
-        <location filename="../../src/app/MainWin.cpp" line="1539"/>
+        <location filename="../../src/app/MainWin.cpp" line="1536"/>
+        <location filename="../../src/app/MainWin.cpp" line="1536"/>
         <source>Downloading model...</source>
         <translation>正在下载模型...</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1543"/>
+        <location filename="../../src/app/MainWin.cpp" line="1540"/>
         <source>Model download required: %1 MB</source>
         <translation>需要下载模型：%1 MB</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1601"/>
+        <location filename="../../src/app/MainWin.cpp" line="1598"/>
         <source>Not available in this version yet</source>
         <translation>当前版本暂未提供</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1615"/>
+        <location filename="../../src/app/MainWin.cpp" line="1612"/>
         <source>Open WebUI address, e.g. https://127.0.0.1:8081</source>
         <translation>Open WebUI 地址，例如 https://127.0.0.1:8081</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1645"/>
+        <location filename="../../src/app/MainWin.cpp" line="1642"/>
         <source>Output</source>
         <translation>输出</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1652"/>
+        <location filename="../../src/app/MainWin.cpp" line="1649"/>
         <source>Not available with the local translation engine</source>
         <translation>本地翻译引擎下不可用</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1653"/>
+        <location filename="../../src/app/MainWin.cpp" line="1650"/>
         <source>Not available with the Open WebUI engine</source>
         <translation>Open WebUI 引擎不支持润色</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1745"/>
+        <location filename="../../src/app/MainWin.cpp" line="1742"/>
         <source>Follow system</source>
         <translation>跟随系统</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1798"/>
+        <location filename="../../src/app/MainWin.cpp" line="1795"/>
         <source>Recording</source>
         <translation>录音中</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1814"/>
+        <location filename="../../src/app/MainWin.cpp" line="1811"/>
         <source>本地模型未安装</source>
         <translation>本地模型未安装</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1814"/>
+        <location filename="../../src/app/MainWin.cpp" line="1811"/>
         <source>请先在&quot;本地识别&quot;页下载当前语言的模型</source>
         <translation>请先在&quot;本地识别&quot;页下载当前语言的模型</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1820"/>
+        <location filename="../../src/app/MainWin.cpp" line="1817"/>
         <source>模型正在下载</source>
         <translation>模型正在下载</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1820"/>
+        <location filename="../../src/app/MainWin.cpp" line="1817"/>
         <source>下载完成后即可开始听写</source>
         <translation>下载完成后即可开始听写</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1968"/>
+        <location filename="../../src/app/MainWin.cpp" line="1965"/>
         <source>Update Available</source>
         <translation type="unfinished">更新可用</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1969"/>
+        <location filename="../../src/app/MainWin.cpp" line="1966"/>
         <source>A new version (%1) is available!</source>
         <translation type="unfinished">新版本（%1）已发布！</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1970"/>
+        <location filename="../../src/app/MainWin.cpp" line="1967"/>
         <source>Would you like to download and install it now?</source>
         <translation type="unfinished">您现在想下载并安装吗？</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1978"/>
+        <location filename="../../src/app/MainWin.cpp" line="1975"/>
         <source>Do not remind me again</source>
         <translation type="unfinished">不要再提醒我了</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1996"/>
+        <location filename="../../src/app/MainWin.cpp" line="1993"/>
         <source>Restart Required</source>
         <translation type="unfinished">需要重启</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1997"/>
+        <location filename="../../src/app/MainWin.cpp" line="1994"/>
         <source>Update downloaded successfully. The application will now close and restart to apply the update. Continue?</source>
         <translation type="unfinished">更新已成功下载。应用程序即将关闭并重新启动以应用更新。是否继续？</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="2006"/>
+        <location filename="../../src/app/MainWin.cpp" line="2003"/>
         <source>更新失败</source>
         <translation type="unfinished">更新失败</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="2044"/>
+        <location filename="../../src/app/MainWin.cpp" line="2041"/>
         <source>隐藏</source>
         <translation>隐藏</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="2044"/>
+        <location filename="../../src/app/MainWin.cpp" line="2041"/>
         <source>显示</source>
         <translation>显示</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="2046"/>
+        <location filename="../../src/app/MainWin.cpp" line="2043"/>
         <source>Show dictation window</source>
         <translation>显示语音识别窗口</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="2051"/>
+        <location filename="../../src/app/MainWin.cpp" line="2048"/>
         <source>退出</source>
         <translation>退出</translation>
     </message>
