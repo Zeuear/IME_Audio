@@ -51,6 +51,17 @@ inline QRect cardRect(const QRect& geo, const QSize& card, const QPointF& placem
     return QRect(QPoint(left, top), card);
 }
 
+// 同 cardRect，但不取整：动画中卡片大小每帧都在变，落点取整会让窗口位置来回差 1px，卡片看上去在抖
+inline QRectF cardRectF(const QRect& geo, const QSizeF& card, const QPointF& placement)
+{
+    const QPointF p = clamped(placement);
+    const double minLeft = geo.left() + kSideMargin;
+    const double maxLeft = std::max(minLeft, geo.right() + 1.0 - kSideMargin - card.width());
+    const double minTop = geo.top() + kEdgeMargin;
+    const double maxTop = std::max(minTop, geo.bottom() + 1.0 - kEdgeMargin - card.height());
+    return QRectF(minLeft + p.x() * (maxLeft - minLeft), minTop + p.y() * (maxTop - minTop), card.width(), card.height());
+}
+
 // 反过来：卡片中心落在屏幕坐标 center 时对应的比例坐标（拖动时用）
 inline QPointF fromCardCenter(const QRect& geo, const QSize& card, const QPointF& center)
 {

@@ -166,21 +166,43 @@ QScreen *LiveOverlay::targetScreen() const
     return m_screen ? m_screen.data() : QGuiApplication::primaryScreen();
 }
 
+// 窗口和卡片分开算：卡片的精确位置（屏幕坐标、不取整）存在 m_cardAbs，每帧都变；
+// 窗口只在需要装下更大的卡片时才动，而且左右边对齐到 8 的倍数。
+// 以前每帧把窗口 move 到「卡片中心 - 宽度/2」取整的位置，再靠卡片在窗口里补 1px 的差：
+// move 立刻生效而重绘晚一拍，每次取整翻转都有一帧整个卡片错开 1px，字一个一个加时就是轻微抖动
 void LiveOverlay::positionOnScreen()
 {
     QScreen *screen = targetScreen();
     if (!screen) return;
-    // 卡片落点由比例坐标决定（预览和设置页缩略图用同一个函数）；窗口再按卡片在窗口里的位置反推：
-    // 水平居中，竖直贴上沿或下沿。用目标大小而不是动画中的大小，字幕变长时贴边那条线才不会跟着动
-    const QSize card(int(std::ceil(m_targetW)), int(std::ceil(m_targetH)));
-    const QRect rect = CaptionPlacement::cardRect(screen->availableGeometry(), card, m_placement);
-    const int x = rect.left() + rect.width() / 2 - width() / 2;
+    const QRect avail = screen->availableGeometry();
+    const QRectF cur = CaptionPlacement::cardRectF(avail, QSizeF(m_cardW, m_cardH), m_placement);
+    m_cardAbs = cur;
+
+    // 动画中窗口只扩不缩，装得下「当前」和「目标」两个卡片；落定后一次性收到目标大小
+    QRectF need = CaptionPlacement::cardRectF(avail, QSizeF(m_targetW, m_targetH), m_placement);
+    if (isSettled()) {
+        m_winCard = QRectF();
+    } else {
+        need = need.united(cur);
+        if (!m_winCard.isNull()) need = need.united(m_winCard);
+        m_winCard = need;
+    }
+
     m_topInset = kEdgeInset;
 #ifdef Q_OS_MACOS
-    if (m_atTop) m_topInset = std::min<qreal>(kEdgeInset, rect.top() - screen->availableGeometry().top());
+    if (m_atTop) m_topInset = std::min<qreal>(kEdgeInset, need.top() - avail.top());
 #endif
-    const int y = m_atTop ? rect.top() - int(m_topInset) : rect.bottom() + 1 - height() + int(kEdgeInset);
-    move(x, y);
+    const int minW = kBallSize + 2 * kSideGutter;
+    int left = int(std::floor((need.left() - kSideGutter) / 8.0)) * 8;
+    int right = int(std::ceil((need.right() + kSideGutter) / 8.0)) * 8;
+    if (right - left < minW) {
+        left -= (minW - (right - left)) / 2;
+        right = left + minW;
+    }
+    const int w = right - left;
+    const int h = std::max(int(kBallSize), int(std::ceil((need.height() + kEdgeInset + 4 + 4) / 8.0) * 8));
+    const int y = m_atTop ? int(std::lround(need.top() - m_topInset)) : int(std::lround(need.bottom() - h + kEdgeInset));
+    if (QRect(left, y, w, h) != geometry()) setGeometry(left, y, w, h);
 }
 
 void LiveOverlay::setCaptionFontSize(int pt)
@@ -195,14 +217,10 @@ void LiveOverlay::setPlacement(const QPointF& placement)
     const QPointF p = CaptionPlacement::clamped(placement);
     if (p == m_placement) return;
     m_placement = p;
+    m_winCard = QRectF();
     m_atTop = CaptionPlacement::atTop(p);
     if (isVisible()) positionOnScreen();
     update();
-}
-
-qreal LiveOverlay::cardTop(qreal cardH) const
-{
-    return m_atTop ? m_topInset : height() - kEdgeInset - cardH;
 }
 
 void LiveOverlay::showOnScreen()
@@ -211,6 +229,7 @@ void LiveOverlay::showOnScreen()
     if (m_userHidden) return;   // 用户点了隐藏：直到托盘里选「显示」之前都不再弹出
     if (!isVisible()) {
         m_screen = QGuiApplication::screenAt(QCursor::pos());
+        m_winCard = QRectF();
         relayoutCaption();
     }
     positionOnScreen();
@@ -274,7 +293,7 @@ void LiveOverlay::hideEvent(QHideEvent *event)
 
 QRectF LiveOverlay::cardRect() const
 {
-    return QRectF((width() - m_cardW) / 2.0, cardTop(m_cardH), m_cardW, m_cardH);
+    return m_cardAbs.translated(-x(), -y());
 }
 
 bool LiveOverlay::isSettled() const
@@ -331,8 +350,14 @@ void LiveOverlay::relayoutCaption()
     m_doc.setTextWidth(maxInner);
     m_doc.setHtml(html);
     m_doc.setTextWidth(maxInner);
-    const qreal ideal = std::min(m_doc.idealWidth(), maxInner);
-    m_doc.setTextWidth(std::ceil(ideal) + 2);
+    // 单行时卡片贴着文字宽度长大；一旦折行就固定在最大宽度。折行后 idealWidth 是「最宽那一行」，
+    // 每多一个词它就在几 px 到十几 px 之间来回变（376→378→376→391→385），卡片左右两边会跟着一伸一缩地抖
+    QTextLayout *firstLayout = m_doc.firstBlock().layout();
+    const bool wrapped = m_doc.blockCount() > 1 || (firstLayout && firstLayout->lineCount() > 1);
+    if (!wrapped) {
+        const qreal ideal = std::min(m_doc.idealWidth(), maxInner);
+        m_doc.setTextWidth(std::ceil(ideal) + 2);
+    }
 
     const qreal docH = m_doc.size().height();
     qreal lineH = QFontMetricsF(font).lineSpacing();
@@ -344,26 +369,6 @@ void LiveOverlay::relayoutCaption()
 
     m_targetW = std::max<qreal>(kMinCardWidth, m_doc.textWidth() + 2 * kPadH);
     m_targetH = kPadTop + textH + kTextBarsGap + kBarsRowHeight + kPadBottom;
-}
-
-void LiveOverlay::syncWindowSize()
-{
-    // 动画中窗口取当前和目标的较大者，落定后一次性收缩；按 8 对齐，避免每帧都改窗口大小
-    auto quantize = [](qreal v, qreal floorV) { return v <= floorV ? int(floorV) : int(std::ceil((v + 4) / 8.0) * 8); };
-    const qreal needW = std::max(m_cardW, m_targetW) + 2 * kSideGutter;
-    const qreal needH = std::max(m_cardH, m_targetH) + kEdgeInset + 4;
-
-    const int minW = kBallSize + 2 * kSideGutter;
-    int w = std::max(width(), quantize(needW, minW));
-    int h = std::max(height(), quantize(needH, kBallSize));
-    if (isSettled()) {
-        w = quantize(m_targetW + 2 * kSideGutter, minW);
-        h = quantize(m_targetH + kEdgeInset + 4, kBallSize);
-    }
-    if (w != width() || h != height()) {
-        resize(w, h);
-        positionOnScreen();
-    }
 }
 
 void LiveOverlay::tick()
@@ -405,7 +410,7 @@ void LiveOverlay::tick()
 
     step(m_btnOpacity, fade(m_btnOpacity, m_hover || m_dragging, 0.15, dt));
 
-    syncWindowSize();
+    positionOnScreen();
     updateInputMask();
     if (moving) update();
 }
@@ -481,6 +486,7 @@ void LiveOverlay::mouseMoveEvent(QMouseEvent *event)
         if (QScreen *s = targetScreen()) {
             const QSize card(int(std::ceil(m_targetW)), int(std::ceil(m_targetH)));
             m_placement = CaptionPlacement::fromCardCenter(s->availableGeometry(), card, center);
+            m_winCard = QRectF();
             m_atTop = CaptionPlacement::atTop(m_placement);
         }
         positionOnScreen();
@@ -570,7 +576,8 @@ void LiveOverlay::paintEvent(QPaintEvent *)
         paintCard(p, card.center(), cardOpacity);
     }
 
-    const QPointF pillCenter(width() / 2.0, cardTop(kPillHeight) + kPillHeight / 2.0);
+    // 胶囊贴着卡片贴屏幕的那条边：在底部时卡片向上长，胶囊跟着卡片的下沿
+    const QPointF pillCenter(card.center().x(), (m_atTop ? card.top() : card.bottom() - kPillHeight) + kPillHeight / 2.0);
     paintDots(p, pillCenter, st.barLoading, m_loadingOpacity * (1.0 - t));
     paintDots(p, pillCenter, st.barTranscribe, m_transcribeOpacity * (1.0 - t));
     if (m_iconOpacity > 0.01) {

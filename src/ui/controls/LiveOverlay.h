@@ -86,10 +86,8 @@ private:
     void setState(State s);
     void tick();
     void relayoutCaption();
-    void syncWindowSize();
     void positionOnScreen();
     QScreen *targetScreen() const;
-    qreal cardTop(qreal cardH) const;
     void paintCard(QPainter &p, const QPointF &center, qreal opacity) const;
     void paintPillBars(QPainter &p, qreal opacity) const;
     void paintCaptionContent(QPainter &p, const QRectF &card, qreal opacity) const;
@@ -109,6 +107,8 @@ private:
     qreal m_fontPt = 12;
     bool m_atTop = false;
     qreal m_topInset = 30.0;
+    QRectF m_cardAbs;   // 卡片当前的精确矩形（屏幕坐标，不取整）
+    QRectF m_winCard;   // 动画中窗口要装下的卡片范围，只扩不缩；落定或位置变了就清空
     QPointF m_placement{ 0.5, 1.0 };
     qreal m_level = 0.0;
     QVector<float> m_levels;

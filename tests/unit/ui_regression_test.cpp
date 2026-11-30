@@ -504,7 +504,10 @@ struct OverlayFixture {
 
 TEST(OverlayButtons, CardStaysCenteredAndClickingItTogglesPause) {
     OverlayFixture f;
-    EXPECT_NEAR(f.ov.cardRect().center().x(), f.ov.width() / 2.0, 1.0);
+    // 窗口左右边对齐到 8 的倍数，窗口本身不一定居中；卡片要居中的是屏幕
+    const QScreen* screen = f.ov.screen();
+    ASSERT_NE(screen, nullptr);
+    EXPECT_NEAR(f.ov.mapToGlobal(f.ov.cardRect().center().toPoint()).x(), screen->availableGeometry().center().x() + 0.5, 1.5);
     SignalCount spy(&f.ov, &LiveOverlay::sphereClicked);
     click(&f.ov, f.ov.cardRect().center());
     EXPECT_EQ(spy.count(), 1);
@@ -541,6 +544,92 @@ TEST(OverlayButtons, HideButtonCanBeDisabledWhenThereIsNoTray) {
     click(&f.ov, f.ov.hideButtonRect().center());
     EXPECT_EQ(hidden.count(), 0);
     EXPECT_TRUE(f.ov.isVisible());
+}
+
+// 折行之后「最宽那一行」每加一个词都会变，卡片宽度若跟着它走，左右两边就一伸一缩地抖；折行后宽度必须固定
+TEST(OverlayButtons, CardWidthStaysFixedOnceTheCaptionWraps) {
+    OverlayFixture f;
+    f.caption.setSpeaking(true);
+    const QStringList words = QString("In the beginning God created the heaven and the earth And the earth was without form and void and darkness was upon the face of the deep And the Spirit of God moved upon the face of the waters").split(' ');
+    QString text;
+    double singleLineH = 0;
+    QList<double> wrappedWidths;
+    for (const QString& w : words) {
+        text += w + QLatin1Char(' ');
+        f.caption.setPartial(f.caption.epoch(), text);
+        pumpUntil([&] { return f.ov.isSettled(); }, 2000);
+        const QRectF c = f.ov.cardRect();
+        if (singleLineH == 0) singleLineH = c.height();
+        if (c.height() > singleLineH + 5) wrappedWidths << c.width();
+    }
+    ASSERT_GT(wrappedWidths.size(), 10);
+    const auto mm = std::minmax_element(wrappedWidths.begin(), wrappedWidths.end());
+    EXPECT_LT(*mm.second - *mm.first, 1.5);
+}
+
+// 字一个一个加、卡片逐帧变宽时，窗口自己不能跟着每帧挪：move 立刻生效而重绘晚一拍，
+// 每挪 1px 就有一帧整张卡片错开 1px，看上去是轻微抖动。窗口只允许在装不下卡片、需要变宽时才动
+TEST(OverlayButtons, WindowOnlyMovesWhenItHasToGrowWhileLettersAreTypedOneByOne) {
+    for (const double px : { 0.5, 0.349, 0.0 }) {
+        OverlayFixture f;
+        f.ov.setPlacement(QPointF(px, 1.0));
+        pumpUntil([&] { return f.ov.isSettled(); }, 2000);
+        f.caption.setSpeaking(true);
+        const QString all = QStringLiteral("In the beginning God created the heaven and the earth");
+        QString text;
+        int i = 0, moves = 0, resizes = 0;
+        int lastX = f.ov.x(), lastW = f.ov.width();
+        QElapsedTimer t;
+        t.start();
+        qint64 next = 0;
+        while (t.elapsed() < 3000) {
+            if (t.elapsed() >= next && i < all.size()) {
+                text += all[i++];
+                f.caption.setPartial(f.caption.epoch(), text);
+                next = t.elapsed() + 70;
+            }
+            pump(2);
+            if (f.ov.x() != lastX) { ++moves; lastX = f.ov.x(); }
+            if (f.ov.width() != lastW) { ++resizes; lastW = f.ov.width(); }
+        }
+        EXPECT_LE(moves, resizes + 2) << "placement x = " << px;
+    }
+}
+
+// 字幕变长、卡片逐帧长大时，窗口位置只能取整，落点取整会让卡片中心在相邻两帧间来回差 1px，看上去在抖。
+// 卡片绝对位置必须是单调平滑的：中心位移不许反向
+TEST(OverlayButtons, CardCenterNeverJittersWhileTheCaptionGrows) {
+    for (const double px : { 0.5, 0.349 }) {
+        OverlayFixture f;
+        f.ov.setPlacement(QPointF(px, 0.0));
+        pumpUntil([&] { return f.ov.isSettled(); }, 2000);
+        f.caption.setSpeaking(true);
+        QString text;
+        QList<double> centers;
+        QElapsedTimer t;
+        t.start();
+        int words = 0;
+        qint64 nextWord = 0;
+        while (t.elapsed() < 2500) {
+            if (t.elapsed() >= nextWord && words < 24) {
+                text += QStringLiteral("word%1 ").arg(words++);
+                f.caption.setPartial(f.caption.epoch(), text);
+                nextWord = t.elapsed() + 120;
+            }
+            pump(4);
+            const QRectF c = f.ov.cardRect();
+            centers << f.ov.mapToGlobal(QPoint(0, 0)).x() + c.center().x();
+        }
+        int reversals = 0;
+        double last = 0;
+        for (int i = 1; i < centers.size(); ++i) {
+            const double d = centers[i] - centers[i - 1];
+            if (std::abs(d) <= 0.5) continue;
+            if (last != 0 && (d > 0) != (last > 0)) ++reversals;
+            last = d;
+        }
+        EXPECT_EQ(reversals, 0) << "placement x = " << px;
+    }
 }
 
 TEST(OverlayButtons, LayoutIsHorizontalOnThePillAndVerticalOnATallCaptionCard) {
