@@ -1419,9 +1419,6 @@ void MainWin::applyDictionaryRules(bool full) {
     appConfig.replaceRules = rules.replaceRules;
     appConfig.polish.vocab = rules.aiVocab;
     m_transcriptionService->setHotwordEntries(rules.hotwordEntries);
-    const bool localSherpa = appConfig.backend == AsrBackendKind::Sherpa;
-    const QString repoId = ModelRegistry::FindByDisplayName(appConfig.sherpa.languageModel, appConfig.sherpa.localModelRepoId);
-    m_transcriptionService->setFuzzyReplacement(rules.hotwordEntries, !localSherpa || !ModelRegistry::SupportsHotwords(repoId));
     ui->ai_vocabulary_edit->setText(appConfig.polish.vocab);
     if (!full) return;
 
@@ -1866,7 +1863,14 @@ void MainWin::onStateChanged(WorkflowState state)
         m_liveOverlay->showOnScreen();
         break;
     case WorkflowState::Processing:
-        m_liveOverlay->hideTimerStart();
+        // 还有句子在排队识别、或用户仍在说话时不能开始倒计时：
+        // 识别一句常要好几秒，首句出结果后后面的句子还在转写，4 秒一到浮窗就会在录音中消失
+        if (m_workflow->pendingCount() > 0 || m_recorderService->isVoiceActive()) {
+            m_liveOverlay->hideTimerStop();
+        }
+        else {
+            m_liveOverlay->hideTimerStart();
+        }
         break;
     case WorkflowState::Idle:
         if (m_pendingSwitch) {
