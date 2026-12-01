@@ -183,7 +183,7 @@ void SherpaManager::loadModel(const AppConfig& config, bool isReload)
         QString punctDirName = ModelRegistry::NeuralPunctModel::sharedDir();
         if (!ModelRegistry::NeuralPunctModel::isInstalled()) {
 
-            LOG_WARN(tr("Model or tokens file does not exist! %1").arg(punctDirName));
+            LOG_WARN(QString("Model or tokens file does not exist! %1").arg(punctDirName));
         }else {
             if (!m_punctuator->load(punctDirName)) {
                 LOG_WARN("Neural punctuation model failed to load; reverting to heuristic punctuation.");
@@ -224,8 +224,8 @@ void SherpaManager::loadModel(const AppConfig& config, bool isReload)
 	                        QStringLiteral("该模型需要显卡运行，但 CUDA 初始化失败，请检查显卡驱动与 CUDA 组件，或切换到 CPU 模式"));
 	    }
 	    if (!keepOldOnFail) m_isLoaded = false;
-	    LOG_ERROR(QString("Load failed: recognizer not created for %1 after %2 ms (dir=%3)，"
-	                      "具体原因见上方 Failed to create recognizer 记录与 voice_ime.stderr.log")
+	    LOG_ERROR(QString("Load failed: recognizer not created for %1 after %2 ms (dir=%3), "
+	                      "see the recognizer creation error above and voice_ime.stderr.log")
 	                  .arg(repoId).arg(loadTimer.elapsed()).arg(modelDir));
 	    emit loadProviderResolved({repoId, GpuProvider::Unknown, result.requestedCuda, false});
 	    return;
@@ -277,11 +277,13 @@ bool SherpaManager::transcribeSync(const QByteArray& pcmData, int sampleRate, co
 {
     QMutexLocker locker(&m_recognizerMutex);
     if (!m_isLoaded || m_kind == RecognizerKind::None) {
+        LOG_WARN("Sherpa transcription failed: model not loaded");
         if (outError) *outError = QStringLiteral("模型尚未加载初始化");
         return false;
     }
 
     if (pcmData.isEmpty()) {
+        LOG_WARN("Sherpa transcription failed: empty audio");
         if (outError) *outError = QStringLiteral("音频文件不存在");
         return false;
     }
@@ -300,6 +302,7 @@ bool SherpaManager::transcribeSync(const QByteArray& pcmData, int sampleRate, co
     case RecognizerKind::Online:
         return transcribeOnline(samples, sampleRate, outText, outError);
     default:
+        LOG_WARN("Sherpa transcription failed: unknown recognizer kind");
         if (outError) *outError = QStringLiteral("未知的识别器类型");
         return false;
     }
@@ -308,6 +311,7 @@ bool SherpaManager::transcribeSync(const QByteArray& pcmData, int sampleRate, co
 bool SherpaManager::transcribeOffline(const std::vector<float>& samples, int sampleRate, const std::optional<QString>& hotwords, QString* outText, QString* outError)
 {
     if (!m_offlineRecognizer) {
+        LOG_WARN("Sherpa transcription failed: offline recognizer not initialized");
         if (outError) *outError = QStringLiteral("离线识别器未初始化");
         return false;
     }
@@ -331,6 +335,7 @@ bool SherpaManager::transcribeOffline(const std::vector<float>& samples, int sam
         return true;
     }
     catch (const std::exception& e) {
+        LOG_WARN(QString("Sherpa transcription failed: %1").arg(QString::fromLocal8Bit(e.what())));
         if (outError) *outError = QString::fromLocal8Bit(e.what());
         return false;
     }
@@ -339,6 +344,7 @@ bool SherpaManager::transcribeOffline(const std::vector<float>& samples, int sam
 bool SherpaManager::transcribeOnline(const std::vector<float>& samples, int sampleRate, QString* outText, QString* outError)
 {
     if (!m_onlineRecognizer) {
+        LOG_WARN("Sherpa transcription failed: online recognizer not initialized");
         if (outError) *outError = QStringLiteral("在线识别器未初始化");
         return false;
     }
@@ -370,6 +376,7 @@ bool SherpaManager::transcribeOnline(const std::vector<float>& samples, int samp
         return true;
     }
     catch (const std::exception& e) {
+        LOG_WARN(QString("Sherpa transcription failed: %1").arg(QString::fromLocal8Bit(e.what())));
         if (outError) *outError = QString::fromLocal8Bit(e.what());
         return false;
     }
@@ -459,16 +466,13 @@ void SherpaManager::workerLoop()
 SherpaInstaller::SherpaInstaller(QNetworkAccessManager* nam, QObject* parent) : QObject(parent)
 {
     m_extractQueue = new TaskQueueManager(this);
-    connect(this, &SherpaInstaller::installationProgress, this, [this](const QString& msg) {  LOG_DEBUG(msg); });
     connect(this, &SherpaInstaller::installationFinished, this, [this](bool ok, const QString& msg) { ok ? LOG_DEBUG(msg) : LOG_WARN(msg); });
-    connect(this, &SherpaInstaller::installFileError, this, [this](const QString&, const QString&, const QString& error) { LOG_WARN(error); });
-    connect(this, &SherpaInstaller::installGroupFinished, this, [this](const QString&repoId, bool success, const QString& msg) { 
-        if (success) {
-            LOG_DEBUG(msg);
-            LOG_INFO("Download and configure completed");
-        }else {
-            LOG_ERROR(msg);
-        }
+    connect(this, &SherpaInstaller::installFileError, this, [](const QString& repoId, const QString& filename, const QString&) {
+        LOG_WARN(QString("Model file download failed: %1 (%2)").arg(repoId, filename));
+    });
+    connect(this, &SherpaInstaller::installGroupFinished, this, [](const QString& repoId, bool success, const QString&) {
+        if (success) LOG_INFO(QString("Model install finished: %1").arg(repoId));
+        else LOG_ERROR(QString("Model install failed: %1").arg(repoId));
     });
 
     m_downloadManager = new DownloadManager(nam);
@@ -714,7 +718,7 @@ void SherpaInstaller::onGroupFinished(const QString& groupId, bool success)
     }
 
     const ModelInstallManifest& manifest = it.value();
-    emit installationProgress(tr("Decoding in progress %1 ...").arg(manifest.displayName));
+    LOG_DEBUG(QString("Extracting model archive: %1").arg(groupId));
 
     const QString archivePath = manifest.archiveLocalPath;
     const QString targetDir = manifest.archiveTargetDir;

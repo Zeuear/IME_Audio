@@ -32,7 +32,7 @@ PlatformPermissions::Status PlatformPermissions::microphoneStatus() {
     const AVAuthorizationStatus raw = [AVCaptureDevice authorizationStatusForMediaType:AVMediaTypeAudio];
     // 原始值 0=NotDetermined 1=Restricted 2=Denied 3=Authorized；Restricted 与 Denied 在下面被合并，
     if (raw == AVAuthorizationStatusRestricted) {
-        LOG_WARN("Permissions(mac): 麦克风授权状态为 Restricted（家长控制/MDM 限制）");
+        LOG_WARN("Permissions(mac): microphone authorization is Restricted (parental controls / MDM)");
     }
     switch (raw) {
     case AVAuthorizationStatusAuthorized:
@@ -72,8 +72,8 @@ PlatformPermissions::Status PlatformPermissions::accessibilityStatus() {
 bool PlatformPermissions::requestAccessibility(bool prompt) {
     NSDictionary* options = @{ (__bridge id)kAXTrustedCheckOptionPrompt : @(prompt) };
     const bool trusted = AXIsProcessTrustedWithOptions((__bridge CFDictionaryRef)options) == TRUE;
-    LOG_DEBUG(QString("Permissions(mac): accessibility trusted=%1 (prompt=%2)，"
-                      "若已在系统设置中勾选仍为 false，请删除旧条目后重新添加并重启应用（重新签名会使授权失效）")
+    LOG_DEBUG(QString("Permissions(mac): accessibility trusted=%1 (prompt=%2); "
+                      "if already enabled in System Settings but still false, remove the old entry, add it again and restart (re-signing invalidates the grant)")
                   .arg(trusted).arg(prompt));
     return trusted;
 }

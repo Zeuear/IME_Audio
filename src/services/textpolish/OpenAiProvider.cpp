@@ -10,6 +10,7 @@
 
 #include "TextPolishPrompts.h"
 #include "utils/Logger.h"
+#include "utils/ReplyLog.h"
 
 using namespace TextPolishPrompts;
 
@@ -124,16 +125,19 @@ QString OpenAiProvider::extractOpenAiTextFromResponse(const QByteArray& response
     QJsonParseError parseErr;
     QJsonDocument doc = QJsonDocument::fromJson(responseJson, &parseErr);
     if (parseErr.error != QJsonParseError::NoError) {
+        LOG_WARN(QString("AI response is not valid JSON (parse error %1)").arg(int(parseErr.error)));
         if (error) *error = QStringLiteral("响应解析失败: %1").arg(parseErr.errorString());
         return {};
     }
     QJsonObject root = doc.object();
     if (root.contains("error")) {
+        LOG_WARN(QString("AI server error: %1").arg(root["error"].toObject().value("message").toString()));
         if (error) *error = root["error"].toObject().value("message").toString();
         return {};
     }
     QJsonArray choices = root.value("choices").toArray();
     if (choices.isEmpty()) {
+        LOG_WARN("AI response has no candidates");
         if (error) *error = QStringLiteral("无候选结果");
         return {};
     }
@@ -145,16 +149,19 @@ QString OpenAiProvider::extractOllamaChatText(const QByteArray& responseJson, QS
     QJsonParseError parseErr;
     const QJsonDocument doc = QJsonDocument::fromJson(responseJson, &parseErr);
     if (parseErr.error != QJsonParseError::NoError) {
+        LOG_WARN(QString("AI response is not valid JSON (parse error %1)").arg(int(parseErr.error)));
         if (error) *error = QStringLiteral("响应解析失败: %1").arg(parseErr.errorString());
         return {};
     }
     const QJsonObject root = doc.object();
     // Ollama 的错误是 {"error":"..."} 字符串，不是 OpenAI 的对象
     if (root.contains("error")) {
+        LOG_WARN(QString("Ollama server error: %1").arg(root.value("error").toString()));
         if (error) *error = root.value("error").toString();
         return {};
     }
     if (!root.contains("message")) {
+        LOG_WARN("AI response has no candidates");
         if (error) *error = QStringLiteral("无候选结果");
         return {};
     }
@@ -201,6 +208,7 @@ void OpenAiProvider::polish(const QString& inputText,
                             ResultCallback done) {
     if (params.aiEngine == AiEngine::Ollama) {
         if (params.model.trimmed().isEmpty()) {
+            LOG_WARN("AI request failed: no Ollama model selected");
             done(false, {}, QStringLiteral("还没有选择 Ollama 模型，请先在 AI 设置里下载或选择模型"));
             return;
         }
@@ -209,6 +217,7 @@ void OpenAiProvider::polish(const QString& inputText,
     }
 
     if (params.customUrl.isEmpty()) {
+        LOG_WARN("AI request failed: API URL not set");
         done(false, {}, QStringLiteral("使用 OpenAI 兼容引擎时，必须填写 API 地址（如 http://127.0.0.1:1234）"));
         return;
     }
@@ -223,6 +232,7 @@ void OpenAiProvider::polish(const QString& inputText,
     QObject::connect(reply, &QNetworkReply::finished, mgr, [reply, done]() {
         reply->deleteLater();
         if (reply->error() != QNetworkReply::NoError) {
+            LOG_WARN(QString("AI request failed: %1").arg(replyLogText(reply)));
             done(false, {}, reply->errorString());
             return;
         }
@@ -254,6 +264,7 @@ void OpenAiProvider::polishOllama(const QString& inputText, const TextPolishServ
             polishOllama(inputText, params, mgr, std::move(done), false);
             return;
         }
+        LOG_WARN(QString("Ollama request failed: model=%1, %2").arg(params.model, replyLogText(reply)));
         if (error.isEmpty()) error = reply->errorString();
         // 模型没下载时 Ollama 返回 404 + "model ... not found"，给出能操作的提示
         if (error.contains(QStringLiteral("not found"), Qt::CaseInsensitive))
@@ -288,6 +299,7 @@ void OpenAiProvider::fetchModels(const QString& baseUrl,
     QObject::connect(reply, &QNetworkReply::finished, mgr, [reply, done, ollama]() {
         reply->deleteLater();
         if (reply->error() != QNetworkReply::NoError) {
+            LOG_WARN(QString("AI request failed: %1").arg(replyLogText(reply)));
             done(false, {}, reply->errorString());
             return;
         }

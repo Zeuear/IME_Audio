@@ -3,6 +3,7 @@
 #include "utils/AppPaths.h"
 #include "utils/Downloader.h"
 #include "utils/Logger.h"
+#include "utils/ReplyLog.h"
 #include <QCryptographicHash>
 #include <QDateTime>
 #include <QDir>
@@ -169,6 +170,7 @@ void YtDlpManager::pump()
     if (m_phase != Phase::Idle || m_queue.isEmpty()) return;
 
     if (!isPlatformSupported()) {
+        LOG_WARN("YtDlpManager: link download not supported on this platform");
         const QList<Job> jobs = m_queue;
         m_queue.clear();
         for (const Job& j : jobs)
@@ -217,7 +219,7 @@ void YtDlpManager::fetchSums(bool toolExists)
                                      ? MediaLink::sha256For(reply->readAll(), spec.assetName)
                                      : QString();
         if (expected.isEmpty()) {
-            LOG_WARN(QString("YtDlpManager: cannot get yt-dlp checksums: %1").arg(reply->errorString()));
+            LOG_WARN(QString("YtDlpManager: cannot get yt-dlp checksums: %1").arg(replyLogText(reply)));
             if (toolExists) {   // 查不到更新不该耽误下载：用现有的
                 toolReady();
             } else {
@@ -264,7 +266,7 @@ void YtDlpManager::downloadTool(const QString& expectedSha)
     connect(dl, &Downloader::error, this, [this, dl, checksumError](const QString& err) {
         dl->deleteLater();
         if (m_toolDownloader == dl) m_toolDownloader = nullptr;
-        LOG_WARN(QString("YtDlpManager: download of yt-dlp failed: %1").arg(err));
+        LOG_WARN("YtDlpManager: download of yt-dlp failed");
         if (QFile::exists(toolPath())) {   // 更新失败不该耽误下载：用现有的
             toolReady();
             return;
@@ -389,6 +391,7 @@ void YtDlpManager::onProcessFinished(int exitCode)
         return;
     }
     if (m_timedOut) {
+        LOG_WARN("YtDlpManager: download timed out");
         failCurrent(QStringLiteral("下载超时，请稍后重试"));
         return;
     }

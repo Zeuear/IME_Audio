@@ -2,11 +2,14 @@
 #include <QDir>
 #include <QFileInfo>
 #include <QNetworkRequest>
+#include "utils/Logger.h"
+#include "utils/ReplyLog.h"
 
 Downloader::Downloader(QNetworkAccessManager* nam, QObject* parent) : QObject(parent), m_nam(nam)
 {
     m_stallTimer.setSingleShot(true);
     connect(&m_stallTimer, &QTimer::timeout, this, [this]() {
+        LOG_WARN(QString("Download stalled: %1").arg(m_fileName));
         failAndCleanup("下载超时：长时间没有收到数据");
     });
 }
@@ -36,6 +39,7 @@ void Downloader::start(const QUrl& url, const QString& savePath)
 
     m_file.setFileName(m_tmpPath);
     if (!m_file.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+        LOG_WARN(QString("Download cannot create file: %1").arg(m_tmpPath));
         emit error("无法创建文件: " + m_tmpPath);
         return;
     }
@@ -98,6 +102,7 @@ void Downloader::onReadyRead()
     if (!chunk.isEmpty()) {
         qint64 written = m_file.write(chunk);
         if (written != chunk.size()) {
+            LOG_WARN(QString("Download cannot write file: %1").arg(m_tmpPath));
             failAndCleanup("写入文件失败: " + m_tmpPath);
             return;
         }
@@ -127,6 +132,7 @@ void Downloader::onFinished()
         return;
 
     if (m_reply->error() != QNetworkReply::NoError) {
+        LOG_WARN(QString("Download failed: %1 (%2)").arg(m_fileName, replyLogText(m_reply)));
         failAndCleanup(m_reply->errorString());
         return;
     }
@@ -141,6 +147,7 @@ void Downloader::onFinished()
     if (m_verifier) {
         const QString verifyError = m_verifier(m_tmpPath);
         if (!verifyError.isEmpty()) {
+            LOG_WARN(QString("Download verification failed: %1").arg(m_fileName));
             failAndCleanup(verifyError);
             return;
         }
@@ -151,6 +158,7 @@ void Downloader::onFinished()
     }
     if (!QFile::rename(m_tmpPath, m_savePath)) {
         releaseReply();
+        LOG_WARN(QString("Download cannot rename file: %1 -> %2").arg(m_tmpPath, m_savePath));
         emit error("重命名文件失败: " + m_tmpPath + " -> " + m_savePath);
         return;
     }

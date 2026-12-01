@@ -137,6 +137,7 @@ bool AudioRecorderService::ensureMicrophonePermission()
     }
 
     if (status == Status::NotDetermined) {
+        LOG_WARN("Microphone permission not determined yet, requesting it");
         // 系统授权框是异步的，本次启动只能先失败：用户点「允许」之后再触发一次热键即可。
         PlatformPermissions::requestMicrophoneAccess([](bool granted) {
             LOG_INFO(QString("Microphone permission request finished: %1")
@@ -178,7 +179,7 @@ bool AudioRecorderService::openMicrophone()
     LOG_DEBUG(QString("Recorder | input device: %1 (id=%2, null=%3), configured name='%4'")
                   .arg(device.description(), QString::fromUtf8(device.id())).arg(device.isNull()).arg(m_config.audio.deviceName));
     if (device.isNull()) {
-        LOG_ERROR("Recorder | 没有可用的音频输入设备");
+        LOG_ERROR("Recorder | no audio input device available");
     }
 
     if (!device.isFormatSupported(format)) {
@@ -204,8 +205,8 @@ bool AudioRecorderService::openMicrophone()
 
     m_audioDevice = m_audioSource->start();
     if (!m_audioDevice) {
-        LOG_ERROR(QString("Recorder | QAudioSource::start failed (state=%1, error=%2)，"
-                          "若麦克风授权正常，请检查该设备是否被其它应用独占")
+        LOG_ERROR(QString("Recorder | QAudioSource::start failed (state=%1, error=%2); "
+                          "if microphone permission is granted, check whether another app holds the device exclusively")
                       .arg(static_cast<int>(m_audioSource->state())).arg(static_cast<int>(m_audioSource->error())));
         m_audioSource->disconnect(this);
         m_audioSource->deleteLater();
@@ -217,7 +218,7 @@ bool AudioRecorderService::openMicrophone()
     m_deviceFormat = m_audioSource->format();
     m_needsConversion = !AudioFormatConverter::isInternalFormat(m_deviceFormat, m_config.audio.sampleRate);
     if (m_needsConversion) {
-        LOG_WARN(QString("Recorder | 设备实际格式 %1Hz/%2ch/fmt=%3 与识别期望 %4Hz/1ch/Int16 不同，已启用格式转换")
+        LOG_WARN(QString("Recorder | device format %1Hz/%2ch/fmt=%3 differs from expected %4Hz/1ch/Int16, format conversion enabled")
                      .arg(m_deviceFormat.sampleRate()).arg(m_deviceFormat.channelCount())
                      .arg(static_cast<int>(m_deviceFormat.sampleFormat())).arg(m_config.audio.sampleRate));
     }

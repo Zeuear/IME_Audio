@@ -44,8 +44,8 @@ bool SherpaPunctuator::load(const QString& modelDir, bool forceReload)
 
     const SherpaOnnxOfflinePunctuation* newPunct = SherpaOnnxCreateOfflinePunctuation(&config);
     if (!newPunct) {
-        LOG_ERROR(QString("Punctuator: SherpaOnnxCreateOfflinePunctuation returned null for %1 (%2 bytes)，"
-                          "底层原因见 voice_ime.stderr.log")
+        LOG_ERROR(QString("Punctuator: SherpaOnnxCreateOfflinePunctuation returned null for %1 (%2 bytes), "
+                          "see voice_ime.stderr.log for the cause")
                       .arg(modelFile).arg(QFileInfo(modelFile).size()));
         return false;
     }

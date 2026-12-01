@@ -64,12 +64,14 @@ void TextPolishService::polishText(const QString& inputText, const RequestParams
 
     auto provider = createProvider(params);
     if (!provider) {
+        LOG_WARN("AI request failed: no provider for the selected engine");
         done(false, {}, QStringLiteral("未找到可用的润色引擎"));
         return;
     }
 
     const bool hasTranslation = TextPolishPrompts::hasTranslationTarget(params.targetLang);
     if (params.translateOnly && !(provider->canTranslate() && hasTranslation)) {
+        LOG_WARN("AI translation failed: engine cannot translate or no target language");
         done(false, {}, QStringLiteral("当前 AI 引擎不支持翻译或未设置目标语言"));
         return;
     }

@@ -166,8 +166,10 @@ void FileTranscriptionPipeline::startSeparateDecode()
         AudioFileDecoder::StereoResult decoded =
             AudioFileDecoder::decodeStereo(path, MdxSeparator::kSampleRate, cancelFlag.get());
         if (!decoded.error.isEmpty()) return {{}, decoded.error};
-        if (double(decoded.left.size()) / MdxSeparator::kSampleRate > kMaxSeparateSec)
+        if (double(decoded.left.size()) / MdxSeparator::kSampleRate > kMaxSeparateSec) {
+            LOG_WARN("Vocal separation skipped: audio longer than 90 minutes");
             return {{}, QStringLiteral("音频超过 90 分钟，无法分离人声")};
+        }
 
         MdxSeparator::Stereo mix{std::move(decoded.left), std::move(decoded.right)};
         MdxSeparator::Result separated = MdxSeparator::separateVocals(
@@ -182,6 +184,7 @@ void FileTranscriptionPipeline::startSeparateDecode()
 
         if (!MdxSeparator::writeStereoWav(vocalsPath, separated.vocals, MdxSeparator::kSampleRate)) {
             QFile::remove(vocalsPath);
+            LOG_WARN(QString("Cannot write separated vocals: %1").arg(vocalsPath));
             return {{}, QStringLiteral("无法写入分离出的人声文件")};
         }
         separated = {};
@@ -203,7 +206,9 @@ void FileTranscriptionPipeline::startQtDecode()
             this, &FileTranscriptionPipeline::finishQtDecode);
     connect(m_decoder, qOverload<QAudioDecoder::Error>(&QAudioDecoder::error), this,
             [this](QAudioDecoder::Error) {
-                if (m_active && !m_cancelled) finish(Outcome::Failed, m_decoder->errorString());
+                if (!m_active || m_cancelled) return;
+                LOG_WARN(QString("Audio decode failed: error=%1").arg(int(m_decoder->error())));
+                finish(Outcome::Failed, m_decoder->errorString());
             });
 
     QAudioFormat format;
@@ -273,6 +278,7 @@ FileTranscriptionPipeline::segmentByVad(const QByteArray& pcm, const AppConfig& 
     QString vadPath = config.sherpa.vadPath;
     if (!QFile::exists(vadPath)) vadPath = AppPaths::vadModelFile();
     if (!QFile::exists(vadPath)) {
+        LOG_WARN(QString("VAD model not found: %1").arg(vadPath));
         result.error = QStringLiteral("VAD 模型缺失，请先下载模型");
         return result;
     }
@@ -336,6 +342,7 @@ FileTranscriptionPipeline::segmentByVad(const QByteArray& pcm, const AppConfig& 
             });
         }
     } catch (const std::exception& e) {
+        LOG_WARN(QString("VAD segmentation failed: %1").arg(QString::fromLocal8Bit(e.what())));
         result.error = QString::fromLocal8Bit(e.what());
     }
 
@@ -365,6 +372,7 @@ void FileTranscriptionPipeline::onSegmentsReady()
 
     if (m_job.config.backend == AsrBackendKind::Sherpa) {
         if (!m_sherpa) {
+            LOG_WARN("File transcription failed: Sherpa not configured");
             finish(Outcome::Failed, QStringLiteral("Sherpa 转录服务未配置"));
             return;
         }

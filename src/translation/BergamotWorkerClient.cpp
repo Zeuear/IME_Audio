@@ -34,6 +34,7 @@ bool BergamotWorkerClient::isAvailable(const QString& from, const QString& to) c
 void BergamotWorkerClient::translate(qint64 id, const QString& text, const QString& from, const QString& to) {
     const TranslationRoute route = m_provider.plan(from, to);
     if (route.kind != RouteKind::Direct && route.kind != RouteKind::Pivot) {
+        LOG_WARN(QString("Translation failed: unsupported direction %1 -> %2").arg(from, to));
         emit translated(id, false, {}, QStringLiteral("不支持该语言方向"));
         return;
     }
@@ -50,6 +51,7 @@ void BergamotWorkerClient::translate(qint64 id, const QString& text, const QStri
 
         const QString config = m_provider.configPath(hop.from, hop.to);
         if (config.isEmpty()) {
+            LOG_WARN(QString("Translation failed: model not installed (%1)").arg(key));
             emit translated(id, false, {}, QStringLiteral("翻译模型未安装"));
             return;
         }

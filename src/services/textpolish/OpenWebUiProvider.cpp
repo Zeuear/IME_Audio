@@ -14,6 +14,7 @@
 #include "TextPolishPrompts.h"
 #include "config/AppConfig.h"
 #include "utils/Logger.h"
+#include "utils/ReplyLog.h"
 
 namespace {
 
@@ -91,11 +92,12 @@ void post(QNetworkAccessManager* mgr, const Job& job, int attempt, int timeouts,
         const auto plan = OpenWebUiProvider::planRetry(attempt, timeouts, status, effectiveNetworkError(reply), body,
                                                        reply->rawHeader("Retry-After"), job.timeoutMs, job.loopback);
         if (!plan.retry) {
+            LOG_WARN(QString("Open WebUI request failed (attempt %1): %2").arg(attempt + 1).arg(replyLogText(reply)));
             done(false, {}, plan.error);
             return;
         }
-        LOG_WARN(QString("Open WebUI request failed (attempt %1, HTTP %2, net %3: %4), retrying in %5 ms")
-                     .arg(attempt + 1).arg(status).arg(effectiveNetworkError(reply)).arg(reply->errorString()).arg(plan.delayMs));
+        LOG_WARN(QString("Open WebUI request failed (attempt %1, net %2: %3), retrying in %4 ms")
+                     .arg(attempt + 1).arg(effectiveNetworkError(reply)).arg(replyLogText(reply)).arg(plan.delayMs));
         QTimer::singleShot(plan.delayMs, mgr, [mgr, job, attempt, plan, done]() {
             post(mgr, job, attempt + 1, plan.timeouts, done);
         });
@@ -130,6 +132,7 @@ QString OpenWebUiProvider::normalizeBase(const QString& url, bool allowSelfSigne
     };
     QString text = url.trimmed();
     if (text.isEmpty()) {
+        LOG_WARN("Open WebUI request failed: API URL not set");
         return fail(QStringLiteral("使用 Open WebUI 引擎时，必须填写 API 地址（如 http://localhost:3000）"));
     }
     while (text.endsWith('/')) text.chop(1);
@@ -137,6 +140,7 @@ QString OpenWebUiProvider::normalizeBase(const QString& url, bool allowSelfSigne
     const bool schemeOk = parsed.scheme() == QStringLiteral("http") || parsed.scheme() == QStringLiteral("https");
     if (!parsed.isValid() || !schemeOk || parsed.host().isEmpty() || !parsed.userInfo().isEmpty()
         || parsed.hasQuery() || parsed.hasFragment()) {
+        LOG_WARN("Open WebUI request failed: invalid API URL");
         return fail(QStringLiteral("API 地址必须是有效的 HTTP(S) 地址，不能包含账号、查询参数或片段"));
     }
     // 自签名开关默认开启，远程地址不能因此报错；是否真正跳过校验由 isLoopback 决定，不是回环一律严格校验
@@ -166,23 +170,32 @@ QString OpenWebUiProvider::extractText(const QByteArray& responseJson, QString* 
     QJsonParseError parseError;
     const QJsonDocument doc = QJsonDocument::fromJson(responseJson, &parseError);
     if (parseError.error != QJsonParseError::NoError || !doc.isObject()) {
+        LOG_WARN("Open WebUI response is not a chat result");
         return fail(QStringLiteral("API 响应不是兼容的聊天结果"));
     }
     const QJsonObject root = doc.object();
     if (root.contains("error")) {
         const QJsonValue e = root.value("error");
         const QString message = e.isObject() ? e.toObject().value("message").toString() : e.toString();
+        LOG_WARN(QString("Open WebUI server error: %1").arg(message));
         return fail(message.isEmpty() ? QStringLiteral("API 返回了错误") : message);
     }
     const QJsonArray choices = root.value("choices").toArray();
-    if (choices.isEmpty()) return fail(QStringLiteral("无候选结果"));
+    if (choices.isEmpty()) {
+        LOG_WARN("Open WebUI response has no candidates");
+        return fail(QStringLiteral("无候选结果"));
+    }
     const QJsonObject choice = choices.first().toObject();
     if (choice.value("finish_reason").toString() == QStringLiteral("length")) {
+        LOG_WARN("Open WebUI output truncated");
         return fail(QStringLiteral("模型输出被截断"));
     }
     const QString text = TextPolishPrompts::stripThinking(
         choice.value("message").toObject().value("content").toString());
-    if (text.isEmpty()) return fail(QStringLiteral("模型没有返回正文"));
+    if (text.isEmpty()) {
+        LOG_WARN("Open WebUI returned no content");
+        return fail(QStringLiteral("模型没有返回正文"));
+    }
     return text;
 }
 
@@ -286,6 +299,7 @@ void OpenWebUiProvider::polish(const QString& inputText, const TextPolishService
         return;
     }
     if (params.model.trimmed().isEmpty()) {
+        LOG_WARN("Open WebUI request failed: model not set");
         done(false, {}, QStringLiteral("请选择或填写 Open WebUI 模型名称"));
         return;
     }

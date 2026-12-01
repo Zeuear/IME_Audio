@@ -1632,11 +1632,11 @@ ModelRegistry::Result ModelRegistry::GetConfig(const QString& repoId, int numThr
     Result result;
     const ModelDescriptor* desc = ModelRegistry::Find(repoId);
     if (!desc) {
-        LOG_ERROR(tr("Model not registered in ModelRegistry: %1").arg(repoId));
+        LOG_ERROR(QString("Model not registered in ModelRegistry: %1").arg(repoId));
         return result;
     }
     if (desc->arch == ModelArch::Unsupported) {
-        LOG_WARN(tr("This model only has a TorchScript(.pt) version, which is not supported by cxx-api: %1").arg(repoId));
+        LOG_WARN(QString("This model only has a TorchScript(.pt) version, which is not supported by cxx-api: %1").arg(repoId));
         return result;
     }
 
@@ -1800,7 +1800,7 @@ ModelRegistry::Result ModelRegistry::GetConfig(const QString& repoId, int numThr
         QString folderName = repoId.split("/")[1];
         QString modelDir = ModelConfigFactory::getSherpaModel() + "/" + folderName;
         if (!QFile::exists(modelDir)) {
-            LOG_WARN(tr("Qwen3-ASR model files not found, please install the model first: %1").arg(repoId));
+            LOG_WARN(QString("Qwen3-ASR model files not found, please install the model first: %1").arg(repoId));
             return result; 
         }
 
@@ -1829,10 +1829,10 @@ ModelRegistry::Result ModelRegistry::GetConfig(const QString& repoId, int numThr
                 if constexpr (requires { config.decoding_method; }) {
                     config.decoding_method = "modified_beam_search";
                 }
-                LOG_DEBUG(tr("Hotwords applied for arch=%1, score=%2").arg(int(desc->arch)).arg(hotscores));
+                LOG_DEBUG(QString("Hotwords applied for arch=%1, score=%2").arg(int(desc->arch)).arg(hotscores));
             }
             else if (!hotwords.isEmpty()) {
-                LOG_WARN(tr("Hotwords configured but architecture does not support contextual biasing, ignored: %1").arg(repoId));
+                LOG_WARN(QString("Hotwords configured but architecture does not support contextual biasing, ignored: %1").arg(repoId));
             }
 
             // GPU 变体用 CUDA，失败不回退 CPU：回退会悄悄变慢，让用户误以为 GPU 在工作
@@ -1882,10 +1882,10 @@ ModelRegistry::Result ModelRegistry::GetConfig(const QString& repoId, int numThr
                 }
             }
             catch (const std::exception& e) {
-                LOG_ERROR(tr("Failed to create recognizer on CPU: %1").arg(e.what()));
+                LOG_ERROR(QString("Failed to create recognizer on CPU: %1").arg(e.what()));
             }
             catch (...) {
-                LOG_ERROR(tr("Failed to create recognizer on CPU due to an unknown error."));
+                LOG_ERROR(QString("Failed to create recognizer on CPU due to an unknown error."));
             }
             return std::monostate{};
         }
@@ -1919,7 +1919,7 @@ ModelInstallManifest ModelRegistry::BuildManifest(const QString& repoId)
 
     const ModelDescriptor* desc = Find(repoId);
     if (!desc) {
-        LOG_ERROR(tr("Model not registered in ModelRegistry: %1").arg(repoId));
+        LOG_ERROR(QString("Model not registered in ModelRegistry: %1").arg(repoId));
         return manifest;
     }
 
@@ -1937,7 +1937,7 @@ ModelInstallManifest ModelRegistry::BuildManifest(const QString& repoId)
         if (auto* p = std::get_if<T>(&desc->files)) {
             return *p;
         }
-        LOG_WARN(tr("ModelDescriptor.files type mismatch for %1, using default values").arg(repoId));
+        LOG_WARN(QString("ModelDescriptor.files type mismatch for %1, using default values").arg(repoId));
         return T{};
     };
 
@@ -2058,7 +2058,7 @@ ModelInstallManifest ModelRegistry::BuildManifest(const QString& repoId)
 
     case ModelArch::Unsupported:
     default:
-        LOG_WARN(tr("BuildManifest: unsupported or unmapped ModelArch for %1").arg(repoId));
+        LOG_WARN(QString("BuildManifest: unsupported or unmapped ModelArch for %1").arg(repoId));
         break;
     }
 

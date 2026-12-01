@@ -7,6 +7,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include "utils/Logger.h"
 
 namespace TranslationModelStore {
 
@@ -90,12 +91,14 @@ bool finalizeDownload(const QString& modelsRoot, const DirectionManifest& manife
 
         if (!verifySha256(part, f.sha256)) {
             cleanup();
+            LOG_WARN(QString("Translation model checksum mismatch: %1").arg(f.name));
             if (error) *error = QStringLiteral("模型文件校验失败：%1").arg(f.name);
             return false;
         }
         QFile::remove(finalPath);
         if (!QFile::rename(part, finalPath)) {
             cleanup();
+            LOG_WARN(QString("Translation model file cannot be saved: %1").arg(finalPath));
             if (error) *error = QStringLiteral("无法保存模型文件：%1").arg(f.name);
             return false;
         }

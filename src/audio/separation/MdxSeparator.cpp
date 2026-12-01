@@ -28,6 +28,7 @@ QString takeError(const OrtApi* api, OrtStatus* status)
     if (!status) return {};
     const QString text = QString::fromUtf8(api->GetErrorMessage(status));
     api->ReleaseStatus(status);
+    LOG_WARN(QString("MdxSeparator: ONNX Runtime error: %1").arg(text));
     return text;
 }
 
@@ -55,7 +56,10 @@ struct Session {
 QString openSession(Session& s, const QString& modelPath, int threads, bool useCuda)
 {
     s.api = OrtRuntime::api();
-    if (!s.api) return QStringLiteral("找不到 ONNX Runtime，无法分离人声");
+    if (!s.api) {
+        LOG_WARN("MdxSeparator: ONNX Runtime not found");
+        return QStringLiteral("找不到 ONNX Runtime，无法分离人声");
+    }
     const OrtApi* api = s.api;
 
     QString err;
@@ -105,8 +109,10 @@ QString openSession(Session& s, const QString& modelPath, int threads, bool useC
     api->ReleaseTypeInfo(typeInfo);
 
     if (rank != 4 || dims[1] != kChannels || dims[2] <= 0 || dims[3] <= 1
-        || dims[2] > kNFft / 2 + 1)
+        || dims[2] > kNFft / 2 + 1) {
+        LOG_WARN("MdxSeparator: model input is not MDX-Net");
         return QStringLiteral("人声分离模型的输入格式不是 MDX-Net，无法使用");
+    }
     s.dimF = int(dims[2]);
     s.dimT = int(dims[3]);
     return {};
@@ -120,6 +126,7 @@ Result separateVocals(const QString& modelPath, const Stereo& mix, int threads, 
     Result result;
     const int n = int(mix.left.size());
     if (n <= 0 || mix.right.size() != mix.left.size()) {
+        LOG_WARN("MdxSeparator: no audio to separate");
         result.error = QStringLiteral("没有可分离的音频");
         return result;
     }
@@ -130,7 +137,7 @@ Result separateVocals(const QString& modelPath, const Stereo& mix, int threads, 
     result.error = openSession(*session, modelPath, threads, onCuda);
     if (!result.error.isEmpty() && onCuda) {
         // CPU 版运行库、缺 cuDNN 或显存不足都会走到这里；分离照样能做，只是慢
-        LOG_WARN(QString("MdxSeparator: CUDA session failed, falling back to CPU: %1").arg(result.error));
+        LOG_WARN("MdxSeparator: CUDA session failed, falling back to CPU");
         onCuda = false;
         session = std::make_unique<Session>();
         result.error = openSession(*session, modelPath, threads, false);
@@ -205,7 +212,7 @@ Result separateVocals(const QString& modelPath, const Stereo& mix, int threads, 
         if (!err.isEmpty()) {
             if (inTensor) api->ReleaseValue(inTensor);
             if (outTensor) api->ReleaseValue(outTensor);
-            LOG_WARN(QString("MdxSeparator: inference failed: %1").arg(err));
+            LOG_WARN("MdxSeparator: inference failed");
             result.error = QStringLiteral("人声分离失败：") + err;
             return result;
         }

@@ -22,6 +22,7 @@
 #include "ollama/OllamaErrors.h"
 #include "utils/EnhancementFallback.h"
 #include "utils/Logger.h"
+#include "utils/ReplyLog.h"
 
 TranscriptionService::TranscriptionService(
     QNetworkAccessManager* networkManager, 
@@ -51,6 +52,7 @@ TranscriptionService::TranscriptionService(
     connect(m_sherpaManager, &SherpaManager::utteranceTranscribed, this, &TranscriptionService::onSherpaTranscribed);
     // 卸载会清掉 Sherpa 的任务队列，排着的请求不会再有结果，按失败放行
     connect(m_sherpaManager, &SherpaManager::idleUnloaded, this, [this]() {
+        LOG_WARN(QString("Model unloaded, %1 pending transcription(s) dropped").arg(m_sherpaTickets.size()));
         while (!m_sherpaTickets.isEmpty()) finish(m_sherpaTickets.dequeue(), false, {}, QStringLiteral("模型已卸载"));
     });
 }
@@ -59,6 +61,7 @@ void TranscriptionService::transcribe(const QByteArray& rawPcm, int sampleRate, 
     const Ticket t{ m_results.reserve(), m_fileMode };
     // 每个序号都必须有结果，否则会挡住后面所有结果；SherpaManager 对空音频不入队也不回结果
     if (rawPcm.isEmpty()) {
+        LOG_WARN("Transcription failed: empty audio");
         finish(t, false, {}, QStringLiteral("音频为空"));
         return;
     }
@@ -113,7 +116,10 @@ void TranscriptionService::transcribe(const QByteArray& rawPcm, int sampleRate, 
     case AsrBackendKind::Groq:   transcribeGroq(wavBytes, t); break;
     case AsrBackendKind::Gladia: transcribeGladia(wavBytes, t); break;
     case AsrBackendKind::Gemini: transcribeGemini(wavBytes, t); break;
-    default: finish(t, false, {}, QStringLiteral("未知的识别后端")); break;
+    default:
+        LOG_WARN("Transcription failed: unknown backend");
+        finish(t, false, {}, QStringLiteral("未知的识别后端"));
+        break;
     }
 }
 
@@ -184,7 +190,7 @@ void TranscriptionService::onAiPolishDone(const Ticket& t, bool ok, const QStrin
     const bool blank = ok && polished.trimmed().isEmpty() && m_config.polish.engine != AiEngine::Gemini;
     if (!ok || blank) {
         const QString cause = blank ? QStringLiteral("润色结果为空") : error;
-        LOG_WARN(QString("Text polish failed: %1").arg(cause));
+        LOG_WARN(blank ? "Text polish failed: empty result" : "Text polish failed, see the entries above");
         const auto outcome = decideEnhancementOutcome(false, job->source, {});
         if (outcome.usedFallback) emit enhancementFailed(explainOllamaError(cause), t.fileMode);
         if (!outcome.success) {
@@ -221,7 +227,8 @@ void TranscriptionService::onAiTranslateDone(const Ticket& t, bool ok, const QSt
     // 翻译失败或返回空串时保留翻译前的文字，不能把一整句吞掉
     const auto outcome = decideTranslationOutcome(ok && !translated.trimmed().isEmpty(), translated, job->current);
     if (outcome.usedFallback) {
-        LOG_WARN(QString("AI translation failed, fallback to untranslated text: %1").arg(error));
+        LOG_WARN(ok ? "AI translation returned empty text, fallback to untranslated text"
+                    : "AI translation failed, fallback to untranslated text");
         emit translationFailed(error.isEmpty() ? QStringLiteral("翻译结果为空") : explainOllamaError(error));
     } else {
         m_translationSources.insert(t.seq, job->current);
@@ -249,6 +256,7 @@ void TranscriptionService::transcribeGemini(const QByteArray &wavBytes, const Ti
 
 void TranscriptionService::transcribeGroq(const QByteArray &wavBytes, const Ticket& t) {
     if (m_config.groqKey.isEmpty()) {
+        LOG_WARN("Transcription failed: Groq API key not set");
         finish(t, false, {}, QStringLiteral("Groq API Key 未配置"));
         return;
     }
@@ -281,6 +289,7 @@ void TranscriptionService::transcribeGroq(const QByteArray &wavBytes, const Tick
     connect(reply, &QNetworkReply::finished, this, [this, reply, t]() {
         reply->deleteLater();
         if (reply->error() != QNetworkReply::NoError) {
+            LOG_WARN(QString("Transcription request failed: %1").arg(replyLogText(reply)));
             finish(t, false, {}, reply->errorString());
             return;
         }
@@ -293,6 +302,7 @@ void TranscriptionService::transcribeGroq(const QByteArray &wavBytes, const Tick
 void TranscriptionService::transcribeGladia(const QByteArray &wavBytes, const Ticket& t) {
     // Gladia v2 真实流程：上传拿 audio_url → 提交转录（异步）→ 轮询 result_url
     if (m_config.gladiaKey.isEmpty()) {
+        LOG_WARN("Transcription failed: Gladia API key not set");
         finish(t, false, {}, QStringLiteral("Gladia API Key 未配置"));
         return;
     }
@@ -318,12 +328,14 @@ void TranscriptionService::transcribeGladia(const QByteArray &wavBytes, const Ti
     connect(upReply, &QNetworkReply::finished, this, [this, upReply, t]() {
         upReply->deleteLater();
         if (upReply->error() != QNetworkReply::NoError) {
+            LOG_WARN(QString("Gladia upload failed: %1").arg(replyLogText(upReply)));
             finish(t, false, {}, upReply->errorString());
             return;
         }
         QJsonObject upObj = QJsonDocument::fromJson(upReply->readAll()).object();
         QString audioUrl = upObj.value("audio_url").toString();
         if (audioUrl.isEmpty()) {
+            LOG_WARN("Gladia upload failed: no audio_url returned");
             finish(t, false, {}, QStringLiteral("Gladia 上传失败：未返回 audio_url"));
             return;
         }
@@ -344,12 +356,14 @@ void TranscriptionService::submitGladiaTranscription(const QString &audioUrl, co
     connect(reply, &QNetworkReply::finished, this, [this, reply, t]() {
         reply->deleteLater();
         if (reply->error() != QNetworkReply::NoError) {
+            LOG_WARN(QString("Transcription request failed: %1").arg(replyLogText(reply)));
             finish(t, false, {}, reply->errorString());
             return;
         }
         QJsonObject obj = QJsonDocument::fromJson(reply->readAll()).object();
         QString resultUrl = obj.value("result_url").toString();
         if (resultUrl.isEmpty()) {
+            LOG_WARN("Gladia submit failed: no result_url returned");
             finish(t, false, {}, QStringLiteral("Gladia 转录提交失败：未返回 result_url"));
             return;
         }
@@ -360,6 +374,7 @@ void TranscriptionService::submitGladiaTranscription(const QString &audioUrl, co
 void TranscriptionService::pollGladiaResult(const QString &resultUrl, int attempt, const Ticket& t) {
     static const int kMaxAttempts = 60;
     if (attempt >= kMaxAttempts) {
+        LOG_WARN("Gladia transcription timed out");
         finish(t, false, {}, QStringLiteral("Gladia 转录超时"));
         return;
     }
@@ -371,6 +386,7 @@ void TranscriptionService::pollGladiaResult(const QString &resultUrl, int attemp
     connect(reply, &QNetworkReply::finished, this, [this, reply, resultUrl, attempt, t]() {
         reply->deleteLater();
         if (reply->error() != QNetworkReply::NoError) {
+            LOG_WARN(QString("Transcription request failed: %1").arg(replyLogText(reply)));
             finish(t, false, {}, reply->errorString());
             return;
         }
@@ -384,6 +400,7 @@ void TranscriptionService::pollGladiaResult(const QString &resultUrl, int attemp
             return;
         }
         if (status == QStringLiteral("error")) {
+            LOG_WARN("Gladia transcription failed: server reported an error");
             finish(t, false, {}, QStringLiteral("Gladia 转录失败"));
             return;
         }
@@ -421,7 +438,7 @@ void TranscriptionService::finish(const Ticket& t, bool success, const QString& 
             m_translating.remove(t.seq);
             const auto outcome = decideTranslationOutcome(ok, translated, processed);
             if (outcome.usedFallback) {
-                LOG_WARN(QString("Translation failed, fallback to original: %1").arg(error));
+                LOG_WARN("Translation failed, fallback to original");
                 emit translationFailed(error);
             }
             completeResult(t, true, rawText, outcome.text, {}, outcome.usedFallback ? QString() : processed);
@@ -464,7 +481,7 @@ void TranscriptionService::armTimeout(const Ticket& t) {
         // 润色 / 翻译阶段超时：识别原文已经拿到，回退当前阶段的输入继续，不能当成识别失败
         if (const auto job = m_aiJobs.take(t.seq)) {
             const QString cause = QStringLiteral("请求超时，无响应");
-            LOG_WARN(QString("Text polish timeout, fallback to original: %1").arg(cause));
+            LOG_WARN("AI request timed out, fallback to original");
             const auto outcome = decideEnhancementOutcome(false, job->current, {});
             if (outcome.usedFallback) {
                 emit enhancementFailed(cause, t.fileMode);
@@ -475,6 +492,8 @@ void TranscriptionService::armTimeout(const Ticket& t) {
             }
             return;
         }
+        // 定时器不会取消，正常结束的句子到点也会走到这里
+        if (m_results.isPending(t.seq)) LOG_WARN("Transcription request timed out");
         finish(t, false, {}, QStringLiteral("请求超时，无响应"));
     });
 }
@@ -514,7 +533,7 @@ void TranscriptionService::testKey(AsrBackendKind backend, const QString& key, K
         } else if (status == 400 || status == 401 || status == 403) {
             done(false, QStringLiteral("Key 无效或没有权限（HTTP %1）").arg(status));
         } else {
-            LOG_WARN(QString("Key test failed: HTTP %1, %2").arg(status).arg(reply->errorString()));
+            LOG_WARN(QString("Key test failed: %1").arg(replyLogText(reply)));
             done(false, QStringLiteral("无法连接服务：%1").arg(reply->errorString()));
         }
     });
@@ -559,6 +578,7 @@ void TranscriptionService::dispatchFileTranslation(const QString& text, Translat
             return;
         }
         if (!m_translationService) {
+            LOG_WARN("File translation failed: no translation backend");
             done(false, {}, QStringLiteral("翻译后端不可用"));
             return;
         }
@@ -580,7 +600,8 @@ void TranscriptionService::dispatchFileTranslation(const QString& text, Translat
         *pending = nullptr;
         cb(ok, result, error);
     };
-    QTimer::singleShot(kNetworkTimeoutMs, this, [finishOnce]() {
+    QTimer::singleShot(kNetworkTimeoutMs, this, [pending, finishOnce]() {
+        if (*pending) LOG_WARN("File translation request timed out");
         finishOnce(false, {}, QStringLiteral("请求超时，无响应"));
     });
     m_textPolishService->polishText(text, params, finishOnce);

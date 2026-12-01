@@ -12,6 +12,7 @@
 #include <QStandardPaths>
 #include <QSysInfo>
 #include "utils/Logger.h"
+#include "utils/ReplyLog.h"
 #include "app/version.h"
 
 
@@ -70,6 +71,7 @@ bool UpdateManager::isNewer(const QString& latest, const QString& current) {
 
 void UpdateManager::checkForUpdates() {
     if (m_owner.isEmpty() || m_repo.isEmpty()) {
+        LOG_ERROR("Update check failed: project info not set");
         emit updateError("Project info not set.");
         return;
     }
@@ -92,6 +94,7 @@ void UpdateManager::onVersionCheckFinished(QNetworkReply* reply) {
     reply->deleteLater();
 
     if (reply->error() != QNetworkReply::NoError) {
+        LOG_ERROR(QString("Update check failed: %1").arg(replyLogText(reply)));
         emit updateError(reply->errorString());
         return;
     }
@@ -100,12 +103,14 @@ void UpdateManager::onVersionCheckFinished(QNetworkReply* reply) {
     QJsonObject obj = doc.object();
 
     if (obj.isEmpty()) {
+        LOG_ERROR("Update check failed: invalid response from GitHub");
         emit updateError("Invalid response from GitHub.");
         return;
     }
 
     QString latestVersion = obj.value("tag_name").toString().trimmed();
     if (latestVersion.isEmpty()) {
+        LOG_ERROR("Update check failed: release response missing tag_name");
         emit updateError("Release response missing tag_name.");
         return;
     }
@@ -147,6 +152,7 @@ void UpdateManager::onVersionCheckFinished(QNetworkReply* reply) {
     }
 
     if (downloadUrl.isEmpty()) {
+        LOG_ERROR("Update check failed: no executable asset in the latest release");
         emit updateError(tr("Could not find an executable asset in the latest release."));
         return;
     }
@@ -158,6 +164,7 @@ void UpdateManager::onVersionCheckFinished(QNetworkReply* reply) {
 
 void UpdateManager::downloadUpdate(const QString& savePath) {
     if (m_downloadUrl.isEmpty()) {
+        LOG_ERROR("Update download failed: no download URL");
         emit updateError(tr("No download URL available. Call checkForUpdates() first."));
         return;
     }

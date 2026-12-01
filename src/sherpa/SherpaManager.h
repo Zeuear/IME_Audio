@@ -121,7 +121,6 @@ public:
     static bool isInstalled(const QString& repoId);
 
 signals:
-    void installationProgress(const QString& msg);
     void installationFinished(bool ok, const QString& msg);
     
     void installGroupStarted(const QString& repoId, const QString& displayName, int totalFiles);

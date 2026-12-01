@@ -20,7 +20,7 @@ void test() {
         std::ifstream modelFile(modelPath, std::ios::binary | std::ios::ate);
 
         if (!tokensFile.good() || !modelFile.good()) {
-            std::cerr << "文件缺失,先解决文件问题,不用往下测了" << std::endl;
+            std::cerr << "Model or tokens file is missing, aborting the test" << std::endl;
             return;
         }
     }
@@ -34,15 +34,15 @@ void test() {
     config.model_config.zipformer2_ctc.model = modelPath;
     config.model_config.num_threads = 1;
     config.model_config.provider = "cuda";
-    qDebug() << "开始创建识别器...";
+    qDebug() << "Creating recognizer...";
 
     try {
         sherpa_onnx::cxx::OnlineRecognizer recognizer =
             sherpa_onnx::cxx::OnlineRecognizer::Create(config);
-        qDebug() << "识别器创建成功!" ;
+        qDebug() << "Recognizer created" ;
     }       
     catch (const std::exception& e) {
-        qDebug() << "创建/解码识别器时抛出异常: " << e.what();
+        qDebug() << "Exception while creating recognizer: " << e.what();
         return;
     }
     return;

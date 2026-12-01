@@ -118,7 +118,7 @@ void TranslationModelInstaller::onGroupFinished(const QString& groupId, bool suc
             emit directionInstalled(manifest.from, manifest.to);
         }
         else {
-            LOG_WARN(QString("Translation model install failed: %1 -> %2: %3").arg(manifest.from, manifest.to, error));
+            LOG_WARN(QString("Translation model install failed: %1 -> %2").arg(manifest.from, manifest.to));
             emit installFailed(manifest.from, manifest.to, error);
         }
         return;

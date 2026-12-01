@@ -27,9 +27,11 @@ struct SwrFreer     { void operator()(SwrContext* p) const { swr_free(&p); } };
 struct PacketFreer  { void operator()(AVPacket* p) const { av_packet_free(&p); } };
 struct FrameFreer   { void operator()(AVFrame* p) const { av_frame_free(&p); } };
 
-AudioFileDecoder::Result failed(const QString& cause, int code = 0)
+// step 是写日志用的英文步骤名，cause 给用户看
+AudioFileDecoder::Result failed(const QString& cause, const char* step, int code = 0)
 {
-    if (code < 0) LOG_WARN(QString("FFmpeg decode failed: %1 (%2)").arg(cause, avError(code)));
+    if (code < 0) LOG_WARN(QString("FFmpeg decode failed: %1 (%2)").arg(QLatin1String(step), avError(code)));
+    else LOG_WARN(QString("FFmpeg decode failed: %1").arg(QLatin1String(step)));
     return {{}, cause};
 }
 
@@ -46,22 +48,22 @@ OpenedAudio openAudio(const QString& path)
     // FFmpeg 在 Windows 上按 UTF-8 解释路径，中文文件名可直接打开
     AVFormatContext* rawFmt = nullptr;
     int ret = avformat_open_input(&rawFmt, path.toUtf8().constData(), nullptr, nullptr);
-    if (ret < 0) { r.error = failed(QStringLiteral("无法打开文件"), ret).error; return r; }
+    if (ret < 0) { r.error = failed(QStringLiteral("无法打开文件"), "open input", ret).error; return r; }
     r.fmt.reset(rawFmt);
 
     if ((ret = avformat_find_stream_info(r.fmt.get(), nullptr)) < 0) {
-        r.error = failed(QStringLiteral("无法识别文件格式"), ret).error;
+        r.error = failed(QStringLiteral("无法识别文件格式"), "find stream info", ret).error;
         return r;
     }
 
     const AVCodec* codec = nullptr;
     r.streamIndex = av_find_best_stream(r.fmt.get(), AVMEDIA_TYPE_AUDIO, -1, -1, &codec, 0);
-    if (r.streamIndex < 0) { r.error = failed(QStringLiteral("文件中没有音频"), r.streamIndex).error; return r; }
+    if (r.streamIndex < 0) { r.error = failed(QStringLiteral("文件中没有音频"), "no audio stream", r.streamIndex).error; return r; }
 
     r.dec.reset(avcodec_alloc_context3(codec));
     avcodec_parameters_to_context(r.dec.get(), r.fmt->streams[r.streamIndex]->codecpar);
     if ((ret = avcodec_open2(r.dec.get(), codec, nullptr)) < 0) {
-        r.error = failed(QStringLiteral("不支持该音频编码"), ret).error;
+        r.error = failed(QStringLiteral("不支持该音频编码"), "open codec", ret).error;
         return r;
     }
 
@@ -93,7 +95,7 @@ AudioFileDecoder::Result AudioFileDecoder::decode(const QString& path, int targe
                               &dec->ch_layout, dec->sample_fmt, dec->sample_rate, 0, nullptr);
     std::unique_ptr<SwrContext, SwrFreer> swr(rawSwr);
     if (ret < 0 || (ret = swr_init(swr.get())) < 0)
-        return failed(QStringLiteral("音频重采样初始化失败"), ret);
+        return failed(QStringLiteral("音频重采样初始化失败"), "init resampler", ret);
 
     Result r;
     // 按时长预留输出，避免几十万次追加反复扩容（1 小时约 110 MB）
@@ -120,7 +122,7 @@ AudioFileDecoder::Result AudioFileDecoder::decode(const QString& path, int targe
     };
 
     while (av_read_frame(fmt.get(), pkt.get()) >= 0) {
-        if (cancel && cancel->load()) return failed(QStringLiteral("已取消"));
+        if (cancel && cancel->load()) return {{}, QStringLiteral("已取消")};
         // 个别损坏的包解不出来就跳过，不让整个文件失败
         if (pkt->stream_index == streamIndex && avcodec_send_packet(dec.get(), pkt.get()) == 0)
             drainFrames();
@@ -130,7 +132,7 @@ AudioFileDecoder::Result AudioFileDecoder::decode(const QString& path, int targe
     drainFrames();
     convert(nullptr, 0);
 
-    if (r.pcm.isEmpty()) return failed(QStringLiteral("没有解码出音频数据"));
+    if (r.pcm.isEmpty()) return failed(QStringLiteral("没有解码出音频数据"), "no audio data decoded");
     return r;
 }
 
@@ -147,7 +149,7 @@ AudioFileDecoder::StereoResult AudioFileDecoder::decodeStereo(const QString& pat
                                   &in.dec->ch_layout, in.dec->sample_fmt, in.dec->sample_rate, 0, nullptr);
     std::unique_ptr<SwrContext, SwrFreer> swr(rawSwr);
     if (ret < 0 || (ret = swr_init(swr.get())) < 0) {
-        r.error = failed(QStringLiteral("音频重采样初始化失败"), ret).error;
+        r.error = failed(QStringLiteral("音频重采样初始化失败"), "init resampler", ret).error;
         return r;
     }
 
@@ -189,7 +191,7 @@ AudioFileDecoder::StereoResult AudioFileDecoder::decodeStereo(const QString& pat
     drainFrames();
     convert(nullptr, 0);
 
-    if (r.left.empty()) r.error = QStringLiteral("没有解码出音频数据");
+    if (r.left.empty()) r.error = failed(QStringLiteral("没有解码出音频数据"), "no audio data decoded").error;
     return r;
 }
 

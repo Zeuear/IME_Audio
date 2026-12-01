@@ -10,6 +10,7 @@
 
 #include "services/textpolish/OpenAiProvider.h"
 #include "utils/Logger.h"
+#include "utils/ReplyLog.h"
 
 namespace {
 // 检测服务只需本机回环，超过几秒还没回就是没在运行
@@ -80,7 +81,7 @@ void OllamaClient::checkService()
         reply->deleteLater();
         if (seq != m_checkSeq) return;   // 之后又发起了新的检测，这个结果已过期
         if (reply->error() != QNetworkReply::NoError) {
-            LOG_INFO(QString("Ollama not reachable at %1: %2").arg(m_baseUrl, reply->errorString()));
+            LOG_INFO(QString("Ollama not reachable at %1: %2").arg(m_baseUrl, replyLogText(reply)));
             emit serviceChecked(false, {});
             return;
         }
@@ -159,13 +160,13 @@ void OllamaClient::pull(const QString& name)
             emit pullFinished(model, true, false, {});
             return;
         }
+        LOG_WARN(QString("Ollama pull failed: %1: %2").arg(model, lastError->isEmpty() ? replyLogText(reply) : *lastError));
         QString cause = *lastError;
         if (cause.isEmpty()) cause = describeNetworkError(reply, {});
         // Ollama 对不存在的名字返回 "file does not exist" / "pull model manifest: ..."
         if (cause.contains(QStringLiteral("does not exist"), Qt::CaseInsensitive)
             || cause.contains(QStringLiteral("manifest"), Qt::CaseInsensitive))
             cause = QStringLiteral("找不到模型「%1」，请检查名称和标签（%2）").arg(model, cause);
-        LOG_WARN(QString("Ollama pull failed: %1: %2").arg(model, cause));
         emit pullFinished(model, false, false, cause);
     });
 }
@@ -192,7 +193,7 @@ void OllamaClient::deleteModel(const QString& name)
         const QByteArray body = reply->readAll();
         if (reply->error() != QNetworkReply::NoError) {
             const QString cause = describeNetworkError(reply, body);
-            LOG_WARN(QString("Ollama delete failed: %1: %2").arg(name, cause));
+            LOG_WARN(QString("Ollama delete failed: %1: %2").arg(name, replyLogText(reply)));
             emit modelDeleted(name, false, cause);
             return;
         }

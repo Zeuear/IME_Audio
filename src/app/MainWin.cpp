@@ -508,7 +508,6 @@ void MainWin::setupUiConnections(){
 
     connect(m_updateManager, &UpdateManager::updateAvailable, this, &MainWin::onUpdateFound);
     connect(m_updateManager, &UpdateManager::downloadFinished, this, &MainWin::onUpdateDownloaded);
-    connect(m_updateManager, &UpdateManager::updateError, this, [this](const QString& message) { LOG_ERROR(message); });
 
     connect(&Logger::instance(), &Logger::newLogEntry, this, &MainWin::onNewLogEntry, Qt::QueuedConnection);
 

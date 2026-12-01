@@ -445,7 +445,7 @@ void FileTranscribeWidget::onLinkFinished(quint64 id, bool ok, const QString& pa
         m_model->setDownloaded(row, path, title);
         queueForTranscription(row);
     } else {
-        LOG_WARN(QString("Link download failed (row %1): %2").arg(row).arg(error));
+        LOG_WARN(QString("Link download failed (row %1)").arg(row));
         m_model->setFailed(row, error);
         ++m_linkFailed;
         m_lastLinkError = error;
@@ -797,7 +797,7 @@ void FileTranscribeWidget::onTranslationFailed(quint64 runToken, const QString& 
         }
     }
     if (!currentRun) return;
-    LOG_WARN(QString("File translation failed: %1").arg(cause));
+    LOG_WARN("File translation failed, see the entries above");
     if (m_translationErrorShown) return;
     m_translationErrorShown = true;
     emit errorOccurred(QStringLiteral("部分内容翻译失败"), cause);
@@ -808,7 +808,7 @@ void FileTranscribeWidget::onPipelineFileFinished(int row, FileTranscriptionPipe
 {
     if (row != m_currentRow || !m_fileActive) return;
     if (outcome == FileTranscriptionPipeline::Outcome::Failed)
-        LOG_ERROR(QString("File transcription failed (%1): %2").arg(m_model->task(row).path, error));
+        LOG_ERROR(QString("File transcription failed: %1").arg(m_model->task(row).path));
 
     switch (outcome) {
     case FileTranscriptionPipeline::Outcome::Done:

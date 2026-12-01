@@ -120,15 +120,15 @@ void logMacLaunchContext()
 
     // App Translocation：未移出 DMG / 下载目录的应用被挂载到只读随机路径，资源与数据目录行为会变。
     if (appDir.contains("/AppTranslocation/")) {
-        LOG_WARN("Env | 应用运行在 Gatekeeper 的 AppTranslocation 沙盒路径下，请先把 .app 拖进「应用程序」再启动");
+        LOG_WARN("Env | running from a Gatekeeper AppTranslocation path, move the .app to Applications before launching");
     }
     if (appDir.startsWith("/Volumes/")) {
-        LOG_WARN("Env | 应用正从挂载卷(DMG)直接运行，请先拷贝到「应用程序」");
+        LOG_WARN("Env | running directly from a mounted volume (DMG), copy the app to Applications first");
     }
 
     const QByteArray bundleUtf8 = QFile::encodeName(bundle);
     if (getxattr(bundleUtf8.constData(), "com.apple.quarantine", nullptr, 0, 0, XATTR_NOFOLLOW) >= 0) {
-        LOG_WARN("Env | bundle 带有 com.apple.quarantine 隔离标记（可执行 xattr -dr com.apple.quarantine <app> 清除）");
+        LOG_WARN("Env | bundle has the com.apple.quarantine flag (clear it with xattr -dr com.apple.quarantine <app>)");
     }
 }
 
@@ -213,7 +213,7 @@ void logDirectoryListing(const QString& label, const QString& dir, int maxEntrie
     }
 
     if (count == 0) {
-        LOG_WARN(QString("%1: directory is EMPTY %2（解压可能中断）").arg(label, dir));
+        LOG_WARN(QString("%1: directory is EMPTY %2 (extraction may have been interrupted)").arg(label, dir));
     } else if (count > maxEntries) {
         LOG_DEBUG(QString("%1:   ... and %2 more files").arg(label).arg(count - maxEntries));
     }

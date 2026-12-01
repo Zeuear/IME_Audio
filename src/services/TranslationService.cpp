@@ -14,6 +14,7 @@ TranslationService::TranslationService(ITranslationBackend* backend, QObject* pa
     // worker 崩溃/断开时不能让调用方永远等下去
     connect(m_backend, &QObject::destroyed, this, [this]() {
         m_backend = nullptr;
+        LOG_WARN("Translation backend disconnected");
         failAll(QStringLiteral("翻译后端已断开"));
     });
 }
@@ -24,10 +25,12 @@ bool TranslationService::hasBackend() const {
 
 void TranslationService::translate(const QString& text, const QString& from, const QString& to, ResultCallback cb) {
     if (!m_backend) {
+        LOG_WARN("Translation failed: no backend");
         cb(false, {}, QStringLiteral("翻译后端不可用"));
         return;
     }
     if (!m_backend->isAvailable(from, to)) {
+        LOG_WARN(QString("Translation failed: model not installed (%1 -> %2)").arg(from, to));
         cb(false, {}, QStringLiteral("翻译模型未安装"));
         return;
     }
@@ -38,6 +41,7 @@ void TranslationService::translate(const QString& text, const QString& from, con
     m_backend->translate(id, text, from, to);
 
     QTimer::singleShot(m_timeoutMs, this, [this, id]() {
+        if (m_pending.contains(id)) LOG_WARN("Translation timed out");
         fail(id, QStringLiteral("翻译超时"));
     });
 }

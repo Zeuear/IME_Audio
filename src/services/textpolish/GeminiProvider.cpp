@@ -10,6 +10,7 @@
 
 #include "TextPolishPrompts.h"
 #include "utils/Logger.h"
+#include "utils/ReplyLog.h"
 
 using namespace TextPolishPrompts;
 
@@ -88,16 +89,19 @@ QString GeminiProvider::extractTextFromResponse(const QByteArray& responseJson, 
     QJsonParseError parseErr;
     QJsonDocument doc = QJsonDocument::fromJson(responseJson, &parseErr);
     if (parseErr.error != QJsonParseError::NoError) {
+        LOG_WARN(QString("Gemini response is not valid JSON (parse error %1)").arg(int(parseErr.error)));
         if (error) *error = QStringLiteral("响应解析失败: %1").arg(parseErr.errorString());
         return {};
     }
     QJsonObject root = doc.object();
     if (root.contains("error")) {
+        LOG_WARN(QString("Gemini server error: %1").arg(root["error"].toObject().value("message").toString()));
         if (error) *error = root["error"].toObject().value("message").toString();
         return {};
     }
     QJsonArray candidates = root.value("candidates").toArray();
     if (candidates.isEmpty()) {
+        LOG_WARN("Gemini response has no candidates");
         if (error) *error = QStringLiteral("无候选结果");
         return {};
     }
@@ -113,6 +117,7 @@ void GeminiProvider::polish(const QString& inputText,
                             QNetworkAccessManager* mgr,
                             ResultCallback done) {
     if (params.apiKey.isEmpty()) {
+        LOG_WARN("Gemini request failed: API key not set");
         done(false, {}, QStringLiteral("没有配置 API Key"));
         return;
     }
@@ -125,6 +130,7 @@ void GeminiProvider::polish(const QString& inputText,
     QObject::connect(reply, &QNetworkReply::finished, mgr, [reply, done]() {
         reply->deleteLater();
         if (reply->error() != QNetworkReply::NoError) {
+            LOG_WARN(QString("Gemini request failed: %1").arg(replyLogText(reply)));
             done(false, {}, reply->errorString());
             return;
         }
@@ -139,10 +145,12 @@ void GeminiProvider::transcribe(const QByteArray& wavBytes,
                                 QNetworkAccessManager* mgr,
                                 ResultCallback done) {
     if (wavBytes.isEmpty()) {
+        LOG_WARN("Gemini request failed: empty audio");
         done(false, {}, QStringLiteral("音频数据为空"));
         return;
     }
     if (params.apiKey.isEmpty()) {
+        LOG_WARN("Gemini request failed: API key not set");
         done(false, {}, QStringLiteral("API密钥为空"));
         return;
     }
@@ -156,6 +164,7 @@ void GeminiProvider::transcribe(const QByteArray& wavBytes,
     QObject::connect(reply, &QNetworkReply::finished, mgr, [reply, done]() {
         reply->deleteLater();
         if (reply->error() != QNetworkReply::NoError) {
+            LOG_WARN(QString("Gemini request failed: %1").arg(replyLogText(reply)));
             done(false, {}, reply->errorString());
             return;
         }

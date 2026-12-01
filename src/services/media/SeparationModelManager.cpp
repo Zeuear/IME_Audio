@@ -74,7 +74,7 @@ void SeparationModelManager::ensure()
     connect(dl, &Downloader::error, this, [this, dl](const QString& err) {
         dl->deleteLater();
         if (m_downloader == dl) m_downloader = nullptr;
-        LOG_WARN(QString("SeparationModelManager: download failed: %1").arg(err));
+        LOG_WARN("SeparationModelManager: download failed");
         emit failed(QStringLiteral("人声分离模型下载失败：") + err);
     });
     dl->start(QUrl(QString::fromLatin1(kModelUrl)), modelPath());

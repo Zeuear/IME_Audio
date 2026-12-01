@@ -150,7 +150,7 @@ void WorkflowManager::onModelLoadFinished(bool ok) {
 }
 
 void WorkflowManager::onRecorderError(const QString& title, const QString& cause) {
-    LOG_ERROR(QString("Recorder error: %1 %2").arg(title, cause));
+    LOG_ERROR("Recorder error, see the entries above");
     emit errorOccurred(title, cause);
 }
 
@@ -210,7 +210,7 @@ void WorkflowManager::onUtteranceTranscribed(bool success, const QString& rawTex
     }
     else {
         emit errorOccurred(tr("语音识别失败"), errorMsg);
-        LOG_WARN(QString("Transcription failed: %1").arg(errorMsg));
+        LOG_WARN("Transcription failed, see the entries above");
         transitionTo(WorkflowState::Processing, WorkflowEvent::UtteranceTranscribed);
     }
 

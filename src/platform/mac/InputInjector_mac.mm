@@ -99,8 +99,8 @@ bool ensureAccessibilityTrusted() {
     static const bool s_prompted = PlatformPermissions::requestAccessibility(true);
     (void)s_prompted;
 
-    LOG_ERROR("InputInjector(mac): 缺少「辅助功能」授权，合成的键盘事件会被系统丢弃；"
-              "请在系统设置 → 隐私与安全性 → 辅助功能中勾选本应用并重启");
+    LOG_ERROR("InputInjector(mac): Accessibility permission missing, synthesized key events will be dropped; "
+              "enable this app in System Settings > Privacy & Security > Accessibility and restart");
     return false;
 }
 
