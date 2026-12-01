@@ -3,12 +3,14 @@
 #include <QCheckBox>
 #include <QDialogButtonBox>
 #include <QFileDialog>
+#include <QFrame>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QPlainTextEdit>
 #include <QPushButton>
 #include <QSignalBlocker>
 #include <QTimer>
+#include <QToolButton>
 #include <QVBoxLayout>
 
 BatchImportDialog::BatchImportDialog(bool translation, const QString& langA, const QString& langB, QWidget* parent)
@@ -17,11 +19,10 @@ BatchImportDialog::BatchImportDialog(bool translation, const QString& langA, con
     setMinimumSize(600, 460);
 
     auto* hint = new QLabel(this);
-    hint->setWordWrap(true);
     hint->setEnabled(false);
-    // 顶部只留一行，免得挤占输入框；完整写法放在「写法示例」弹出层里
-    hint->setText(translation ? tr("One entry per line: source => translation. Click \"Formats\" for more ways to write it.")
-                              : tr("One entry per line: heard as => write as. Click \"Formats\" for more ways to write it."));
+    // 顶部只留一行，免得挤占输入框；完整写法放在「?」弹出层里
+    hint->setText(translation ? tr("One entry per line: source => translation.")
+                              : tr("One entry per line: heard as => write as."));
 
     // 弹出层：先给一句话规则，再列几种写法，每种配一个能直接照抄的例子；示例是数据，不走翻译
     const auto row = [](const QString& example, const QString& desc) {
@@ -34,36 +35,49 @@ BatchImportDialog::BatchImportDialog(bool translation, const QString& langA, con
               + row(QStringLiteral("GPU=>显卡; CPU=>处理器"), tr("several rules on one line: separate with ;"))
               + QStringLiteral("<br>") + tr("You can also paste JSON or an exported TSV.")
         : tr("One entry per line, \"heard as\" => \"write as\":")
-              + row(QStringLiteral("k8s => Kubernetes"), tr("basic (-> = tab or comma also work)"))
-              + row(QStringLiteral("k8s / 开八斯 => Kubernetes"), tr("several ways it is heard: separate with / or comma"))
-              + row(QStringLiteral("Aurapro"), tr("a single word: only teaches the recognizer this word"))
-              + row(QStringLiteral("a=>b; c=>d"), tr("several rules on one line: separate with ;"))
+              + row(QStringLiteral("青花词 => 青花瓷"), tr("basic (-> = tab or comma also work)"))
+              + row(QStringLiteral("兰庭序 / 兰亭续 => 兰亭序"), tr("several ways it is heard: separate with / or comma"))
+              + row(QStringLiteral("莫高窟"), tr("a single word: only teaches the recognizer this word"))
+              + row(QStringLiteral("水墨化=>水墨画; 古争=>古筝"), tr("several rules on one line: separate with ;"))
               + QStringLiteral("<br>") + tr("You can also paste JSON or an exported TSV."));
 
     m_edit = new QPlainTextEdit(this);
     // 示例是数据而不是界面文字，不走翻译
     m_edit->setPlaceholderText(translation
         ? QStringLiteral("neural network => 神经网络\nGPU -> 显卡\nlatency = 延迟")
-        : QStringLiteral("k8s, 开八斯 => Kubernetes\nGPT -> GPT-4\nAurapro"));
+        : QStringLiteral("青花词 => 青花瓷\n兰庭序, 兰亭续 -> 兰亭序\n莫高窟"));
     m_edit->setAcceptDrops(false);
 
     auto* openBtn = new QPushButton(tr("Open File..."), this);
     m_swap = new QCheckBox(tr("Swap the two columns"), this);
     m_swap->setVisible(translation);
-    auto* formatsBtn = new QPushButton(tr("Formats"), this);
-    // Qt::Popup：点弹出层以外任何地方自动收起，不用管关闭
-    auto* formatsPopup = new QLabel(formatsHtml, this, Qt::Popup);
-    formatsPopup->setTextFormat(Qt::RichText);
+    auto* formatsBtn = new QToolButton(this);
+    formatsBtn->setText(QStringLiteral("?"));
+    formatsBtn->setToolTip(tr("Formats"));
+    formatsBtn->setFixedSize(20, 20);
+    formatsBtn->setStyleSheet(QStringLiteral("QToolButton { border: 1px solid gray; border-radius: 10px; padding: 0px; }"
+                                             "QToolButton:hover { border-color: palette(highlight); }"));
+    // 弹出层本身不能是 QLabel：它重写了鼠标/按键处理，点外面和按 Esc 都关不掉
+    auto* formatsPopup = new QFrame(this, Qt::Popup);
     formatsPopup->setFrameShape(QFrame::StyledPanel);
-    formatsPopup->setMargin(10);
-    connect(formatsBtn, &QPushButton::clicked, this, [formatsBtn, formatsPopup]() {
+    // 再点一次「?」是收起；不加这句，那次点击会重放给按钮又弹出来
+    formatsPopup->setAttribute(Qt::WA_NoMouseReplay);
+    auto* formatsLabel = new QLabel(formatsHtml, formatsPopup);
+    formatsLabel->setTextFormat(Qt::RichText);
+    auto* popupLayout = new QVBoxLayout(formatsPopup);
+    popupLayout->addWidget(formatsLabel);
+    connect(formatsBtn, &QToolButton::clicked, this, [hint, formatsBtn, formatsPopup]() {
         formatsPopup->adjustSize();
-        formatsPopup->move(formatsBtn->mapToGlobal(QPoint(0, formatsBtn->height() + 2)));
+        formatsPopup->move(hint->mapToGlobal(QPoint(0, 0)).x(),
+                           formatsBtn->mapToGlobal(QPoint(0, formatsBtn->height() + 4)).y());
         formatsPopup->show();
     });
+    auto* hintRow = new QHBoxLayout;
+    hintRow->addWidget(hint);
+    hintRow->addWidget(formatsBtn);
+    hintRow->addStretch();
     auto* tools = new QHBoxLayout;
     tools->addWidget(openBtn);
-    tools->addWidget(formatsBtn);
     tools->addWidget(m_swap);
     tools->addStretch();
 
@@ -77,7 +91,7 @@ BatchImportDialog::BatchImportDialog(bool translation, const QString& langA, con
     m_buttons->button(QDialogButtonBox::Ok)->setText(tr("Import"));
 
     auto* layout = new QVBoxLayout(this);
-    layout->addWidget(hint);
+    layout->addLayout(hintRow);
     layout->addWidget(m_edit, 1);
     layout->addLayout(tools);
     layout->addWidget(m_summary);

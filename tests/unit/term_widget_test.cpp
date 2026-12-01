@@ -3,12 +3,15 @@
 #include <QAbstractItemModel>
 #include <QDialogButtonBox>
 #include <QEnterEvent>
+#include <QApplication>
 #include <QListView>
+#include <QMouseEvent>
 #include <QPushButton>
 #include <QTemporaryDir>
 #include <QCoreApplication>
 #include <QElapsedTimer>
 #include <QThread>
+#include <QToolButton>
 
 #include "services/dictionary/DictionaryLanguages.h"
 #include "services/dictionary/DictionaryProfiles.h"
@@ -98,6 +101,28 @@ TEST(BatchImportDialogTest, SuggestsSwappingWhenColumnsAreBackwards) {
     EXPECT_TRUE(dialog.swapColumns());
     dialog.setText(QStringLiteral("神 => Бог\n耶稣 => Исус"));
     EXPECT_FALSE(dialog.swapColumns());
+}
+
+TEST(BatchImportDialogTest, FormatsPopupClosesOnOutsideClickAndEscape) {
+    BatchImportDialog dialog(false, QString(), QString());
+    dialog.show();
+    auto* help = dialog.findChild<QToolButton*>();
+    ASSERT_NE(help, nullptr);
+
+    help->click();
+    QWidget* popup = QApplication::activePopupWidget();
+    ASSERT_NE(popup, nullptr);
+    const QPointF outside(-5, -5);
+    QMouseEvent press(QEvent::MouseButtonPress, outside, popup->mapToGlobal(outside), Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
+    QApplication::sendEvent(popup, &press);
+    EXPECT_FALSE(popup->isVisible());
+
+    help->click();
+    ASSERT_TRUE(popup->isVisible());
+    QKeyEvent esc(QEvent::KeyPress, Qt::Key_Escape, Qt::NoModifier);
+    QApplication::sendEvent(popup, &esc);
+    EXPECT_FALSE(popup->isVisible());
+    EXPECT_TRUE(dialog.isVisible());
 }
 
 TEST(DictionaryLanguagesTest, CodeFromNameAcceptsChineseEnglishAndCodes) {

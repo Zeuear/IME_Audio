@@ -94,13 +94,13 @@
     </message>
     <message>
         <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="23"/>
-        <source>One entry per line: source =&gt; translation. Click &quot;Formats&quot; for more ways to write it.</source>
-        <translation>每行一条：源词 =&gt; 译文。点「写法」查看更多写法。</translation>
+        <source>One entry per line: source =&gt; translation.</source>
+        <translation>每行一条：源词 =&gt; 译文。</translation>
     </message>
     <message>
         <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="24"/>
-        <source>One entry per line: heard as =&gt; write as. Click &quot;Formats&quot; for more ways to write it.</source>
-        <translation>每行一条：听成 =&gt; 写成。点「写法」查看更多写法。</translation>
+        <source>One entry per line: heard as =&gt; write as.</source>
+        <translation>每行一条：听成 =&gt; 写成。</translation>
     </message>
     <message>
         <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="31"/>
