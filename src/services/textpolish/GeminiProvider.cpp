@@ -18,7 +18,7 @@ QString GeminiProvider::buildEndpoint(const TextPolishService::RequestParams& pa
         ? QStringLiteral("https://generativelanguage.googleapis.com/v1beta/models/")
         : params.customUrl;
 
-    QString model = params.model.isEmpty() ? QStringLiteral("gemini-1.5-flash") : params.model;
+    QString model = params.model.isEmpty() ? QStringLiteral("gemini-flash-lite-latest") : params.model;
     // Key 走请求头：Qt 的 HTTP 错误文本带完整 URL，放查询串会被写进日志
     return QString("%1%2:generateContent").arg(base, model);
 }

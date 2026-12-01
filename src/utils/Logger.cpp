@@ -2,6 +2,7 @@
 #include <QDateTime>
 #include <QDebug>
 #include <QFile>
+#include <QFileInfo>
 #include <QTextStream>
 
 Logger& Logger::instance() {
@@ -20,6 +21,13 @@ void Logger::log(const QString& level, const QString& message) {
     if (m_logPath.isEmpty()) {
         qDebug() << QString("[%1] %2 | %3").arg(QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss.zzz"), level, message);
         return;
+    }
+
+    constexpr qint64 kMaxLogBytes = 5 * 1024 * 1024;
+    if (QFileInfo(m_logPath).size() > kMaxLogBytes) {
+        const QString previous = m_logPath + ".1";
+        QFile::remove(previous);
+        QFile::rename(m_logPath, previous);
     }
 
     QFile file(m_logPath);

@@ -50,6 +50,24 @@ TEST_F(TextPostProcessorTest, DetectsAskingQuestionByAskingWordsChinese) {
     EXPECT_EQ(result, "今天几点？");
 }
 
+TEST_F(TextPostProcessorTest, ChineseSentenceFinalParticlesPickTheMark) {
+    TextPostProcessor proc;
+    for (const char* text : { "你好吗", "这是什么", "真的嘛", "你呢" })
+        EXPECT_TRUE(proc.addAutoPunctuation(text, "zh").endsWith(QStringLiteral("？"))) << text;
+    for (const char* text : { "好啊", "快走呀", "厉害哇", "下雨啦" })
+        EXPECT_TRUE(proc.addAutoPunctuation(text, "zh").endsWith(QStringLiteral("！"))) << text;
+}
+
+TEST_F(TextPostProcessorTest, EnglishGuessUsesWholeWordsNotSubstrings) {
+    TextPostProcessor proc;
+    EXPECT_EQ(proc.addAutoPunctuation("Show me the file", "en"), "Show me the file.");
+    EXPECT_EQ(proc.addAutoPunctuation("The room is bright", "en"), "The room is bright.");
+    EXPECT_EQ(proc.addAutoPunctuation("Somewhat greater than before", "en"), "Somewhat greater than before.");
+    EXPECT_EQ(proc.addAutoPunctuation("Do it now", "en"), "Do it now.");
+    EXPECT_EQ(proc.addAutoPunctuation("Can you hear me", "en"), "Can you hear me?");
+    EXPECT_EQ(proc.addAutoPunctuation("That is awesome", "en"), "That is awesome!");
+}
+
 // 回归：西语等带重音符号的拉丁文字之前被 ">127 字节" 的粗糙判断误当成中文，
 // 补的是中文全角句号「。」而不是西式句点，这里锁死按 language 分支而不是猜字节
 TEST_F(TextPostProcessorTest, AppendsAsciiPeriodForIncompleteSpanishSentence) {

@@ -35,6 +35,8 @@ public:
     ~SnippetStore() override;
 
     bool load();
+    // 原文件损坏并已移走时的备份路径
+    QString backupPath() const { return m_backupPath; }
     bool save();
     bool flush();
 
@@ -134,6 +136,9 @@ private:
 
     SnippetSearchIndex m_searchIndex;
     bool m_dirty = false;
+    // 原文件读不出来又没能备份：这次运行不写盘
+    bool m_readOnly = false;
+    QString m_backupPath;
     QTimer m_saveTimer;
 
     QString m_dataFilePath;

@@ -140,16 +140,16 @@ void MainWin::registerSettings()
         const PolishConfig& p = ConfigManager::instance().config().polish;
         if (p.usesLocalTranslation() || p.cloudEngineConfigured()) return;
         notify(NotifyLevel::Warning, QStringLiteral("AI 增强尚未配置"),
-               p.aiEngineIndex == 0 ? QStringLiteral("还没有填写 Gemini API Key，润色和翻译不会生效，听写结果保持原文")
+               p.engine == AiEngine::Gemini ? QStringLiteral("还没有填写 Gemini API Key，润色和翻译不会生效，听写结果保持原文")
                                     : QStringLiteral("还没有填写 API 地址，润色和翻译不会生效，听写结果保持原文"));
     });
     s->bindIndex(ui->ai_engine_comb,
-        [](const AppConfig& c) { return c.polish.aiEngineIndex; },
-        [](AppConfig& c, int v) { c.polish.aiEngineIndex = v; },
+        [](const AppConfig& c) { return static_cast<int>(c.polish.engine); },
+        [](AppConfig& c, int v) { c.polish.engine = static_cast<AiEngine>(v); },
         Opt{ Apply::Instant });
     s->bindText(ui->ai_model_comb,
-        [](const AppConfig& c) { return c.polish.model; },
-        [](AppConfig& c, const QString& v) { c.polish.model = v; },
+        [](const AppConfig& c) { return c.polish.current().model; },
+        [](AppConfig& c, const QString& v) { c.polish.editCurrent().model = v; },
         Opt{ Apply::Instant });
     s->bindData(ui->ai_style_comb,
         [](const AppConfig& c) { return c.polish.aiStyle; },
@@ -172,12 +172,12 @@ void MainWin::registerSettings()
         [](AppConfig& c, bool v) { c.polish.allowSelfSigned = v; },
         Opt{ Apply::Instant });
     s->bind(ui->api_url_edit,
-        [](const AppConfig& c) { return c.polish.apiUrl; },
-        [](AppConfig& c, const QString& v) { c.polish.apiUrl = v; },
+        [](const AppConfig& c) { return c.polish.current().url; },
+        [](AppConfig& c, const QString& v) { c.polish.editCurrent().url = v; },
         Opt{ Apply::OnCommit });
     s->bind(ui->api_key_edit,
-        [](const AppConfig& c) { return c.polish.apiKey; },
-        [](AppConfig& c, const QString& v) { c.polish.apiKey = v; },
+        [](const AppConfig& c) { return c.polish.current().key; },
+        [](AppConfig& c, const QString& v) { c.polish.editCurrent().key = v; },
         Opt{ Apply::OnCommit });
     s->bind(ui->custom_commands_edit,
         [](const AppConfig& c) { return c.polish.prompt; },

@@ -62,12 +62,11 @@ void ConfigManager::applyDefaults() {
     m_config.sherpa.useGpu = false;
 
     m_config.polish.enableAiEnhancement = false;
-    m_config.polish.aiEngineIndex = 0;
+    m_config.polish.engine = AiEngine::Gemini;
     m_config.polish.aiStyle = "智慧预设";
     m_config.polish.targetLang = "不翻译";
     m_config.polish.translateEnabled = false;
     m_config.polish.translateSourceLang = "auto";
-    m_config.polish.translateModel.clear();
     m_config.polish.allowSelfSigned = true;
 
     m_config.hotkey = kDefaultHotkey;
@@ -126,52 +125,41 @@ bool ConfigManager::load() {
     s.endGroup();
 
     s.beginGroup("gemini");
-    m_config.polish.aiEngineIndex = s.value("aiEngineIndex", 0).toInt();
-    m_config.polish.enableAiEnhancement = s.value("enableAiEnhancement").toBool();
-    m_config.polish.apiKey = s.value("apiKey").toString();
-    m_config.polish.apiUrl = s.value("apiUrl").toString();
-    m_config.polish.projectId = s.value("projectId").toString();
-    m_config.polish.model = s.value("model").toString();
-    for (int engine = 0; engine <= kOpenWebUiEngine; ++engine) {
-        const QString url = s.value(QStringLiteral("apiUrl_%1").arg(engine)).toString();
-        const QString key = s.value(QStringLiteral("apiKey_%1").arg(engine)).toString();
-        if (!url.isEmpty()) m_config.polish.apiUrlByEngine[engine] = url;
-        if (!key.isEmpty()) m_config.polish.apiKeyByEngine[engine] = key;
+    PolishConfig& polish = m_config.polish;
+    polish.engine = static_cast<AiEngine>(s.value("aiEngineIndex", 0).toInt());
+    polish.enableAiEnhancement = s.value("enableAiEnhancement").toBool();
+    polish.projectId = s.value("projectId").toString();
+    polish.engines.clear();
+    for (int i = 0; i <= static_cast<int>(AiEngine::OpenWebUi); ++i) {
+        const auto value = [&s, i](const char* name) {
+            return s.value(QStringLiteral("%1_%2").arg(QLatin1String(name)).arg(i)).toString();
+        };
+        const EngineSettings saved{ value("apiUrl"), value("apiKey"), value("model"), value("translateModel") };
+        if (!saved.url.isEmpty() || !saved.key.isEmpty() || !saved.model.isEmpty() || !saved.translateModel.isEmpty())
+            polish.engines[static_cast<AiEngine>(i)] = saved;
     }
-    // 旧版本只存了一份地址和密钥，归给当时选中的引擎
-    if (!m_config.polish.apiUrlByEngine.contains(m_config.polish.aiEngineIndex))
-        m_config.polish.apiUrlByEngine[m_config.polish.aiEngineIndex] = m_config.polish.apiUrl;
-    if (!m_config.polish.apiKeyByEngine.contains(m_config.polish.aiEngineIndex))
-        m_config.polish.apiKeyByEngine[m_config.polish.aiEngineIndex] = m_config.polish.apiKey;
-    for (int engine = 0; engine <= kOpenWebUiEngine; ++engine) {
-        const QString saved = s.value(QStringLiteral("model_%1").arg(engine)).toString();
-        if (!saved.isEmpty()) m_config.polish.modelByEngine[engine] = saved;
-    }
-    // 旧版本只存一个 model 归给当时引擎；Gemini 模型名不能归给 Ollama / OpenAI 兼容
-    if (!m_config.polish.modelByEngine.contains(m_config.polish.aiEngineIndex)) {
-        const bool foreignGemini = m_config.polish.aiEngineIndex != 0
-                                   && m_config.polish.model.startsWith(QStringLiteral("gemini-"), Qt::CaseInsensitive);
-        m_config.polish.modelByEngine[m_config.polish.aiEngineIndex] = foreignGemini ? QString() : m_config.polish.model;
-        if (foreignGemini) m_config.polish.model.clear();
+
+    const bool hadOwnModel = !polish.current().model.isEmpty();
+    EngineSettings& current = polish.editCurrent();
+    current.url = s.value("apiUrl").toString();
+    current.key = s.value("apiKey").toString();
+    current.model = s.value("model").toString();
+    if (!hadOwnModel && polish.engine != AiEngine::Gemini
+        && current.model.startsWith(QStringLiteral("gemini-"), Qt::CaseInsensitive)) {
+        current.model.clear();
     }
     m_config.polish.prompt = s.value("prompt").toString();
     m_config.polish.vocab = s.value("vocab").toString();
     m_config.polish.targetLang = s.value("targetLang").toString();
     m_config.polish.aiStyle = s.value("aiStyle").toString();
-    // 老配置没有这个开关：已经选过目标语言的用户升级后保持翻译开启
+
     const QString target = m_config.polish.targetLang;
     m_config.polish.translateEnabled = s.contains("translateEnabled")
         ? s.value("translateEnabled").toBool()
         : (!target.isEmpty() && target != "不翻译");
     m_config.polish.translateSourceLang = s.value("translateSourceLang", "auto").toString();
-    m_config.polish.translateModel = s.value("translateModel", "").toString();
+    current.translateModel = s.value("translateModel", "").toString();
     m_config.polish.allowSelfSigned = s.value("allowSelfSigned", true).toBool();
-    for (int engine = 1; engine <= kOpenWebUiEngine; ++engine) {
-        const QString saved = s.value(QStringLiteral("translateModel_%1").arg(engine)).toString();
-        if (!saved.isEmpty()) m_config.polish.translateModelByEngine[engine] = saved;
-    }
-    if (!m_config.polish.translateModelByEngine.contains(m_config.polish.aiEngineIndex))
-        m_config.polish.translateModelByEngine[m_config.polish.aiEngineIndex] = m_config.polish.translateModel;
     s.endGroup();
 
     s.beginGroup("terms");
@@ -231,31 +219,27 @@ bool ConfigManager::save() {
 
     s.beginGroup("gemini");
     s.setValue("enableAiEnhancement", m_config.polish.enableAiEnhancement);
-    s.setValue("aiEngineIndex", m_config.polish.aiEngineIndex);
-    s.setValue("apiKey", m_config.polish.apiKey);
-    s.setValue("apiUrl", m_config.polish.apiUrl);
+    s.setValue("aiEngineIndex", static_cast<int>(m_config.polish.engine));
+    const EngineSettings current = m_config.polish.editCurrent();
+    s.setValue("apiKey", current.key);
+    s.setValue("apiUrl", current.url);
     s.setValue("projectId", m_config.polish.projectId);
-    s.setValue("model", m_config.polish.model);
-    m_config.polish.apiUrlByEngine[m_config.polish.aiEngineIndex] = m_config.polish.apiUrl;
-    m_config.polish.apiKeyByEngine[m_config.polish.aiEngineIndex] = m_config.polish.apiKey;
-    for (auto it = m_config.polish.apiUrlByEngine.cbegin(); it != m_config.polish.apiUrlByEngine.cend(); ++it)
-        s.setValue(QStringLiteral("apiUrl_%1").arg(it.key()), it.value());
-    for (auto it = m_config.polish.apiKeyByEngine.cbegin(); it != m_config.polish.apiKeyByEngine.cend(); ++it)
-        s.setValue(QStringLiteral("apiKey_%1").arg(it.key()), it.value());
-    m_config.polish.modelByEngine[m_config.polish.aiEngineIndex] = m_config.polish.model;
-    for (auto it = m_config.polish.modelByEngine.cbegin(); it != m_config.polish.modelByEngine.cend(); ++it)
-        s.setValue(QStringLiteral("model_%1").arg(it.key()), it.value());
+    s.setValue("model", current.model);
+    for (auto it = m_config.polish.engines.cbegin(); it != m_config.polish.engines.cend(); ++it) {
+        const int i = static_cast<int>(it.key());
+        s.setValue(QStringLiteral("apiUrl_%1").arg(i), it->url);
+        s.setValue(QStringLiteral("apiKey_%1").arg(i), it->key);
+        s.setValue(QStringLiteral("model_%1").arg(i), it->model);
+        s.setValue(QStringLiteral("translateModel_%1").arg(i), it->translateModel);
+    }
     s.setValue("prompt", m_config.polish.prompt);
     s.setValue("vocab", m_config.polish.vocab);
     s.setValue("aiStyle", m_config.polish.aiStyle);
     s.setValue("targetLang", m_config.polish.targetLang);
     s.setValue("translateEnabled", m_config.polish.translateEnabled);
     s.setValue("translateSourceLang", m_config.polish.translateSourceLang);
-    s.setValue("translateModel", m_config.polish.translateModel);
+    s.setValue("translateModel", current.translateModel);
     s.setValue("allowSelfSigned", m_config.polish.allowSelfSigned);
-    m_config.polish.translateModelByEngine[m_config.polish.aiEngineIndex] = m_config.polish.translateModel;
-    for (auto it = m_config.polish.translateModelByEngine.cbegin(); it != m_config.polish.translateModelByEngine.cend(); ++it)
-        s.setValue(QStringLiteral("translateModel_%1").arg(it.key()), it.value());
     s.endGroup();
 
     s.beginGroup("terms");

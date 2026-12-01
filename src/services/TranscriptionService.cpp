@@ -138,20 +138,6 @@ void TranscriptionService::onSherpaTranscribed(bool ok, const QString& text, con
     runAiStages(t, text);
 }
 
-TextPolishService::RequestParams TranscriptionService::aiRequestParams() const {
-    const PolishConfig& pc = m_config.polish;
-    TextPolishService::RequestParams params;
-    params.aiEngine = pc.aiEngineIndex;
-    params.apiKey = pc.apiKey;
-    params.customUrl = pc.apiUrl;
-    params.allowSelfSigned = pc.allowSelfSigned;
-    params.model = pc.model;
-    params.style = pc.aiStyle;
-    params.customPrompt = pc.prompt;
-    params.aiVocab = pc.vocab;
-    return params;
-}
-
 void TranscriptionService::runAiStages(const Ticket& t, const QString& text) {
     const PolishConfig& pc = m_config.polish;
     // 没配置好的引擎直接用原文，不当作失败：否则听写时每句都弹一次"润色失败"；本地翻译在 finish 里做
@@ -161,9 +147,9 @@ void TranscriptionService::runAiStages(const Ticket& t, const QString& text) {
     }
     // 文件转录保留原文，译文由 translateForFile 另出，这里不能顺带翻译
     const QString target = t.fileMode ? QStringLiteral("不翻译") : pc.cloudTargetLang();
-    const auto caps = m_textPolishService->capabilities(pc.aiEngineIndex);
+    const auto caps = m_textPolishService->capabilities(pc.engine);
     const AiStagePlan plan = planAiStages(pc.enableAiEnhancement, target, caps.canPolish, caps.canTranslate,
-                                          pc.model, pc.effectiveTranslateModel());
+                                          pc.current().model, pc.effectiveTranslateModel());
     if (!plan.polish && !plan.translate) {
         finish(t, true, text, {});
         return;
@@ -182,7 +168,7 @@ void TranscriptionService::runAiStages(const Ticket& t, const QString& text) {
 void TranscriptionService::runAiPolish(const Ticket& t) {
     const AiJob* job = m_aiJobs.find(t.seq);
     if (!job) return;
-    TextPolishService::RequestParams params = aiRequestParams();
+    TextPolishService::RequestParams params = TextPolishService::paramsFor(m_config.polish);
     // 同一个通用模型时润色和翻译合成一次请求；否则润色只润色，翻译交给下一段
     params.targetLang = job->plan.combined ? job->target : QStringLiteral("不翻译");
     m_textPolishService->polishText(job->current, params,
@@ -194,13 +180,16 @@ void TranscriptionService::onAiPolishDone(const Ticket& t, bool ok, const QStrin
     if (!job) return;   // 超时已经按原文结束过，迟到的真实结果直接忽略，避免重复提示
 
     QString next = polished;
-    if (!ok) {
-        LOG_WARN(QString("Text polish failed: %1").arg(error));
-        const auto outcome = decideEnhancementOutcome(false, job->source, polished);
-        if (outcome.usedFallback) emit enhancementFailed(explainOllamaError(error), t.fileMode);
+    // Gemini 的提示词要求纯噪音时返回空串；其他引擎返回空按失败处理，免得整句丢失
+    const bool blank = ok && polished.trimmed().isEmpty() && m_config.polish.engine != AiEngine::Gemini;
+    if (!ok || blank) {
+        const QString cause = blank ? QStringLiteral("润色结果为空") : error;
+        LOG_WARN(QString("Text polish failed: %1").arg(cause));
+        const auto outcome = decideEnhancementOutcome(false, job->source, {});
+        if (outcome.usedFallback) emit enhancementFailed(explainOllamaError(cause), t.fileMode);
         if (!outcome.success) {
             m_aiJobs.take(t.seq);
-            finish(t, false, {}, error);
+            finish(t, false, {}, cause);
             return;
         }
         next = outcome.text;
@@ -217,7 +206,7 @@ void TranscriptionService::onAiPolishDone(const Ticket& t, bool ok, const QStrin
 void TranscriptionService::runAiTranslation(const Ticket& t) {
     const AiJob* job = m_aiJobs.find(t.seq);
     if (!job) return;
-    TextPolishService::RequestParams params = aiRequestParams();
+    TextPolishService::RequestParams params = TextPolishService::paramsFor(m_config.polish);
     params.model = job->plan.translateModel;
     params.targetLang = job->target;
     params.translateOnly = true;
@@ -249,16 +238,8 @@ void TranscriptionService::finishAiJob(const Ticket& t, const QString& text, boo
 }
 
 void TranscriptionService::transcribeGemini(const QByteArray &wavBytes, const Ticket& t) {
-    TextPolishService::RequestParams p;
-    p.apiKey = m_config.polish.apiKey;
-    p.model = m_config.polish.model;
-    p.customUrl = m_config.polish.apiUrl;
+    TextPolishService::RequestParams p = TextPolishService::geminiSpeechParams(m_config);
     p.targetLang = t.fileMode ? QStringLiteral("不翻译") : m_config.polish.cloudTargetLang();
-    p.style = m_config.polish.aiStyle;
-    p.customPrompt = m_config.polish.prompt;
-    p.replaceRules = m_config.replaceRules;
-    p.aiVocab = m_config.polish.vocab;
-    p.aiEngine = m_config.polish.aiEngineIndex;
 
     GeminiProvider provider;
     provider.transcribe(wavBytes, p, m_manager, [this, t](bool ok, QString text, QString err) {
@@ -543,7 +524,7 @@ bool TranscriptionService::fileTranslationActive() const {
     const PolishConfig& p = m_config.polish;
     if (!TextPolishPrompts::hasTranslationTarget(p.activeTargetLang())) return false;
     if (p.usesLocalTranslation()) return m_translationService && m_translationService->hasBackend();
-    return p.cloudEngineConfigured() && m_textPolishService->capabilities(p.aiEngineIndex).canTranslate;
+    return p.cloudEngineConfigured() && m_textPolishService->capabilities(p.engine).canTranslate;
 }
 
 void TranscriptionService::translateForFile(const QString& text, TranslateCallback done) {
@@ -585,11 +566,7 @@ void TranscriptionService::dispatchFileTranslation(const QString& text, Translat
         return;
     }
 
-    TextPolishService::RequestParams params;
-    params.aiEngine = p.aiEngineIndex;
-    params.apiKey = p.apiKey;
-    params.customUrl = p.apiUrl;
-    params.allowSelfSigned = p.allowSelfSigned;
+    TextPolishService::RequestParams params = TextPolishService::paramsFor(p);
     params.model = p.effectiveTranslateModel();
     params.targetLang = p.activeTargetLang();
     params.translateOnly = true;

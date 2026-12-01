@@ -1,5 +1,4 @@
 #include "TextPolishService.h"
-#include "config/AppConfig.h"
 #include "textpolish/TextPolishProvider.h"
 #include "textpolish/TextPolishPrompts.h"
 #include "textpolish/GeminiProvider.h"
@@ -21,9 +20,33 @@ std::unique_ptr<TextPolishProvider> TextPolishService::createProvider(const Requ
     return createTextPolishProvider(params);
 }
 
-TextPolishService::Capabilities TextPolishService::capabilities(int aiEngine) const {
+TextPolishService::RequestParams TextPolishService::paramsFor(const PolishConfig& config) {
+    const EngineSettings engine = config.current();
+    RequestParams params;
+    params.aiEngine = config.engine;
+    params.apiKey = engine.key;
+    params.customUrl = engine.url;
+    params.model = engine.model;
+    params.allowSelfSigned = config.allowSelfSigned;
+    params.style = config.aiStyle;
+    params.customPrompt = config.prompt;
+    params.aiVocab = config.vocab;
+    return params;
+}
+
+// 固定取 Gemini 那份设置：带上当前润色引擎的地址会把语音发到别处
+TextPolishService::RequestParams TextPolishService::geminiSpeechParams(const AppConfig& config) {
+    PolishConfig gemini = config.polish;
+    gemini.engine = AiEngine::Gemini;
+    RequestParams params = paramsFor(gemini);
+    if (!config.geminiKey.trimmed().isEmpty()) params.apiKey = config.geminiKey.trimmed();
+    params.replaceRules = config.replaceRules;
+    return params;
+}
+
+TextPolishService::Capabilities TextPolishService::capabilities(AiEngine aiEngine) const {
     // 本地离线翻译不是云端 provider：不润色、只翻译，没有连接测试和模型列表
-    if (aiEngine == kLocalTranslationEngine) return { false, true, false, false };
+    if (aiEngine == AiEngine::Local) return { false, true, false, false };
 
     RequestParams params;
     params.aiEngine = aiEngine;
@@ -34,7 +57,7 @@ TextPolishService::Capabilities TextPolishService::capabilities(int aiEngine) co
 }
 
 void TextPolishService::polishText(const QString& inputText, const RequestParams& params, PolishCallback done) {
-    if (params.aiEngine == kLocalTranslationEngine) {
+    if (params.aiEngine == AiEngine::Local) {
         done(true, inputText, {});
         return;
     }

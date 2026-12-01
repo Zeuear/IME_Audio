@@ -72,6 +72,18 @@
         <source>麦克风权限已被拒绝，请在「系统设置 → 隐私与安全性 → 麦克风」中允许本应用后重试</source>
         <translation>麦克风权限已被拒绝，请在「系统设置 → 隐私与安全性 → 麦克风」中允许本应用后重试</translation>
     </message>
+    <message>
+        <source>录音中断</source>
+        <translation>录音中断</translation>
+    </message>
+    <message>
+        <source>麦克风已断开或不可用，请检查设备后重新开始</source>
+        <translation>麦克风已断开或不可用，请检查设备后重新开始</translation>
+    </message>
+    <message>
+        <source>无法打开麦克风，请检查设备是否已连接或被其他程序独占</source>
+        <translation>无法打开麦克风，请检查设备是否已连接或被其他程序独占</translation>
+    </message>
 </context>
 <context>
     <name>BatchImportDialog</name>
@@ -1931,6 +1943,10 @@
         <source>Clear</source>
         <translation>清空</translation>
     </message>
+    <message>
+        <source>Clear the whole transcript? The saved copy is deleted too.</source>
+        <translation>清空整份稿子吗？磁盘上的备份也会删除。</translation>
+    </message>
 </context>
 <context>
     <name>MainWin</name>
@@ -2860,6 +2876,10 @@
         <location filename="../../src/app/MainWin.cpp" line="2048"/>
         <source>退出</source>
         <translation>退出</translation>
+    </message>
+    <message>
+        <source>Delete every downloaded recognition model? They will have to be downloaded again.</source>
+        <translation>删除所有已下载的识别模型吗？之后需要重新下载。</translation>
     </message>
 </context>
 <context>
@@ -4224,6 +4244,18 @@
         <location filename="../../src/ui/pages/TermWidget.cpp" line="819"/>
         <source>Check Conflicts</source>
         <translation>检查冲突</translation>
+    </message>
+    <message>
+        <source>The file has %1 entries. Merge them into this dictionary, or replace all of its entries?</source>
+        <translation>文件里有 %1 条词条。合并到当前词典，还是替换掉词典里的全部词条？</translation>
+    </message>
+    <message>
+        <source>Merge</source>
+        <translation>合并</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>替换</translation>
     </message>
 </context>
 <context>

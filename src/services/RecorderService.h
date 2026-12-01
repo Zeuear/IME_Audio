@@ -1,7 +1,9 @@
 #pragma once
 #include <QAudioFormat>
 #include <QByteArray>
+#include <QIODevice>
 #include <QObject>
+#include <QPointer>
 #include <atomic>
 #include <utility>
 
@@ -9,7 +11,6 @@
 #include "interfaces/workflow_interfaces.h"
 
 class QAudioSource;
-class QIODevice;
 class QThread;
 class SpectrumWorker;
 class SpeechSegmenter;
@@ -43,6 +44,7 @@ public:
 
 signals:
     void audioChunk(const QByteArray& pcm);
+    void deviceLost();
 
 private slots:
     void onAudioDataReady();
@@ -64,7 +66,7 @@ private:
     const AppConfig& m_config;
 
     QAudioSource* m_audioSource = nullptr;
-    QIODevice* m_audioDevice = nullptr;
+    QPointer<QIODevice> m_audioDevice;
     QAudioFormat m_deviceFormat;         
     bool m_needsConversion = false;
     bool m_isPaused = false;

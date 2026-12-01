@@ -304,6 +304,7 @@ bool SnippetStore::load() {
     }
 
     if (!file.open(QIODevice::ReadOnly)) {
+        m_readOnly = true;
         loadFromObject(getDefaultData());
         return false;
     }
@@ -313,6 +314,11 @@ bool SnippetStore::load() {
     QJsonParseError err;
     QJsonDocument doc = QJsonDocument::fromJson(data, &err);
     if (err.error != QJsonParseError::NoError || !doc.isObject()) {
+        m_backupPath = m_dataFilePath + ".corrupt-" + QDateTime::currentDateTime().toString("yyyyMMdd_HHmmss");
+        if (!QFile::rename(m_dataFilePath, m_backupPath)) {
+            m_backupPath.clear();
+            m_readOnly = true;
+        }
         loadFromObject(getDefaultData());
         return false;
     }
@@ -330,6 +336,7 @@ bool SnippetStore::save() {
 
 bool SnippetStore::flush() {
     m_saveTimer.stop();
+    if (m_readOnly) return false;
     if (!m_dirty) return true;
     m_dirty = false;
 

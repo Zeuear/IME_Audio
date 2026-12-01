@@ -35,8 +35,8 @@ TEST(ConfigRoundTrip, EveryUserSettingSurvivesSaveAndLoad) {
     w.audio.deviceId = 3; w.audio.deviceName = "mic";
     w.audio.voiceThreshold = 901; w.audio.silenceTimeoutMs = 1234; w.audio.minRecordMs = 456; w.audio.maxSegmentMs = 7890;
     w.sherpa.useGpu = true; w.sherpa.threads = 7; w.sherpa.languageModel = "Spanish"; w.sherpa.localModelRepoId = "a/b";
-    w.polish.aiEngineIndex = 2; w.polish.enableAiEnhancement = true; w.polish.apiKey = "k"; w.polish.apiUrl = "u";
-    w.polish.model = "m"; w.polish.prompt = "p"; w.polish.aiStyle = "s"; w.polish.targetLang = "t";
+    w.polish.engine = AiEngine::Ollama; w.polish.enableAiEnhancement = true; w.polish.editCurrent().key = "k"; w.polish.editCurrent().url = "u";
+    w.polish.editCurrent().model = "m"; w.polish.prompt = "p"; w.polish.aiStyle = "s"; w.polish.targetLang = "t";
     w.polish.translateEnabled = true; w.polish.translateSourceLang = "ja";
     w.injectToForeground = false;   // 默认是开，设成关才能证明读写了这一项
     w.barAlwaysOnTop = false;
@@ -56,8 +56,8 @@ TEST(ConfigRoundTrip, EveryUserSettingSurvivesSaveAndLoad) {
     EXPECT_EQ(r.audio.minRecordMs, 456); EXPECT_EQ(r.audio.maxSegmentMs, 7890);
     EXPECT_TRUE(r.sherpa.useGpu); EXPECT_EQ(r.sherpa.threads, 7);
     EXPECT_EQ(r.sherpa.languageModel, "Spanish"); EXPECT_EQ(r.sherpa.localModelRepoId, "a/b");
-    EXPECT_EQ(r.polish.aiEngineIndex, 2); EXPECT_TRUE(r.polish.enableAiEnhancement);
-    EXPECT_EQ(r.polish.apiKey, "k"); EXPECT_EQ(r.polish.apiUrl, "u"); EXPECT_EQ(r.polish.model, "m");
+    EXPECT_EQ(r.polish.engine, AiEngine::Ollama); EXPECT_TRUE(r.polish.enableAiEnhancement);
+    EXPECT_EQ(r.polish.current().key, "k"); EXPECT_EQ(r.polish.current().url, "u"); EXPECT_EQ(r.polish.current().model, "m");
     EXPECT_EQ(r.polish.prompt, "p"); EXPECT_EQ(r.polish.aiStyle, "s"); EXPECT_EQ(r.polish.targetLang, "t");
     EXPECT_TRUE(r.polish.translateEnabled); EXPECT_EQ(r.polish.translateSourceLang, "ja");
     EXPECT_FALSE(r.injectToForeground);
@@ -131,13 +131,13 @@ TEST(ConfigRoundTrip, PolishSwitchAndEngineAreIndependent) {
         ConfigManager writer;
         writer.load();   // 与真实使用一致：先载入再改；未载入的实例不允许覆盖已存在的配置
         writer.config().polish.enableAiEnhancement = enabled;
-        writer.config().polish.aiEngineIndex = 2;
+        writer.config().polish.engine = AiEngine::Ollama;
         ASSERT_TRUE(writer.save());
 
         ConfigManager reader;
         reader.load();
         EXPECT_EQ(reader.config().polish.enableAiEnhancement, enabled);
-        EXPECT_EQ(reader.config().polish.aiEngineIndex, 2);
+        EXPECT_EQ(reader.config().polish.engine, AiEngine::Ollama);
     }
 
     ConfigManager::setConfigFilePath(oldPath);
@@ -190,11 +190,11 @@ TEST(PolishConfigTest, ActiveTargetLangFollowsSwitchAndEngine) {
     EXPECT_EQ(c.activeTargetLang(), QString("不翻译"));
     EXPECT_EQ(c.targetLang, QString("英文"));
 
-    c.translateEnabled = true; c.aiEngineIndex = 0;
+    c.translateEnabled = true; c.engine = AiEngine::Gemini;
     EXPECT_EQ(c.activeTargetLang(), QString("英文"));
     EXPECT_EQ(c.cloudTargetLang(), QString("英文"));
 
-    c.aiEngineIndex = kLocalTranslationEngine;
+    c.engine = AiEngine::Local;
     EXPECT_TRUE(c.usesLocalTranslation());
     EXPECT_EQ(c.activeTargetLang(), QString("英文"));
     EXPECT_EQ(c.cloudTargetLang(), QString("不翻译"));
@@ -251,9 +251,9 @@ TEST_F(SettingsBinderTest, OnCommitTextWaitsForEditingFinishedAndTrims) {
 TEST_F(SettingsBinderTest, ComboIndexOutOfRangeKeepsCurrent) {
     QComboBox combo;
     combo.addItems({ "a", "b" });
-    cfg.polish.aiEngineIndex = 5;
-    binder.bindIndex(&combo, [](const AppConfig& c) { return c.polish.aiEngineIndex; },
-                     [](AppConfig& c, int v) { c.polish.aiEngineIndex = v; }, {});
+    cfg.polish.engine = static_cast<AiEngine>(5);
+    binder.bindIndex(&combo, [](const AppConfig& c) { return static_cast<int>(c.polish.engine); },
+                     [](AppConfig& c, int v) { c.polish.engine = static_cast<AiEngine>(v); }, {});
     binder.loadAll();
     EXPECT_EQ(combo.currentIndex(), 0);
 }

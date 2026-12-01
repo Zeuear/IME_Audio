@@ -163,15 +163,18 @@ PolishInstructionParts buildPolishInstructionParts(const TextPolishService::Requ
     return p;
 }
 
-QString autocompleteApiUrl(const QString& input) {
-    if (input.isEmpty()) return input;
-    QString url = input;
-    if (!url.endsWith('/')) url += '/';
-    const QString suffix = "v1/chat/completions";
-    if (!url.endsWith(suffix)) {
-        url += suffix;
+QString openAiBaseUrl(const QString& input) {
+    QString url = input.trimmed();
+    while (url.endsWith('/')) url.chop(1);
+    for (const QString& suffix : { QStringLiteral("/chat/completions"), QStringLiteral("/v1") }) {
+        if (url.endsWith(suffix, Qt::CaseInsensitive)) url.chop(suffix.size());
     }
     return url;
+}
+
+QString autocompleteApiUrl(const QString& input) {
+    if (input.isEmpty()) return input;
+    return openAiBaseUrl(input) + QStringLiteral("/v1/chat/completions");
 }
 
 QString stripThinking(const QString& reply) {

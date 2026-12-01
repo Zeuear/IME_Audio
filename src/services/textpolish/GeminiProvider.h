@@ -4,7 +4,7 @@
 class GeminiProvider : public TextPolishProvider {
 public:
     bool supports(const TextPolishService::RequestParams& params) const override {
-        return params.aiEngine == 0;
+        return params.aiEngine == AiEngine::Gemini;
     }
     bool canFetchModels() const override { return true; }
     bool canTest() const override { return true; }

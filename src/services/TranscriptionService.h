@@ -95,7 +95,6 @@ private:
     void onAiTranslateDone(const Ticket& t, bool ok, const QString& translated, const QString& error);
     void finishAiJob(const Ticket& t, const QString& text, bool translated);
     void showSourceFirst(quint64 seq, const QString& text);
-    TextPolishService::RequestParams aiRequestParams() const;
 
     static QByteArray buildWavBytes(const QByteArray& pcmData, int sampleRate, int channels, int bitsPerSample);
     QString postProcess(const QString &rawText, bool fileMode);

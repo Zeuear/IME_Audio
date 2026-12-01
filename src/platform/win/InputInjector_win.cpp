@@ -6,6 +6,7 @@
 #include <QThread>
 #include <QDir>
 #include <QMimeData>
+#include <QTimer>
 
 #define NOMINMAX
 #include <windows.h>
@@ -425,19 +426,67 @@ bool InputInjector::setClipboardFile(const QString& path) {
     return ok;
 }
 
+namespace {
+
+// Ctrl+V 之后目标程序异步读剪贴板，恢复太早会让它粘到旧内容
+constexpr int kClipboardRestoreMs = 800;
+
+struct ClipboardRestore {
+    QMimeData* saved = nullptr;
+    QString pasted;
+    QTimer* timer = nullptr;
+};
+
+ClipboardRestore& restoreState() {
+    static ClipboardRestore state;
+    return state;
+}
+
+QMimeData* snapshotClipboard(const QClipboard* clipboard) {
+    auto* copy = new QMimeData;
+    if (const QMimeData* source = clipboard->mimeData()) {
+        for (const QString& format : source->formats()) copy->setData(format, source->data(format));
+        if (source->hasImage()) copy->setImageData(source->imageData());
+    }
+    return copy;
+}
+
+void restoreClipboardNow() {
+    ClipboardRestore& state = restoreState();
+    if (!state.saved) return;
+    QClipboard* clipboard = QApplication::clipboard();
+    if (clipboard->text() == state.pasted) clipboard->setMimeData(state.saved);
+    else delete state.saved;
+    state.saved = nullptr;
+}
+
+}
+
 bool InputInjector::pasteViaClipboard(const QString& text) {
     if (text.isEmpty()) return false;
 
     QClipboard* clipboard = QApplication::clipboard();
-    QString originalText = clipboard->text();
-    const QMimeData* originalMime = clipboard->mimeData();
-    QString restoreText = originalMime ? originalMime->text() : originalText;
+    ClipboardRestore& state = restoreState();
+    // 连续粘贴只保留最早那份
+    if (!state.saved) state.saved = snapshotClipboard(clipboard);
 
     clipboard->setText(text);
     QThread::msleep(30);
-    bool ok = sendCtrlV();
+    if (!sendCtrlV()) {
+        // 没发出去时把文字留在剪贴板，方便手动粘贴
+        delete state.saved;
+        state.saved = nullptr;
+        return false;
+    }
 
-    return ok;
+    state.pasted = text;
+    if (!state.timer) {
+        state.timer = new QTimer;
+        state.timer->setSingleShot(true);
+        QObject::connect(state.timer, &QTimer::timeout, restoreClipboardNow);
+    }
+    state.timer->start(kClipboardRestoreMs);
+    return true;
 }
 
 bool InputInjector::pasteViaUnicodeTyping(const QString& text) {

@@ -97,6 +97,7 @@ void AudioRecorderService::stopListening()
         emitSingleUtterance();
     }
 
+    m_audioSource->disconnect(this);
     m_audioSource->stop();
     m_audioSource->deleteLater();
     m_audioSource = nullptr;
@@ -192,14 +193,24 @@ bool AudioRecorderService::openMicrophone()
     connect(m_audioSource, &QAudioSource::stateChanged, this, [this](QAudio::State state) {
         LOG_DEBUG(QString("Recorder | QAudioSource state=%1 error=%2")
                       .arg(static_cast<int>(state)).arg(m_audioSource ? static_cast<int>(m_audioSource->error()) : -1));
+        if (state != QAudio::StoppedState || !m_audioSource || !m_audioDevice) return;
+        const QAudio::Error error = m_audioSource->error();
+        if (error == QAudio::NoError || error == QAudio::UnderrunError) return;
+
+        LOG_ERROR(QString("Recorder | input device lost, error=%1").arg(static_cast<int>(error)));
+        emit errorOccurred(tr("录音中断"), tr("麦克风已断开或不可用，请检查设备后重新开始"));
+        QMetaObject::invokeMethod(this, &AudioRecorderService::deviceLost, Qt::QueuedConnection);
     });
+
     m_audioDevice = m_audioSource->start();
     if (!m_audioDevice) {
         LOG_ERROR(QString("Recorder | QAudioSource::start failed (state=%1, error=%2)，"
                           "若麦克风授权正常，请检查该设备是否被其它应用独占")
                       .arg(static_cast<int>(m_audioSource->state())).arg(static_cast<int>(m_audioSource->error())));
+        m_audioSource->disconnect(this);
         m_audioSource->deleteLater();
         m_audioSource = nullptr;
+        emit errorOccurred(tr("录音启动失败"), tr("无法打开麦克风，请检查设备是否已连接或被其他程序独占"));
         return false;
     }
 
@@ -275,7 +286,6 @@ void AudioRecorderService::emitSingleUtterance()
 
 void AudioRecorderService::emitUnfinishedSentences()
 {
-    // 阻塞调用，排在刚投递的 processChunk 之后执行，保证最后一块音频已经进了 VAD
     QList<QByteArray> unfinished;
     QMetaObject::invokeMethod(m_segmenter, [this, &unfinished]() { unfinished = m_segmenter->finishSession(); },
                               Qt::BlockingQueuedConnection);

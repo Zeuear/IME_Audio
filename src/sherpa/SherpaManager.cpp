@@ -105,8 +105,11 @@ bool SherpaManager::reloadModel(const AppConfig& config) {
         return false;
     }
 
-    auto sameModel = [&config](const AppConfig& other) {
-        return other.sherpa.threads == config.sherpa.threads
+    const ModelDescriptor* desc = ModelRegistry::Find(repoId);
+    const bool promptHotwords = desc && (desc->arch == ModelArch::FunasrNano || desc->arch == ModelArch::Qwen3Asr);
+    auto sameModel = [&config, promptHotwords](const AppConfig& other) {
+        return (!promptHotwords || other.sherpa.hotwords == config.sherpa.hotwords)
+            && other.sherpa.threads == config.sherpa.threads
             && other.sherpa.useGpu == config.sherpa.useGpu
             && other.sherpa.languageModel == config.sherpa.languageModel
             && other.sherpa.localModelRepoId == config.sherpa.localModelRepoId;

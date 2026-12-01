@@ -198,7 +198,7 @@ TEST(TextPolishPromptsTest, TranslateOnlyPromptNamesTargetLanguage) {
 TEST_F(TextPolishServiceTest, CapabilitiesComeFromProvider) {
     useProvider(false, true, true, false);
 
-    const auto caps = m_service.capabilities(2);
+    const auto caps = m_service.capabilities(AiEngine::Ollama);
     EXPECT_FALSE(caps.canPolish);
     EXPECT_TRUE(caps.canTranslate);
     EXPECT_TRUE(caps.canTest);
@@ -231,7 +231,7 @@ TEST(TextPolishPromptsTest, UiStyleKeysSelectTheirInstructions) {
 
 // 本地离线翻译是引擎下拉里的一项：不润色、只翻译，没有连接测试和模型列表，也不能走云端 provider
 TEST_F(TextPolishServiceTest, LocalTranslationEngineHasNoCloudCapabilities) {
-    const auto caps = m_service.capabilities(kLocalTranslationEngine);
+    const auto caps = m_service.capabilities(AiEngine::Local);
     EXPECT_FALSE(caps.canPolish);
     EXPECT_TRUE(caps.canTranslate);
     EXPECT_FALSE(caps.canTest);
@@ -242,7 +242,7 @@ TEST_F(TextPolishServiceTest, LocalTranslationEngineNeverCallsCloudProvider) {
     useProvider(true, true);
 
     TextPolishService::RequestParams params;
-    params.aiEngine = kLocalTranslationEngine;
+    params.aiEngine = AiEngine::Local;
     params.targetLang = QStringLiteral("英文");
 
     QString text;
@@ -253,4 +253,27 @@ TEST_F(TextPolishServiceTest, LocalTranslationEngineNeverCallsCloudProvider) {
     EXPECT_TRUE(called);
     EXPECT_EQ(text, QStringLiteral("原文"));
     EXPECT_EQ(m_state->polishCalls, 0);
+}
+
+TEST(OpenAiAddress, EveryCommonFormMapsToTheSameEndpoint) {
+    for (const char* input : { "http://h:1234", "http://h:1234/", "http://h:1234/v1", "http://h:1234/v1/",
+                               "http://h:1234/v1/chat/completions", "http://h:1234/v1/chat/completions/" })
+        EXPECT_EQ(TextPolishPrompts::autocompleteApiUrl(input), "http://h:1234/v1/chat/completions") << input;
+}
+
+TEST(GeminiSpeech, UsesTheSpeechKeyAndGeminiSettingsNotTheCurrentPolishEngine) {
+    AppConfig config;
+    config.geminiKey = "speech-key";
+    config.polish.engines[AiEngine::Gemini] = { {}, "polish-key", "gemini-model", {} };
+    config.polish.engines[AiEngine::Ollama] = { "http://localhost:11434", "ollama-key", "qwen", {} };
+    config.polish.engine = AiEngine::Ollama;
+
+    const auto params = TextPolishService::geminiSpeechParams(config);
+    EXPECT_EQ(params.aiEngine, AiEngine::Gemini);
+    EXPECT_EQ(params.apiKey, "speech-key");
+    EXPECT_EQ(params.model, "gemini-model");
+    EXPECT_TRUE(params.customUrl.isEmpty());
+
+    config.geminiKey.clear();   // 只填过 Gemini 润色密钥的老用户照常可用
+    EXPECT_EQ(TextPolishService::geminiSpeechParams(config).apiKey, "polish-key");
 }

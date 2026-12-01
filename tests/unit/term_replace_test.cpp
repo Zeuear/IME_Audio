@@ -4,6 +4,7 @@
 #include <QVector>
 #include <QPair>
 #include <QTemporaryDir>
+#include <QFile>
 
 #include "services/TermsLibraryManager.h"
 
@@ -27,12 +28,11 @@ TEST_F(TermReplaceTest, LongerKeyNotEatenByShorter) {
 }
 
 TEST_F(TermReplaceTest, LongerKeyBeforeShorterInString) {
-    // "aa" at end of "baa" → "b" + "y"; the standalone "a" in "baa" is part
-    // of "aa" so it should not be replaced separately.
-    QString rules = "a=>x;aa=>y";
-    QString input = "baa";
+    // "甲甲" at end of "乙甲甲" is replaced as a whole, not "甲" twice
+    QString rules = "甲=>x;甲甲=>y";
+    QString input = "乙甲甲";
     QString result = TermsLibraryManager::applyReplaceRules(input, rules);
-    EXPECT_EQ(result, "by");
+    EXPECT_EQ(result, "乙y");
 }
 
 TEST_F(TermReplaceTest, LongerKeyInMiddleOfString) {
@@ -69,16 +69,14 @@ TEST_F(TermReplaceTest, EmptyWrongWordSkipped) {
 
 TEST_F(TermReplaceTest, EmptyCorrectValueIsDeletion) {
     // "a=>" has empty correct value → treats as deletion (intentional behavior)
-    QString rules = "a=>";
-    QString input = "banana";
+    QString rules = "呃=>";
+    QString input = "那呃个呃";
     QString result = TermsLibraryManager::applyReplaceRules(input, rules);
-    EXPECT_EQ(result, "bnn");
+    EXPECT_EQ(result, "那个");
 }
 
 TEST_F(TermReplaceTest, RuleWithoutArrowSkipped) {
     // "invalid" has no => → should be skipped
-    // Note: "a=>b" will still match substring "a" inside "invalid",
-    // this is a known limitation (D2: word-boundary matching) — not part of D1 fix.
     QString rules = "invalid;a=>b";
     QString input = "a";
     QString result = TermsLibraryManager::applyReplaceRules(input, rules);
@@ -114,13 +112,30 @@ TEST_F(TermReplaceTest, MultipleOccurrencesSameRule) {
 
 TEST_F(TermReplaceTest, RulesAlreadySortedByLength) {
     // Rules provided longest-first should behave identically
-    QString rulesA = "aa=>y;a=>x";
-    QString rulesB = "a=>x;aa=>y";
-    QString input = "baa";
+    QString rulesA = "甲甲=>y;甲=>x";
+    QString rulesB = "甲=>x;甲甲=>y";
+    QString input = "乙甲甲";
     QString resultA = TermsLibraryManager::applyReplaceRules(input, rulesA);
     QString resultB = TermsLibraryManager::applyReplaceRules(input, rulesB);
     EXPECT_EQ(resultA, resultB);
-    EXPECT_EQ(resultA, "by");
+    EXPECT_EQ(resultA, "乙y");
+}
+
+TEST_F(TermReplaceTest, LatinWordsOnlyMatchWholeWords) {
+    EXPECT_EQ(TermsLibraryManager::applyReplaceRules("wait for ai and aid", "ai=>AI"), "wait for AI and aid");
+    EXPECT_EQ(TermsLibraryManager::applyReplaceRules("用ai写", "ai=>AI"), "用AI写");
+    EXPECT_EQ(TermsLibraryManager::applyReplaceRules("25g 和 5g", "5g=>5G"), "25g 和 5G");
+    EXPECT_EQ(TermsLibraryManager::applyReplaceRules("用gpt4写", "gpt=>GPT"), "用GPT4写");
+}
+
+TEST_F(TermReplaceTest, HugeRuleListStillRestoresEveryPlaceholder) {
+    QString rules;
+    for (int i = 0; i < 70000; ++i) rules += QString("甲%1乙=>x;").arg(i);
+    EXPECT_EQ(TermsLibraryManager::applyReplaceRules("开八斯", rules + "开=>a;八=>b;斯=>c"), "abc");
+}
+
+TEST_F(TermReplaceTest, DigitRuleDoesNotTouchPlaceholders) {
+    EXPECT_EQ(TermsLibraryManager::applyReplaceRules("苹果 1", "苹果=>apple;1=>one"), "apple one");
 }
 
 // ---------- 词条规则生成 ----------
@@ -194,6 +209,37 @@ TEST_F(TermRulesTest, ConflictsAreFoundAcrossAliases) {
     EXPECT_EQ(mgr.checkConflicts().size(), 1);
     EXPECT_EQ(mgr.duplicateHeard({"K8S"}, 1), "K8S");
     EXPECT_TRUE(mgr.duplicateHeard({"新词"}).isEmpty());
+}
+
+// 加载会把内容规整后存回同一个文件
+TEST_F(TermRulesTest, LoadingCanSaveBackToTheSameFile) {
+    const QString path = dir.filePath("same.tsv");
+    QFile f(path);
+    ASSERT_TRUE(f.open(QIODevice::WriteOnly));
+    f.write("1\tfoo\tbar\n");
+    f.close();
+    TermsLibraryManager lib(path);
+    ASSERT_TRUE(f.open(QIODevice::ReadOnly | QIODevice::Text));
+    EXPECT_EQ(f.readAll(), "1\tfoo\tbar\t\tall\t\t\n");
+}
+
+TEST_F(TermRulesTest, ImportReadsOnlyDictionaryRowsAndLeavesTheLibraryAlone) {
+    mgr.items() << term("克劳德", "Claude");
+    const QString path = dir.filePath("import.tsv");
+    QFile f(path);
+    ASSERT_TRUE(f.open(QIODevice::WriteOnly));
+    f.write(QString("name\tprice\tnote\n1\t开八斯\tKubernetes\n").toUtf8());
+    f.close();
+
+    QVector<TermItem> items;
+    ASSERT_TRUE(TermsLibraryManager::readImportFile(path, &items));
+    ASSERT_EQ(items.size(), 1);
+    EXPECT_EQ(items[0].correct, "Kubernetes");
+    EXPECT_EQ(mgr.items().size(), 1);
+
+    EXPECT_EQ(mgr.mergeItems(items), 1);
+    EXPECT_EQ(mgr.mergeItems(items), 0);   // 已有的条目不重复追加
+    EXPECT_EQ(mgr.items().size(), 2);
 }
 
 TEST(HotwordPrompt, JoinsWithAsciiCommaDedupesAndKeepsOrder) {

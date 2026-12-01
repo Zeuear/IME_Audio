@@ -136,7 +136,8 @@ private:
     void updateAiEngineUi();
     void placeModelRow(bool inPolishCard);
     void placeUrlRow(bool alone);
-    void swapPolishModelForEngine(int engine);
+    void onAiEngineChosen(AiEngine engine);
+    AiEngine selectedAiEngine() const;
     void retranslateDynamicItems();
     void rebuildTranslationLanguages();
     void requestModelList();
@@ -173,7 +174,6 @@ private:
     QToolButton* m_formSwitchBtn = nullptr;
     QString m_liveShownText;                  // 刚补完译文的这句的最终文字，结果信号到了据此跳过重复追加
     bool m_liveShownValid = false;
-    int m_lastAiEngine = -1;
     bool m_urlRowAlone = false;
     bool m_modelRowInPolishCard = false;
     bool m_pagesInSettings = false;
@@ -217,6 +217,7 @@ private:
     DocsBridge* m_docsBridge = nullptr;
     DocsSetupDialog* m_docsDialog = nullptr;
     CaptionPreview* m_captionPreview = nullptr;
+    QElapsedTimer m_injectWarnTimer;
     QElapsedTimer m_docsWarnTimer;
     DictationHistoryModel* m_history = nullptr;   
     bool m_indicatorRecording = false;  

@@ -199,7 +199,7 @@ void OpenAiProvider::polish(const QString& inputText,
                             const TextPolishService::RequestParams& params,
                             QNetworkAccessManager* mgr,
                             ResultCallback done) {
-    if (params.aiEngine == 2) {
+    if (params.aiEngine == AiEngine::Ollama) {
         if (params.model.trimmed().isEmpty()) {
             done(false, {}, QStringLiteral("还没有选择 Ollama 模型，请先在 AI 设置里下载或选择模型"));
             return;
@@ -265,7 +265,7 @@ void OpenAiProvider::polishOllama(const QString& inputText, const TextPolishServ
 void OpenAiProvider::fetchModels(const QString& baseUrl,
                                  QNetworkAccessManager* mgr,
                                  ModelsCallback done) {
-    const bool ollama = m_engine == 2;
+    const bool ollama = m_engine == AiEngine::Ollama;
     QString url;
     if (ollama) {
         url = ollamaBaseUrl(baseUrl) + QStringLiteral("api/tags");
@@ -276,9 +276,7 @@ void OpenAiProvider::fetchModels(const QString& baseUrl,
             done(false, {}, QStringLiteral("请先填写 API 地址"));
             return;
         }
-        while (base.endsWith('/')) base.chop(1);
-        if (base.endsWith(QStringLiteral("/chat/completions"))) base.chop(QStringLiteral("/chat/completions").size());
-        url = base.endsWith(QStringLiteral("/v1")) ? base + QStringLiteral("/models") : base + QStringLiteral("/v1/models");
+        url = openAiBaseUrl(base) + QStringLiteral("/v1/models");
     }
 
     QNetworkRequest req{QUrl(url)};
@@ -301,15 +299,14 @@ void OpenAiProvider::fetchModels(const QString& baseUrl,
 void OpenAiProvider::test(const TextPolishService::RequestParams& params,
                           QNetworkAccessManager* mgr,
                           TestCallback done) {
-    const bool isOllama =  params.aiEngine == 2;
+    const bool isOllama = params.aiEngine == AiEngine::Ollama;
     QUrl url;
     if (isOllama) {
         url = QUrl(ollamaBaseUrl(params.customUrl) + QStringLiteral("api/tags"));
     } else {
         QString base = params.customUrl.trimmed();
         if (base.isEmpty()) base = QStringLiteral("http://localhost:11434");
-        if (!base.endsWith('/')) base += '/';
-        url = QUrl(base + QStringLiteral("v1/models"));
+        url = QUrl(openAiBaseUrl(base) + QStringLiteral("/v1/models"));
     }
 
     QNetworkRequest req{url};

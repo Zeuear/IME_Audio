@@ -94,11 +94,11 @@ TEST(ConfigMigration, OldSingleModelBelongsToTheEngineThatWasSelected) {
     ConfigManager m;
     ASSERT_TRUE(m.load());
     const PolishConfig& p = m.config().polish;
-    EXPECT_EQ(p.modelByEngine.value(1), "qwen3:8b");
-    EXPECT_EQ(p.apiUrlByEngine.value(1), "http://localhost:11434");
-    EXPECT_EQ(p.apiKeyByEngine.value(1), "kk");
-    EXPECT_EQ(p.model, "qwen3:8b");
-    EXPECT_FALSE(p.modelByEngine.contains(2));   // 没选过的引擎不凭空得到值
+    EXPECT_EQ(p.engines.value(AiEngine::OpenAi).model, "qwen3:8b");
+    EXPECT_EQ(p.engines.value(AiEngine::OpenAi).url, "http://localhost:11434");
+    EXPECT_EQ(p.engines.value(AiEngine::OpenAi).key, "kk");
+    EXPECT_EQ(p.current().model, "qwen3:8b");
+    EXPECT_FALSE(p.engines.contains(AiEngine::Ollama));   // 没选过的引擎不凭空得到值
 }
 
 TEST(ConfigPersistence, OpenWebUiKeyUrlAndModelSurviveWhileAnotherEngineIsSelected) {
@@ -107,23 +107,23 @@ TEST(ConfigPersistence, OpenWebUiKeyUrlAndModelSurviveWhileAnotherEngineIsSelect
         ConfigManager w;
         ASSERT_TRUE(w.load());
         PolishConfig& p = w.config().polish;
-        p.aiEngineIndex = kOpenWebUiEngine;
-        p.apiUrl = "https://127.0.0.1:8081";
-        p.apiKey = "owui-key";
-        p.model = "llama3";
+        p.engine = AiEngine::OpenWebUi;
+        p.editCurrent().url = "https://127.0.0.1:8081";
+        p.editCurrent().key = "owui-key";
+        p.editCurrent().model = "llama3";
         w.save();
-        p.aiEngineIndex = 0;   // 用户之后又切回别的引擎再退出
-        p.apiUrl.clear();
-        p.apiKey = "gem-key";
-        p.model = "gemini-2.5-flash";
+        p.engine = AiEngine::Gemini;   // 用户之后又切回别的引擎再退出
+        p.editCurrent().url.clear();
+        p.editCurrent().key = "gem-key";
+        p.editCurrent().model = "gemini-2.5-flash";
         w.save();
     }
     ConfigManager r;
     ASSERT_TRUE(r.load());
     const PolishConfig& p = r.config().polish;
-    EXPECT_EQ(p.apiKeyByEngine.value(kOpenWebUiEngine), "owui-key");
-    EXPECT_EQ(p.apiUrlByEngine.value(kOpenWebUiEngine), "https://127.0.0.1:8081");
-    EXPECT_EQ(p.modelByEngine.value(kOpenWebUiEngine), "llama3");
+    EXPECT_EQ(p.engines.value(AiEngine::OpenWebUi).key, "owui-key");
+    EXPECT_EQ(p.engines.value(AiEngine::OpenWebUi).url, "https://127.0.0.1:8081");
+    EXPECT_EQ(p.engines.value(AiEngine::OpenWebUi).model, "llama3");
 }
 
 TEST(ConfigMigration, OldCaptionPresetKeysBecomeAPlacementAndAreDropped) {
@@ -252,8 +252,8 @@ TEST(ConfigMigration, LeftoverGeminiModelIsNotHandedToOllama) {
     }
     ConfigManager m;
     ASSERT_TRUE(m.load());
-    EXPECT_TRUE(m.config().polish.modelByEngine.value(1).isEmpty());
-    EXPECT_TRUE(m.config().polish.model.isEmpty());
+    EXPECT_TRUE(m.config().polish.engines.value(AiEngine::OpenAi).model.isEmpty());
+    EXPECT_TRUE(m.config().polish.current().model.isEmpty());
 }
 
 TEST(ConfigMigration, GeminiEngineKeepsItsGeminiModel) {
@@ -266,8 +266,8 @@ TEST(ConfigMigration, GeminiEngineKeepsItsGeminiModel) {
     }
     ConfigManager m;
     ASSERT_TRUE(m.load());
-    EXPECT_EQ(m.config().polish.model, "gemini-3.1-flash");
-    EXPECT_EQ(m.config().polish.modelByEngine.value(0), "gemini-3.1-flash");
+    EXPECT_EQ(m.config().polish.current().model, "gemini-3.1-flash");
+    EXPECT_EQ(m.config().polish.engines.value(AiEngine::Gemini).model, "gemini-3.1-flash");
 }
 
 TEST(ConfigMigration, PerEngineValuesSurviveSwitchingEnginesAndRestart) {
@@ -275,25 +275,25 @@ TEST(ConfigMigration, PerEngineValuesSurviveSwitchingEnginesAndRestart) {
     {
         ConfigManager w;
         PolishConfig& p = w.config().polish;
-        p.aiEngineIndex = 0; p.apiKey = "gkey"; p.apiUrl = ""; p.model = "gemini-x";
+        p.engine = AiEngine::Gemini; p.editCurrent().key = "gkey"; p.editCurrent().url = ""; p.editCurrent().model = "gemini-x";
         ASSERT_TRUE(w.save());
-        p.aiEngineIndex = 1; p.apiKey = ""; p.apiUrl = "http://localhost:11434"; p.model = "hy-mt"; p.translateModel = "idx";
+        p.engine = AiEngine::OpenAi; p.editCurrent().key = ""; p.editCurrent().url = "http://localhost:11434"; p.editCurrent().model = "hy-mt"; p.editCurrent().translateModel = "idx";
         ASSERT_TRUE(w.save());
-        p.aiEngineIndex = 2; p.apiKey = "okey"; p.apiUrl = "https://api.example.com/v1"; p.model = "gpt"; p.translateModel = "gpt-mt";
+        p.engine = AiEngine::Ollama; p.editCurrent().key = "okey"; p.editCurrent().url = "https://api.example.com/v1"; p.editCurrent().model = "gpt"; p.editCurrent().translateModel = "gpt-mt";
         ASSERT_TRUE(w.save());
     }
     ConfigManager r;
     ASSERT_TRUE(r.load());
     const PolishConfig& p = r.config().polish;
-    EXPECT_EQ(p.aiEngineIndex, 2);
-    EXPECT_EQ(p.apiKeyByEngine.value(0), "gkey");
-    EXPECT_EQ(p.apiUrlByEngine.value(1), "http://localhost:11434");
-    EXPECT_EQ(p.apiKeyByEngine.value(2), "okey");
-    EXPECT_EQ(p.modelByEngine.value(0), "gemini-x");
-    EXPECT_EQ(p.modelByEngine.value(1), "hy-mt");
-    EXPECT_EQ(p.modelByEngine.value(2), "gpt");
-    EXPECT_EQ(p.translateModelByEngine.value(1), "idx");
-    EXPECT_EQ(p.translateModelByEngine.value(2), "gpt-mt");
+    EXPECT_EQ(p.engine, AiEngine::Ollama);
+    EXPECT_EQ(p.engines.value(AiEngine::Gemini).key, "gkey");
+    EXPECT_EQ(p.engines.value(AiEngine::OpenAi).url, "http://localhost:11434");
+    EXPECT_EQ(p.engines.value(AiEngine::Ollama).key, "okey");
+    EXPECT_EQ(p.engines.value(AiEngine::Gemini).model, "gemini-x");
+    EXPECT_EQ(p.engines.value(AiEngine::OpenAi).model, "hy-mt");
+    EXPECT_EQ(p.engines.value(AiEngine::Ollama).model, "gpt");
+    EXPECT_EQ(p.engines.value(AiEngine::OpenAi).translateModel, "idx");
+    EXPECT_EQ(p.engines.value(AiEngine::Ollama).translateModel, "gpt-mt");
 }
 
 // ---------- 工作流：先显示原文的信号能一路转发到界面 ----------

@@ -100,40 +100,27 @@ QString TextPostProcessor::pickSuffix(const QString& text, const QString& langua
         if (cleanText.endsWith(QStringLiteral("!"))) return QStringLiteral("!");
         if (cleanText.endsWith(QStringLiteral("."))) return QStringLiteral(".");
 
-        QString lower = cleanText.toLower();
-        static const QStringList enQuestionKeywords = {
-            "what", "how", "why", "is it", "is this",
-            "are you", "can you", "could you", "would you",
-            "will you", "should ", "right", " ok", "okay"
-        };
-        for (const QString& kw : enQuestionKeywords) {
-            if (lower.contains(kw)) {
-                return QStringLiteral("?");
-            }
-        }
+        // 疑问词只看句首；"Do it now" 是祈使句，所以 do / have 单列
+        static const QRegularExpression kQuestion(QStringLiteral(
+            "^(?:(?:what|how|why|where|when|who|which) "
+            "(?:is|are|was|were|do|does|did|can|could|would|will|should|have|has|time|about|many|much|long|old|far|not)\\b"
+            "|(?:is|are|was|were|am|can|could|would|will|should|does|did|has) "
+            "(?:i|you|he|she|it|we|they|this|that|there)\\b"
+            "|(?:do|have) (?:i|you|we|they)\\b)"),
+            QRegularExpression::CaseInsensitiveOption);
+        if (kQuestion.match(cleanText).hasMatch()) return QStringLiteral("?");
 
-        static const QStringList enExclaimKeywords = {
-            "too good", "awesome", "great", "nice", "terrific"
-        };
-        for (const QString& kw : enExclaimKeywords) {
-            if (lower.contains(kw)) {
-                return QStringLiteral("!");
-            }
-        }
+        static const QRegularExpression kExclaim(
+            QStringLiteral("\\b(?:too good|awesome|terrific|so great|so nice)$"),
+            QRegularExpression::CaseInsensitiveOption);
+        if (kExclaim.match(cleanText).hasMatch()) return QStringLiteral("!");
 
         return QStringLiteral(".");
     }
 
-    static const QChar cnQuestionSuffixes[] = {
-        QChar(0x5480),  // 吗
-        QChar(0x4E58),  // 么
-        QChar(0x563B),  // 嘛
-        QChar(0x54E4),  // 呢
-    };
-    for (QChar suf : cnQuestionSuffixes) {
-        if (!cleanText.isEmpty() && cleanText.back() == suf) {
-            return QStringLiteral("？");
-        }
+    static const QString cnQuestionSuffixes = QStringLiteral("吗么嘛呢");
+    if (cnQuestionSuffixes.contains(cleanText.back())) {
+        return QStringLiteral("？");
     }
 
     // Chinese/CJK question keywords:
@@ -154,16 +141,9 @@ QString TextPostProcessor::pickSuffix(const QString& text, const QString& langua
         }
     }
 
-    static const QChar cnExclaimSuffixes[] = {
-        QChar(0x5580),  // 啊
-        QChar(0x565A),  // 呀
-        QChar(0x54E7),  // 哇
-        QChar(0x5562),  // 啦
-    };
-    for (QChar suf : cnExclaimSuffixes) {
-        if (!cleanText.isEmpty() && cleanText.back() == suf) {
-            return QStringLiteral("！");
-        }
+    static const QString cnExclaimSuffixes = QStringLiteral("啊呀哇啦");
+    if (cnExclaimSuffixes.contains(cleanText.back())) {
+        return QStringLiteral("！");
     }
 
     // Chinese/CJK exclamation keywords: 太好了 太棒了 真棒 好厉害 牛啊

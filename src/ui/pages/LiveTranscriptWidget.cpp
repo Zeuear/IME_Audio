@@ -19,6 +19,7 @@
 #include <QShowEvent>
 #include <QLabel>
 #include <QMenu>
+#include <QMessageBox>
 #include <QListView>
 #include <QKeyEvent>
 #include <QMouseEvent>
@@ -188,7 +189,7 @@ void LiveTranscriptWidget::setupUi()
     connect(m_copyTranslationAction, &QAction::triggered, this, &LiveTranscriptWidget::copyTranslation);
     connect(m_list->selectionModel(), &QItemSelectionModel::selectionChanged, this, &LiveTranscriptWidget::updateButtons);
     connect(m_exportBtn, &QPushButton::clicked, this, &LiveTranscriptWidget::exportText);
-    connect(m_clearBtn, &QPushButton::clicked, this, &LiveTranscriptWidget::clearAll);
+    connect(m_clearBtn, &QPushButton::clicked, this, &LiveTranscriptWidget::confirmClear);
     for (auto signal : { &QAbstractItemModel::rowsInserted, &QAbstractItemModel::rowsRemoved }) {
         connect(m_model, signal, this, &LiveTranscriptWidget::updateButtons);
         connect(m_model, signal, this, &LiveTranscriptWidget::scheduleSave);
@@ -371,6 +372,13 @@ void LiveTranscriptWidget::flushSave()
         emit errorOccurred(QStringLiteral("稿子保存失败"),
                            QStringLiteral("无法写入程序数据目录，请检查磁盘空间和目录权限；内容仍在窗口里，可先复制或导出"));
     }
+}
+
+void LiveTranscriptWidget::confirmClear()
+{
+    if (QMessageBox::question(this, tr("Clear"), tr("Clear the whole transcript? The saved copy is deleted too."),
+                              QMessageBox::Yes | QMessageBox::No, QMessageBox::No) != QMessageBox::Yes) return;
+    clearAll();
 }
 
 void LiveTranscriptWidget::clearAll()

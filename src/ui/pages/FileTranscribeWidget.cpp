@@ -464,8 +464,29 @@ void FileTranscribeWidget::onLinkFinished(quint64 id, bool ok, const QString& pa
     }
 }
 
+void FileTranscribeWidget::setDictating(bool dictating)
+{
+    m_dictating = dictating;
+    // 推迟一拍，让切换语言后的重开听写先开始
+    if (!dictating && !m_deferred.isEmpty())
+        QTimer::singleShot(0, this, &FileTranscribeWidget::startDeferred);
+}
+
+void FileTranscribeWidget::startDeferred()
+{
+    if (m_dictating) return;
+    for (const QPersistentModelIndex& index : std::exchange(m_deferred, {})) {
+        if (index.isValid() && m_model->task(index.row()).state == FileTask::State::Pending)
+            queueForTranscription(index.row());
+    }
+}
+
 void FileTranscribeWidget::queueForTranscription(int row)
 {
+    if (m_dictating) {
+        m_deferred << QPersistentModelIndex(m_model->index(row));
+        return;
+    }
     if (m_busy) {
         if (!m_cancelled) {
             m_runRows << row;
@@ -689,7 +710,7 @@ QList<int> FileTranscribeWidget::runnableRows(const QList<int>& candidates, bool
 
 void FileTranscribeWidget::startRun(const QList<int>& rows)
 {
-    if (m_busy || !m_transcription || rows.isEmpty()) return;
+    if (m_busy || m_dictating || !m_transcription || rows.isEmpty()) return;
 
     for (int row : rows) {
         discardVocals(row);

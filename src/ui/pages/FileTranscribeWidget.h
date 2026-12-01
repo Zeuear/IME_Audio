@@ -1,4 +1,5 @@
 #pragma once
+#include <QPersistentModelIndex>
 #include <QWidget>
 #include <QList>
 #include "ui/models/FileTaskModel.h"
@@ -28,6 +29,8 @@ public:
                      SherpaManager* sherpa, const AppConfig* config);
 
     bool isBusy() const { return m_busy; }
+    // 与听写共用转录服务：听写期间下载完的任务先排着
+    void setDictating(bool dictating);
 
 signals:
     void errorOccurred(const QString& title, const QString& cause = {});
@@ -53,6 +56,7 @@ private:
     void enqueueDownload(int row);
     void onLinkFinished(quint64 id, bool ok, const QString& path, const QString& title, const QString& error);
     void queueForTranscription(int row);
+    void startDeferred();
     QList<int> runnableRows(const QList<int>& candidates, bool includeDone = false);
     void updateAnimTimer();
     static QString exportBaseName(const FileTask& task);
@@ -133,6 +137,8 @@ private:
     QString m_lastLinkError;
 
     bool m_busy = false;
+    bool m_dictating = false;
+    QList<QPersistentModelIndex> m_deferred;
     bool m_fileActive = false;
     bool m_cancelled = false;
 };

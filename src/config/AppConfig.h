@@ -44,48 +44,56 @@ struct SherpaConfig {
     float hotscores = 1.5;
 };
 
-inline constexpr int kLocalTranslationEngine = 3;
-inline constexpr int kOpenWebUiEngine = 4;
+enum class AiEngine {
+    Gemini = 0,
+    OpenAi = 1,
+    Ollama = 2,
+    Local = 3,
+    OpenWebUi = 4,
+};
+
+struct EngineSettings {
+    QString url;
+    QString key;
+    QString model;
+    QString translateModel;
+};
 // 本机 Open WebUI 后端的默认地址：首次切到该引擎且没填过地址时自动带入
 inline const QString kOpenWebUiDefaultUrl = QStringLiteral("https://127.0.0.1:8081");
 
 struct PolishConfig {
-    int aiEngineIndex = 0;  // 0 = Gemini, 1 = OpenAI兼容(本地/自訂), 2 = Ollama(本地), 3 = 本地离线翻译, 4 = Open WebUI(只翻译)
+    AiEngine engine = AiEngine::Gemini;
+    QMap<AiEngine, EngineSettings> engines;
     bool enableAiEnhancement = false;
-    QString apiKey;
-    QString apiUrl;
     QString projectId;
-    QString model;
-    // 各引擎各记一份润色模型：Gemini 的模型名在 Ollama 里不存在；model 始终是当前引擎的
-    QMap<int, QString> modelByEngine;
-    QMap<int, QString> apiUrlByEngine;  
-    QMap<int, QString> apiKeyByEngine;
-    QMap<int, QString> translateModelByEngine;
     QString prompt;
     QString vocab;
     QString aiStyle;
     QString targetLang;
     bool translateEnabled = false;
     QString translateSourceLang = "auto"; 
-    // 翻译用的模型；空 = 跟随润色模型。只对能选模型的引擎（OpenAI 兼容 / Ollama）生效
-    QString translateModel;
     bool allowSelfSigned = true;
+
+
+    EngineSettings current() const { return engines.value(engine); }
+    EngineSettings& editCurrent() { return engines[engine]; }
 
     QString activeTargetLang() const {
         return translateEnabled ? targetLang : QStringLiteral("不翻译");
     }
-    bool usesLocalTranslation() const { return aiEngineIndex == kLocalTranslationEngine; }
-    bool translationOnlyEngine() const { return usesLocalTranslation() || aiEngineIndex == kOpenWebUiEngine; }
-    bool sendsGlossaryToTranslator() const { return aiEngineIndex != kOpenWebUiEngine; }
-    bool canChooseTranslateModel() const { return aiEngineIndex == 1 || aiEngineIndex == 2; }
+    bool usesLocalTranslation() const { return engine == AiEngine::Local; }
+    bool translationOnlyEngine() const { return usesLocalTranslation() || engine == AiEngine::OpenWebUi; }
+    bool sendsGlossaryToTranslator() const { return engine != AiEngine::OpenWebUi; }
+    bool canChooseTranslateModel() const { return engine == AiEngine::OpenAi || engine == AiEngine::Ollama; }
     // 实际用于翻译的模型：Gemini 等没有单独的翻译模型，始终和润色同一个
     QString effectiveTranslateModel() const {
-        return canChooseTranslateModel() && !translateModel.trimmed().isEmpty() ? translateModel.trimmed() : model;
+        const EngineSettings s = current();
+        return canChooseTranslateModel() && !s.translateModel.trimmed().isEmpty() ? s.translateModel.trimmed() : s.model;
     }
     // 云端引擎缺必填项时请求注定失败：Gemini 要 Key，OpenAI 兼容要地址；Ollama 有默认地址
     bool cloudEngineConfigured() const {
-        if (aiEngineIndex == 0) return !apiKey.trimmed().isEmpty();
-        if (aiEngineIndex == 1 || aiEngineIndex == kOpenWebUiEngine) return !apiUrl.trimmed().isEmpty();
+        if (engine == AiEngine::Gemini) return !current().key.trimmed().isEmpty();
+        if (engine == AiEngine::OpenAi || engine == AiEngine::OpenWebUi) return !current().url.trimmed().isEmpty();
         return true;
     }
     QString cloudTargetLang() const {

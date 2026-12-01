@@ -1,5 +1,6 @@
 #include "TermsLibraryManager.h"
 #include <QFile>
+#include <QSaveFile>
 #include <QTextStream>
 #include <QSet>
 #include <QMap>
@@ -21,6 +22,20 @@ QString TermsLibraryManager::defaultPath() {
     return AppPaths::termsFile();
 }
 
+namespace {
+TermItem itemFromColumns(const QStringList& cols) {
+    TermItem item;
+    item.enabled = (cols.value(0) == "1");
+    item.wrong = cols.value(1);
+    item.correct = cols.value(2);
+    item.aliases = cols.value(3);
+    item.mode = cols.value(4).isEmpty() ? "all" : cols.value(4);
+    item.tags = cols.value(5);
+    item.notes = cols.value(6);
+    return item;
+}
+}
+
 bool TermsLibraryManager::loadFromTsv(const QString &path) {
     QFile file(path);
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) return false;
@@ -31,22 +46,15 @@ bool TermsLibraryManager::loadFromTsv(const QString &path) {
     while (!in.atEnd()) {
         QStringList cols = in.readLine().split('\t');
         if (cols.size() < 2) continue;
-        TermItem item;
-        item.enabled = (cols.value(0) == "1");
-        item.wrong = cols.value(1);
-        item.correct = cols.value(2);
-        item.aliases = cols.value(3);
-        item.mode = cols.value(4).isEmpty() ? "all" : cols.value(4);
-        item.tags = cols.value(5);
-        item.notes = cols.value(6);
-        m_items.append(item);
+        m_items.append(itemFromColumns(cols));
     }
+    file.close();   // termsReloaded 会存回同一个文件，Windows 上开着就替换不了
     emit termsReloaded();
     return true;
 }
 
 bool TermsLibraryManager::saveToTsv(const QString &path) const {
-    QFile file(path);
+    QSaveFile file(path);
     if (!file.open(QIODevice::WriteOnly | QIODevice::Text)) return false;
 
     QTextStream out(&file);
@@ -57,7 +65,42 @@ bool TermsLibraryManager::saveToTsv(const QString &path) const {
             << item.aliases << '\t' << item.mode << '\t'
             << item.tags << '\t' << item.notes << '\n';
     }
+    out.flush();
+    return file.commit();
+}
+
+bool TermsLibraryManager::readImportFile(const QString &path, QVector<TermItem> *out) {
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) return false;
+
+    out->clear();
+    QTextStream in(&file);
+    in.setEncoding(QStringConverter::Utf8);
+    while (!in.atEnd()) {
+        const QStringList cols = in.readLine().split('\t');
+        if (cols.size() < 3 || (cols[0] != "0" && cols[0] != "1")) continue;
+        out->append(itemFromColumns(cols));
+    }
     return true;
+}
+
+void TermsLibraryManager::replaceItems(const QVector<TermItem>& items) {
+    m_items = items;
+    emit termsReloaded();
+}
+
+int TermsLibraryManager::mergeItems(const QVector<TermItem>& items) {
+    const auto keyOf = [](const TermItem& i) { return i.wrong + '\t' + i.correct + '\t' + i.aliases; };
+    QSet<QString> seen;
+    for (const TermItem& i : std::as_const(m_items)) seen.insert(keyOf(i));
+    QVector<TermItem> added;
+    for (const TermItem& i : items) {
+        if (seen.contains(keyOf(i))) continue;
+        seen.insert(keyOf(i));
+        added.append(i);
+    }
+    addItems(added);
+    return added.size();
 }
 
 bool TermsLibraryManager::importFromFile(const QString &path) { return loadFromTsv(path); }
@@ -156,6 +199,20 @@ QString TermsLibraryManager::duplicateHeard(const QStringList& words, int exclud
     return {};
 }
 
+namespace {
+bool sameWord(QChar a, QChar b) {
+    const auto isLatin = [](QChar c) { return c.isLetter() && c.script() == QChar::Script_Latin; };
+    return (isLatin(a) && isLatin(b)) || (a.isDigit() && b.isDigit());
+}
+
+// "ai" 不能改到 "wait" 里面；字母与数字之间算词界（gpt4），中日韩文字没有词界
+bool atWordBoundary(const QString& text, qsizetype pos, const QString& word) {
+    const qsizetype end = pos + word.size();
+    if (pos > 0 && sameWord(text[pos - 1], word.front())) return false;
+    return end >= text.size() || !sameWord(word.back(), text[end]);
+}
+}
+
 QString TermsLibraryManager::applyReplaceRules(const QString& text, const QString& rules) {
     if (rules.isEmpty()) return text;
 
@@ -178,11 +235,21 @@ QString TermsLibraryManager::applyReplaceRules(const QString& text, const QStrin
     int placeholderIndex = 0;
 
     for (const auto& rule : ruleList) {
-        QString placeholder = QString("\x01%1\x02").arg(placeholderIndex++);
-        if (result.contains(rule.first)) {
-            result.replace(rule.first, placeholder);
+        // 占位符用私用区单字符：带数字的占位符会被后面的数字规则匹配到
+        const QString placeholder(QChar(static_cast<char16_t>(0xE000 + placeholderIndex)));
+        bool used = false;
+        for (qsizetype pos = result.indexOf(rule.first); pos >= 0; pos = result.indexOf(rule.first, pos)) {
+            if (!atWordBoundary(result, pos, rule.first)) {
+                ++pos;
+                continue;
+            }
+            result.replace(pos, rule.first.size(), placeholder);
             placeholderMap.insert(placeholder, rule.second);
+            used = true;
+            pos += placeholder.size();
         }
+        // 只有命中才占号：私用区只有 6400 个，词典可能更大
+        if (used) ++placeholderIndex;
     }
 
     for (auto it = placeholderMap.constBegin(); it != placeholderMap.constEnd(); ++it) {

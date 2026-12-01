@@ -105,7 +105,7 @@ QByteArray chatReply(const QString& content, const QString& finish = QStringLite
 
 TextPolishService::RequestParams translateParams(const QString& url, const QString& key = QStringLiteral("secret")) {
     TextPolishService::RequestParams p;
-    p.aiEngine = kOpenWebUiEngine;
+    p.aiEngine = AiEngine::OpenWebUi;
     p.customUrl = url;
     p.apiKey = key;
     p.model = QStringLiteral("qwen3");
@@ -311,7 +311,7 @@ TEST_F(OpenWebUiProviderTest, RetryPlanForNetworkErrors) {
 
 TEST_F(OpenWebUiProviderTest, CapabilitiesAreTranslateOnly) {
     TextPolishService service(nullptr);
-    const auto caps = service.capabilities(kOpenWebUiEngine);
+    const auto caps = service.capabilities(AiEngine::OpenWebUi);
     EXPECT_FALSE(caps.canPolish);
     EXPECT_TRUE(caps.canTranslate);
     EXPECT_TRUE(caps.canTest);
@@ -320,22 +320,22 @@ TEST_F(OpenWebUiProviderTest, CapabilitiesAreTranslateOnly) {
 
 TEST_F(OpenWebUiProviderTest, ConfigHelpersForEngine) {
     PolishConfig p;
-    p.aiEngineIndex = kOpenWebUiEngine;
+    p.engine = AiEngine::OpenWebUi;
     EXPECT_TRUE(p.translationOnlyEngine());
     EXPECT_FALSE(p.usesLocalTranslation());
     EXPECT_FALSE(p.sendsGlossaryToTranslator());
     EXPECT_FALSE(p.canChooseTranslateModel());
     EXPECT_FALSE(p.cloudEngineConfigured());
-    p.apiUrl = "http://localhost:3000";
+    p.editCurrent().url = "http://localhost:3000";
     EXPECT_TRUE(p.cloudEngineConfigured());
-    p.model = "qwen3";
-    p.translateModel = "other";
+    p.editCurrent().model = "qwen3";
+    p.editCurrent().translateModel = "other";
     EXPECT_EQ(p.effectiveTranslateModel(), "qwen3");
 
-    p.aiEngineIndex = 1;
+    p.engine = AiEngine::OpenAi;
     EXPECT_FALSE(p.translationOnlyEngine());
     EXPECT_TRUE(p.sendsGlossaryToTranslator());
-    p.aiEngineIndex = kLocalTranslationEngine;
+    p.engine = AiEngine::Local;
     EXPECT_TRUE(p.translationOnlyEngine());
 }
 

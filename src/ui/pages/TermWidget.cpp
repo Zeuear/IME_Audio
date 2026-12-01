@@ -609,12 +609,29 @@ void TermWidget::handleImport() {
     if (!m_termsManager) return;
     QString path = QFileDialog::getOpenFileName(this, tr("Import TSV"), "", "TSV Files (*.tsv)");
     if (path.isEmpty()) return;
-    if (m_termsManager->importFromFile(path)) {
-        emit errorOccurred(tr("术语库导入成功"));
-    }
-    else {
+    QVector<TermItem> items;
+    if (!TermsLibraryManager::readImportFile(path, &items)) {
         emit errorOccurred(tr("术语库导入失败"), tr("文件读写失败，请检查路径与权限"));
+        return;
     }
+    if (items.isEmpty()) {
+        emit errorOccurred(tr("术语库导入失败"), tr("文件里没有可导入的词条"));
+        return;
+    }
+
+    QMessageBox box(QMessageBox::Question, tr("Import TSV"),
+                    tr("The file has %1 entries. Merge them into this dictionary, or replace all of its entries?")
+                        .arg(items.size()),
+                    QMessageBox::NoButton, this);
+    QPushButton* merge = box.addButton(tr("Merge"), QMessageBox::AcceptRole);
+    QPushButton* replace = box.addButton(tr("Replace"), QMessageBox::DestructiveRole);
+    box.addButton(QMessageBox::Cancel);
+    box.setDefaultButton(merge);
+    box.exec();
+    if (box.clickedButton() == merge) m_termsManager->mergeItems(items);
+    else if (box.clickedButton() == replace) m_termsManager->replaceItems(items);
+    else return;
+    emit errorOccurred(tr("术语库导入成功"));
 }
 
 void TermWidget::handleExport() {

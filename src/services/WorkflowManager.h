@@ -62,6 +62,7 @@ signals:
     void utteranceAccepted(quint64 id);
     void utteranceFinished(const QString &finalText, quint64 id);
     void errorOccurred(const QString &title, const QString &cause = {});
+    void injectFailed(const QString &text);
 
 private slots:
     void onUtteranceReady(const QByteArray& pcmData, int sampleRate);

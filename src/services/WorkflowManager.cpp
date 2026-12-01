@@ -200,12 +200,12 @@ void WorkflowManager::onUtteranceTranscribed(bool success, const QString& rawTex
 
     if (success) {
         if (!finalText.isEmpty()) {
-            LOG_DEBUG(QString("Transcription success: %1").arg(finalText));
+            LOG_DEBUG(QString("Transcription success (%1 chars)").arg(finalText.size()));
             emit transcriptionResultReady(finalText);
             transitionTo(WorkflowState::Processing, WorkflowEvent::UtteranceTranscribed);
         }
         else {
-            LOG_WARN(QString("Transcription returned empty text (rawText=\"%1\")").arg(rawText));
+            LOG_WARN(QString("Transcription returned empty text (raw %1 chars)").arg(rawText.size()));
         }
     }
     else {
@@ -247,6 +247,8 @@ void WorkflowManager::processInjectQueue() {
         if (PlatformPermissions::accessibilityStatus() == PlatformPermissions::Status::Denied) {
             emit errorOccurred(tr("文本注入失败"),
                                tr("请在「系统设置 → 隐私与安全性 → 辅助功能」中允许本应用；转录文本已留在剪贴板，可直接 ⌘V 粘贴"));
+        } else {
+            emit injectFailed(text);
         }
     }
 

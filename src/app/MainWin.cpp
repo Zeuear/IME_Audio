@@ -149,7 +149,7 @@ void MainWin::initialize() {
     const AppConfig& config = ConfigManager::instance().config();
     m_textPolishService = new TextPolishService(m_networkManager, this);
     m_ollamaClient = new OllamaClient(m_networkManager, this);
-    m_ollamaClient->setBaseUrl(config.polish.apiUrl);
+    m_ollamaClient->setBaseUrl(config.polish.current().url);
     {
         QFile manifestFile(QStringLiteral(":/translation_models.json"));
         manifestFile.open(QIODevice::ReadOnly);
@@ -246,6 +246,13 @@ void MainWin::initialize() {
     m_snippetStore = new SnippetStore(AppPaths::snippetsFile());
     if (!m_snippetStore->load()) {
         LOG_WARN("Snippet library is damaged, falling back to defaults in memory");
+        const QString backup = m_snippetStore->backupPath();
+        QTimer::singleShot(1500, this, [this, backup]() {
+            notify(NotifyLevel::Error, QStringLiteral("话术库读取失败"),
+                   backup.isEmpty() ? QStringLiteral("无法读取或备份原文件，本次运行不会保存话术修改")
+                                    : QStringLiteral("原文件已备份到 %1，当前显示默认内容")
+                                          .arg(QDir::toNativeSeparators(backup)));
+        });
     }
     m_snippetPaster = new SnippetPaster(m_snippetStore, m_networkManager, this);
     m_suggestBar = new SnippetSuggestBar();
@@ -320,6 +327,9 @@ void MainWin::setupUiConnections(){
     }
 
     connect(ui->uninstall_sherpa_btn, &QPushButton::clicked, this, [this]() {
+        if (QMessageBox::question(this, tr("Uninstall All"),
+                                  tr("Delete every downloaded recognition model? They will have to be downloaded again."),
+                                  QMessageBox::Yes | QMessageBox::No, QMessageBox::No) != QMessageBox::Yes) return;
         m_sherpaInstaller->uninstallAll();
         ui->model_list_widget->refreshInstalled();
     });
@@ -396,22 +406,18 @@ void MainWin::setupUiConnections(){
     });
 
     connect(ui->check_connection_btn, &QPushButton::clicked, this, [this]() {
-        const int engine = ui->ai_engine_comb->currentIndex();
-        if (engine == 2) m_ollamaClient->checkService();
+        const AiEngine engine = selectedAiEngine();
+        if (engine == AiEngine::Ollama) m_ollamaClient->checkService();
         if (!m_textPolishService->capabilities(engine).canTest) return;
 
-        const AppConfig& config = ConfigManager::instance().config();
-        TextPolishService::RequestParams params;
+        const PolishConfig& polish = ConfigManager::instance().config().polish;
+        TextPolishService::RequestParams params = TextPolishService::paramsFor(polish);
         params.aiEngine = engine;
         // 地址、密钥直接取输入框当前内容：它们是"提交时才写进配置"，刚输入完就点测试时配置里还是旧值
-        params.apiKey = ui->api_key_edit->isVisible() ? ui->api_key_edit->text() : config.polish.apiKey;
+        if (ui->api_key_edit->isVisible()) params.apiKey = ui->api_key_edit->text();
         params.customUrl = ui->api_url_edit->text();
         params.allowSelfSigned = ui->allow_self_signed_checkbox->isChecked();
-        params.model = config.polish.model;
-        params.style = config.polish.aiStyle;
-        params.customPrompt = config.polish.prompt;
-        params.aiVocab = config.polish.vocab;
-        params.targetLang = config.polish.cloudTargetLang();
+        params.targetLang = polish.cloudTargetLang();
         m_textPolishService->testConnection(params);
     });
 
@@ -468,18 +474,18 @@ void MainWin::setupUiConnections(){
 
     connect(ui->ai_engine_comb, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](int index) {
         if (!m_loadingSettings) rebuildTranslationLanguages();
-        if (!m_loadingSettings) swapPolishModelForEngine(index);
+        if (!m_loadingSettings) onAiEngineChosen(static_cast<AiEngine>(index));
         updateAiEngineUi();
         if (m_loadingSettings) return;
-        if (index == 2) {
-            m_ollamaClient->setBaseUrl(ConfigManager::instance().config().polish.apiUrl);
+        if (static_cast<AiEngine>(index) == AiEngine::Ollama) {
+            m_ollamaClient->setBaseUrl(ConfigManager::instance().config().polish.current().url);
             m_ollamaClient->checkService();
         }
         requestModelList();
     });
 
     connect(m_textPolishService, &TextPolishService::modelsFetched, this, [this](bool success, const QStringList& models, const QString&) {
-        const bool ollama = ui->ai_engine_comb->currentIndex() == 2;
+        const bool ollama = selectedAiEngine() == AiEngine::Ollama;
         const bool listed = success && !models.isEmpty();
         if (!listed) {
             LOG_ERROR("Failed to fetch model list");
@@ -628,6 +634,16 @@ void MainWin::setupUiConnections(){
                 notify(NotifyLevel::Warning, tr("翻译失败，已使用原文"), cause);
             });
 
+    connect(m_workflow, &WorkflowManager::injectFailed, this, [this](const QString& text) {
+        QGuiApplication::clipboard()->setText(text);
+        // 连续听写时每句都会失败（如 Linux 还不支持注入），不逐句弹窗
+        if (m_injectWarnTimer.isValid() && m_injectWarnTimer.elapsed() < 10000) return;
+        m_injectWarnTimer.start();
+        notify(NotifyLevel::Error, QStringLiteral("文本注入失败"),
+               QStringLiteral("无法输入到当前窗口，文字已复制到剪贴板，可手动粘贴"));
+    });
+    connect(m_recorderService, &AudioRecorderService::deviceLost, this, [this]() { stopDictation(); });
+
     connect(m_recorderService, &AudioRecorderService::levelUpdated, m_liveOverlay, &LiveOverlay::setLevel);
     connect(m_recorderService, &AudioRecorderService::spectrumUpdated, m_liveOverlay, &LiveOverlay::setSpectrumLevels);
     connect(m_recorderService, &AudioRecorderService::voiceStopped, m_liveOverlay, &LiveOverlay::onVoiceStopped);
@@ -697,12 +713,12 @@ void MainWin::setupUiConnections(){
         connect(btn, &OllamaModelButton::modelInstalled, this, [this](const QString&) { requestModelList(); });
     }
     connect(m_ollamaClient, &OllamaClient::serviceChecked, this, [this](bool running, const QString&) {
-        if (running && ui->ai_engine_comb->currentIndex() == 2) requestModelList();
+        if (running && selectedAiEngine() == AiEngine::Ollama) requestModelList();
     });
     connect(ui->ai_model_comb, &QComboBox::currentTextChanged, ui->ollama_model_btn, &OllamaModelButton::setModel);
     connect(ui->api_url_edit, &QLineEdit::editingFinished, this, [this]() {
         m_ollamaClient->setBaseUrl(ui->api_url_edit->text());
-        if (ui->ai_engine_comb->currentIndex() == 2) m_ollamaClient->checkService();
+        if (selectedAiEngine() == AiEngine::Ollama) m_ollamaClient->checkService();
         refreshOpenWebUiModels();
     });
     connect(ui->api_key_edit, &QLineEdit::editingFinished, this, [this]() { refreshOpenWebUiModels(); });
@@ -712,8 +728,8 @@ void MainWin::setupUiConnections(){
         AppConfig& cfg = ConfigManager::instance().config();
         const QString value = ui->translate_model_comb->itemData(index).toString();
         ui->ollama_translate_btn->setModel(value);
-        if (cfg.polish.translateModel == value) return;
-        cfg.polish.translateModel = value;
+        if (cfg.polish.current().translateModel == value) return;
+        cfg.polish.editCurrent().translateModel = value;
         applySettings(0);
         updateAiEngineUi();
     });
@@ -1063,7 +1079,6 @@ void MainWin::loadConfigToUI() {
     rebuildTranslationLanguages();   // 下拉内容依赖已载入的翻译引擎，要在 loadAll 之后按配置重选
     m_workflow->setInjectEnabled(cfg.injectToForeground);
     m_loadingSettings = false;
-    m_lastAiEngine = cfg.polish.aiEngineIndex;
     // loadAll 期间设置项的改动不会发通知，启动时的置顶状态要在这里按配置应用一次
     m_controlBar->setAlwaysOnTop(cfg.barAlwaysOnTop);
     m_panel->setAlwaysOnTop(cfg.barAlwaysOnTop);
@@ -1083,31 +1098,22 @@ void MainWin::loadConfigToUI() {
     }
 
     updateAiEngineUi();
-    m_ollamaClient->setBaseUrl(cfg.polish.apiUrl);
+    m_ollamaClient->setBaseUrl(cfg.polish.current().url);
     rebuildTranslateModelCombo({});
-    if (ui->ai_engine_comb->currentIndex() == 2) m_ollamaClient->checkService();
+    if (selectedAiEngine() == AiEngine::Ollama) m_ollamaClient->checkService();
     requestModelList();
 }
 
-// 润色模型按引擎各记一份，换引擎时换入换出并清掉下拉框旧模型，否则 Ollama 未连上时会把 Gemini 模型名当已保存模型补回
-void MainWin::swapPolishModelForEngine(int engine) {
+AiEngine MainWin::selectedAiEngine() const {
+    return static_cast<AiEngine>(ui->ai_engine_comb->currentIndex());
+}
+
+void MainWin::onAiEngineChosen(AiEngine engine) {
     PolishConfig& p = ConfigManager::instance().config().polish;
-    if (m_lastAiEngine >= 0 && m_lastAiEngine != engine) p.modelByEngine[m_lastAiEngine] = p.model;
-    const int previousEngine = m_lastAiEngine != engine ? m_lastAiEngine : -1;
-    m_lastAiEngine = engine;
-    p.model = p.modelByEngine.value(engine);
-    // 地址和密钥同理：Gemini 的密钥、OpenAI 兼容的地址不能带到 Ollama（地址不对会让 Ollama 一直被判为没运行）
-    if (previousEngine >= 0) {
-        p.apiUrlByEngine[previousEngine] = p.apiUrl;
-        p.apiKeyByEngine[previousEngine] = p.apiKey;
-    }
-    p.apiUrl = p.apiUrlByEngine.value(engine);
-    if (engine == kOpenWebUiEngine && p.apiUrl.trimmed().isEmpty()) p.apiUrl = kOpenWebUiDefaultUrl;
-    p.apiKey = p.apiKeyByEngine.value(engine);
-    ui->api_url_edit->setText(p.apiUrl);   // setText 不发 editingFinished，不会触发绑定回写
-    ui->api_key_edit->setText(p.apiKey);
-    if (previousEngine >= 0) p.translateModelByEngine[previousEngine] = p.translateModel;
-    p.translateModel = p.translateModelByEngine.value(engine);
+    p.engine = engine;
+    if (engine == AiEngine::OpenWebUi && p.current().url.trimmed().isEmpty()) p.editCurrent().url = kOpenWebUiDefaultUrl;
+    ui->api_url_edit->setText(p.current().url);   // setText 不发 editingFinished，不会触发绑定回写
+    ui->api_key_edit->setText(p.current().key);
     {
         const QSignalBlocker block(ui->ai_model_comb);   // 清空不能触发绑定把 model 写成空
         ui->ai_model_comb->clear();
@@ -1119,20 +1125,16 @@ void MainWin::swapPolishModelForEngine(int engine) {
 }
 
 void MainWin::refreshOpenWebUiModels() {
-    if (m_loadingSettings || ui->ai_engine_comb->currentIndex() != kOpenWebUiEngine) return;
+    if (m_loadingSettings || selectedAiEngine() != AiEngine::OpenWebUi) return;
     QTimer::singleShot(0, this, [this]() { requestModelList(); });
 }
 
 void MainWin::requestModelList() {
-    const int engine = ui->ai_engine_comb->currentIndex();
+    const AiEngine engine = selectedAiEngine();
     if (!m_textPolishService->capabilities(engine).canFetchModels) return;
 
-    const AppConfig& cfg = ConfigManager::instance().config();
-    TextPolishService::RequestParams params;
+    TextPolishService::RequestParams params = TextPolishService::paramsFor(ConfigManager::instance().config().polish);
     params.aiEngine = engine;
-    params.apiKey = cfg.polish.apiKey;
-    params.customUrl = cfg.polish.apiUrl;
-    params.allowSelfSigned = cfg.polish.allowSelfSigned;
     m_textPolishService->fetchModels(params);
 }
 
@@ -1155,15 +1157,16 @@ static void markNotDownloaded(QComboBox* combo, int index) {
 }
 
 void MainWin::rebuildPolishModelCombo(const QStringList& installed, bool listed) {
-    const bool ollama = ui->ai_engine_comb->currentIndex() == 2;
-    AppConfig& config = ConfigManager::instance().config();
+    const bool ollama = selectedAiEngine() == AiEngine::Ollama;
+    PolishConfig& polish = ConfigManager::instance().config().polish;
+    const QString saved = polish.current().model;
     QStringList missing;
     QStringList items = ollama ? withOllamaCatalog(installed, OllamaPurpose::Polish, &missing) : installed;
     // 服务没开、列表为空时保留已保存的模型，不能因为暂时连不上就把设置冲掉
-    if (!listed && !config.polish.model.isEmpty() && !items.contains(config.polish.model)
-        && !(ollama && config.polish.model.startsWith(QStringLiteral("gemini-"), Qt::CaseInsensitive))) {
-        items << config.polish.model;
-        missing << config.polish.model;
+    if (!listed && !saved.isEmpty() && !items.contains(saved)
+        && !(ollama && saved.startsWith(QStringLiteral("gemini-"), Qt::CaseInsensitive))) {
+        items << saved;
+        missing << saved;
     }
     {
         // 重建列表时不能让下拉框的改动信号把已保存的模型名冲掉
@@ -1173,18 +1176,18 @@ void MainWin::rebuildPolishModelCombo(const QStringList& installed, bool listed)
         if (ollama) {
             for (const QString& m : missing) markNotDownloaded(ui->ai_model_comb, ui->ai_model_comb->findText(m));
         }
-        ui->ai_model_comb->setCurrentIndex(std::max(0, ui->ai_model_comb->findText(config.polish.model)));
+        ui->ai_model_comb->setCurrentIndex(std::max(0, ui->ai_model_comb->findText(saved)));
     }
     ui->ollama_model_btn->setModel(ui->ai_model_comb->currentText());
-    if (!ui->ai_model_comb->currentText().isEmpty() && config.polish.model != ui->ai_model_comb->currentText()) {
-        config.polish.model = ui->ai_model_comb->currentText();
+    if (!ui->ai_model_comb->currentText().isEmpty() && saved != ui->ai_model_comb->currentText()) {
+        polish.editCurrent().model = ui->ai_model_comb->currentText();
         applySettings(0);
     }
 }
 
 void MainWin::rebuildTranslateModelCombo(const QStringList& models) {
-    const bool ollama = ui->ai_engine_comb->currentIndex() == 2;
-    const QString saved = ConfigManager::instance().config().polish.translateModel;
+    const bool ollama = selectedAiEngine() == AiEngine::Ollama;
+    const QString saved = ConfigManager::instance().config().polish.current().translateModel;
     QStringList missing;
     const QStringList items = ollama ? withOllamaCatalog(models, OllamaPurpose::Translate, &missing) : models;
     const QSignalBlocker blocker(ui->translate_model_comb);
@@ -1201,7 +1204,7 @@ void MainWin::rebuildTranslateModelCombo(const QStringList& models) {
     // 没选过翻译模型（旧配置为空 = 跟随润色）时沿用润色模型；不在列表里则挑翻译专用模型，再取第一项
     QString chosen = saved;
     if (chosen.isEmpty() && ui->translate_model_comb->count() > 0) {
-        const QString polishModel = ConfigManager::instance().config().polish.model;
+        const QString polishModel = ConfigManager::instance().config().polish.current().model;
         int idx = ui->translate_model_comb->findData(polishModel);
         for (int i = 0; idx < 0 && i < ui->translate_model_comb->count(); ++i) {
             if (TextPolishPrompts::isTranslationModel(ui->translate_model_comb->itemData(i).toString())) idx = i;
@@ -1211,7 +1214,7 @@ void MainWin::rebuildTranslateModelCombo(const QStringList& models) {
     ui->translate_model_comb->setCurrentIndex(std::max(0, ui->translate_model_comb->findData(chosen)));
     ui->ollama_translate_btn->setModel(chosen);
     if (!chosen.isEmpty() && chosen != saved) {
-        ConfigManager::instance().config().polish.translateModel = chosen;
+        ConfigManager::instance().config().polish.editCurrent().translateModel = chosen;
         applySettings(0);
     }
 }
@@ -1353,7 +1356,7 @@ QString MainWin::recognitionLanguageCode() const {
 void MainWin::rebuildTranslationLanguages() {
     if (!m_translationInstaller) return;
     const AppConfig& cfg = ConfigManager::instance().config();
-    const bool local = ui->ai_engine_comb->currentIndex() == kLocalTranslationEngine;
+    const bool local = selectedAiEngine() == AiEngine::Local;
 
     QStringList codes;
     if (local) {
@@ -1420,18 +1423,17 @@ void MainWin::applyDictionaryRules(bool full) {
     appConfig.polish.vocab = rules.aiVocab;
     m_transcriptionService->setHotwordEntries(rules.hotwordEntries);
     ui->ai_vocabulary_edit->setText(appConfig.polish.vocab);
-    if (!full) return;
-
+    // 热词不存配置文件，启动时（full=false）也要生成
     QString hotwords;
     for (const QString& w : rules.hotwords) hotwords += w + '\n';
     appConfig.sherpa.hotwords = hotwords;
-    ConfigManager::instance().save();
+    if (full) ConfigManager::instance().save();
 }
 
 void MainWin::refreshTranscriptLanguages() {
     if (!m_transcriptWidget) return;
     m_transcriptWidget->setTranslationEnabled(ui->translate_enabled_checkbox->isChecked());
-    const bool local = ui->ai_engine_comb->currentIndex() == kLocalTranslationEngine;
+    const bool local = selectedAiEngine() == AiEngine::Local;
     auto targetText = [local](const QString& text, const QString& key) {
         return local ? plainLanguageLabel(languageCodeForStored(key)) : text;
     };
@@ -1468,7 +1470,7 @@ void MainWin::swapRecognitionAndTarget() {
     if (recIndex == ui->language_comb->currentIndex()) return;
 
     const QString oldSource = resolveSourceCode(QStringLiteral("auto"), recognitionLanguageCode());
-    const bool local = ui->ai_engine_comb->currentIndex() == kLocalTranslationEngine;
+    const bool local = selectedAiEngine() == AiEngine::Local;
     const QString core = displayNameForLanguageCode(oldSource);
     const QString key = local ? (core.isEmpty() ? oldSource : core) : promptNameForStored(oldSource);
     runWhenIdle([this, recIndex, key]() {
@@ -1510,7 +1512,7 @@ TranslationRoute MainWin::currentTranslationRoute() const {
 
 void MainWin::updateTranslationUi() {
     if (!m_translationInstaller) return;
-    const bool local = ui->ai_engine_comb->currentIndex() == kLocalTranslationEngine;
+    const bool local = selectedAiEngine() == AiEngine::Local;
     const bool transOn = ui->translate_enabled_checkbox->isChecked();
 
     const QString from = resolveSourceCode(ui->translate_source_comb->currentData().toString(), recognitionLanguageCode());
@@ -1582,9 +1584,9 @@ void MainWin::placeUrlRow(bool alone) {
 }
 
 void MainWin::updateAiEngineUi() {
-    const int engine = ui->ai_engine_comb->currentIndex();
-    const bool local = engine == kLocalTranslationEngine;
-    const bool openWebUi = engine == kOpenWebUiEngine;
+    const AiEngine engine = selectedAiEngine();
+    const bool local = engine == AiEngine::Local;
+    const bool openWebUi = engine == AiEngine::OpenWebUi;
     const bool translationOnly = local || openWebUi;
     const bool polishOn = !translationOnly && ui->enable_enhancement_checkbox->isChecked();
     const bool transOn = ui->translate_enabled_checkbox->isChecked();
@@ -1592,7 +1594,7 @@ void MainWin::updateAiEngineUi() {
 
     // 本地翻译后端接入前，这一项只会跳过翻译；灰显避免用户以为能用
     if (auto* model = qobject_cast<QStandardItemModel*>(ui->ai_engine_comb->model())) {
-        if (QStandardItem* item = model->item(kLocalTranslationEngine)) {
+        if (QStandardItem* item = model->item(static_cast<int>(AiEngine::Local))) {
             const bool available = m_translationService->hasBackend();
             item->setEnabled(available);
             item->setToolTip(available ? QString() : tr("Not available in this version yet"));
@@ -1607,20 +1609,20 @@ void MainWin::updateAiEngineUi() {
     };
 
     setVisible({ ui->label_16, ui->api_url_edit, ui->label_14, ui->ai_model_row, ui->check_connection_btn }, !local);
-    setVisible({ ui->label_13, ui->api_key_edit }, !local && engine != 2);
-    ui->api_url_edit->setPlaceholderText(engine == 2 ? tr("Leave empty to use the default (http://localhost:11434)")
+    const bool ollama = engine == AiEngine::Ollama;
+    setVisible({ ui->label_13, ui->api_key_edit }, !local && !ollama);
+    ui->api_url_edit->setPlaceholderText(ollama ? tr("Leave empty to use the default (http://localhost:11434)")
                                          : openWebUi ? tr("Open WebUI address, e.g. https://127.0.0.1:8081")
                                                      : QString());
     ui->allow_self_signed_checkbox->setVisible(openWebUi);
     setEnabled({ ui->ai_model_comb, ui->label_14 }, caps.canFetchModels);
     ui->check_connection_btn->setEnabled(caps.canTest);
-    const bool ollama = engine == 2;
     // 润色模型只有一个控件：Ollama 时挪进润色卡片，其余在连接卡片里
     placeModelRow(ollama);
     placeUrlRow(ollama);
     ui->ollama_model_btn->setActive(ollama);
     ui->ollama_translate_btn->setActive(ollama);
-    setVisible({ ui->translate_model_label, ui->translate_model_comb }, engine == 1 || ollama);
+    setVisible({ ui->translate_model_label, ui->translate_model_comb }, engine == AiEngine::OpenAi || ollama);
 
     ui->polish_card->setVisible(!translationOnly);
     const bool customStyle = ui->ai_style_comb->currentData().toString() == QStringLiteral("自订Prompt");
@@ -1821,7 +1823,7 @@ bool MainWin::startDictation() {
     }
 
     m_workflow->start();
-    setDictationIndicator(true);
+    setDictationIndicator(m_workflow->state() != WorkflowState::Idle);
     return true;
 }
 
@@ -1873,6 +1875,7 @@ void MainWin::onStateChanged(WorkflowState state)
         }
         break;
     case WorkflowState::Idle:
+        setDictationIndicator(false);
         if (m_pendingSwitch) {
             const auto pending = std::move(m_pendingSwitch);
             m_pendingSwitch = nullptr;
@@ -1893,6 +1896,8 @@ void MainWin::onStateChanged(WorkflowState state)
     default:
         break;
     }
+    // 放在最后：重开听写要排在文件转录续跑之前
+    m_fileWidget->setDictating(state != WorkflowState::Idle);
 }
 
 void MainWin::setSettingsLocked(bool locked)

@@ -30,6 +30,11 @@
         bool saveToTsv(const QString &path) const;
 
         bool importFromFile(const QString &path);
+        // 只解析，不动词库；跳过不是「0/1 听成 正确写法 …」的行
+        static bool readImportFile(const QString &path, QVector<TermItem> *out);
+        void replaceItems(const QVector<TermItem>& items);
+        // 返回追加条数
+        int mergeItems(const QVector<TermItem>& items);
         bool exportToFile(const QString &path) const;
 
         QStringList checkConflicts() const;

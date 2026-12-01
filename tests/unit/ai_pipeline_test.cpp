@@ -95,21 +95,22 @@ TEST(AiStagePlan, NothingWhenBothOff) {
 
 TEST(PolishConfigTest, SeparateTranslateModelOnlyForModelChoosingEngines) {
     PolishConfig p;
-    p.model = QStringLiteral("gemini-2.5-flash");
-    p.translateModel = QStringLiteral("hy-mt2:7b");
-    p.aiEngineIndex = 0;   // Gemini：没有单独的翻译模型
-    EXPECT_EQ(p.effectiveTranslateModel(), p.model);
-    p.aiEngineIndex = 2;   // Ollama
+    const EngineSettings settings{ {}, {}, QStringLiteral("gemini-2.5-flash"), QStringLiteral("hy-mt2:7b") };
+    p.engines[AiEngine::Gemini] = settings;
+    p.engines[AiEngine::Ollama] = settings;
+    p.engine = AiEngine::Gemini;   // Gemini：没有单独的翻译模型
+    EXPECT_EQ(p.effectiveTranslateModel(), settings.model);
+    p.engine = AiEngine::Ollama;
     EXPECT_EQ(p.effectiveTranslateModel(), QStringLiteral("hy-mt2:7b"));
-    p.translateModel.clear();
-    EXPECT_EQ(p.effectiveTranslateModel(), p.model);
+    p.editCurrent().translateModel.clear();
+    EXPECT_EQ(p.effectiveTranslateModel(), settings.model);
 }
 
 // ---- 请求格式
 namespace {
 TextPolishService::RequestParams translateParams(const QString& model) {
     TextPolishService::RequestParams p;
-    p.aiEngine = 2;
+    p.aiEngine = AiEngine::Ollama;
     p.model = model;
     p.targetLang = QStringLiteral("英文");
     p.translateOnly = true;
@@ -149,7 +150,7 @@ TEST(OllamaRequest, RetryBodyOmitsThink) {
 
 TEST(OllamaRequest, PolishKeepsSomeTemperature) {
     TextPolishService::RequestParams p;
-    p.aiEngine = 2;
+    p.aiEngine = AiEngine::Ollama;
     p.model = QStringLiteral("qwen3:8b");
     const QJsonObject body = parse(OpenAiProvider::buildOllamaChatBody(QStringLiteral("x"), p));
     EXPECT_GT(body.value("options").toObject().value("temperature").toDouble(), 0.0);

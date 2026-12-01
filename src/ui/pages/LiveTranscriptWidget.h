@@ -99,6 +99,7 @@ private:
     void scheduleSave();
     void flushSave();
     void clearAll();
+    void confirmClear();
     bool withTime() const;
 
     QPushButton* m_toggleBtn = nullptr;

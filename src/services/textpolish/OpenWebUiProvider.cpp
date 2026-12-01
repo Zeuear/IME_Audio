@@ -105,7 +105,7 @@ void post(QNetworkAccessManager* mgr, const Job& job, int attempt, int timeouts,
 }
 
 bool OpenWebUiProvider::supports(const TextPolishService::RequestParams& params) const {
-    return params.aiEngine == kOpenWebUiEngine;
+    return params.aiEngine == AiEngine::OpenWebUi;
 }
 
 void OpenWebUiProvider::setRetryBaseDelayMs(int ms) {

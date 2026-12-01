@@ -6,6 +6,7 @@
 #include <functional>
 #include <memory>
 #include <utility>
+#include "config/AppConfig.h"
 
 class TextPolishProvider;
 
@@ -22,7 +23,7 @@ public:
         QString replaceRules;
         QString aiVocab;
         QList<QPair<QString, QString>> glossary;
-        int aiEngine = 0; // 0 = Gemini, 1 = OpenAI兼容(本地/自訂), 2 = Ollama
+        AiEngine aiEngine = AiEngine::Gemini;
         bool translateOnly = false;   // 只翻译：model 填翻译用的模型，不润色
         bool allowSelfSigned = true;
     };
@@ -45,7 +46,10 @@ public:
     void testConnection(const RequestParams &params);
     void fetchModels(const RequestParams& params);
 
-    Capabilities capabilities(int aiEngine) const;
+    Capabilities capabilities(AiEngine aiEngine) const;
+
+    static RequestParams paramsFor(const PolishConfig& config);
+    static RequestParams geminiSpeechParams(const AppConfig& config);
 
     void setProviderFactoryForTest(ProviderFactory f) { m_providerFactory = std::move(f); }
 

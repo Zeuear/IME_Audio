@@ -31,6 +31,8 @@ QStringList buildFewshotMessages(const QString& fewshotText);
 
 QString loadSystemPrompt(const QString& filename, const QString& defaultPrompt);
 
+// 把 .../v1、.../chat/completions 等写法还原成服务根地址
+QString openAiBaseUrl(const QString& input);
 QString autocompleteApiUrl(const QString& input);
 
 // 去掉思考型模型（Qwen3 / Gemma 4 等）回复里的思考段，只留最终答案；

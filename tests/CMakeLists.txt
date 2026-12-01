@@ -74,6 +74,7 @@ set(TEST_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/hotkey_persistence_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/dictation_history_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/snippet_search_index_test.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/unit/snippet_store_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/google_sheets_parse_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/dictation_pipeline_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/audio_normalizer_test.cpp
@@ -105,6 +106,8 @@ set(TEST_SOURCES
 # we link only the seams under test, not the whole app).
 set(TEST_DEPS
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/snippets/SnippetSearchIndex.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/snippets/SnippetStore.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/snippets/SnippetStoreGoogle.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/TermsLibraryManager.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/dictionary/LanguageScript.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/dictionary/LanguageScript.h

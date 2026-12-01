@@ -72,6 +72,18 @@
         <source>麦克风权限已被拒绝，请在「系统设置 → 隐私与安全性 → 麦克风」中允许本应用后重试</source>
         <translation>Microphone access was denied. Allow this app in System Settings → Privacy &amp; Security → Microphone, then try again</translation>
     </message>
+    <message>
+        <source>录音中断</source>
+        <translation>Recording interrupted</translation>
+    </message>
+    <message>
+        <source>麦克风已断开或不可用，请检查设备后重新开始</source>
+        <translation>The microphone was disconnected or is unavailable. Check the device, then start again</translation>
+    </message>
+    <message>
+        <source>无法打开麦克风，请检查设备是否已连接或被其他程序独占</source>
+        <translation>Cannot open the microphone. Check that it is connected and not in exclusive use by another program</translation>
+    </message>
 </context>
 <context>
     <name>BatchImportDialog</name>
@@ -1931,6 +1943,10 @@
         <source>Clear</source>
         <translation>Clear</translation>
     </message>
+    <message>
+        <source>Clear the whole transcript? The saved copy is deleted too.</source>
+        <translation>Clear the whole transcript? The saved copy is deleted too.</translation>
+    </message>
 </context>
 <context>
     <name>MainWin</name>
@@ -2860,6 +2876,10 @@
         <location filename="../../src/app/MainWin.cpp" line="2048"/>
         <source>退出</source>
         <translation>Quit</translation>
+    </message>
+    <message>
+        <source>Delete every downloaded recognition model? They will have to be downloaded again.</source>
+        <translation>Delete every downloaded recognition model? They will have to be downloaded again.</translation>
     </message>
 </context>
 <context>
@@ -4224,6 +4244,18 @@
         <location filename="../../src/ui/pages/TermWidget.cpp" line="819"/>
         <source>Check Conflicts</source>
         <translation>Check Conflicts</translation>
+    </message>
+    <message>
+        <source>The file has %1 entries. Merge them into this dictionary, or replace all of its entries?</source>
+        <translation>The file has %1 entries. Merge them into this dictionary, or replace all of its entries?</translation>
+    </message>
+    <message>
+        <source>Merge</source>
+        <translation>Merge</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>Replace</translation>
     </message>
 </context>
 <context>
