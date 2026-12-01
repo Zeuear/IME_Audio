@@ -2,7 +2,7 @@
 #include <QObject>
 #include <QQueue>
 #include <QList>
-#include <QMap>
+#include <QHash>
 #include <QString>
 #include <QUrl>
 #include <functional>
@@ -63,7 +63,6 @@ public:
     ~DownloadManager();
 
     QString addTask(const QUrl& url, const QString& savePath, TaskFinishedCallback onComplete, TaskErrorCallback onError);
-    void cancelTask(const QString& taskId);
     void cancelAll();
 
     QString addGroupTask(const QString& groupId, const QString& displayName,
@@ -93,11 +92,11 @@ signals:
 private slots:
     void onDownloaderFinished(const QString& savePath);
     void onDownloaderError(const QString& error);
-    void onDownloaderProgress(const QString& fileName, qint64 received, qint64 total, double speed);
 
 private:
     void startNext();
-    DownloadTask* findActiveTaskBySavePath(const QString& savePath) const;
+    void releaseDownloader();
+    void advance(DownloadTask* settled);
     void updateGroupOnProgress(DownloadTask* task, qint64 received, qint64 total);
     void updateGroupOnFinished(DownloadTask* task);
     void updateGroupOnError(DownloadTask* task, const QString& error);
@@ -106,10 +105,8 @@ private:
     QNetworkAccessManager* m_nam;
     QList<DownloadTask*> m_tasks;        
     QQueue<DownloadTask*> m_queue;       
-    QMap<QString, DownloadTask*> m_activeMap;
     QHash<QString, DownloadGroup> m_groups;
 
-    Downloader* m_currentDownloader = nullptr;
-    int m_maxConcurrent = 1; 
-    int m_runningCount = 0;
+    DownloadTask* m_active = nullptr;
+    Downloader* m_downloader = nullptr;
 };

@@ -1,5 +1,6 @@
 #include "DownloadManager.h"
-#include <QtConcurrent>
+#include <QFileInfo>
+#include <utility>
 
 DownloadManager::DownloadManager(QNetworkAccessManager* nam, QObject* parent) : QObject(parent), m_nam(nam)
 {
@@ -29,17 +30,16 @@ QString DownloadManager::addTask(const QUrl& url, const QString& savePath, TaskF
 
 void DownloadManager::startNext()
 {
-    if (m_runningCount >= 1 || m_queue.isEmpty()) {
+    if (m_downloader || m_queue.isEmpty()) {
         return;
     }
 
     DownloadTask* task = m_queue.dequeue();
     task->status = TaskStatus::Downloading;
-    m_activeMap.insert(task->id, task);
-    m_runningCount++;
+    m_active = task;
 
-    m_currentDownloader = new Downloader(m_nam);
-    connect(m_currentDownloader, &Downloader::progress, this, [this, task](const QString& fileName, qint64 rec, qint64 tot, double spd){
+    m_downloader = new Downloader(m_nam);
+    connect(m_downloader, &Downloader::progress, this, [this, task](const QString&, qint64 rec, qint64 tot, double spd){
         task->received = rec;
         task->total = tot;
         task->speed = spd;
@@ -50,20 +50,20 @@ void DownloadManager::startNext()
         }
     });
 
-    connect(m_currentDownloader, &Downloader::finished, this, &DownloadManager::onDownloaderFinished);
-    connect(m_currentDownloader, &Downloader::error, this, &DownloadManager::onDownloaderError);
+    connect(m_downloader, &Downloader::finished, this, &DownloadManager::onDownloaderFinished);
+    connect(m_downloader, &Downloader::error, this, &DownloadManager::onDownloaderError);
 
-    m_currentDownloader->start(task->url, task->savePath);
+    // 必须是最后一句：同步失败时 task 已被删除
+    m_downloader->start(task->url, task->savePath);
 }
 
+// m_active 先清空，免得组信号里的 cancelGroup 删掉正在收尾的任务
 void DownloadManager::onDownloaderFinished(const QString& savePath)
 {
-
-    DownloadTask* task = findActiveTaskBySavePath(savePath);
+    DownloadTask* task = std::exchange(m_active, nullptr);
     if (task) {
         task->status = TaskStatus::Finished;
         emit taskFinished(task->id, savePath);
-        m_activeMap.remove(task->id);
 
         if (!task->groupId.isEmpty()) {
             updateGroupOnFinished(task);
@@ -74,29 +74,17 @@ void DownloadManager::onDownloaderFinished(const QString& savePath)
             task->onComplete();
         }
     }
-    m_currentDownloader->deleteLater();
-    m_currentDownloader = nullptr;
-    m_runningCount--;
-
-    startNext(); 
-    emit queueChanged();
-
-    if (task) {
-        m_tasks.removeAll(task);
-        delete task;
-        task = nullptr;
-    }
+    advance(task);
 }
 
 void DownloadManager::onDownloaderError(const QString& error)
 {
-    if (m_activeMap.isEmpty()) return;
+    DownloadTask* task = std::exchange(m_active, nullptr);
+    if (!task) return;
 
-    DownloadTask* task = m_activeMap.first();
     task->status = TaskStatus::Error;
     task->errorMessage = error;
     emit taskError(task->id, error);
-    m_activeMap.remove(task->id);
 
     if (!task->groupId.isEmpty()) {
         updateGroupOnError(task, error);
@@ -105,53 +93,26 @@ void DownloadManager::onDownloaderError(const QString& error)
     if (task->onError) {
         task->onError(error);
     }
-    if (m_currentDownloader) {
-        m_currentDownloader->deleteLater();
-        m_currentDownloader = nullptr;
-    }
-    m_runningCount--;
+    advance(task);
+}
 
+void DownloadManager::releaseDownloader()
+{
+    if (!m_downloader) return;
+    m_downloader->disconnect(this);
+    m_downloader->cancel();
+    m_downloader->deleteLater();
+    m_downloader = nullptr;
+}
+
+void DownloadManager::advance(DownloadTask* settled)
+{
+    releaseDownloader();
     startNext();
     emit queueChanged();
 
-    if (task) {
-        m_tasks.removeAll(task);
-        delete task;
-        task = nullptr;
-    }
-}
-
-void DownloadManager::onDownloaderProgress(const QString& fileName, qint64 received, qint64 total, double speed)
-{
-}
-
-void DownloadManager::cancelTask(const QString& taskId)
-{
-    for (int i = 0; i < m_queue.size(); ++i) {
-        if (m_queue[i]->id == taskId) {
-            DownloadTask* task = m_queue[i];
-            m_queue.removeAt(i);
-            task->status = TaskStatus::Cancelled;
-
-            if (!task->groupId.isEmpty()) {
-                auto it = m_groups.find(task->groupId);
-                if (it != m_groups.end()) {
-                    it.value().failedFiles += 1;
-                    maybeEmitGroupFinished(task->groupId);
-                }
-            }
-
-            emit queueChanged();
-            return;
-        }
-    }
-
-    if (m_activeMap.contains(taskId)) {
-        DownloadTask* task = m_activeMap[taskId];
-        if (m_currentDownloader) {
-            m_currentDownloader->cancel();
-        }
-        task->status = TaskStatus::Cancelled;
+    if (settled && m_tasks.removeOne(settled)) {
+        delete settled;
     }
 }
 
@@ -167,18 +128,11 @@ void DownloadManager::cancelGroup(const QString& groupId)
         delete task;
     }
 
-    // 下载中的要归还 m_runningCount，否则之后所有下载被 startNext 挡住，队列卡死。
+    // 下载中的要释放下载器，否则之后所有下载被 startNext 挡住，队列卡死。
     bool releasedActive = false;
-    for (auto it = m_activeMap.begin(); it != m_activeMap.end();) {
-        DownloadTask* task = it.value();
-        if (task->groupId != groupId) { ++it; continue; }
-        it = m_activeMap.erase(it);
-        if (m_currentDownloader) {
-            m_currentDownloader->cancel();
-            m_currentDownloader->deleteLater();
-            m_currentDownloader = nullptr;
-        }
-        --m_runningCount;
+    if (m_active && m_active->groupId == groupId) {
+        DownloadTask* task = std::exchange(m_active, nullptr);
+        releaseDownloader();
         m_tasks.removeAll(task);
         delete task;
         releasedActive = true;
@@ -194,18 +148,10 @@ void DownloadManager::cancelGroup(const QString& groupId)
 void DownloadManager::cancelAll()
 {
     m_queue.clear();
-    if (m_currentDownloader) {
-        m_currentDownloader->cancel();
-    }
-    for (auto task : m_tasks) {
-        if (task->status == TaskStatus::Downloading) {
-            task->status = TaskStatus::Cancelled;
-        }
-        delete task;
-    }
+    m_active = nullptr;
+    releaseDownloader();
+    qDeleteAll(m_tasks);
     m_tasks.clear();
-    m_activeMap.clear();
-    m_runningCount = 0;
     emit queueChanged();
 }
 
@@ -308,13 +254,4 @@ QList<DownloadTask*> DownloadManager::tasksInGroup(const QString& groupId) const
         if (t->groupId == groupId) result.append(t);
     }
     return result;
-}
-
-
-DownloadTask* DownloadManager::findActiveTaskBySavePath(const QString& savePath) const
-{
-    for (auto it = m_activeMap.constBegin(); it != m_activeMap.constEnd(); ++it) {
-        if (it.value()->savePath == savePath) return it.value();
-    }
-    return nullptr;
 }

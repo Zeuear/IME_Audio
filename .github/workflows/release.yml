@@ -40,7 +40,17 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
         with:
           submodules: recursive
-          
+
+      # 程序自报的版本号来自 CMakeLists.txt；与 tag 对不上的话，装完新版仍会一直提示更新
+      - name: Verify tag matches project version
+        shell: bash
+        run: |
+          VERSION=$(sed -nE 's/^project\(ImeAudio VERSION ([0-9.]+).*/\1/p' CMakeLists.txt)
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match CMakeLists.txt VERSION '$VERSION'"
+            exit 1
+          fi
+
       - name: Setup Qt6
         # v3 自带的 aqtinstall 3.1 / py7zr 0.20 在 Windows 上并行解压会随机报
         # Bad7zFile "Specified path is bad"；v4 固定了规避该问题的 py7zr 版本

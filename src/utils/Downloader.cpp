@@ -52,7 +52,6 @@ void Downloader::start(const QUrl& url, const QString& savePath)
     connect(m_reply, &QIODevice::readyRead, this, &Downloader::onReadyRead);
     connect(m_reply, &QNetworkReply::downloadProgress, this, &Downloader::onDownloadProgress);
     connect(m_reply, &QNetworkReply::finished, this, &Downloader::onFinished);
-    connect(m_reply, &QNetworkReply::errorOccurred, this, &Downloader::onError);
 
     m_speedTimer.start();
     if (m_stallTimeoutMs > 0) m_stallTimer.start(m_stallTimeoutMs);
@@ -60,23 +59,18 @@ void Downloader::start(const QUrl& url, const QString& savePath)
 
 void Downloader::cancel()
 {
-    m_stallTimer.stop();
-    if (m_reply) {
-        // 断开信号，避免 abort() 触发的 finished/error 再被处理一次
-        m_reply->disconnect(this);
-        m_reply->abort();
-        m_reply->deleteLater();
-        m_reply = nullptr;
-    }
+    releaseReply();
     if (m_file.isOpen()) {
         m_file.close();
     }
     if (!m_tmpPath.isEmpty() && QFile::exists(m_tmpPath)) {
         QFile::remove(m_tmpPath);
     }
+    // 析构会再调一次，不能误删别的下载器的同名临时文件
+    m_tmpPath.clear();
 }
 
-void Downloader::cleanupReply()
+void Downloader::releaseReply()
 {
     m_stallTimer.stop();
     if (m_reply) {
@@ -90,13 +84,7 @@ void Downloader::cleanupReply()
 
 void Downloader::failAndCleanup(const QString& msg)
 {
-    if (m_file.isOpen()) {
-        m_file.close();
-    }
-    if (!m_tmpPath.isEmpty() && QFile::exists(m_tmpPath)) {
-        QFile::remove(m_tmpPath);
-    }
-    cleanupReply();
+    cancel();
     emit error(msg);
 }
 
@@ -138,42 +126,36 @@ void Downloader::onFinished()
     if (!m_reply)
         return;
 
-    if (m_reply->error() == QNetworkReply::NoError) {
-        const QByteArray remain = m_reply->readAll();
-        if (!remain.isEmpty()) {
-            m_file.write(remain);
-            m_bytesReceived += remain.size();
-        }
-        m_file.close();
+    if (m_reply->error() != QNetworkReply::NoError) {
+        failAndCleanup(m_reply->errorString());
+        return;
+    }
 
-        if (m_verifier) {
-            const QString verifyError = m_verifier(m_tmpPath);
-            if (!verifyError.isEmpty()) {
-                failAndCleanup(verifyError);
-                return;
-            }
-        }
+    const QByteArray remain = m_reply->readAll();
+    if (!remain.isEmpty()) {
+        m_file.write(remain);
+        m_bytesReceived += remain.size();
+    }
+    m_file.close();
 
-        if (QFile::exists(m_savePath)) {
-            QFile::remove(m_savePath);
-        }
-        if (!QFile::rename(m_tmpPath, m_savePath)) {
-            cleanupReply();
-            emit error("重命名文件失败: " + m_tmpPath + " -> " + m_savePath);
+    if (m_verifier) {
+        const QString verifyError = m_verifier(m_tmpPath);
+        if (!verifyError.isEmpty()) {
+            failAndCleanup(verifyError);
             return;
         }
-
-        cleanupReply();
-        emit finished(m_savePath);
     }
-    else {
-        cleanupReply();
-    }
-}
 
-void Downloader::onError(QNetworkReply::NetworkError code)
-{
-    Q_UNUSED(code)
-    QString err = m_reply ? m_reply->errorString() : "未知错误";
-    failAndCleanup(err);
+    if (QFile::exists(m_savePath)) {
+        QFile::remove(m_savePath);
+    }
+    if (!QFile::rename(m_tmpPath, m_savePath)) {
+        releaseReply();
+        emit error("重命名文件失败: " + m_tmpPath + " -> " + m_savePath);
+        return;
+    }
+
+    m_tmpPath.clear();
+    releaseReply();
+    emit finished(m_savePath);
 }

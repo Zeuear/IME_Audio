@@ -20,6 +20,7 @@ public:
     bool isRunning() const;
 
     void setUserAgent(const QByteArray& ua) { m_userAgent = ua; }
+    // 0 = 不设超时
     void setStallTimeoutMs(int ms) { m_stallTimeoutMs = ms; }
     // 下载完成、替换目标文件之前的校验：返回空串表示通过，否则作为错误信息，临时文件会被丢弃
     void setVerifier(std::function<QString(const QString& partPath)> verifier) { m_verifier = std::move(verifier); }
@@ -33,10 +34,11 @@ private slots:
     void onReadyRead();
     void onDownloadProgress(qint64 bytesReceived, qint64 bytesTotal);
     void onFinished();
-    void onError(QNetworkReply::NetworkError code);
 
 private:
-    void cleanupReply();
+    static constexpr int kDefaultStallTimeoutMs = 30000;
+
+    void releaseReply();
     void failAndCleanup(const QString& msg);
 
     QNetworkAccessManager* m_nam;
@@ -50,7 +52,7 @@ private:
     qint64 m_bytesTotal = -1;
 
     QByteArray m_userAgent;
-    int m_stallTimeoutMs = 0;
+    int m_stallTimeoutMs = kDefaultStallTimeoutMs;
     QTimer m_stallTimer;
     std::function<QString(const QString&)> m_verifier;
 

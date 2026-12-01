@@ -190,6 +190,20 @@ TEST(UpdateStatus, CheckingAgainClearsThePreviousResult) {
 }
 
 
+// ---- 更新包校验 ----
+
+TEST(UpdateDigest, RejectsAFileThatDoesNotMatchAndSkipsWhenThereIsNoDigest) {
+    QTemporaryDir dir;
+    QFile f(dir.filePath("pkg.bin"));
+    ASSERT_TRUE(f.open(QIODevice::WriteOnly));
+    f.write("abc");
+    f.close();
+    const QString good = "sha256:ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
+    EXPECT_TRUE(UpdateManager::verifyDigest(f.fileName(), good).isEmpty());
+    EXPECT_FALSE(UpdateManager::verifyDigest(f.fileName(), "sha256:00").isEmpty());
+    EXPECT_TRUE(UpdateManager::verifyDigest(f.fileName(), QString()).isEmpty());
+}
+
 // ---- macOS 更新脚本：用假的 hdiutil/ditto/open 在本机 bash 里真跑一遍成功和失败两条路 ----
 
 namespace {
@@ -212,7 +226,8 @@ struct MacUpdateRun {
 };
 
 // failMoveAside：假的 mv 在「把旧 app 改名成 .old」时失败，模拟被系统拒绝修改应用包
-MacUpdateRun runMacUpdateScript(bool failMoveAside, bool* ran)
+// appNeverExits：假的 kill 一直报告旧进程还活着
+MacUpdateRun runMacUpdateScript(bool failMoveAside, bool* ran, bool appNeverExits = false)
 {
     *ran = false;
     MacUpdateRun r;
@@ -244,10 +259,15 @@ MacUpdateRun runMacUpdateScript(bool failMoveAside, bool* ran)
     // 用 BASH_ENV 注入 shell 函数而不是 PATH 里放假 mv：Git for Windows 的 bash 启动时会把 /usr/bin 提到 PATH 最前，
     // 真 mv.exe 排在桩目录前面，假 mv 根本不会被调用；函数优先级高于 PATH 查找，各平台行为一致
     const QString bashEnv = base + "/bashenv.sh";
-    if (failMoveAside) {
+    QByteArray fakes;
+    if (failMoveAside)
+        fakes += "mv() { case \"$2\" in *.old) echo 'mv: Operation not permitted' >&2; return 1;; esac; command mv \"$@\"; }\n";
+    if (appNeverExits)
+        fakes += "kill() { return 0; }\nsleep() { :; }\n";
+    if (!fakes.isEmpty()) {
         QFile be(bashEnv);
         be.open(QIODevice::WriteOnly);
-        be.write("mv() { case \"$2\" in *.old) echo 'mv: Operation not permitted' >&2; return 1;; esac; command mv \"$@\"; }\n");
+        be.write(fakes);
         be.close();
     }
 
@@ -259,7 +279,7 @@ MacUpdateRun runMacUpdateScript(bool failMoveAside, bool* ran)
     QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
     env.insert("PATH", stubs + QDir::listSeparator() + env.value("PATH"));
     env.insert("HOME", home);
-    if (failMoveAside) env.insert("BASH_ENV", bashEnv);
+    if (!fakes.isEmpty()) env.insert("BASH_ENV", bashEnv);
     p.setProcessEnvironment(env);
     p.start(bash, { base + "/update.sh" });
     if (!p.waitForFinished(20000)) { p.kill(); return r; }
@@ -301,4 +321,16 @@ TEST(MacUpdaterScript, WhenTheOldAppCannotBeMovedItIsKeptLoggedAndTheDmgIsOpened
     EXPECT_TRUE(r.log.contains("update FAILED")) << qPrintable(r.log);
     EXPECT_TRUE(r.log.contains("Operation not permitted")) << qPrintable(r.log);
     EXPECT_TRUE(r.opened.contains("new.dmg")) << qPrintable(r.opened);
+    EXPECT_FALSE(r.opened.contains("ImeAudio.app")) << qPrintable(r.opened);
+}
+
+TEST(MacUpdaterScript, GivesUpWithoutTouchingTheAppWhenTheOldProcessNeverExits) {
+    bool ran = false;
+    const MacUpdateRun r = runMacUpdateScript(false, &ran, true);
+    if (!ran) GTEST_SKIP() << "no bash";
+    EXPECT_EQ(r.targetVersion, "old");
+    EXPECT_TRUE(r.dmgKept);
+    EXPECT_TRUE(r.log.contains("did not exit")) << qPrintable(r.log);
+    EXPECT_TRUE(r.opened.contains("new.dmg")) << qPrintable(r.opened);
+    EXPECT_FALSE(r.opened.contains("ImeAudio.app")) << qPrintable(r.opened);
 }

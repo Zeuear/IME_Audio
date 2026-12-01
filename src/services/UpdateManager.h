@@ -31,6 +31,8 @@ public:
 
     // macOS 更新脚本正文（独立成静态函数，便于不在苹果机器上也能检查脚本语法和失败分支）
     static QString macUpdaterScript(qint64 pid, const QString& dmgPath, const QString& targetApp);
+    // digest 形如 "sha256:<hex>"，没有则不校验；通过返回空串
+    static QString verifyDigest(const QString& filePath, const QString& digest);
 
     bool launchUpdaterMacOS(const QString& downloadedFilePath, QString* errorMessage);
     bool launchUpdaterLinux(const QString& downloadedFilePath, QString* errorMessage);
@@ -52,6 +54,7 @@ private:
     QString m_currentVersion;
     QString m_downloadUrl;
     QString m_releaseNotes;
+    QString m_assetDigest;
 
     QNetworkAccessManager* m_networkManager;
     Downloader* m_downloader = nullptr;
