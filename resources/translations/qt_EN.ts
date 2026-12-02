@@ -4344,4 +4344,17 @@
         <translation>Downloading media component... %1%</translation>
     </message>
 </context>
+<context>
+    <name>SecretLineEdit</name>
+    <message>
+        <location filename="../../src/ui/controls/SecretLineEdit.cpp" line="31"/>
+        <source>Hide</source>
+        <translation>Hide</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/SecretLineEdit.cpp" line="31"/>
+        <source>Show</source>
+        <translation>Show</translation>
+    </message>
+</context>
 </TS>

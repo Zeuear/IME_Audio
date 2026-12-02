@@ -4344,4 +4344,17 @@
         <translation>正在下载媒体组件… %1%</translation>
     </message>
 </context>
+<context>
+    <name>SecretLineEdit</name>
+    <message>
+        <location filename="../../src/ui/controls/SecretLineEdit.cpp" line="31"/>
+        <source>Hide</source>
+        <translation>隐藏</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/SecretLineEdit.cpp" line="31"/>
+        <source>Show</source>
+        <translation>显示</translation>
+    </message>
+</context>
 </TS>
