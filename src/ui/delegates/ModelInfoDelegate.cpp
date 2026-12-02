@@ -254,10 +254,22 @@ bool ModelInfoDelegate::helpEvent(QHelpEvent* e, QAbstractItemView* view, const 
             const double score = index.data(ModelInfoModel::ScoreRole).toDouble();
             const QString metric = index.data(ModelInfoModel::MetricRole).toString().toUpper();
             const double rtf = index.data(ModelInfoModel::RtfRole).toDouble();
-            tip = tr("%1 error rate %2% · %3 s to transcribe 10 s of speech (CPU)")
-                      .arg(metric)
-                      .arg(QString::number(100 - score, 'f', 1))
-                      .arg(QString::number(rtf * 10, 'f', 1));
+            const QVariantList sc = index.data(ModelInfoModel::ScenarioScoresRole).toList();
+            const int flags = index.data(ModelInfoModel::BenchmarkFlagsRole).toInt();
+            const QString speed = tr("%1 s to transcribe 10 s of speech (CPU)").arg(QString::number(rtf * 10, 'f', 1));
+            if (sc.size() == 3) {
+                // 综合分 = 长句/短句/噪声等权平均，分项一并列出，才看得出短句或噪声下的短板
+                tip = tr("Overall %1 (%2 accuracy)\nLong sentences %3 · Short phrases %4 · Noisy %5\n%6")
+                          .arg(QString::number(score, 'f', 1), metric,
+                               QString::number(sc[0].toDouble(), 'f', 1),
+                               QString::number(sc[1].toDouble(), 'f', 1),
+                               QString::number(sc[2].toDouble(), 'f', 1), speed);
+                if (flags & 2) tip += tr("\nWeak in at least one scenario");
+                if (flags & 1) tip += tr("\nMay output empty or wrong-language text");
+            } else {
+                tip = tr("%1 error rate %2% · %3")
+                          .arg(metric, QString::number(100 - score, 'f', 1), speed);
+            }
         }
     } else if (c.features.contains(e->pos())
                && index.data(ModelInfoModel::GpuStateRole).toInt() == static_cast<int>(GpuVariant::GpuState::NotInstalled)) {

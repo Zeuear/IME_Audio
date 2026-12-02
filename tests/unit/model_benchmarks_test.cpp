@@ -56,3 +56,20 @@ TEST(ModelBenchmarksTest, BundledDataDropsKnownPoorModels) {
     // 西班牙语 Parakeet 97.1 保留
     EXPECT_TRUE(ModelBenchmarks::isUsable(langs, "Spanish", "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8"));
 }
+
+// 场景基准写入的分项分与标记要能读出；旧数据（没有 scenarios）退回无分项
+TEST(ModelBenchmarksTest, ReadsScenarioScoresAndFlags) {
+    const QJsonObject langs = ModelBenchmarks::parseLanguages(R"({"languages":{"French":{
+        "new":{"score":89.2,"rtf":0.05,"metric":"wer","unstable":true,
+               "scenarios":{"long":{"score":92.6},"short":{"score":88.5},"noisy":{"score":86.6}}},
+        "old":{"score":90.0,"rtf":0.05,"metric":"wer"}}}})");
+    const auto n = ModelBenchmarks::find(langs, "French", "new");
+    ASSERT_TRUE(n.has_value());
+    EXPECT_TRUE(n->hasScenarios());
+    EXPECT_DOUBLE_EQ(n->shortScore, 88.5);
+    EXPECT_TRUE(n->unstable);
+    EXPECT_FALSE(n->weak);
+    const auto o = ModelBenchmarks::find(langs, "French", "old");
+    ASSERT_TRUE(o.has_value());
+    EXPECT_FALSE(o->hasScenarios());
+}

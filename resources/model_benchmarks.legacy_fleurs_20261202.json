@@ -1,0 +1,3608 @@
+{
+ "dataset": "FLEURS test",
+ "utterances": 120,
+ "sherpa_onnx": "1.13.4",
+ "generated": "2026-11-28",
+ "languages": {
+  "Chinese": {
+   "csukuangfj/sherpa-onnx-paraformer-zh-2024-03-09": {
+    "score": 92.1,
+    "rtf": 0.034,
+    "metric": "cer",
+    "cer": 0.0791,
+    "wer": 0.9713,
+    "n": 96
+   },
+   "csukuangfj/sherpa-onnx-zipformer-ctc-zh-int8-2025-07-03": {
+    "score": 92.9,
+    "rtf": 0.028,
+    "metric": "cer",
+    "cer": 0.0714,
+    "wer": 0.9841,
+    "n": 96
+   },
+   "zrjin/icefall-asr-zipformer-multi-zh-en-2023-11-22": {
+    "score": 88.3,
+    "rtf": 0.016,
+    "metric": "cer",
+    "cer": 0.1172,
+    "wer": 0.9873,
+    "n": 96
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17": {
+    "score": 92.4,
+    "rtf": 0.032,
+    "metric": "cer",
+    "cer": 0.076,
+    "wer": 0.5924,
+    "n": 96
+   },
+   "k2-fsa/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25": {
+    "score": 93.3,
+    "rtf": 0.262,
+    "metric": "cer",
+    "cer": 0.0671,
+    "wer": 0.3885,
+    "n": 96
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 93.0,
+    "rtf": 0.164,
+    "metric": "cer",
+    "cer": 0.0704,
+    "wer": 0.449,
+    "n": 96
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 90.9,
+    "rtf": 0.065,
+    "metric": "cer",
+    "cer": 0.0914,
+    "wer": 0.9936,
+    "n": 96
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 85.7,
+    "rtf": 0.787,
+    "metric": "cer",
+    "cer": 0.143,
+    "wer": 0.7611,
+    "n": 96
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 82.3,
+    "rtf": 0.193,
+    "metric": "cer",
+    "cer": 0.1766,
+    "wer": 0.8949,
+    "n": 96
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 68.6,
+    "rtf": 0.121,
+    "metric": "cer",
+    "cer": 0.3141,
+    "wer": 0.965,
+    "n": 96
+   },
+   "csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01": {
+    "score": 70.2,
+    "rtf": 0.389,
+    "metric": "cer",
+    "cer": 0.2981,
+    "wer": 0.879,
+    "n": 96
+   }
+  },
+  "English": {
+   "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
+    "score": 92.7,
+    "rtf": 0.07,
+    "metric": "wer",
+    "cer": 0.0365,
+    "wer": 0.0733,
+    "n": 100
+   },
+   "csukuangfj/sherpa-onnx-whisper-tiny.en": {
+    "score": 89.5,
+    "rtf": 0.062,
+    "metric": "wer",
+    "cer": 0.0482,
+    "wer": 0.1045,
+    "n": 100
+   },
+   "csukuangfj/sherpa-onnx-whisper-base.en": {
+    "score": 92.3,
+    "rtf": 0.092,
+    "metric": "wer",
+    "cer": 0.0354,
+    "wer": 0.0771,
+    "n": 100
+   },
+   "csukuangfj/sherpa-onnx-whisper-small.en": {
+    "score": 94.9,
+    "rtf": 0.286,
+    "metric": "wer",
+    "cer": 0.0244,
+    "wer": 0.0506,
+    "n": 100
+   },
+   "csukuangfj/sherpa-onnx-moonshine-base-en-int8": {
+    "score": 87.1,
+    "rtf": 0.036,
+    "metric": "wer",
+    "cer": 0.0757,
+    "wer": 0.1291,
+    "n": 100
+   },
+   "csukuangfj/sherpa-onnx-paraformer-en-2024-03-09": {
+    "score": 91.0,
+    "rtf": 0.023,
+    "metric": "wer",
+    "cer": 0.0377,
+    "wer": 0.0899,
+    "n": 100
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17": {
+    "score": 93.5,
+    "rtf": 0.032,
+    "metric": "wer",
+    "cer": 0.0317,
+    "wer": 0.0653,
+    "n": 100
+   },
+   "csukuangfj/sherpa-onnx-nemo-fast-conformer-transducer-be-de-en-es-fr-hr-it-pl-ru-uk-20k": {
+    "score": 88.3,
+    "rtf": 0.022,
+    "metric": "wer",
+    "cer": 0.0758,
+    "wer": 0.1168,
+    "n": 100
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 90.4,
+    "rtf": 0.043,
+    "metric": "wer",
+    "cer": 0.0503,
+    "wer": 0.0965,
+    "n": 100
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 95.2,
+    "rtf": 0.216,
+    "metric": "wer",
+    "cer": 0.0225,
+    "wer": 0.0482,
+    "n": 100
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 89.8,
+    "rtf": 0.905,
+    "metric": "wer",
+    "cer": 0.0357,
+    "wer": 0.1022,
+    "n": 100
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 81.7,
+    "rtf": 0.3,
+    "metric": "wer",
+    "cer": 0.0657,
+    "wer": 0.1831,
+    "n": 100
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 90.2,
+    "rtf": 0.104,
+    "metric": "wer",
+    "cer": 0.0495,
+    "wer": 0.0984,
+    "n": 100
+   },
+   "csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01": {
+    "score": 91.7,
+    "rtf": 0.227,
+    "metric": "wer",
+    "cer": 0.0609,
+    "wer": 0.0828,
+    "n": 100
+   }
+  },
+  "Georgian": {
+   "LukeJacob2023/sherpa-onnx-stt_ka_fastconformer_hybrid_large_pc": {
+    "score": 69.1,
+    "rtf": 0.044,
+    "metric": "wer",
+    "cer": 0.2006,
+    "wer": 0.3087,
+    "n": 98
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.155,
+    "metric": "wer",
+    "cer": 1.009,
+    "wer": 1.1865,
+    "n": 98
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 65.9,
+    "rtf": 0.101,
+    "metric": "wer",
+    "cer": 0.0579,
+    "wer": 0.3409,
+    "n": 98
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 81.1,
+    "rtf": 0.239,
+    "metric": "wer",
+    "cer": 0.0353,
+    "wer": 0.1889,
+    "n": 98
+   }
+  },
+  "Armenian": {
+   "LukeJacob2023/sherpa-onnx-fastconformer-hybrid-arm-as": {
+    "score": 82.0,
+    "rtf": 0.02,
+    "metric": "wer",
+    "cer": 0.1401,
+    "wer": 0.1795,
+    "n": 99
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.168,
+    "metric": "wer",
+    "cer": 0.9939,
+    "wer": 1.0327,
+    "n": 99
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 77.2,
+    "rtf": 0.1,
+    "metric": "wer",
+    "cer": 0.0343,
+    "wer": 0.2276,
+    "n": 99
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 89.0,
+    "rtf": 0.279,
+    "metric": "wer",
+    "cer": 0.0189,
+    "wer": 0.1103,
+    "n": 99
+   }
+  },
+  "Arabic": {
+   "LukeJacob2023/sherpa-onnx-stt_ar_fastconformer_hybrid_large_pc": {
+    "score": 90.2,
+    "rtf": 0.018,
+    "metric": "wer",
+    "cer": 0.0263,
+    "wer": 0.0984,
+    "n": 105
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 44.2,
+    "rtf": 0.153,
+    "metric": "wer",
+    "cer": 0.2312,
+    "wer": 0.5575,
+    "n": 105
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 0.0,
+    "rtf": 0.044,
+    "metric": "wer",
+    "cer": 0.8981,
+    "wer": 1.0141,
+    "n": 105
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 0.0,
+    "rtf": 0.281,
+    "metric": "wer",
+    "cer": 1.8123,
+    "wer": 2.2657,
+    "n": 105
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 85.2,
+    "rtf": 0.889,
+    "metric": "wer",
+    "cer": 0.0387,
+    "wer": 0.1477,
+    "n": 105
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 77.5,
+    "rtf": 0.329,
+    "metric": "wer",
+    "cer": 0.0609,
+    "wer": 0.225,
+    "n": 105
+   },
+   "csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01": {
+    "score": 85.1,
+    "rtf": 0.468,
+    "metric": "wer",
+    "cer": 0.0856,
+    "wer": 0.1487,
+    "n": 105
+   }
+  },
+  "Cantonese": {
+   "csukuangfj/sherpa-onnx-wenetspeech-yue-u2pp-conformer-ctc-zh-en-cantonese-int8-2025-09-10": {
+    "score": 92.0,
+    "rtf": 0.021,
+    "metric": "cer",
+    "cer": 0.0799,
+    "wer": 0.9965,
+    "n": 100
+   },
+   "zrjin/icefall-asr-mdcc-zipformer-2024-03-11": {
+    "score": 64.9,
+    "rtf": 0.018,
+    "metric": "cer",
+    "cer": 0.3507,
+    "wer": 0.9965,
+    "n": 100
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09": {
+    "score": 93.9,
+    "rtf": 0.028,
+    "metric": "cer",
+    "cer": 0.0613,
+    "wer": 0.9861,
+    "n": 100
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 89.5,
+    "rtf": 0.045,
+    "metric": "cer",
+    "cer": 0.1046,
+    "wer": 0.9792,
+    "n": 100
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 94.4,
+    "rtf": 0.171,
+    "metric": "cer",
+    "cer": 0.0558,
+    "wer": 0.6285,
+    "n": 100
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 78.5,
+    "rtf": 0.864,
+    "metric": "cer",
+    "cer": 0.2147,
+    "wer": 0.9132,
+    "n": 100
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 73.0,
+    "rtf": 0.358,
+    "metric": "cer",
+    "cer": 0.2696,
+    "wer": 0.9757,
+    "n": 100
+   }
+  },
+  "French": {
+   "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
+    "score": 92.9,
+    "rtf": 0.069,
+    "metric": "wer",
+    "cer": 0.0264,
+    "wer": 0.0712,
+    "n": 94
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 69.3,
+    "rtf": 0.119,
+    "metric": "wer",
+    "cer": 0.1305,
+    "wer": 0.3071,
+    "n": 94
+   },
+   "csukuangfj/sherpa-onnx-nemo-fast-conformer-transducer-be-de-en-es-fr-hr-it-pl-ru-uk-20k": {
+    "score": 90.9,
+    "rtf": 0.051,
+    "metric": "wer",
+    "cer": 0.0332,
+    "wer": 0.0907,
+    "n": 94
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 89.6,
+    "rtf": 0.797,
+    "metric": "wer",
+    "cer": 0.0321,
+    "wer": 0.1043,
+    "n": 94
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 79.4,
+    "rtf": 0.327,
+    "metric": "wer",
+    "cer": 0.0632,
+    "wer": 0.2055,
+    "n": 94
+   },
+   "csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01": {
+    "score": 94.0,
+    "rtf": 0.447,
+    "metric": "wer",
+    "cer": 0.0284,
+    "wer": 0.0599,
+    "n": 94
+   }
+  },
+  "German": {
+   "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
+    "score": 93.4,
+    "rtf": 0.068,
+    "metric": "wer",
+    "cer": 0.0259,
+    "wer": 0.0665,
+    "n": 95
+   },
+   "csukuangfj/sherpa-onnx-nemo-transducer-stt_de_fastconformer_hybrid_large_pc-int8": {
+    "score": 95.4,
+    "rtf": 0.021,
+    "metric": "wer",
+    "cer": 0.0092,
+    "wer": 0.0464,
+    "n": 95
+   },
+   "csukuangfj/sherpa-onnx-nemo-stt_de_fastconformer_hybrid_large_pc-int8": {
+    "score": 93.4,
+    "rtf": 0.027,
+    "metric": "wer",
+    "cer": 0.0201,
+    "wer": 0.0665,
+    "n": 95
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 78.6,
+    "rtf": 0.104,
+    "metric": "wer",
+    "cer": 0.0751,
+    "wer": 0.2145,
+    "n": 95
+   },
+   "csukuangfj/sherpa-onnx-nemo-fast-conformer-transducer-be-de-en-es-fr-hr-it-pl-ru-uk-20k": {
+    "score": 94.3,
+    "rtf": 0.046,
+    "metric": "wer",
+    "cer": 0.0134,
+    "wer": 0.0569,
+    "n": 95
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 93.4,
+    "rtf": 0.724,
+    "metric": "wer",
+    "cer": 0.014,
+    "wer": 0.0665,
+    "n": 95
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 85.2,
+    "rtf": 0.303,
+    "metric": "wer",
+    "cer": 0.0315,
+    "wer": 0.148,
+    "n": 95
+   },
+   "csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01": {
+    "score": 95.3,
+    "rtf": 0.429,
+    "metric": "wer",
+    "cer": 0.0211,
+    "wer": 0.0469,
+    "n": 95
+   }
+  },
+  "Japanese": {
+   "reazon-research/reazonspeech-k2-v2": {
+    "score": 92.4,
+    "rtf": 0.039,
+    "metric": "cer",
+    "cer": 0.0756,
+    "wer": 0.9728,
+    "n": 76
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17": {
+    "score": 92.7,
+    "rtf": 0.031,
+    "metric": "cer",
+    "cer": 0.0735,
+    "wer": 1.2062,
+    "n": 76
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 68.9,
+    "rtf": 0.117,
+    "metric": "cer",
+    "cer": 0.3113,
+    "wer": 1.0661,
+    "n": 76
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 89.5,
+    "rtf": 0.046,
+    "metric": "cer",
+    "cer": 0.1049,
+    "wer": 0.9961,
+    "n": 76
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 92.0,
+    "rtf": 0.199,
+    "metric": "cer",
+    "cer": 0.0802,
+    "wer": 0.716,
+    "n": 76
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 84.6,
+    "rtf": 0.857,
+    "metric": "cer",
+    "cer": 0.1545,
+    "wer": 1.0156,
+    "n": 76
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 79.7,
+    "rtf": 0.337,
+    "metric": "cer",
+    "cer": 0.203,
+    "wer": 1.0856,
+    "n": 76
+   },
+   "csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01": {
+    "score": 87.4,
+    "rtf": 0.414,
+    "metric": "cer",
+    "cer": 0.1263,
+    "wer": 0.6848,
+    "n": 76
+   }
+  },
+  "Korean": {
+   "csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17": {
+    "score": 93.8,
+    "rtf": 0.033,
+    "metric": "cer",
+    "cer": 0.0622,
+    "wer": 0.2036,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 75.2,
+    "rtf": 0.111,
+    "metric": "cer",
+    "cer": 0.2485,
+    "wer": 0.5223,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 66.2,
+    "rtf": 0.061,
+    "metric": "cer",
+    "cer": 0.3382,
+    "wer": 0.6686,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 0.0,
+    "rtf": 0.926,
+    "metric": "cer",
+    "cer": 3.882,
+    "wer": 3.1241,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 91.5,
+    "rtf": 0.811,
+    "metric": "cer",
+    "cer": 0.0852,
+    "wer": 0.2571,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 88.1,
+    "rtf": 0.366,
+    "metric": "cer",
+    "cer": 0.1187,
+    "wer": 0.3425,
+    "n": 93
+   },
+   "csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01": {
+    "score": 93.6,
+    "rtf": 0.389,
+    "metric": "cer",
+    "cer": 0.0644,
+    "wer": 0.1701,
+    "n": 93
+   }
+  },
+  "Portuguese": {
+   "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
+    "score": 94.0,
+    "rtf": 0.077,
+    "metric": "wer",
+    "cer": 0.0244,
+    "wer": 0.0603,
+    "n": 88
+   },
+   "csukuangfj/sherpa-onnx-nemo-stt_pt_fastconformer_hybrid_large_pc-int8": {
+    "score": 93.1,
+    "rtf": 0.027,
+    "metric": "wer",
+    "cer": 0.0258,
+    "wer": 0.0695,
+    "n": 88
+   },
+   "csukuangfj/sherpa-onnx-nemo-transducer-stt_pt_fastconformer_hybrid_large_pc-int8": {
+    "score": 93.2,
+    "rtf": 0.021,
+    "metric": "wer",
+    "cer": 0.0241,
+    "wer": 0.0685,
+    "n": 88
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 84.8,
+    "rtf": 0.106,
+    "metric": "wer",
+    "cer": 0.0578,
+    "wer": 0.152,
+    "n": 88
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 7.9,
+    "rtf": 0.071,
+    "metric": "wer",
+    "cer": 0.5683,
+    "wer": 0.9214,
+    "n": 88
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 0.0,
+    "rtf": 0.251,
+    "metric": "wer",
+    "cer": 0.6171,
+    "wer": 1.2407,
+    "n": 88
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 92.6,
+    "rtf": 0.947,
+    "metric": "wer",
+    "cer": 0.0218,
+    "wer": 0.0738,
+    "n": 88
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 85.0,
+    "rtf": 0.339,
+    "metric": "wer",
+    "cer": 0.0421,
+    "wer": 0.15,
+    "n": 88
+   },
+   "csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01": {
+    "score": 95.4,
+    "rtf": 0.446,
+    "metric": "wer",
+    "cer": 0.0186,
+    "wer": 0.0458,
+    "n": 88
+   }
+  },
+  "Russian": {
+   "csukuangfj/sherpa-onnx-nemo-ctc-giga-am-v3-russian-2025-12-16": {
+    "score": 95.2,
+    "rtf": 0.067,
+    "metric": "wer",
+    "cer": 0.0091,
+    "wer": 0.0482,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-nemo-ctc-giga-am-v2-russian-2025-04-19": {
+    "score": 95.2,
+    "rtf": 0.118,
+    "metric": "wer",
+    "cer": 0.0089,
+    "wer": 0.0476,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-nemo-ctc-giga-am-russian-2024-10-24": {
+    "score": 93.3,
+    "rtf": 0.13,
+    "metric": "wer",
+    "cer": 0.0135,
+    "wer": 0.0672,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-nemo-transducer-giga-am-v3-russian-2025-12-16": {
+    "score": 95.9,
+    "rtf": 0.044,
+    "metric": "wer",
+    "cer": 0.0083,
+    "wer": 0.0415,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-nemo-transducer-giga-am-v2-russian-2025-04-19": {
+    "score": 94.9,
+    "rtf": 0.087,
+    "metric": "wer",
+    "cer": 0.0093,
+    "wer": 0.051,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-nemo-transducer-giga-am-russian-2024-10-24": {
+    "score": 94.3,
+    "rtf": 0.097,
+    "metric": "wer",
+    "cer": 0.0116,
+    "wer": 0.0566,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-nemo-transducer-punct-giga-am-v3-russian-2025-12-16": {
+    "score": 95.7,
+    "rtf": 0.045,
+    "metric": "wer",
+    "cer": 0.0096,
+    "wer": 0.0426,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
+    "score": 92.8,
+    "rtf": 0.065,
+    "metric": "wer",
+    "cer": 0.0151,
+    "wer": 0.0723,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 76.2,
+    "rtf": 0.121,
+    "metric": "wer",
+    "cer": 0.0645,
+    "wer": 0.2375,
+    "n": 97
+   },
+   "alphacep/vosk-model-ru": {
+    "score": 93.7,
+    "rtf": 0.015,
+    "metric": "wer",
+    "cer": 0.0139,
+    "wer": 0.0633,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-nemo-fast-conformer-transducer-be-de-en-es-fr-hr-it-pl-ru-uk-20k": {
+    "score": 89.3,
+    "rtf": 0.043,
+    "metric": "wer",
+    "cer": 0.038,
+    "wer": 0.107,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 89.7,
+    "rtf": 0.87,
+    "metric": "wer",
+    "cer": 0.0202,
+    "wer": 0.1031,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 73.3,
+    "rtf": 0.305,
+    "metric": "wer",
+    "cer": 0.0491,
+    "wer": 0.2667,
+    "n": 97
+   }
+  },
+  "Spanish": {
+   "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
+    "score": 97.1,
+    "rtf": 0.064,
+    "metric": "wer",
+    "cer": 0.0118,
+    "wer": 0.0293,
+    "n": 95
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 88.6,
+    "rtf": 0.108,
+    "metric": "wer",
+    "cer": 0.0381,
+    "wer": 0.1142,
+    "n": 95
+   },
+   "csukuangfj/sherpa-onnx-nemo-fast-conformer-ctc-es-1424-int8": {
+    "score": 94.0,
+    "rtf": 0.027,
+    "metric": "wer",
+    "cer": 0.0163,
+    "wer": 0.0599,
+    "n": 95
+   },
+   "csukuangfj/sherpa-onnx-nemo-fast-conformer-transducer-be-de-en-es-fr-hr-it-pl-ru-uk-20k": {
+    "score": 95.2,
+    "rtf": 0.036,
+    "metric": "wer",
+    "cer": 0.0138,
+    "wer": 0.0484,
+    "n": 95
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 95.7,
+    "rtf": 0.512,
+    "metric": "wer",
+    "cer": 0.0115,
+    "wer": 0.0433,
+    "n": 95
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 89.8,
+    "rtf": 0.153,
+    "metric": "wer",
+    "cer": 0.025,
+    "wer": 0.1023,
+    "n": 95
+   },
+   "csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01": {
+    "score": 96.9,
+    "rtf": 0.499,
+    "metric": "wer",
+    "cer": 0.0143,
+    "wer": 0.0314,
+    "n": 95
+   }
+  },
+  "Thai": {
+   "yfyeung/icefall-asr-gigaspeech2-th-zipformer-2024-06-20": {
+    "score": 91.6,
+    "rtf": 0.023,
+    "metric": "cer",
+    "cer": 0.0843,
+    "wer": 0.9969,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 39.9,
+    "rtf": 0.162,
+    "metric": "cer",
+    "cer": 0.6006,
+    "wer": 1.1963,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 32.2,
+    "rtf": 0.075,
+    "metric": "cer",
+    "cer": 0.6779,
+    "wer": 2.046,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 0.0,
+    "rtf": 0.381,
+    "metric": "cer",
+    "cer": 1.1864,
+    "wer": 5.7638,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 90.7,
+    "rtf": 0.747,
+    "metric": "cer",
+    "cer": 0.0926,
+    "wer": 0.9571,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 86.5,
+    "rtf": 0.178,
+    "metric": "cer",
+    "cer": 0.1348,
+    "wer": 1.0061,
+    "n": 93
+   }
+  },
+  "Vietnamese": {
+   "csukuangfj/sherpa-onnx-zipformer-vi-int8-2025-04-20": {
+    "score": 93.0,
+    "rtf": 0.018,
+    "metric": "wer",
+    "cer": 0.0521,
+    "wer": 0.07,
+    "n": 101
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 56.9,
+    "rtf": 0.124,
+    "metric": "wer",
+    "cer": 0.2802,
+    "wer": 0.4308,
+    "n": 101
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 14.9,
+    "rtf": 0.074,
+    "metric": "wer",
+    "cer": 0.6521,
+    "wer": 0.8507,
+    "n": 101
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 0.0,
+    "rtf": 0.241,
+    "metric": "wer",
+    "cer": 0.9933,
+    "wer": 1.0082,
+    "n": 101
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 83.4,
+    "rtf": 0.676,
+    "metric": "wer",
+    "cer": 0.074,
+    "wer": 0.1664,
+    "n": 101
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 74.7,
+    "rtf": 0.33,
+    "metric": "wer",
+    "cer": 0.1157,
+    "wer": 0.2532,
+    "n": 101
+   },
+   "csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01": {
+    "score": 76.3,
+    "rtf": 0.414,
+    "metric": "wer",
+    "cer": 0.2011,
+    "wer": 0.2368,
+    "n": 101
+   }
+  },
+  "Tagalog": {
+   "LukeJacob2023/sherpa-onnx-stt_tl_fastconformer_hybrid_large": {
+    "score": 89.3,
+    "rtf": 0.019,
+    "metric": "wer",
+    "cer": 0.0302,
+    "wer": 0.1071,
+    "n": 100
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 43.5,
+    "rtf": 0.106,
+    "metric": "wer",
+    "cer": 0.1692,
+    "wer": 0.5653,
+    "n": 100
+   },
+   "k2-fsa/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25": {
+    "score": 57.0,
+    "rtf": 0.226,
+    "metric": "wer",
+    "cer": 0.1154,
+    "wer": 0.43,
+    "n": 100
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 81.9,
+    "rtf": 0.107,
+    "metric": "wer",
+    "cer": 0.0401,
+    "wer": 0.1812,
+    "n": 100
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 88.3,
+    "rtf": 0.343,
+    "metric": "wer",
+    "cer": 0.0282,
+    "wer": 0.1165,
+    "n": 100
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 6.0,
+    "rtf": 0.063,
+    "metric": "wer",
+    "cer": 0.598,
+    "wer": 0.94,
+    "n": 100
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 0.0,
+    "rtf": 0.261,
+    "metric": "wer",
+    "cer": 0.4038,
+    "wer": 1.031,
+    "n": 100
+   }
+  },
+  "Italian": {
+   "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
+    "score": 96.3,
+    "rtf": 0.062,
+    "metric": "wer",
+    "cer": 0.014,
+    "wer": 0.037,
+    "n": 92
+   },
+   "csukuangfj/sherpa-onnx-nemo-fast-conformer-transducer-be-de-en-es-fr-hr-it-pl-ru-uk-20k": {
+    "score": 93.0,
+    "rtf": 0.02,
+    "metric": "wer",
+    "cer": 0.0172,
+    "wer": 0.0697,
+    "n": 92
+   },
+   "k2-fsa/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25": {
+    "score": 91.1,
+    "rtf": 0.232,
+    "metric": "wer",
+    "cer": 0.0394,
+    "wer": 0.089,
+    "n": 92
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 79.6,
+    "rtf": 0.105,
+    "metric": "wer",
+    "cer": 0.049,
+    "wer": 0.2042,
+    "n": 92
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 94.6,
+    "rtf": 0.69,
+    "metric": "wer",
+    "cer": 0.0152,
+    "wer": 0.0539,
+    "n": 92
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 89.8,
+    "rtf": 0.39,
+    "metric": "wer",
+    "cer": 0.0228,
+    "wer": 0.1021,
+    "n": 92
+   },
+   "csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01": {
+    "score": 97.5,
+    "rtf": 0.202,
+    "metric": "wer",
+    "cer": 0.0085,
+    "wer": 0.025,
+    "n": 92
+   }
+  },
+  "Ukrainian": {
+   "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
+    "score": 84.6,
+    "rtf": 0.086,
+    "metric": "wer",
+    "cer": 0.0791,
+    "wer": 0.154,
+    "n": 102
+   },
+   "csukuangfj/sherpa-onnx-nemo-fast-conformer-transducer-be-de-en-es-fr-hr-it-pl-ru-uk-20k": {
+    "score": 85.3,
+    "rtf": 0.02,
+    "metric": "wer",
+    "cer": 0.0628,
+    "wer": 0.1469,
+    "n": 102
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 46.2,
+    "rtf": 0.142,
+    "metric": "wer",
+    "cer": 0.1814,
+    "wer": 0.5384,
+    "n": 102
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 87.3,
+    "rtf": 0.383,
+    "metric": "wer",
+    "cer": 0.0278,
+    "wer": 0.1269,
+    "n": 102
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 69.3,
+    "rtf": 0.383,
+    "metric": "wer",
+    "cer": 0.0603,
+    "wer": 0.3066,
+    "n": 102
+   }
+  },
+  "Polish": {
+   "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
+    "score": 81.3,
+    "rtf": 0.064,
+    "metric": "wer",
+    "cer": 0.1133,
+    "wer": 0.1865,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-nemo-fast-conformer-transducer-be-de-en-es-fr-hr-it-pl-ru-uk-20k": {
+    "score": 87.6,
+    "rtf": 0.022,
+    "metric": "wer",
+    "cer": 0.0352,
+    "wer": 0.1238,
+    "n": 97
+   },
+   "k2-fsa/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25": {
+    "score": 57.2,
+    "rtf": 0.286,
+    "metric": "wer",
+    "cer": 0.1636,
+    "wer": 0.4283,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 56.3,
+    "rtf": 0.132,
+    "metric": "wer",
+    "cer": 0.1385,
+    "wer": 0.437,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 1.3,
+    "rtf": 0.065,
+    "metric": "wer",
+    "cer": 0.755,
+    "wer": 0.9868,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 0.0,
+    "rtf": 0.352,
+    "metric": "wer",
+    "cer": 0.7293,
+    "wer": 1.4076,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 88.0,
+    "rtf": 0.45,
+    "metric": "wer",
+    "cer": 0.0316,
+    "wer": 0.1203,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 75.8,
+    "rtf": 0.352,
+    "metric": "wer",
+    "cer": 0.0488,
+    "wer": 0.2424,
+    "n": 97
+   },
+   "csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01": {
+    "score": 74.7,
+    "rtf": 0.297,
+    "metric": "wer",
+    "cer": 0.1853,
+    "wer": 0.2533,
+    "n": 97
+   }
+  },
+  "Dutch": {
+   "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
+    "score": 84.2,
+    "rtf": 0.064,
+    "metric": "wer",
+    "cer": 0.0995,
+    "wer": 0.158,
+    "n": 98
+   },
+   "k2-fsa/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25": {
+    "score": 81.5,
+    "rtf": 0.326,
+    "metric": "wer",
+    "cer": 0.0681,
+    "wer": 0.1851,
+    "n": 98
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 54.3,
+    "rtf": 0.137,
+    "metric": "wer",
+    "cer": 0.1619,
+    "wer": 0.4571,
+    "n": 98
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 4.6,
+    "rtf": 0.07,
+    "metric": "wer",
+    "cer": 0.6059,
+    "wer": 0.9542,
+    "n": 98
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 0.0,
+    "rtf": 0.366,
+    "metric": "wer",
+    "cer": 0.6385,
+    "wer": 1.2506,
+    "n": 98
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 89.0,
+    "rtf": 0.597,
+    "metric": "wer",
+    "cer": 0.0253,
+    "wer": 0.1099,
+    "n": 98
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 76.0,
+    "rtf": 0.306,
+    "metric": "wer",
+    "cer": 0.0539,
+    "wer": 0.2399,
+    "n": 98
+   },
+   "csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01": {
+    "score": 86.6,
+    "rtf": 0.43,
+    "metric": "wer",
+    "cer": 0.0786,
+    "wer": 0.134,
+    "n": 98
+   }
+  },
+  "Turkish": {
+   "k2-fsa/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25": {
+    "score": 72.4,
+    "rtf": 0.228,
+    "metric": "wer",
+    "cer": 0.0739,
+    "wer": 0.2765,
+    "n": 105
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 66.9,
+    "rtf": 0.115,
+    "metric": "wer",
+    "cer": 0.0925,
+    "wer": 0.3313,
+    "n": 105
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 87.6,
+    "rtf": 0.709,
+    "metric": "wer",
+    "cer": 0.0207,
+    "wer": 0.1238,
+    "n": 105
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 76.4,
+    "rtf": 0.259,
+    "metric": "wer",
+    "cer": 0.0417,
+    "wer": 0.2363,
+    "n": 105
+   }
+  },
+  "Indonesian": {
+   "k2-fsa/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25": {
+    "score": 86.0,
+    "rtf": 0.207,
+    "metric": "wer",
+    "cer": 0.0536,
+    "wer": 0.1397,
+    "n": 108
+   },
+   "csukuangfj/sherpa-onnx-streaming-zipformer-ar_en_id_ja_ru_th_vi_zh-2025-02-10": {
+    "score": 90.0,
+    "rtf": 0.114,
+    "metric": "wer",
+    "cer": 0.0408,
+    "wer": 0.1003,
+    "n": 108
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 61.1,
+    "rtf": 0.102,
+    "metric": "wer",
+    "cer": 0.1359,
+    "wer": 0.3885,
+    "n": 108
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 12.9,
+    "rtf": 0.066,
+    "metric": "wer",
+    "cer": 0.5004,
+    "wer": 0.8715,
+    "n": 108
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 0.0,
+    "rtf": 0.304,
+    "metric": "wer",
+    "cer": 0.6016,
+    "wer": 1.1626,
+    "n": 108
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 90.5,
+    "rtf": 0.689,
+    "metric": "wer",
+    "cer": 0.0173,
+    "wer": 0.0954,
+    "n": 108
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 81.7,
+    "rtf": 0.142,
+    "metric": "wer",
+    "cer": 0.0287,
+    "wer": 0.1826,
+    "n": 108
+   }
+  },
+  "Hindi": {
+   "Sporer/sherpa-onnx-indic-conformer-600m-ctc-hi-int8": {
+    "score": 89.2,
+    "rtf": 0.37,
+    "metric": "wer",
+    "cer": 0.0377,
+    "wer": 0.108,
+    "n": 102
+   },
+   "k2-fsa/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25": {
+    "score": 67.5,
+    "rtf": 0.446,
+    "metric": "wer",
+    "cer": 0.2197,
+    "wer": 0.3251,
+    "n": 102
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.16,
+    "metric": "wer",
+    "cer": 1.0557,
+    "wer": 1.0613,
+    "n": 102
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 0.0,
+    "rtf": 0.061,
+    "metric": "wer",
+    "cer": 1.0,
+    "wer": 0.9996,
+    "n": 102
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 0.0,
+    "rtf": 0.387,
+    "metric": "wer",
+    "cer": 1.1466,
+    "wer": 1.047,
+    "n": 102
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 81.6,
+    "rtf": 0.631,
+    "metric": "wer",
+    "cer": 0.0775,
+    "wer": 0.1843,
+    "n": 102
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 71.9,
+    "rtf": 0.2,
+    "metric": "wer",
+    "cer": 0.1137,
+    "wer": 0.2808,
+    "n": 102
+   },
+   "csukuangfj/sherpa-onnx-whisper-small": {
+    "score": 7.3,
+    "rtf": 0.484,
+    "metric": "wer",
+    "cer": 0.761,
+    "wer": 0.9267,
+    "n": 102
+   },
+   "parismitaglobalsolutions/indicconformer-sherpa-onnx": {
+    "score": 88.5,
+    "rtf": 0.049,
+    "metric": "wer",
+    "cer": 0.0537,
+    "wer": 0.1149,
+    "n": 102
+   },
+   "daxpatel235/sherpa-onnx-indicconformer-hi-ctc-int8": {
+    "score": 87.8,
+    "rtf": 0.082,
+    "metric": "wer",
+    "cer": 0.0581,
+    "wer": 0.1223,
+    "n": 102
+   }
+  },
+  "Persian": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 81.2,
+    "rtf": 0.673,
+    "metric": "wer",
+    "cer": 0.044,
+    "wer": 0.1882,
+    "n": 95
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 73.1,
+    "rtf": 0.201,
+    "metric": "wer",
+    "cer": 0.0682,
+    "wer": 0.2689,
+    "n": 95
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 4.3,
+    "rtf": 0.161,
+    "metric": "wer",
+    "cer": 0.4169,
+    "wer": 0.9569,
+    "n": 95
+   }
+  },
+  "Hebrew": {
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 20.7,
+    "rtf": 0.156,
+    "metric": "wer",
+    "cer": 0.443,
+    "wer": 0.7929,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 51.7,
+    "rtf": 0.101,
+    "metric": "wer",
+    "cer": 0.1576,
+    "wer": 0.4835,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 68.4,
+    "rtf": 0.23,
+    "metric": "wer",
+    "cer": 0.1062,
+    "wer": 0.3158,
+    "n": 93
+   }
+  },
+  "Bulgarian": {
+   "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
+    "score": 84.6,
+    "rtf": 0.148,
+    "metric": "wer",
+    "cer": 0.0424,
+    "wer": 0.1536,
+    "n": 92
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 3.6,
+    "rtf": 0.066,
+    "metric": "wer",
+    "cer": 0.8781,
+    "wer": 0.9635,
+    "n": 92
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 0.0,
+    "rtf": 0.32,
+    "metric": "wer",
+    "cer": 1.395,
+    "wer": 1.5331,
+    "n": 92
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 86.1,
+    "rtf": 0.595,
+    "metric": "wer",
+    "cer": 0.0303,
+    "wer": 0.1392,
+    "n": 92
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 71.2,
+    "rtf": 0.165,
+    "metric": "wer",
+    "cer": 0.0553,
+    "wer": 0.2881,
+    "n": 92
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 25.3,
+    "rtf": 0.176,
+    "metric": "wer",
+    "cer": 0.3358,
+    "wer": 0.7468,
+    "n": 92
+   }
+  },
+  "Czech": {
+   "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
+    "score": 80.6,
+    "rtf": 0.111,
+    "metric": "wer",
+    "cer": 0.0664,
+    "wer": 0.1939,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 1.4,
+    "rtf": 0.067,
+    "metric": "wer",
+    "cer": 0.7527,
+    "wer": 0.9856,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 0.0,
+    "rtf": 0.342,
+    "metric": "wer",
+    "cer": 0.6808,
+    "wer": 1.2266,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 90.6,
+    "rtf": 0.714,
+    "metric": "wer",
+    "cer": 0.0233,
+    "wer": 0.0936,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 76.1,
+    "rtf": 0.149,
+    "metric": "wer",
+    "cer": 0.0528,
+    "wer": 0.2393,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 23.4,
+    "rtf": 0.158,
+    "metric": "wer",
+    "cer": 0.2825,
+    "wer": 0.7657,
+    "n": 97
+   }
+  },
+  "Danish": {
+   "Sporer/sherpa-onnx-parakeet-rnnt-110m-da-dk-int8": {
+    "score": 90.6,
+    "rtf": 0.114,
+    "metric": "wer",
+    "cer": 0.0349,
+    "wer": 0.0942,
+    "n": 103
+   },
+   "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
+    "score": 73.1,
+    "rtf": 0.096,
+    "metric": "wer",
+    "cer": 0.1059,
+    "wer": 0.2689,
+    "n": 103
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 4.1,
+    "rtf": 0.072,
+    "metric": "wer",
+    "cer": 0.671,
+    "wer": 0.9593,
+    "n": 103
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 0.0,
+    "rtf": 0.257,
+    "metric": "wer",
+    "cer": 0.6082,
+    "wer": 1.08,
+    "n": 103
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 80.6,
+    "rtf": 0.696,
+    "metric": "wer",
+    "cer": 0.0551,
+    "wer": 0.1939,
+    "n": 103
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 63.2,
+    "rtf": 0.229,
+    "metric": "wer",
+    "cer": 0.1061,
+    "wer": 0.3681,
+    "n": 103
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 37.4,
+    "rtf": 0.144,
+    "metric": "wer",
+    "cer": 0.2886,
+    "wer": 0.6264,
+    "n": 103
+   }
+  },
+  "Greek": {
+   "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
+    "score": 52.1,
+    "rtf": 0.089,
+    "metric": "wer",
+    "cer": 0.2465,
+    "wer": 0.4787,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 0.3,
+    "rtf": 0.079,
+    "metric": "wer",
+    "cer": 0.9905,
+    "wer": 0.9974,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 0.0,
+    "rtf": 0.384,
+    "metric": "wer",
+    "cer": 1.0604,
+    "wer": 1.1388,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 79.9,
+    "rtf": 0.666,
+    "metric": "wer",
+    "cer": 0.0669,
+    "wer": 0.2007,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 61.2,
+    "rtf": 0.257,
+    "metric": "wer",
+    "cer": 0.1095,
+    "wer": 0.3881,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 24.3,
+    "rtf": 0.403,
+    "metric": "wer",
+    "cer": 0.4956,
+    "wer": 0.7568,
+    "n": 97
+   },
+   "csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01": {
+    "score": 86.8,
+    "rtf": 0.486,
+    "metric": "wer",
+    "cer": 0.0818,
+    "wer": 0.1319,
+    "n": 97
+   }
+  },
+  "Estonian": {
+   "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
+    "score": 60.7,
+    "rtf": 0.091,
+    "metric": "wer",
+    "cer": 0.2735,
+    "wer": 0.3933,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 0.0,
+    "rtf": 0.075,
+    "metric": "wer",
+    "cer": 0.6505,
+    "wer": 1.057,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 0.0,
+    "rtf": 0.274,
+    "metric": "wer",
+    "cer": 0.3943,
+    "wer": 1.1611,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 87.2,
+    "rtf": 0.676,
+    "metric": "wer",
+    "cer": 0.0162,
+    "wer": 0.1275,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 74.6,
+    "rtf": 0.292,
+    "metric": "wer",
+    "cer": 0.0284,
+    "wer": 0.2544,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 8.9,
+    "rtf": 0.357,
+    "metric": "wer",
+    "cer": 0.2298,
+    "wer": 0.9114,
+    "n": 93
+   }
+  },
+  "Finnish": {
+   "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
+    "score": 70.8,
+    "rtf": 0.091,
+    "metric": "wer",
+    "cer": 0.1751,
+    "wer": 0.2923,
+    "n": 91
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 0.0,
+    "rtf": 0.067,
+    "metric": "wer",
+    "cer": 0.6883,
+    "wer": 1.106,
+    "n": 91
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 0.0,
+    "rtf": 0.349,
+    "metric": "wer",
+    "cer": 0.5801,
+    "wer": 1.67,
+    "n": 91
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 87.1,
+    "rtf": 0.727,
+    "metric": "wer",
+    "cer": 0.0218,
+    "wer": 0.1294,
+    "n": 91
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 76.4,
+    "rtf": 0.14,
+    "metric": "wer",
+    "cer": 0.0365,
+    "wer": 0.2361,
+    "n": 91
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 46.8,
+    "rtf": 0.311,
+    "metric": "wer",
+    "cer": 0.126,
+    "wer": 0.532,
+    "n": 91
+   }
+  },
+  "Hungarian": {
+   "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
+    "score": 52.0,
+    "rtf": 0.092,
+    "metric": "wer",
+    "cer": 0.3397,
+    "wer": 0.4797,
+    "n": 94
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 0.8,
+    "rtf": 0.073,
+    "metric": "wer",
+    "cer": 0.7834,
+    "wer": 0.9918,
+    "n": 94
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 0.0,
+    "rtf": 0.373,
+    "metric": "wer",
+    "cer": 0.9354,
+    "wer": 1.697,
+    "n": 94
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 79.4,
+    "rtf": 0.712,
+    "metric": "wer",
+    "cer": 0.0394,
+    "wer": 0.2064,
+    "n": 94
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 63.9,
+    "rtf": 0.158,
+    "metric": "wer",
+    "cer": 0.0761,
+    "wer": 0.3611,
+    "n": 94
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 14.8,
+    "rtf": 0.328,
+    "metric": "wer",
+    "cer": 0.3901,
+    "wer": 0.8518,
+    "n": 94
+   }
+  },
+  "Lithuanian": {
+   "Sporer/sherpa-onnx-parakeet-tdt-0.6b-lt-v4-int8": {
+    "score": 91.5,
+    "rtf": 0.285,
+    "metric": "wer",
+    "cer": 0.0297,
+    "wer": 0.0849,
+    "n": 96
+   },
+   "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
+    "score": 62.9,
+    "rtf": 0.098,
+    "metric": "wer",
+    "cer": 0.1226,
+    "wer": 0.371,
+    "n": 96
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 0.8,
+    "rtf": 0.067,
+    "metric": "wer",
+    "cer": 0.6777,
+    "wer": 0.9919,
+    "n": 96
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 0.0,
+    "rtf": 0.342,
+    "metric": "wer",
+    "cer": 0.4599,
+    "wer": 1.0387,
+    "n": 96
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 77.2,
+    "rtf": 0.677,
+    "metric": "wer",
+    "cer": 0.0522,
+    "wer": 0.228,
+    "n": 96
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 58.2,
+    "rtf": 0.257,
+    "metric": "wer",
+    "cer": 0.086,
+    "wer": 0.4179,
+    "n": 96
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 4.6,
+    "rtf": 0.22,
+    "metric": "wer",
+    "cer": 0.394,
+    "wer": 0.9544,
+    "n": 96
+   }
+  },
+  "Latvian": {
+   "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
+    "score": 61.6,
+    "rtf": 0.14,
+    "metric": "wer",
+    "cer": 0.1406,
+    "wer": 0.3842,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 0.0,
+    "rtf": 0.062,
+    "metric": "wer",
+    "cer": 0.6608,
+    "wer": 1.0081,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 0.0,
+    "rtf": 0.298,
+    "metric": "wer",
+    "cer": 0.5187,
+    "wer": 1.1376,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 85.0,
+    "rtf": 0.745,
+    "metric": "wer",
+    "cer": 0.0271,
+    "wer": 0.1503,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 72.1,
+    "rtf": 0.239,
+    "metric": "wer",
+    "cer": 0.0476,
+    "wer": 0.2786,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 11.9,
+    "rtf": 0.329,
+    "metric": "wer",
+    "cer": 0.3038,
+    "wer": 0.881,
+    "n": 97
+   }
+  },
+  "Maltese": {
+   "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
+    "score": 38.8,
+    "rtf": 0.118,
+    "metric": "wer",
+    "cer": 0.4263,
+    "wer": 0.6116,
+    "n": 102
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 4.0,
+    "rtf": 0.061,
+    "metric": "wer",
+    "cer": 0.6117,
+    "wer": 0.9598,
+    "n": 102
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 0.0,
+    "rtf": 0.274,
+    "metric": "wer",
+    "cer": 0.4828,
+    "wer": 1.0748,
+    "n": 102
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 85.7,
+    "rtf": 0.75,
+    "metric": "wer",
+    "cer": 0.0325,
+    "wer": 0.1433,
+    "n": 102
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 72.6,
+    "rtf": 0.15,
+    "metric": "wer",
+    "cer": 0.0548,
+    "wer": 0.2739,
+    "n": 102
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.367,
+    "metric": "wer",
+    "cer": 0.799,
+    "wer": 1.0693,
+    "n": 102
+   }
+  },
+  "Romanian": {
+   "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
+    "score": 80.1,
+    "rtf": 0.095,
+    "metric": "wer",
+    "cer": 0.0638,
+    "wer": 0.1994,
+    "n": 95
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 7.7,
+    "rtf": 0.049,
+    "metric": "wer",
+    "cer": 0.562,
+    "wer": 0.9229,
+    "n": 95
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 0.0,
+    "rtf": 0.287,
+    "metric": "wer",
+    "cer": 0.5564,
+    "wer": 1.1057,
+    "n": 95
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 87.9,
+    "rtf": 0.713,
+    "metric": "wer",
+    "cer": 0.0286,
+    "wer": 0.121,
+    "n": 95
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 76.7,
+    "rtf": 0.143,
+    "metric": "wer",
+    "cer": 0.0476,
+    "wer": 0.2325,
+    "n": 95
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 32.7,
+    "rtf": 0.28,
+    "metric": "wer",
+    "cer": 0.2129,
+    "wer": 0.6734,
+    "n": 95
+   }
+  },
+  "Slovak": {
+   "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
+    "score": 71.5,
+    "rtf": 0.109,
+    "metric": "wer",
+    "cer": 0.1757,
+    "wer": 0.2853,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 0.8,
+    "rtf": 0.066,
+    "metric": "wer",
+    "cer": 0.7277,
+    "wer": 0.9923,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 0.0,
+    "rtf": 0.242,
+    "metric": "wer",
+    "cer": 0.4833,
+    "wer": 1.0792,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 90.6,
+    "rtf": 0.701,
+    "metric": "wer",
+    "cer": 0.024,
+    "wer": 0.0941,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 80.5,
+    "rtf": 0.163,
+    "metric": "wer",
+    "cer": 0.0399,
+    "wer": 0.1954,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 25.3,
+    "rtf": 0.179,
+    "metric": "wer",
+    "cer": 0.239,
+    "wer": 0.7475,
+    "n": 93
+   }
+  },
+  "Slovenian": {
+   "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
+    "score": 47.4,
+    "rtf": 0.1,
+    "metric": "wer",
+    "cer": 0.257,
+    "wer": 0.5262,
+    "n": 94
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 2.5,
+    "rtf": 0.11,
+    "metric": "wer",
+    "cer": 0.6518,
+    "wer": 0.9746,
+    "n": 94
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 1.1,
+    "rtf": 0.264,
+    "metric": "wer",
+    "cer": 0.4123,
+    "wer": 0.9893,
+    "n": 94
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 83.4,
+    "rtf": 0.653,
+    "metric": "wer",
+    "cer": 0.0493,
+    "wer": 0.1656,
+    "n": 94
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 67.7,
+    "rtf": 0.143,
+    "metric": "wer",
+    "cer": 0.0802,
+    "wer": 0.3228,
+    "n": 94
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 11.3,
+    "rtf": 0.199,
+    "metric": "wer",
+    "cer": 0.3985,
+    "wer": 0.8873,
+    "n": 94
+   }
+  },
+  "Swedish": {
+   "Sporer/sherpa-onnx-kb-whisper-small-int8": {
+    "score": 92.1,
+    "rtf": 0.841,
+    "metric": "wer",
+    "cer": 0.027,
+    "wer": 0.079,
+    "n": 96
+   },
+   "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
+    "score": 80.7,
+    "rtf": 0.109,
+    "metric": "wer",
+    "cer": 0.0573,
+    "wer": 0.1929,
+    "n": 96
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 0.0,
+    "rtf": 0.095,
+    "metric": "wer",
+    "cer": 0.5851,
+    "wer": 1.0082,
+    "n": 96
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 0.0,
+    "rtf": 0.232,
+    "metric": "wer",
+    "cer": 0.5595,
+    "wer": 1.2793,
+    "n": 96
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 82.1,
+    "rtf": 0.388,
+    "metric": "wer",
+    "cer": 0.0433,
+    "wer": 0.1793,
+    "n": 96
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 65.1,
+    "rtf": 0.142,
+    "metric": "wer",
+    "cer": 0.0822,
+    "wer": 0.3495,
+    "n": 96
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 50.8,
+    "rtf": 0.145,
+    "metric": "wer",
+    "cer": 0.1746,
+    "wer": 0.4918,
+    "n": 96
+   }
+  },
+  "Croatian": {
+   "Sporer/sherpa-onnx-stt-hr-fastconformer-hybrid-large-pc-int8": {
+    "score": 81.7,
+    "rtf": 0.114,
+    "metric": "wer",
+    "cer": 0.0787,
+    "wer": 0.1834,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
+    "score": 68.7,
+    "rtf": 0.136,
+    "metric": "wer",
+    "cer": 0.1322,
+    "wer": 0.3133,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-nemo-fast-conformer-transducer-be-de-en-es-fr-hr-it-pl-ru-uk-20k": {
+    "score": 7.9,
+    "rtf": 0.04,
+    "metric": "wer",
+    "cer": 0.8415,
+    "wer": 0.921,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 3.6,
+    "rtf": 0.072,
+    "metric": "wer",
+    "cer": 0.6631,
+    "wer": 0.9635,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 0.0,
+    "rtf": 0.259,
+    "metric": "wer",
+    "cer": 0.4324,
+    "wer": 1.0481,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 68.9,
+    "rtf": 0.502,
+    "metric": "wer",
+    "cer": 0.2617,
+    "wer": 0.311,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 63.2,
+    "rtf": 0.173,
+    "metric": "wer",
+    "cer": 0.2667,
+    "wer": 0.368,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 26.7,
+    "rtf": 0.184,
+    "metric": "wer",
+    "cer": 0.225,
+    "wer": 0.7326,
+    "n": 93
+   }
+  },
+  "Belarusian": {
+   "csukuangfj/sherpa-onnx-nemo-fast-conformer-transducer-be-de-en-es-fr-hr-it-pl-ru-uk-20k": {
+    "score": 91.6,
+    "rtf": 0.039,
+    "metric": "wer",
+    "cer": 0.0238,
+    "wer": 0.084,
+    "n": 91
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 87.2,
+    "rtf": 0.408,
+    "metric": "wer",
+    "cer": 0.0233,
+    "wer": 0.1282,
+    "n": 91
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 73.9,
+    "rtf": 0.17,
+    "metric": "wer",
+    "cer": 0.0431,
+    "wer": 0.2613,
+    "n": 91
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 4.0,
+    "rtf": 0.175,
+    "metric": "wer",
+    "cer": 0.3587,
+    "wer": 0.9602,
+    "n": 91
+   }
+  },
+  "Malay": {
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 12.4,
+    "rtf": 0.049,
+    "metric": "wer",
+    "cer": 0.4426,
+    "wer": 0.8764,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 0.0,
+    "rtf": 0.258,
+    "metric": "wer",
+    "cer": 0.4298,
+    "wer": 1.1122,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 85.9,
+    "rtf": 0.336,
+    "metric": "wer",
+    "cer": 0.0311,
+    "wer": 0.1405,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 76.6,
+    "rtf": 0.16,
+    "metric": "wer",
+    "cer": 0.0501,
+    "wer": 0.2342,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 57.7,
+    "rtf": 0.175,
+    "metric": "wer",
+    "cer": 0.1397,
+    "wer": 0.4227,
+    "n": 93
+   }
+  },
+  "Irish": {
+   "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+    "score": 3.9,
+    "rtf": 0.042,
+    "metric": "wer",
+    "cer": 0.7115,
+    "wer": 0.9609,
+    "n": 101
+   },
+   "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+    "score": 0.0,
+    "rtf": 0.209,
+    "metric": "wer",
+    "cer": 0.6437,
+    "wer": 1.0445,
+    "n": 101
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 37.6,
+    "rtf": 0.346,
+    "metric": "wer",
+    "cer": 0.2735,
+    "wer": 0.6242,
+    "n": 101
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 30.6,
+    "rtf": 0.179,
+    "metric": "wer",
+    "cer": 0.3131,
+    "wer": 0.6944,
+    "n": 101
+   }
+  },
+  "Afrikaans": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 83.5,
+    "rtf": 0.551,
+    "metric": "wer",
+    "cer": 0.0626,
+    "wer": 0.1646,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 75.0,
+    "rtf": 0.181,
+    "metric": "wer",
+    "cer": 0.0851,
+    "wer": 0.2495,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 13.0,
+    "rtf": 0.156,
+    "metric": "wer",
+    "cer": 0.4268,
+    "wer": 0.8702,
+    "n": 93
+   }
+  },
+  "Amharic": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 45.2,
+    "rtf": 0.339,
+    "metric": "wer",
+    "cer": 0.0652,
+    "wer": 0.5479,
+    "n": 101
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 69.0,
+    "rtf": 0.262,
+    "metric": "wer",
+    "cer": 0.0839,
+    "wer": 0.3101,
+    "n": 101
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.212,
+    "metric": "wer",
+    "cer": 1.3696,
+    "wer": 1.3908,
+    "n": 101
+   }
+  },
+  "Assamese": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 68.7,
+    "rtf": 0.371,
+    "metric": "wer",
+    "cer": 0.0846,
+    "wer": 0.3125,
+    "n": 94
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 55.3,
+    "rtf": 0.155,
+    "metric": "wer",
+    "cer": 0.1284,
+    "wer": 0.4468,
+    "n": 94
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.22,
+    "metric": "wer",
+    "cer": 1.0614,
+    "wer": 1.1925,
+    "n": 94
+   }
+  },
+  "Azerbaijani": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 80.3,
+    "rtf": 0.477,
+    "metric": "wer",
+    "cer": 0.0397,
+    "wer": 0.1971,
+    "n": 96
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 63.5,
+    "rtf": 0.146,
+    "metric": "wer",
+    "cer": 0.0728,
+    "wer": 0.3645,
+    "n": 96
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 11.7,
+    "rtf": 0.196,
+    "metric": "wer",
+    "cer": 0.4064,
+    "wer": 0.883,
+    "n": 96
+   }
+  },
+  "Bengali": {
+   "Sporer/sherpa-onnx-nemo-fastconformer-ctc-bn-int8": {
+    "score": 85.3,
+    "rtf": 0.16,
+    "metric": "wer",
+    "cer": 0.0358,
+    "wer": 0.1466,
+    "n": 92
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 79.0,
+    "rtf": 0.351,
+    "metric": "wer",
+    "cer": 0.0504,
+    "wer": 0.2095,
+    "n": 92
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 69.2,
+    "rtf": 0.25,
+    "metric": "wer",
+    "cer": 0.0755,
+    "wer": 0.3085,
+    "n": 92
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.213,
+    "metric": "wer",
+    "cer": 1.1258,
+    "wer": 1.2853,
+    "n": 92
+   }
+  },
+  "Bosnian": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 88.5,
+    "rtf": 0.717,
+    "metric": "wer",
+    "cer": 0.0439,
+    "wer": 0.1155,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 78.0,
+    "rtf": 0.2,
+    "metric": "wer",
+    "cer": 0.0541,
+    "wer": 0.2197,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 22.3,
+    "rtf": 0.194,
+    "metric": "wer",
+    "cer": 0.2423,
+    "wer": 0.7766,
+    "n": 97
+   }
+  },
+  "Catalan": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 91.3,
+    "rtf": 0.716,
+    "metric": "wer",
+    "cer": 0.0218,
+    "wer": 0.0868,
+    "n": 94
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 82.2,
+    "rtf": 0.219,
+    "metric": "wer",
+    "cer": 0.0387,
+    "wer": 0.1778,
+    "n": 94
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 61.2,
+    "rtf": 0.181,
+    "metric": "wer",
+    "cer": 0.1302,
+    "wer": 0.3884,
+    "n": 94
+   }
+  },
+  "Welsh": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 63.6,
+    "rtf": 0.697,
+    "metric": "wer",
+    "cer": 0.101,
+    "wer": 0.3642,
+    "n": 92
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 51.3,
+    "rtf": 0.287,
+    "metric": "wer",
+    "cer": 0.1297,
+    "wer": 0.4872,
+    "n": 92
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.202,
+    "metric": "wer",
+    "cer": 0.5336,
+    "wer": 1.1243,
+    "n": 92
+   }
+  },
+  "Galician": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 89.4,
+    "rtf": 0.305,
+    "metric": "wer",
+    "cer": 0.0243,
+    "wer": 0.1056,
+    "n": 99
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 78.9,
+    "rtf": 0.264,
+    "metric": "wer",
+    "cer": 0.0426,
+    "wer": 0.2107,
+    "n": 99
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 42.6,
+    "rtf": 0.167,
+    "metric": "wer",
+    "cer": 0.1676,
+    "wer": 0.5737,
+    "n": 99
+   }
+  },
+  "Gujarati": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 80.0,
+    "rtf": 0.768,
+    "metric": "wer",
+    "cer": 0.0438,
+    "wer": 0.1996,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 70.0,
+    "rtf": 0.263,
+    "metric": "wer",
+    "cer": 0.0682,
+    "wer": 0.3002,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.205,
+    "metric": "wer",
+    "cer": 1.0751,
+    "wer": 1.0551,
+    "n": 93
+   }
+  },
+  "Hausa": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 75.1,
+    "rtf": 0.451,
+    "metric": "wer",
+    "cer": 0.0663,
+    "wer": 0.2486,
+    "n": 94
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 65.4,
+    "rtf": 0.316,
+    "metric": "wer",
+    "cer": 0.0846,
+    "wer": 0.3457,
+    "n": 94
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.177,
+    "metric": "wer",
+    "cer": 0.8479,
+    "wer": 1.4917,
+    "n": 94
+   }
+  },
+  "Icelandic": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 78.9,
+    "rtf": 0.54,
+    "metric": "wer",
+    "cer": 0.0423,
+    "wer": 0.2106,
+    "n": 35
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 67.6,
+    "rtf": 0.316,
+    "metric": "wer",
+    "cer": 0.0678,
+    "wer": 0.3241,
+    "n": 35
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.28,
+    "metric": "wer",
+    "cer": 0.5779,
+    "wer": 1.1286,
+    "n": 35
+   }
+  },
+  "Javanese": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 84.1,
+    "rtf": 0.296,
+    "metric": "wer",
+    "cer": 0.0347,
+    "wer": 0.1594,
+    "n": 102
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 76.5,
+    "rtf": 0.31,
+    "metric": "wer",
+    "cer": 0.0496,
+    "wer": 0.2355,
+    "n": 102
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.138,
+    "metric": "wer",
+    "cer": 0.5246,
+    "wer": 1.1301,
+    "n": 102
+   }
+  },
+  "Kazakh": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 88.0,
+    "rtf": 0.358,
+    "metric": "wer",
+    "cer": 0.0218,
+    "wer": 0.1195,
+    "n": 94
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 80.5,
+    "rtf": 0.294,
+    "metric": "wer",
+    "cer": 0.0332,
+    "wer": 0.1947,
+    "n": 94
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.218,
+    "metric": "wer",
+    "cer": 0.7478,
+    "wer": 1.0639,
+    "n": 94
+   }
+  },
+  "Khmer": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 85.1,
+    "rtf": 0.449,
+    "metric": "cer",
+    "cer": 0.1493,
+    "wer": 0.9598,
+    "n": 98
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 81.0,
+    "rtf": 0.324,
+    "metric": "cer",
+    "cer": 0.1897,
+    "wer": 1.01,
+    "n": 98
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.22,
+    "metric": "cer",
+    "cer": 1.055,
+    "wer": 5.5944,
+    "n": 98
+   }
+  },
+  "Kannada": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 82.0,
+    "rtf": 0.431,
+    "metric": "wer",
+    "cer": 0.0286,
+    "wer": 0.1799,
+    "n": 104
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 73.0,
+    "rtf": 0.32,
+    "metric": "wer",
+    "cer": 0.0428,
+    "wer": 0.2699,
+    "n": 104
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.203,
+    "metric": "wer",
+    "cer": 1.0587,
+    "wer": 1.3418,
+    "n": 104
+   }
+  },
+  "Lingala": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 84.0,
+    "rtf": 0.711,
+    "metric": "wer",
+    "cer": 0.0459,
+    "wer": 0.1598,
+    "n": 106
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 76.6,
+    "rtf": 0.333,
+    "metric": "wer",
+    "cer": 0.0666,
+    "wer": 0.2335,
+    "n": 106
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.151,
+    "metric": "wer",
+    "cer": 0.5971,
+    "wer": 1.5325,
+    "n": 106
+   }
+  },
+  "Lao": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 82.3,
+    "rtf": 0.698,
+    "metric": "cer",
+    "cer": 0.1768,
+    "wer": 0.8615,
+    "n": 98
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 78.2,
+    "rtf": 0.308,
+    "metric": "cer",
+    "cer": 0.2179,
+    "wer": 0.8596,
+    "n": 98
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.2,
+    "rtf": 0.221,
+    "metric": "cer",
+    "cer": 0.9976,
+    "wer": 1.2619,
+    "n": 98
+   }
+  },
+  "Maori": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 69.5,
+    "rtf": 0.736,
+    "metric": "wer",
+    "cer": 0.1087,
+    "wer": 0.305,
+    "n": 99
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 60.3,
+    "rtf": 0.328,
+    "metric": "wer",
+    "cer": 0.1374,
+    "wer": 0.3965,
+    "n": 99
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.163,
+    "metric": "wer",
+    "cer": 0.6039,
+    "wer": 1.047,
+    "n": 99
+   }
+  },
+  "Macedonian": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 91.7,
+    "rtf": 0.723,
+    "metric": "wer",
+    "cer": 0.0147,
+    "wer": 0.0825,
+    "n": 87
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 84.1,
+    "rtf": 0.317,
+    "metric": "wer",
+    "cer": 0.0256,
+    "wer": 0.1593,
+    "n": 87
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 2.0,
+    "rtf": 0.179,
+    "metric": "wer",
+    "cer": 0.7422,
+    "wer": 0.9803,
+    "n": 87
+   }
+  },
+  "Malayalam": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 72.3,
+    "rtf": 0.716,
+    "metric": "wer",
+    "cer": 0.0428,
+    "wer": 0.2774,
+    "n": 94
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 62.2,
+    "rtf": 0.339,
+    "metric": "wer",
+    "cer": 0.059,
+    "wer": 0.3778,
+    "n": 94
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.213,
+    "metric": "wer",
+    "cer": 1.0147,
+    "wer": 1.19,
+    "n": 94
+   }
+  },
+  "Mongolian": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 54.3,
+    "rtf": 0.7,
+    "metric": "wer",
+    "cer": 0.1172,
+    "wer": 0.4571,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 42.1,
+    "rtf": 0.28,
+    "metric": "wer",
+    "cer": 0.1581,
+    "wer": 0.5789,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.268,
+    "metric": "wer",
+    "cer": 1.0325,
+    "wer": 1.2582,
+    "n": 97
+   }
+  },
+  "Marathi": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 71.2,
+    "rtf": 0.796,
+    "metric": "wer",
+    "cer": 0.0609,
+    "wer": 0.288,
+    "n": 90
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 58.4,
+    "rtf": 0.337,
+    "metric": "wer",
+    "cer": 0.0907,
+    "wer": 0.4159,
+    "n": 90
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.222,
+    "metric": "wer",
+    "cer": 1.0785,
+    "wer": 1.3026,
+    "n": 90
+   }
+  },
+  "Burmese": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 91.2,
+    "rtf": 0.722,
+    "metric": "cer",
+    "cer": 0.0876,
+    "wer": 0.7107,
+    "n": 104
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 86.6,
+    "rtf": 0.309,
+    "metric": "cer",
+    "cer": 0.1341,
+    "wer": 0.8161,
+    "n": 104
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.195,
+    "metric": "cer",
+    "cer": 1.0381,
+    "wer": 2.512,
+    "n": 104
+   }
+  },
+  "Nepali": {
+   "Sporer/sherpa-onnx-indic-conformer-600m-ctc-ne-int8": {
+    "score": 76.2,
+    "rtf": 0.329,
+    "metric": "wer",
+    "cer": 0.0673,
+    "wer": 0.2376,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 66.7,
+    "rtf": 0.802,
+    "metric": "wer",
+    "cer": 0.0793,
+    "wer": 0.3325,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 54.2,
+    "rtf": 0.307,
+    "metric": "wer",
+    "cer": 0.1127,
+    "wer": 0.4575,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.281,
+    "metric": "wer",
+    "cer": 1.0356,
+    "wer": 1.1969,
+    "n": 93
+   }
+  },
+  "Norwegian": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 87.3,
+    "rtf": 0.518,
+    "metric": "wer",
+    "cer": 0.0292,
+    "wer": 0.127,
+    "n": 92
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 77.9,
+    "rtf": 0.363,
+    "metric": "wer",
+    "cer": 0.0491,
+    "wer": 0.221,
+    "n": 92
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 45.3,
+    "rtf": 0.285,
+    "metric": "wer",
+    "cer": 0.1784,
+    "wer": 0.5468,
+    "n": 92
+   }
+  },
+  "Occitan": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 57.5,
+    "rtf": 0.601,
+    "metric": "wer",
+    "cer": 0.1253,
+    "wer": 0.425,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 42.9,
+    "rtf": 0.347,
+    "metric": "wer",
+    "cer": 0.1764,
+    "wer": 0.571,
+    "n": 97
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.251,
+    "metric": "wer",
+    "cer": 0.5626,
+    "wer": 1.0976,
+    "n": 97
+   }
+  },
+  "Punjabi": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 74.6,
+    "rtf": 0.629,
+    "metric": "wer",
+    "cer": 0.0883,
+    "wer": 0.2539,
+    "n": 109
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 62.3,
+    "rtf": 0.365,
+    "metric": "wer",
+    "cer": 0.1229,
+    "wer": 0.3773,
+    "n": 109
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.351,
+    "metric": "wer",
+    "cer": 1.0783,
+    "wer": 1.0799,
+    "n": 109
+   }
+  },
+  "Pashto": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 62.3,
+    "rtf": 0.607,
+    "metric": "wer",
+    "cer": 0.1586,
+    "wer": 0.3769,
+    "n": 103
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 55.9,
+    "rtf": 0.348,
+    "metric": "wer",
+    "cer": 0.1765,
+    "wer": 0.4409,
+    "n": 103
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.309,
+    "metric": "wer",
+    "cer": 1.0031,
+    "wer": 1.0275,
+    "n": 103
+   }
+  },
+  "Sindhi": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 72.4,
+    "rtf": 0.267,
+    "metric": "wer",
+    "cer": 0.0948,
+    "wer": 0.2761,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 58.5,
+    "rtf": 0.341,
+    "metric": "wer",
+    "cer": 0.1535,
+    "wer": 0.4149,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.294,
+    "metric": "wer",
+    "cer": 0.9746,
+    "wer": 1.0343,
+    "n": 93
+   }
+  },
+  "Shona": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 76.4,
+    "rtf": 0.301,
+    "metric": "wer",
+    "cer": 0.0434,
+    "wer": 0.2362,
+    "n": 98
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 58.4,
+    "rtf": 0.34,
+    "metric": "wer",
+    "cer": 0.068,
+    "wer": 0.4165,
+    "n": 98
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.206,
+    "metric": "wer",
+    "cer": 0.6061,
+    "wer": 1.6866,
+    "n": 98
+   }
+  },
+  "Somali": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 63.1,
+    "rtf": 0.363,
+    "metric": "wer",
+    "cer": 0.117,
+    "wer": 0.3689,
+    "n": 102
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 53.9,
+    "rtf": 0.355,
+    "metric": "wer",
+    "cer": 0.146,
+    "wer": 0.4608,
+    "n": 102
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.401,
+    "metric": "wer",
+    "cer": 0.9765,
+    "wer": 1.0872,
+    "n": 102
+   }
+  },
+  "Serbian": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 87.9,
+    "rtf": 0.578,
+    "metric": "wer",
+    "cer": 0.0729,
+    "wer": 0.1214,
+    "n": 107
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 79.2,
+    "rtf": 0.276,
+    "metric": "wer",
+    "cer": 0.0747,
+    "wer": 0.2084,
+    "n": 107
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.173,
+    "metric": "wer",
+    "cer": 0.974,
+    "wer": 1.0376,
+    "n": 107
+   }
+  },
+  "Swahili": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 89.6,
+    "rtf": 0.663,
+    "metric": "wer",
+    "cer": 0.027,
+    "wer": 0.1043,
+    "n": 102
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 81.4,
+    "rtf": 0.329,
+    "metric": "wer",
+    "cer": 0.0393,
+    "wer": 0.1863,
+    "n": 102
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.158,
+    "metric": "wer",
+    "cer": 0.4406,
+    "wer": 1.1827,
+    "n": 102
+   }
+  },
+  "Tamil": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 58.1,
+    "rtf": 0.642,
+    "metric": "wer",
+    "cer": 0.1278,
+    "wer": 0.4186,
+    "n": 96
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 42.6,
+    "rtf": 0.33,
+    "metric": "wer",
+    "cer": 0.1838,
+    "wer": 0.5737,
+    "n": 96
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.216,
+    "metric": "wer",
+    "cer": 0.8473,
+    "wer": 1.1372,
+    "n": 96
+   }
+  },
+  "Telugu": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 73.0,
+    "rtf": 0.558,
+    "metric": "wer",
+    "cer": 0.0588,
+    "wer": 0.2701,
+    "n": 92
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 59.6,
+    "rtf": 0.366,
+    "metric": "wer",
+    "cer": 0.0895,
+    "wer": 0.4041,
+    "n": 92
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.31,
+    "metric": "wer",
+    "cer": 1.0279,
+    "wer": 1.1269,
+    "n": 92
+   }
+  },
+  "Tajik": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 86.2,
+    "rtf": 0.655,
+    "metric": "wer",
+    "cer": 0.0473,
+    "wer": 0.1384,
+    "n": 100
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 82.1,
+    "rtf": 0.354,
+    "metric": "wer",
+    "cer": 0.0517,
+    "wer": 0.1794,
+    "n": 100
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.237,
+    "metric": "wer",
+    "cer": 1.0115,
+    "wer": 1.1504,
+    "n": 100
+   }
+  },
+  "Luxembourgish": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 61.6,
+    "rtf": 0.281,
+    "metric": "wer",
+    "cer": 0.1012,
+    "wer": 0.3838,
+    "n": 98
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 42.9,
+    "rtf": 0.378,
+    "metric": "wer",
+    "cer": 0.1593,
+    "wer": 0.5714,
+    "n": 98
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.196,
+    "metric": "wer",
+    "cer": 0.5115,
+    "wer": 1.0329,
+    "n": 98
+   }
+  },
+  "Urdu": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 21.8,
+    "rtf": 0.279,
+    "metric": "wer",
+    "cer": 0.7408,
+    "wer": 0.7816,
+    "n": 101
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 2.3,
+    "rtf": 0.401,
+    "metric": "wer",
+    "cer": 0.9765,
+    "wer": 0.9774,
+    "n": 101
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 4.9,
+    "rtf": 0.219,
+    "metric": "wer",
+    "cer": 0.9246,
+    "wer": 0.9511,
+    "n": 101
+   }
+  },
+  "Uzbek": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 80.1,
+    "rtf": 0.548,
+    "metric": "wer",
+    "cer": 0.0392,
+    "wer": 0.1987,
+    "n": 95
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 64.8,
+    "rtf": 0.4,
+    "metric": "wer",
+    "cer": 0.0807,
+    "wer": 0.3519,
+    "n": 95
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.302,
+    "metric": "wer",
+    "cer": 0.7679,
+    "wer": 1.0152,
+    "n": 95
+   }
+  },
+  "Yoruba": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 45.0,
+    "rtf": 0.605,
+    "metric": "wer",
+    "cer": 0.1961,
+    "wer": 0.55,
+    "n": 101
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 38.5,
+    "rtf": 0.389,
+    "metric": "wer",
+    "cer": 0.2191,
+    "wer": 0.6155,
+    "n": 101
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.244,
+    "metric": "wer",
+    "cer": 0.8289,
+    "wer": 1.3392,
+    "n": 101
+   }
+  },
+  "Bashkir": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 80.9,
+    "rtf": 0.534,
+    "metric": "wer",
+    "cer": 0.045,
+    "wer": 0.1907,
+    "n": 100
+   }
+  },
+  "Breton": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 28.8,
+    "rtf": 0.545,
+    "metric": "wer",
+    "cer": 0.2129,
+    "wer": 0.7121,
+    "n": 100
+   }
+  },
+  "Faroese": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 80.9,
+    "rtf": 0.522,
+    "metric": "wer",
+    "cer": 0.0542,
+    "wer": 0.1915,
+    "n": 100
+   }
+  },
+  "Malagasy": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 60.0,
+    "rtf": 0.595,
+    "metric": "wer",
+    "cer": 0.0827,
+    "wer": 0.3998,
+    "n": 100
+   }
+  },
+  "Tatar": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 49.0,
+    "rtf": 0.549,
+    "metric": "wer",
+    "cer": 0.1728,
+    "wer": 0.5096,
+    "n": 100
+   }
+  },
+  "Turkmen": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 52.7,
+    "rtf": 0.533,
+    "metric": "wer",
+    "cer": 0.2161,
+    "wer": 0.4726,
+    "n": 100
+   }
+  },
+  "Yiddish": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 10.9,
+    "rtf": 0.54,
+    "metric": "wer",
+    "cer": 0.7527,
+    "wer": 0.8905,
+    "n": 47
+   }
+  },
+  "Basque": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 84.9,
+    "rtf": 0.541,
+    "metric": "wer",
+    "cer": 0.0184,
+    "wer": 0.1507,
+    "n": 100
+   }
+  },
+  "Albanian": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 51.7,
+    "rtf": 0.525,
+    "metric": "wer",
+    "cer": 0.1716,
+    "wer": 0.4826,
+    "n": 100
+   }
+  },
+  "Sinhala": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 3.1,
+    "rtf": 0.53,
+    "metric": "wer",
+    "cer": 0.907,
+    "wer": 0.9694,
+    "n": 99
+   }
+  }
+ },
+ "datasets": {
+  "Bashkir": "Common Voice 17",
+  "Breton": "Common Voice 17",
+  "Faroese": "Ravnursson test",
+  "Malagasy": "AfriVoice Malagasy",
+  "Tatar": "Common Voice 17",
+  "Turkmen": "Common Voice 17",
+  "Yiddish": "Common Voice 17（全部约 50 句）",
+  "Basque": "Common Voice 17",
+  "Albanian": "Common Voice 17",
+  "Sinhala": "OpenSLR 52 test"
+ }
+}

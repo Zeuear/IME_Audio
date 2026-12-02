@@ -31,6 +31,10 @@ QVariant ModelInfoModel::data(const QModelIndex& index, int role) const
     case ScoreRole:           return m.score;
     case RtfRole:             return m.rtf;
     case MetricRole:          return m.metric;
+    case ScenarioScoresRole:
+        if (m.longScore < 0 || m.shortScore < 0 || m.noisyScore < 0) return QVariantList{};
+        return QVariantList{ m.longScore, m.shortScore, m.noisyScore };
+    case BenchmarkFlagsRole:  return (m.unstable ? 1 : 0) | (m.weak ? 2 : 0);
     case AccuracyRatingRole:  return m.benchmarked ? ModelBenchmarks::accuracyRating(m.score) : 0.0;
     case SpeedRatingRole:     return m.benchmarked ? ModelBenchmarks::speedRating(m.rtf) : 0.0;
     case AccuracyLevelRole:   return m.benchmarked ? qRound(ModelBenchmarks::accuracyRating(m.score)) : 0;
@@ -106,6 +110,11 @@ void ModelInfoModel::setLanguage(const QString& language)
             m.score = s->score;
             m.rtf = s->rtf;
             m.metric = s->metric;
+            m.longScore = s->longScore;
+            m.shortScore = s->shortScore;
+            m.noisyScore = s->noisyScore;
+            m.unstable = s->unstable;
+            m.weak = s->weak;
         }
         m.rank = m_items.size();
         m_items.push_back(m);

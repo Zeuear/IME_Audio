@@ -18,6 +18,11 @@ struct ModelInfo {
     double score = 0;
     double rtf = 0;
     QString metric;
+    double longScore = -1;
+    double shortScore = -1;
+    double noisyScore = -1;
+    bool unstable = false;
+    bool weak = false;
     int rank = 0;
     QString gpuRepoId;
     bool gpuInstalled = false;
@@ -37,6 +42,8 @@ public:
         ScoreRole,
         RtfRole,
         MetricRole,
+        ScenarioScoresRole,   // QVariantList [长句, 短句, 噪声]，无场景数据时为空
+        BenchmarkFlagsRole,   // bit0 不稳定，bit1 有短板
         AccuracyLevelRole,
         SpeedLevelRole,
         AccuracyRatingRole,

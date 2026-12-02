@@ -2957,8 +2957,36 @@
     </message>
     <message>
         <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="257"/>
-        <source>%1 error rate %2% · %3 s to transcribe 10 s of speech (CPU)</source>
-        <translation>%1 错误率 %2% · 10 秒语音约需 %3 秒识别（CPU）</translation>
+        <source>%1 s to transcribe 10 s of speech (CPU)</source>
+        <translation>10 秒语音约需 %1 秒识别（CPU）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="257"/>
+        <source>%1 error rate %2% · %3</source>
+        <translation>%1 错误率 %2% · %3</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="257"/>
+        <source>Overall %1 (%2 accuracy)
+Long sentences %3 · Short phrases %4 · Noisy %5
+%6</source>
+        <translation>综合 %1 分（%2 口径）
+长句 %3 · 短句 %4 · 噪声 %5
+%6</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="257"/>
+        <source>
+Weak in at least one scenario</source>
+        <translation>
+至少有一个场景表现很差</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="257"/>
+        <source>
+May output empty or wrong-language text</source>
+        <translation>
+可能输出空白或错误语种的文字</translation>
     </message>
     <message>
         <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="265"/>

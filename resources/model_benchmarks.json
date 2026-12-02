@@ -394,52 +394,262 @@
   },
   "French": {
    "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
-    "score": 92.9,
+    "score": 85.9,
     "rtf": 0.069,
     "metric": "wer",
     "cer": 0.0264,
     "wer": 0.0712,
-    "n": 94
+    "n": 94,
+    "legacy_score": 92.9,
+    "scenarios": {
+     "long": {
+      "score": 93.4,
+      "lo": 91.6,
+      "hi": 94.9,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 84.6,
+      "lo": 80.2,
+      "hi": 88.4,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 66.9,
+      "lo": 59.3,
+      "hi": 74.0,
+      "n": 90
+     },
+     "short": {
+      "score": 88.6,
+      "lo": 82.5,
+      "hi": 93.9,
+      "n": 60
+     },
+     "noisy": {
+      "score": 75.8,
+      "lo": 71.3,
+      "hi": 79.8,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-whisper-base": {
-    "score": 69.3,
+    "score": 53.9,
     "rtf": 0.119,
     "metric": "wer",
     "cer": 0.1305,
     "wer": 0.3071,
-    "n": 94
+    "n": 94,
+    "legacy_score": 69.3,
+    "scenarios": {
+     "long": {
+      "score": 67.5,
+      "lo": 62.8,
+      "hi": 71.6,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 51.4,
+      "lo": 44.4,
+      "hi": 57.7,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 29.0,
+      "lo": 19.3,
+      "hi": 38.3,
+      "n": 90
+     },
+     "short": {
+      "score": 53.9,
+      "lo": 42.5,
+      "hi": 64.3,
+      "n": 60
+     },
+     "noisy": {
+      "score": 40.2,
+      "lo": 34.1,
+      "hi": 46.0,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": true
    },
    "csukuangfj/sherpa-onnx-nemo-fast-conformer-transducer-be-de-en-es-fr-hr-it-pl-ru-uk-20k": {
-    "score": 90.9,
+    "score": 87.6,
     "rtf": 0.051,
     "metric": "wer",
     "cer": 0.0332,
     "wer": 0.0907,
-    "n": 94
+    "n": 94,
+    "legacy_score": 90.9,
+    "scenarios": {
+     "long": {
+      "score": 92.3,
+      "lo": 89.9,
+      "hi": 94.1,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 87.5,
+      "lo": 83.8,
+      "hi": 90.4,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 72.3,
+      "lo": 66.0,
+      "hi": 77.8,
+      "n": 90
+     },
+     "short": {
+      "score": 90.6,
+      "lo": 85.8,
+      "hi": 94.8,
+      "n": 60
+     },
+     "noisy": {
+      "score": 79.9,
+      "lo": 76.3,
+      "hi": 83.1,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
-    "score": 89.6,
+    "score": 86.5,
     "rtf": 0.797,
     "metric": "wer",
     "cer": 0.0321,
     "wer": 0.1043,
-    "n": 94
+    "n": 94,
+    "legacy_score": 89.6,
+    "scenarios": {
+     "long": {
+      "score": 90.0,
+      "lo": 88.1,
+      "hi": 91.7,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 85.1,
+      "lo": 80.7,
+      "hi": 88.4,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 74.8,
+      "lo": 69.2,
+      "hi": 79.9,
+      "n": 90
+     },
+     "short": {
+      "score": 89.6,
+      "lo": 85.8,
+      "hi": 93.1,
+      "n": 60
+     },
+     "noisy": {
+      "score": 79.9,
+      "lo": 76.4,
+      "hi": 83.2,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
-    "score": 79.4,
+    "score": 73.5,
     "rtf": 0.327,
     "metric": "wer",
     "cer": 0.0632,
     "wer": 0.2055,
-    "n": 94
+    "n": 94,
+    "legacy_score": 79.4,
+    "scenarios": {
+     "long": {
+      "score": 80.4,
+      "lo": 77.3,
+      "hi": 83.0,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 69.4,
+      "lo": 62.9,
+      "hi": 74.5,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 50.8,
+      "lo": 43.6,
+      "hi": 57.3,
+      "n": 90
+     },
+     "short": {
+      "score": 79.9,
+      "lo": 73.6,
+      "hi": 85.5,
+      "n": 60
+     },
+     "noisy": {
+      "score": 60.1,
+      "lo": 55.7,
+      "hi": 64.3,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": true
    },
    "csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01": {
-    "score": 94.0,
+    "score": 93.2,
     "rtf": 0.447,
     "metric": "wer",
     "cer": 0.0284,
     "wer": 0.0599,
-    "n": 94
+    "n": 94,
+    "legacy_score": 94.0,
+    "scenarios": {
+     "long": {
+      "score": 95.6,
+      "lo": 94.6,
+      "hi": 96.5,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 95.3,
+      "lo": 93.8,
+      "hi": 96.7,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 87.0,
+      "lo": 83.2,
+      "hi": 90.3,
+      "n": 90
+     },
+     "short": {
+      "score": 92.9,
+      "lo": 88.2,
+      "hi": 96.7,
+      "n": 60
+     },
+     "noisy": {
+      "score": 91.2,
+      "lo": 89.2,
+      "hi": 92.9,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    }
   },
   "German": {
@@ -814,60 +1024,305 @@
   },
   "Spanish": {
    "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
-    "score": 97.1,
+    "score": 84.9,
     "rtf": 0.064,
     "metric": "wer",
     "cer": 0.0118,
     "wer": 0.0293,
-    "n": 95
+    "n": 95,
+    "legacy_score": 97.1,
+    "scenarios": {
+     "long": {
+      "score": 92.0,
+      "lo": 88.5,
+      "hi": 94.9,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 86.5,
+      "lo": 82.5,
+      "hi": 90.1,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 81.1,
+      "lo": 75.5,
+      "hi": 85.6,
+      "n": 90
+     },
+     "short": {
+      "score": 78.8,
+      "lo": 69.6,
+      "hi": 87.4,
+      "n": 60
+     },
+     "noisy": {
+      "score": 83.8,
+      "lo": 80.3,
+      "hi": 86.9,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-whisper-base": {
-    "score": 88.6,
+    "score": 61.2,
     "rtf": 0.108,
     "metric": "wer",
     "cer": 0.0381,
     "wer": 0.1142,
-    "n": 95
+    "n": 95,
+    "legacy_score": 88.6,
+    "scenarios": {
+     "long": {
+      "score": 77.2,
+      "lo": 71.6,
+      "hi": 81.8,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 70.8,
+      "lo": 65.2,
+      "hi": 76.1,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 54.3,
+      "lo": 45.6,
+      "hi": 61.1,
+      "n": 90
+     },
+     "short": {
+      "score": 43.9,
+      "lo": 31.2,
+      "hi": 57.1,
+      "n": 60
+     },
+     "noisy": {
+      "score": 62.5,
+      "lo": 57.3,
+      "hi": 67.5,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": true
    },
    "csukuangfj/sherpa-onnx-nemo-fast-conformer-ctc-es-1424-int8": {
-    "score": 94.0,
+    "score": 89.2,
     "rtf": 0.027,
     "metric": "wer",
     "cer": 0.0163,
     "wer": 0.0599,
-    "n": 95
+    "n": 95,
+    "legacy_score": 94.0,
+    "scenarios": {
+     "long": {
+      "score": 91.8,
+      "lo": 89.7,
+      "hi": 93.8,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 88.9,
+      "lo": 85.7,
+      "hi": 91.8,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 84.9,
+      "lo": 81.1,
+      "hi": 88.1,
+      "n": 90
+     },
+     "short": {
+      "score": 88.8,
+      "lo": 83.1,
+      "hi": 93.9,
+      "n": 60
+     },
+     "noisy": {
+      "score": 86.9,
+      "lo": 84.4,
+      "hi": 89.1,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-nemo-fast-conformer-transducer-be-de-en-es-fr-hr-it-pl-ru-uk-20k": {
-    "score": 95.2,
+    "score": 82.2,
     "rtf": 0.036,
     "metric": "wer",
     "cer": 0.0138,
     "wer": 0.0484,
-    "n": 95
+    "n": 95,
+    "legacy_score": 95.2,
+    "scenarios": {
+     "long": {
+      "score": 91.3,
+      "lo": 88.4,
+      "hi": 93.8,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 84.3,
+      "lo": 79.9,
+      "hi": 88.3,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 75.0,
+      "lo": 68.9,
+      "hi": 80.1,
+      "n": 90
+     },
+     "short": {
+      "score": 75.5,
+      "lo": 65.2,
+      "hi": 86.3,
+      "n": 60
+     },
+     "noisy": {
+      "score": 79.7,
+      "lo": 76.0,
+      "hi": 83.0,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
-    "score": 95.7,
+    "score": 82.0,
     "rtf": 0.512,
     "metric": "wer",
     "cer": 0.0115,
     "wer": 0.0433,
-    "n": 95
+    "n": 95,
+    "legacy_score": 95.7,
+    "scenarios": {
+     "long": {
+      "score": 90.2,
+      "lo": 86.8,
+      "hi": 92.9,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 85.4,
+      "lo": 81.5,
+      "hi": 89.0,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 77.4,
+      "lo": 72.5,
+      "hi": 81.6,
+      "n": 90
+     },
+     "short": {
+      "score": 74.5,
+      "lo": 65.3,
+      "hi": 82.8,
+      "n": 60
+     },
+     "noisy": {
+      "score": 81.4,
+      "lo": 78.1,
+      "hi": 84.3,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
-    "score": 89.8,
+    "score": 71.6,
     "rtf": 0.153,
     "metric": "wer",
     "cer": 0.025,
     "wer": 0.1023,
-    "n": 95
+    "n": 95,
+    "legacy_score": 89.8,
+    "scenarios": {
+     "long": {
+      "score": 84.6,
+      "lo": 81.3,
+      "hi": 87.6,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 72.0,
+      "lo": 66.6,
+      "hi": 76.8,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 61.5,
+      "lo": 55.6,
+      "hi": 66.9,
+      "n": 90
+     },
+     "short": {
+      "score": 63.3,
+      "lo": 53.6,
+      "hi": 73.2,
+      "n": 60
+     },
+     "noisy": {
+      "score": 66.8,
+      "lo": 62.6,
+      "hi": 70.4,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": true
    },
    "csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01": {
-    "score": 96.9,
+    "score": 93.4,
     "rtf": 0.499,
     "metric": "wer",
     "cer": 0.0143,
     "wer": 0.0314,
-    "n": 95
+    "n": 95,
+    "legacy_score": 96.9,
+    "scenarios": {
+     "long": {
+      "score": 96.2,
+      "lo": 94.5,
+      "hi": 97.7,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 94.0,
+      "lo": 91.8,
+      "hi": 96.0,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 89.6,
+      "lo": 86.2,
+      "hi": 92.5,
+      "n": 90
+     },
+     "short": {
+      "score": 92.1,
+      "lo": 87.1,
+      "hi": 96.5,
+      "n": 60
+     },
+     "noisy": {
+      "score": 91.8,
+      "lo": 89.8,
+      "hi": 93.6,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    }
   },
   "Thai": {
@@ -3604,5 +4059,11 @@
   "Basque": "Common Voice 17",
   "Albanian": "Common Voice 17",
   "Sinhala": "OpenSLR 52 test"
+ },
+ "scenario_method": {
+  "version": 1,
+  "generated": "2026-12-02",
+  "overall": "mean(long, short, noisy=mean(snr20,snr10))",
+  "note": "score = 综合分；legacy_score = 旧 FLEURS 长句分"
  }
 }

@@ -2957,8 +2957,36 @@
     </message>
     <message>
         <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="257"/>
-        <source>%1 error rate %2% · %3 s to transcribe 10 s of speech (CPU)</source>
-        <translation>%1 error rate %2% · %3 s to transcribe 10 s of speech (CPU)</translation>
+        <source>%1 s to transcribe 10 s of speech (CPU)</source>
+        <translation>%1 s to transcribe 10 s of speech (CPU)</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="257"/>
+        <source>%1 error rate %2% · %3</source>
+        <translation>%1 error rate %2% · %3</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="257"/>
+        <source>Overall %1 (%2 accuracy)
+Long sentences %3 · Short phrases %4 · Noisy %5
+%6</source>
+        <translation>Overall %1 (%2 accuracy)
+Long sentences %3 · Short phrases %4 · Noisy %5
+%6</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="257"/>
+        <source>
+Weak in at least one scenario</source>
+        <translation>
+Weak in at least one scenario</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="257"/>
+        <source>
+May output empty or wrong-language text</source>
+        <translation>
+May output empty or wrong-language text</translation>
     </message>
     <message>
         <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="265"/>

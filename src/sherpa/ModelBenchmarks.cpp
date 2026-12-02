@@ -35,7 +35,18 @@ std::optional<ModelBenchmarks::Score> ModelBenchmarks::find(const QJsonObject& l
 {
     const QJsonObject s = languages.value(language).toObject().value(repoId).toObject();
     if (s.isEmpty()) return std::nullopt;
-    return Score{ s.value("score").toDouble(), s.value("rtf").toDouble(), s.value("metric").toString() };
+    Score r{ s.value("score").toDouble(), s.value("rtf").toDouble(), s.value("metric").toString() };
+    const QJsonObject sc = s.value("scenarios").toObject();
+    auto scenario = [&sc](const char* name) {
+        const QJsonValue v = sc.value(QLatin1String(name)).toObject().value("score");
+        return v.isDouble() ? v.toDouble() : -1.0;
+    };
+    r.longScore = scenario("long");
+    r.shortScore = scenario("short");
+    r.noisyScore = scenario("noisy");
+    r.unstable = s.value("unstable").toBool();
+    r.weak = s.value("weak").toBool();
+    return r;
 }
 
 std::optional<ModelBenchmarks::Score> ModelBenchmarks::find(const QString& language, const QString& repoId)
