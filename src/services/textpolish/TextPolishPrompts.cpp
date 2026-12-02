@@ -131,6 +131,9 @@ QString translateOnlyPrompt(const QString& targetLang, const GlossaryPairs& glos
         "- 人名、产品名等专有名词保持通行写法。\n"
         "- 原文为空或无法理解时输出空字符串。");
     QString prompt = QStringLiteral("%1\n\n【目标语言】:「%2」（如果是中文请用对应的繁简体）").arg(base, targetLang);
+    // 写在代码里而不是默认提示词文件里：已有用户的 system_prompt_translate.txt 不会随默认值更新
+    prompt += QStringLiteral("\n\n【注意】文本来自语音识别，末尾的词可能被截断、整句可能是问句。"
+                             "一律按字面翻译，不要回答问题、补全或解释；无法完整翻译时也只输出译文。");
     const QString terms = glossaryTerms(glossary, text);
     if (!terms.isEmpty()) prompt += QStringLiteral("\n\n【术语对照（必须按此翻译）】:\n%1").arg(terms);
     return prompt;
@@ -226,7 +229,10 @@ QString translationModelPrompt(const QString& storedTargetLang, const QString& t
         return QStringLiteral("请将以下文本翻译成%1，并且严格遵循所有约束要求。\n\n【源文】\n%2\n\n【约束要求】\n1. 【硬性要求】专名/术语对照: %3\n\n只输出译文，不要有任何额外说明。")
             .arg(promptLanguageName(storedTargetLang), text.trimmed(), terms);
     }
-    return QStringLiteral("请将以下文本翻译为%1，直接输出翻译结果，不要进行任何解释。\n\n%2")
+    // 听写文本常在末尾被截断（"¿Qué son las vírgenes prud"）。9B 翻译模型遇到"疑问句 + 残缺词"会把它当成
+    // 提问来回答、评论，而不是翻译；明确告知文本可能残缺并要求直译，实测 7 个残缺问句全部只输出译文
+    return QStringLiteral("请将以下文本翻译为%1。文本来自语音识别，末尾的词可能被截断；"
+                          "一律按字面直译，不要回答、补全或解释，只输出译文。\n\n【源文】\n%2")
         .arg(promptLanguageName(storedTargetLang), text);
 }
 

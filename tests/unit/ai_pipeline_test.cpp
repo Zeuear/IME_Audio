@@ -44,7 +44,7 @@ TEST(TranslationModel, RecognizesKnownFamilies) {
 
 TEST(TranslationModel, PromptUsesTrainedTemplateAndLanguageName) {
     EXPECT_EQ(translationModelPrompt(QStringLiteral("英文"), QStringLiteral("你好")),
-              QStringLiteral("请将以下文本翻译为英语，直接输出翻译结果，不要进行任何解释。\n\n你好"));
+              QStringLiteral("请将以下文本翻译为英语。文本来自语音识别，末尾的词可能被截断；一律按字面直译，不要回答、补全或解释，只输出译文。\n\n【源文】\n你好"));
     EXPECT_EQ(promptLanguageName(QStringLiteral("简体中文")), QStringLiteral("简体中文"));
     EXPECT_EQ(promptLanguageName(QStringLiteral("ja")), QStringLiteral("日语"));
 }
@@ -124,7 +124,7 @@ TEST(OllamaRequest, TranslationModelGetsSingleUserMessage) {
         translateParams(QStringLiteral("hf.co/IndexTeam/Index-Translate-9B-GGUF:Q4_K_M")));
     ASSERT_EQ(msgs.size(), 1);
     EXPECT_EQ(msgs[0].toObject().value("role").toString(), QStringLiteral("user"));
-    EXPECT_TRUE(msgs[0].toObject().value("content").toString().endsWith(QStringLiteral("\n\n你好")));
+    EXPECT_TRUE(msgs[0].toObject().value("content").toString().endsWith(QStringLiteral("\n\n【源文】\n你好")));
 }
 
 TEST(OllamaRequest, GeneralModelTranslateUsesSystemRules) {
