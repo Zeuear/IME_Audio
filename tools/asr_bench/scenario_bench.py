@@ -39,6 +39,13 @@ CORPORA = {
     "Japanese":  ["ja_jp", "cv_ja"],
     "Korean":    ["ko_kr", "cv_ko"],
     "Cantonese": ["yue_hant_hk", "cv_yue"],
+    "French":    ["fr_fr", "cv_fr"],
+    "Spanish":   ["es_419", "cv_es"],
+    "Hindi": ["hi_in", "cv_hi"],
+    "German": ["de_de", "cv_de"],
+    "Italian": ["it_it", "cv_it"],
+    "Portuguese": ["pt_br", "cv_pt"],
+    "Russian": ["ru_ru", "cv_ru"],
 }
 # 中英混说场景只对"句中常夹英文单词"的语种有意义
 MIXED_LANGS = {"Chinese", "Cantonese", "Japanese", "Korean"}
