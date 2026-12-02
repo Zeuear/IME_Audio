@@ -57,7 +57,8 @@ def main() -> None:
     ap.add_argument("-n", type=int, default=120, help="utterances per language")
     ap.add_argument("--only", nargs="*", help="FLEURS codes to fetch (default: all)")
     args = ap.parse_args()
-    codes = args.only or sorted({l.fleurs for l in LANGS.values() if l.fleurs and l.models})
+    # 非 FLEURS 的替代测试集由 fetch_extra.py 负责
+    codes = args.only or sorted({l.fleurs for l in LANGS.values() if l.fleurs and l.models and l.dataset == "FLEURS"})
     for code in codes:
         try:
             fetch(code, args.n)

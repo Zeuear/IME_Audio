@@ -10,12 +10,13 @@ from dataclasses import dataclass, field
 
 @dataclass
 class Lang:
-    fleurs: str | None       # FLEURS 语言代码；None 表示没有可用公开集
+    fleurs: str | None       # data/fleurs/ 下的测试集目录（FLEURS 语言代码或 fetch_extra.py 的目录名）；None 表示没有可用公开集
     metric: str              # 主指标：无空格分词的语言用 cer，其余用 wer
     models: list[str] = field(default_factory=list)
     note: str = ""
     new: bool = False        # 软件里尚未提供的语种
     in_app: bool = True      # False：只测不进软件（不导出到 model_benchmarks.json）
+    dataset: str = "FLEURS"  # 测试集名称；非 FLEURS 的由 fetch_extra.py 下载
 
     def __post_init__(self) -> None:
         # _EU / _WO 等列表被多个语种共用，直接持有会在 append 新模型时串到所有语种
@@ -60,8 +61,8 @@ LANGS: dict[str, Lang] = {
                                         "nemo-fc-20k"] + _OM),
     "Spanish":    Lang("es_419", "wer", ["parakeet-tdt-v3", "whisper-base", "nemo-ctc-es", "nemo-fc-20k"] + _OM),
     "Thai":       Lang("th_th", "cer", ["zipformer-th", "whisper-base"] + _FU + _OM),
-    "Tibetan":    Lang(None, "cer", ["whisper-base", "omnilingual-1b", "omnilingual-300m"],
-                       "FLEURS / Common Voice have no Tibetan; no open test set with a stable download"),
+    "Tibetan":    Lang("nict_bo", "cer", ["whisper-base", "omnilingual-1b", "omnilingual-300m"],
+                       dataset="NICT-Tib1 test"),
     "Vietnamese": Lang("vi_vn", "wer", ["zipformer-vi", "whisper-base"] + _FU + _OM),
     "Tagalog":    Lang("fil_ph", "wer", ["nemo-tl", "whisper-base", "qwen3-asr", "whisper-small",
                                          "omnilingual-300m", "omnilingual-1b"] + _FU),
@@ -73,7 +74,8 @@ LANGS: dict[str, Lang] = {
     "Dutch":      Lang("nl_nl", "wer", ["parakeet-tdt-v3", "qwen3-asr", "whisper-base"] + _FU + _OM, new=True),
     "Turkish":    Lang("tr_tr", "wer", ["qwen3-asr", "whisper-base"] + _OM, new=True),
     "Indonesian": Lang("id_id", "wer", ["qwen3-asr", "zipformer-streaming-8lang", "whisper-base"] + _FU + _OM, new=True),
-    "Hindi":      Lang("hi_in", "wer", ["indic600-hi", "qwen3-asr", "whisper-base"] + _FU + _OM, new=True),
+    "Hindi":      Lang("hi_in", "wer", ["indic600-hi", "indic-multi-hi", "indic-large-hi", "qwen3-asr", "whisper-base"] + _FU + _OM,
+                       new=True),
     "Persian":    Lang("fa_ir", "wer", ["omnilingual-1b", "omnilingual-300m", "whisper-base"], new=True),
     "Hebrew":     Lang("he_il", "wer", ["whisper-base", "whisper-small", "omnilingual-300m", "omnilingual-1b"], new=True),
 
@@ -139,23 +141,24 @@ LANGS: dict[str, Lang] = {
     "Uzbek":      Lang("uz_uz", "wer", _WO, new=True),
     "Yoruba":     Lang("yo_ng", "wer", _WO, new=True),
 
-    # ---- 软件有但无公开测试集的语种：只登记模型，不跑分 ----
-    "Bashkir":    Lang(None, "wer", _WO, _NOSET, new=True),
-    "Breton":     Lang(None, "wer", _WO, _NOSET, new=True),
-    "Faroese":    Lang(None, "wer", _WO, _NOSET, new=True),
+    # ---- FLEURS 没有的语种：用 fetch_extra.py 下载的替代测试集（录音条件不同，只在语种内比较模型）----
+    "Bashkir":    Lang("cv_ba", "wer", _WO, new=True, dataset="Common Voice 17"),
+    "Breton":     Lang("cv_br", "wer", _WO, new=True, dataset="Common Voice 17"),
+    "Faroese":    Lang("ravnursson_fo", "wer", _WO, new=True, dataset="Ravnursson test"),
+    "Malagasy":   Lang("afrivoice_mg", "wer", _WO, new=True, dataset="AfriVoice Malagasy"),
+    "Sanskrit":   Lang("shrutilipi_sa", "wer", ["whisper-base"], new=True, dataset="Shrutilipi Sanskrit"),
+    "Tatar":      Lang("cv_tt", "wer", _WO, new=True, dataset="Common Voice 17"),
+    "Turkmen":    Lang("cv_tk", "wer", _WO, new=True, dataset="Common Voice 17"),
+    "Yiddish":    Lang("cv_yi", "wer", _WO, new=True, dataset="Common Voice 17（全部约 50 句）"),
+    "Basque":     Lang("cv_eu", "wer", _WO, new=True, dataset="Common Voice 17"),
+    "Albanian":   Lang("cv_sq", "wer", _WO, new=True, dataset="Common Voice 17"),
+    "Sinhala":    Lang("slr52_si", "wer", _WO, new=True, dataset="OpenSLR 52 test"),
+    "Sundanese":  Lang("slr36_su", "wer", _WO, new=True, dataset="OpenSLR 36 test"),
+    "Norwegian Nynorsk": Lang("cv_nn", "wer", ["whisper-base"], new=True, dataset="Common Voice 17"),
+    # 找不到可下载的开放测试集（Common Voice 海地克里奥尔语只有 5 句）
     "Hawaiian":   Lang(None, "wer", _WO, _NOSET, new=True),
     "Haitian Creole": Lang(None, "wer", _WO, _NOSET, new=True),
     "Latin":      Lang(None, "wer", _WO, _NOSET, new=True),
-    "Malagasy":   Lang(None, "wer", _WO, _NOSET, new=True),
-    "Sanskrit":   Lang(None, "wer", ["whisper-base"], _NOSET, new=True),
-    "Tatar":      Lang(None, "wer", _WO, _NOSET, new=True),
-    "Turkmen":    Lang(None, "wer", _WO, _NOSET, new=True),
-    "Yiddish":    Lang(None, "wer", _WO, _NOSET, new=True),
-    "Basque":     Lang(None, "wer", _WO, _NOSET, new=True),
-    "Albanian":   Lang(None, "wer", _WO, _NOSET, new=True),
-    "Sinhala":    Lang(None, "wer", _WO, _NOSET, new=True),
-    "Sundanese":  Lang(None, "wer", _WO, _NOSET, new=True),
-    "Norwegian Nynorsk": Lang(None, "wer", ["whisper-base"], _NOSET, new=True),
 }
 
 
@@ -166,6 +169,32 @@ for _name in ("English", "French", "German", "Italian", "Spanish", "Portuguese",
               "Chinese", "Japanese", "Korean", "Vietnamese", "Arabic"):
     LANGS[_name].models.append("cohere-transcribe")
 LANGS["English"].models.append("moonshine-v2-en")
+
+# 备选模型：只有一两个可用模型的语种，补测能跑该语种的其它模型（结果用于决定是否加进软件）
+_ALT = {
+    "Hindi": ["whisper-small", "whisper-medium", "whisper-turbo",
+              "dolphin-small", "dolphin-base", "omnilingual-v2-1b"],
+    # 已下架的语种：找能达到 3 分（约 75 分）的模型
+    "Tamil": ["indic-large-ta", "indic-multi-ta", "dolphin-small", "omnilingual-v2-1b"],
+    "Telugu": ["indic-large-te", "indic-multi-te", "dolphin-small", "omnilingual-v2-1b"],
+    "Malayalam": ["indic-large-ml", "indic-multi-ml", "omnilingual-v2-1b"],
+    "Marathi": ["indic-multi-mr", "dolphin-small", "omnilingual-v2-1b"],
+    "Assamese": ["indic-multi-as", "omnilingual-v2-1b"],
+    "Sindhi": ["indic-multi-sd", "omnilingual-v2-1b"],
+    "Urdu": ["indic-multi-ur", "dolphin-small", "whisper-medium", "omnilingual-v2-1b"],
+    "Hebrew": ["whisper-medium", "whisper-turbo", "omnilingual-v2-1b"],
+    "Welsh": ["whisper-medium", "whisper-turbo", "omnilingual-v2-1b"],
+    "Pashto": ["dolphin-small", "omnilingual-v2-1b"],
+    "Mongolian": ["dolphin-small", "omnilingual-v2-1b"],
+    "Amharic": ["omnilingual-v2-1b"], "Luxembourgish": ["omnilingual-v2-1b"], "Maori": ["omnilingual-v2-1b"],
+    "Occitan": ["omnilingual-v2-1b"], "Somali": ["omnilingual-v2-1b"], "Yoruba": ["omnilingual-v2-1b"],
+    "Irish": ["omnilingual-v2-1b"],
+    # 现有只有单个专用模型的印度语种：补多语言 IndicConformer
+    "Bengali": ["indic-multi-bn"], "Gujarati": ["indic-multi-gu"], "Kannada": ["indic-multi-kn"],
+    "Nepali": ["indic-multi-ne"], "Punjabi": ["indic-multi-pa"], "Sanskrit": ["indic-multi-sa"],
+}
+for _name, _keys in _ALT.items():
+    LANGS[_name].models.extend(k for k in _keys if k not in LANGS[_name].models)
 
 
 # 测过但没放进软件对应语言表的组合（得分 < 50 且有更好选择，或有缺陷），不导出到 model_benchmarks.json
@@ -348,7 +377,32 @@ MODELS: dict[str, Model] = {
                               "omnilingual", _CTC_INT8, 4, "Omnilingual 300M"),
     "omnilingual-1b": Model("csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12",
                             "omnilingual", _CTC_INT8, 4, "Omnilingual 1B"),
+    # ---- 候选：给只有一两个模型的语种补备选（软件中尚无）----
+    "omnilingual-v2-1b": Model("csukuangfj2/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-v2-int8-2026-02-05",
+                               "omnilingual", _CTC_INT8, 4, "Omnilingual 1B v2", in_app=False),
+    "whisper-medium": Model("csukuangfj/sherpa-onnx-whisper-medium", "whisper", _w("medium"), 2, "Whisper medium", in_app=False),
+    "whisper-turbo": Model("csukuangfj/sherpa-onnx-whisper-turbo", "whisper", _w("turbo"), 2, "Whisper large-v3 turbo",
+                           in_app=False),
+    "dolphin-small": Model("csukuangfj/sherpa-onnx-dolphin-small-ctc-multi-lang-int8-2025-04-02", "dolphin", _CTC_INT8, 4,
+                           "Dolphin small", in_app=False),
+    "dolphin-base": Model("csukuangfj/sherpa-onnx-dolphin-base-ctc-multi-lang-int8-2025-04-02", "dolphin", _CTC_INT8, 4,
+                          "Dolphin base", in_app=False),
+    # AI4Bharat 单语 IndicConformer large（hybrid CTC/RNNT 的 CTC 头），约 140 MB
+    "indic-large-hi": Model("daxpatel235/sherpa-onnx-indicconformer-hi-ctc-int8", "nemo_ctc", _CTC_INT8, 4,
+                            "IndicConformer large hi"),
+    "indic-large-ta": Model("csndhanasekar/sherpa-onnx-indicconformer-ta-int8", "nemo_ctc", _CTC_INT8, 4,
+                            "IndicConformer large ta", in_app=False),
+    "indic-large-te": Model("csndhanasekar/sherpa-onnx-indicconformer-te-int8", "nemo_ctc", _CTC_INT8, 4,
+                            "IndicConformer large te", in_app=False),
+    "indic-large-ml": Model("csndhanasekar/sherpa-onnx-indicconformer-ml-int8", "nemo_ctc", _CTC_INT8, 4,
+                            "IndicConformer large ml", in_app=False),
 }
+
+# AI4Bharat IndicConformer 600M 多语言的逐语种导出（每种约 200 MB，共用一个 tokens.txt）
+_INDIC_MULTI = "parismitaglobalsolutions/indicconformer-sherpa-onnx"
+for _code in ("hi", "as", "bn", "gu", "kn", "ml", "mr", "ne", "pa", "sa", "sd", "ta", "te", "ur"):
+    MODELS[f"indic-multi-{_code}"] = Model(_INDIC_MULTI, "nemo_ctc", {"model": f"{_code}/model.int8.onnx", "tokens": "tokens.txt"},
+                                           4, f"IndicConformer multi {_code}", in_app=_code == "hi")
 
 
 # Cohere Transcribe 支持的语种 -> 语言代码（与 SherpaConfig.cpp 的 cohereLanguageCode 一致）
@@ -458,6 +512,8 @@ def create_recognizer(key: str, models_root, language: str = ""):
         return R.from_zipformer_ctc(model=f["model"], tokens=f["tokens"], num_threads=t), False
     if m.arch == "nemo_ctc":
         return R.from_nemo_ctc(model=f["model"], tokens=f["tokens"], num_threads=t), False
+    if m.arch == "dolphin":
+        return R.from_dolphin_ctc(model=f["model"], tokens=f["tokens"], num_threads=t), False
     if m.arch == "omnilingual":
         return R.from_omnilingual_asr_ctc(model=f["model"], tokens=f["tokens"], num_threads=t), False
     if m.arch == "wenet_ctc":

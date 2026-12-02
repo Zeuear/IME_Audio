@@ -272,6 +272,8 @@ def export_json(results: list[tuple[str, str, dict]]) -> Path:
     import sherpa_onnx
     doc = {
         "dataset": "FLEURS test",
+        # 没有 FLEURS 的语种用替代测试集，录音条件不同，分数只宜在同一语种内比较
+        "datasets": {l: v.dataset for l, v in LANGS.items() if v.dataset != "FLEURS" and l in langs},
         "utterances": 120,
         "sherpa_onnx": sherpa_onnx.__version__,
         "generated": time.strftime("%Y-%m-%d"),
