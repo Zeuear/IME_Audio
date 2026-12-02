@@ -183,7 +183,7 @@ void ModelListWidget::onHeaderSortClicked(ModelInfoModel::SortKey key)
     } else if (m_sortOrder == Qt::DescendingOrder) {
         m_sortOrder = Qt::AscendingOrder;
     } else {
-        m_sortKey = ModelInfoModel::SortKey::Default;
+        m_sortKey = kDefaultSortKey;
         m_sortOrder = Qt::DescendingOrder;
     }
     applySort();
@@ -201,11 +201,16 @@ void ModelListWidget::applySort()
 void ModelListWidget::setLanguage(const QString& language)
 {
     m_model->setLanguage(language);
-    m_sortKey = ModelInfoModel::SortKey::Default;
+    // 默认选中的仍是模型表里的第一个（兼顾速度与体积的推荐项），排序只改显示顺序，
+    // 否则换语言时会默认选到最准但又大又慢的模型
+    const QString recommended = m_model->rowCount() > 0 ? m_model->index(0).data(Qt::DisplayRole).toString()
+                                                        : QString();
+    m_sortKey = kDefaultSortKey;
     m_sortOrder = Qt::DescendingOrder;
+    m_model->setSort(m_sortKey, m_sortOrder);
     static_cast<HeaderBar*>(m_header)->setSortIndicator(m_sortKey, m_sortOrder);
     fitHeight();
-    if (m_model->rowCount() > 0) m_list->setCurrentIndex(m_model->index(0));
+    if (!setCurrentModel(recommended) && m_model->rowCount() > 0) m_list->setCurrentIndex(m_model->index(0));
 }
 
 void ModelListWidget::setGpuMode(bool gpuMode)

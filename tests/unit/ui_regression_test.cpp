@@ -16,7 +16,8 @@
 #include <QThread>
 #include <QSettings>
 #include <QPointer>
-#include <QScrollArea>
+#include <QFile>
+#include <QXmlStreamReader>
 #include <QTabWidget>
 #include <QVBoxLayout>
 #include <QTemporaryDir>
@@ -857,61 +858,39 @@ TEST(SharedPages, BorrowedBackAndForthKeepsInstancesAndOrder) {
 }
 
 
-// 设置窗口的 QScrollArea 里，QTabWidget::sizeHint() 取所有页的最大值：别的设置页一高，
-// 外层就把整页滚走，实时转录顶部的按钮跟着消失。切到本页必须改由列表自己滚。
-TEST(SharedPages, TranscriptPageKeepsToolbarWhenOtherTabsAreTaller) {
-    QScrollArea area;
-    area.setWidgetResizable(true);
-    auto* contents = new QWidget;
-    auto* outerLayout = new QVBoxLayout(contents);
-    outerLayout->setContentsMargins(0, 0, 0, 0);
-    auto* tabs = new QTabWidget;
-    auto* live = new LiveTranscriptWidget;
-    auto* tall = new QWidget;
-    auto* tallLayout = new QVBoxLayout(tall);
-    for (int i = 0; i < 30; ++i) tallLayout->addWidget(new QPushButton(QStringLiteral("row %1").arg(i)));
-    tabs->addTab(live, QStringLiteral("live"));
-    tabs->addTab(tall, QStringLiteral("tall"));
-    outerLayout->addWidget(tabs);
-    area.setWidget(contents);
-    area.resize(600, 300);
-    area.show();
-    pump(80);
+// 滚动区曾经包住整个 QTabWidget：往下滚时标签栏跟着滚走，借来的实时转录页还得靠钉高度补救。
+// 现在滚动区只能放在各页里面，标签栏本身永远不在滚动区内。
+TEST(SettingsWindowLayout, TabBarStaysOutsideScrollAreas) {
+    QFile file(QStringLiteral(IME_AUDIO_TEST_DATA_DIR "/../../src/app/MainWin.ui"));
+    ASSERT_TRUE(file.open(QIODevice::ReadOnly)) << file.fileName().toStdString();
 
-    ASSERT_GT(contents->height(), area.viewport()->height());   // 复现：别的页把外层撑高了
-
-    tabs->setCurrentWidget(live);
-    // 与 MainWin::eventFilter 一致：视口一变就重新钉高度。macOS 字体更宽，内容最小宽度 601 > 视口 600，
-    // 横向滚动条会在钉高之后才冒出来吃掉 15px 高度；不重钉必然差 15px（线上由 MainWin 重钉，测试需自己补）
-    struct RepinOnResize : QObject {
-        QScrollArea* host = nullptr;
-        bool eventFilter(QObject*, QEvent* e) override {
-            if (e->type() == QEvent::Resize) LiveTranscriptWidget::fitHostScrolling(host, true);
-            return false;
+    // 记录每个 <widget> 的 class / name，遇到 tabWidget 时检查祖先链
+    QXmlStreamReader xml(&file);
+    QStringList classStack;
+    QStringList scrolledPages;
+    bool foundTabs = false;
+    while (!xml.atEnd()) {
+        xml.readNext();
+        if (xml.isStartElement() && xml.name() == QLatin1String("widget")) {
+            const QString cls = xml.attributes().value(QLatin1String("class")).toString();
+            const QString name = xml.attributes().value(QLatin1String("name")).toString();
+            if (name == QLatin1String("tabWidget")) {
+                foundTabs = true;
+                EXPECT_FALSE(classStack.contains(QStringLiteral("QScrollArea"))) << "tabWidget is inside a QScrollArea";
+            }
+            if (cls == QLatin1String("QScrollArea") && name.endsWith(QLatin1String("_scroll")))
+                scrolledPages << name;
+            classStack << cls;
+        } else if (xml.isEndElement() && xml.name() == QLatin1String("widget")) {
+            classStack.removeLast();
         }
-    } repin;
-    repin.host = &area;
-    area.viewport()->installEventFilter(&repin);
-    LiveTranscriptWidget::fitHostScrolling(&area, true);
-    pump(80);
-    // 布局在慢机器上要几轮事件才稳定，固定等 80ms 不可靠；最多再等 3 秒，成立就继续
-    QElapsedTimer settle;
-    settle.start();
-    while (contents->height() > area.viewport()->height() && settle.elapsed() < 3000) pump(50);
-    EXPECT_EQ(area.verticalScrollBarPolicy(), Qt::ScrollBarAlwaysOff);
-    EXPECT_LE(contents->height(), area.viewport()->height())
-        << "contents=" << contents->width() << "x" << contents->height()
-        << " viewport=" << area.viewport()->width() << "x" << area.viewport()->height()
-        << " hbar=" << area.horizontalScrollBar()->isVisible()
-        << " contentsMinW=" << contents->minimumSizeHint().width();
-    auto* list = live->findChild<QListView*>(QStringLiteral("live_transcript_list"));
-    ASSERT_NE(list, nullptr);
-    EXPECT_LT(list->height(), area.viewport()->height());
-
-    area.viewport()->removeEventFilter(&repin);   // 切回设置页后 MainWin 不再钉高度
-    LiveTranscriptWidget::fitHostScrolling(&area, false);
-    pump(80);
-    EXPECT_GT(contents->height(), area.viewport()->height());   // 切回设置页，外层还能继续滚
+    }
+    ASSERT_FALSE(xml.hasError()) << xml.errorString().toStdString();
+    EXPECT_TRUE(foundTabs);
+    // 内容较长的设置页各自滚动
+    for (const char* page : { "basic_settings_scroll", "local_recognition_scroll", "ai_anhancement_scroll",
+                              "appearance_scroll" })
+        EXPECT_TRUE(scrolledPages.contains(QLatin1String(page))) << page;
 }
 
 TEST(LiveTranscriptLayout, LanguagePillSitsOnTheColumnDivider) {

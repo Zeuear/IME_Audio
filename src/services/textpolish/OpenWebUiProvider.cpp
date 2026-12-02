@@ -330,6 +330,9 @@ void OpenWebUiProvider::fetchModels(const QString& baseUrl, QNetworkAccessManage
         reply->deleteLater();
         const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
         if (reply->error() != QNetworkReply::NoError || status >= 300) {
+            // 列表拉不到时界面只显示已保存的模型，原因要写进日志才分得清是服务没启动、超时还是证书/认证
+            LOG_WARN(QString("Open WebUI model list failed: http=%1 network=%2 (%3) loopback=%4")
+                         .arg(status).arg(effectiveNetworkError(reply)).arg(reply->errorString()).arg(loopback));
             if (status == 401 || status == 403) {
                 done(false, {}, QStringLiteral("模型列表认证失败，请检查 API Key"));
             } else if (status > 0) {
@@ -341,6 +344,7 @@ void OpenWebUiProvider::fetchModels(const QString& baseUrl, QNetworkAccessManage
         }
         QString parseError;
         const QStringList ids = parseModels(reply->readAll(), &parseError);
+        if (!parseError.isEmpty()) LOG_WARN("Open WebUI model list failed: unexpected response body");
         done(parseError.isEmpty(), ids, parseError);
     });
 }

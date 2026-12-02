@@ -374,6 +374,9 @@ public:
 
     static QString cohereLanguageCode(const QString& languageName);
 
+    // SenseVoice 支持锁定的语种；其余语种返回 "auto"（模型自行判断）
+    static QString senseVoiceLanguageCode(const QString& languageName);
+
 };
 
 

@@ -78,7 +78,6 @@ protected:
     virtual void changeEvent(QEvent *event) override;
     void closeEvent(QCloseEvent *event) override;
     void showEvent(QShowEvent* event) override;
-    bool eventFilter(QObject* watched, QEvent* event) override;
 
 public slots:
     void onShowWindow();
@@ -122,7 +121,6 @@ private:
     void syncAppearanceCombos();
     void fitToScreen();
     void alignSettingsCards();
-    void syncTranscriptScrollHost();
     bool m_fittedToScreen = false;
 
     void setSettingsLocked(bool locked);
@@ -142,6 +140,9 @@ private:
     void rebuildTranslationLanguages();
     void requestModelList();
     void refreshOpenWebUiModels();
+    // 上次拉取失败时，在用户可能看模型列表的时机（打开 AI 增强页、AI 请求失败）补拉一次
+    void refreshStaleModelList();
+    void commitTypedModel();
     // 翻译模型下拉：首项"跟随润色模型"，其余为引擎里的模型；保留已保存但不在列表里的值
     void rebuildTranslateModelCombo(const QStringList& models);
     // 润色模型下拉：listed=false 表示没拉到列表（如服务没开），此时保留已保存的模型
@@ -219,6 +220,8 @@ private:
     CaptionPreview* m_captionPreview = nullptr;
     QElapsedTimer m_injectWarnTimer;
     QElapsedTimer m_docsWarnTimer;
+    QElapsedTimer m_modelRetryTimer;   // 失败后补拉的节流，服务长时间不在线时不连续请求
+    bool m_modelListStale = false;     // 最近一次模型列表拉取失败
     DictationHistoryModel* m_history = nullptr;   
     bool m_indicatorRecording = false;  
     bool m_loadingSettings = false;

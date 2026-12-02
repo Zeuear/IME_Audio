@@ -2365,6 +2365,16 @@
         <translation>未下载</translation>
     </message>
     <message>
+        <location filename="../../src/app/MainWin.cpp" line="0"/>
+        <source>Not in the server&apos;s model list right now</source>
+        <translation>当前不在服务端模型列表中</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/MainWin.cpp" line="0"/>
+        <source>Model name</source>
+        <translation>模型名称</translation>
+    </message>
+    <message>
         <location filename="../../src/app/MainWin.cpp" line="1193"/>
         <source>%1 (translation model)</source>
         <translation>%1（翻译模型）</translation>

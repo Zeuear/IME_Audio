@@ -85,6 +85,8 @@ void SettingsBinder::bindText(QComboBox* combo, Getter<QString> get, Setter<QStr
     }, opt);
     connect(combo, &QComboBox::currentTextChanged, this, [=](const QString& text) {
         if (text.isEmpty()) return;
+        // 可编辑下拉框正在输入：逐字提交会把半截名字写进配置，由控件所在页在输完时提交
+        if (combo->isEditable() && combo->lineEdit() && combo->lineEdit()->hasFocus()) return;
         commit(opt, [&]() {
             if (get(m_config) == text) return false;
             set(m_config, text);

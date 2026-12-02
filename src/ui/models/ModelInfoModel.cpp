@@ -1,43 +1,10 @@
 #include "ModelInfoModel.h"
+#include "sherpa/ModelBenchmarks.h"
 #include "sherpa/SherpaConfig.h"
 #include "sherpa/GpuVariant.h"
 #include "sherpa/SherpaManager.h"
 #include "ModelDownloadTracker.h"
-#include "utils/Logger.h"
-#include <QFile>
-#include <QJsonDocument>
-#include <QJsonObject>
 #include <algorithm>
-#include <cmath>
-#include <iterator>
-
-namespace {
-const QJsonObject& benchmarks()
-{
-    static const QJsonObject langs = [] {
-        QFile f(QStringLiteral(":/model_benchmarks.json"));
-        if (!f.open(QIODevice::ReadOnly)) {
-            LOG_WARN("Model benchmark data not found in resources");
-            return QJsonObject{};
-        }
-        return QJsonDocument::fromJson(f.readAll()).object().value("languages").toObject();
-    }();
-    return langs;
-}
-
-// 实测得分低于它的模型视为不可用（错误率 60% 以上，抽查确认输出乱码），不放进列表
-constexpr double kMinUsableScore = 40.0;
-
-double clamp(double v, double lo, double hi)
-{
-    return qBound(lo, v, hi);
-}
-
-double roundTenth(double v)
-{
-    return qRound(v * 10.0) / 10.0;
-}
-}
 
 ModelInfoModel::ModelInfoModel(QObject* parent)
     : QAbstractListModel(parent)
@@ -64,10 +31,10 @@ QVariant ModelInfoModel::data(const QModelIndex& index, int role) const
     case ScoreRole:           return m.score;
     case RtfRole:             return m.rtf;
     case MetricRole:          return m.metric;
-    case AccuracyRatingRole:  return m.benchmarked ? accuracyRating(m.score) : 0.0;
-    case SpeedRatingRole:     return m.benchmarked ? speedRating(m.rtf) : 0.0;
-    case AccuracyLevelRole:   return m.benchmarked ? qRound(accuracyRating(m.score)) : 0;
-    case SpeedLevelRole:      return m.benchmarked ? qRound(speedRating(m.rtf)) : 0;
+    case AccuracyRatingRole:  return m.benchmarked ? ModelBenchmarks::accuracyRating(m.score) : 0.0;
+    case SpeedRatingRole:     return m.benchmarked ? ModelBenchmarks::speedRating(m.rtf) : 0.0;
+    case AccuracyLevelRole:   return m.benchmarked ? qRound(ModelBenchmarks::accuracyRating(m.score)) : 0;
+    case SpeedLevelRole:      return m.benchmarked ? qRound(ModelBenchmarks::speedRating(m.rtf)) : 0;
     case DownloadStateRole:   return m_tracker ? static_cast<int>(m_tracker->info(downloadRepoOf(m)).state) : 0;
     case DownloadPercentRole: return m_tracker ? m_tracker->info(downloadRepoOf(m)).percent : 0;
     case DownloadTextRole:    return m_tracker ? m_tracker->info(downloadRepoOf(m)).text : QString();
@@ -117,20 +84,13 @@ void ModelInfoModel::setLanguage(const QString& language)
     beginResetModel();
     m_language = language;
     m_items.clear();
-    const QJsonObject scores = benchmarks().value(language).toObject();
-    auto tooPoor = [](const QJsonObject& langScores, const QString& repoId) {
-        const QJsonObject s = langScores.value(repoId).toObject();
-        return !s.isEmpty() && s.value("score").toDouble() < kMinUsableScore;
-    };
-    QList<ModelInfo> poor;
+    // 注册表只返回实测可用的模型（见 ModelBenchmarks::isUsable），这里不再另行过滤
     for (const ModelEntry& e : ModelRegistry::GetModelEntriesByLanguage(language)) {
         if (e.repoPath.trimmed().isEmpty()) continue;
         ModelInfo m;
         m.displayName = e.displayName;
         m.repoId = e.repoPath;
-        for (const QString& lang : ModelRegistry::GetLanguagesByRepo(e.repoPath)) {
-            if (lang == language || !tooPoor(benchmarks().value(lang).toObject(), e.repoPath)) m.languages << lang;
-        }
+        m.languages = ModelRegistry::GetLanguagesByRepo(e.repoPath);
         m.installed = SherpaInstaller::isInstalled(e.repoPath);
         if (const ModelDescriptor* d = ModelRegistry::Find(e.repoPath)) {
             m.builtinPunct = d->hasBuiltinPunctuation;
@@ -141,23 +101,14 @@ void ModelInfoModel::setLanguage(const QString& language)
                 m.gpuInstalled = SherpaInstaller::isInstalled(d->gpuRepoId);
             }
         }
-        const QJsonObject s = scores.value(e.repoPath).toObject();
-        if (!s.isEmpty()) {
+        if (const auto s = ModelBenchmarks::find(language, e.repoPath)) {
             m.benchmarked = true;
-            m.score = s.value("score").toDouble();
-            m.rtf = s.value("rtf").toDouble();
-            m.metric = s.value("metric").toString();
+            m.score = s->score;
+            m.rtf = s->rtf;
+            m.metric = s->metric;
         }
-        if (tooPoor(scores, e.repoPath)) {
-            poor.push_back(m);
-            continue;
-        }
-        m.rank = m_items.size() + poor.size();
+        m.rank = m_items.size();
         m_items.push_back(m);
-    }
-    if (m_items.isEmpty() && !poor.isEmpty()) {
-        m_items.push_back(*std::max_element(poor.begin(), poor.end(),
-                                            [](const ModelInfo& a, const ModelInfo& b) { return a.score < b.score; }));
     }
     endResetModel();
 }
@@ -201,26 +152,3 @@ int ModelInfoModel::rowOfDisplayName(const QString& displayName) const
     return -1;
 }
 
-// 准确度：按错误率折线映射到 1~5（60/75/85 分对应 2/3/4 档，95 分以上封顶，低于 30 分为 1.0）；折线让同档模型也能比出高低
-double ModelInfoModel::accuracyRating(double score)
-{
-    struct Anchor { double score, rating; };
-    static const Anchor kAnchors[] = {{30, 1.0}, {60, 2.0}, {75, 3.0}, {85, 4.0}, {95, 5.0}};
-    if (score <= kAnchors[0].score) return 1.0;
-    for (size_t i = 1; i < std::size(kAnchors); ++i) {
-        if (score <= kAnchors[i].score) {
-            const Anchor& a = kAnchors[i - 1];
-            const Anchor& b = kAnchors[i];
-            return roundTenth(a.rating + (b.rating - a.rating) * (score - a.score) / (b.score - a.score));
-        }
-    }
-    return 5.0;
-}
-
-// 速度：RTF 按对数映射（0.02 为 5.0，1 为 1.0）；模型速度跨度达几十倍，线性会把多数挤在同一端
-double ModelInfoModel::speedRating(double rtf)
-{
-    constexpr double kFastRtf = 0.02;
-    if (rtf <= kFastRtf) return 5.0;
-    return roundTenth(clamp(1.0 + 4.0 * std::log(1.0 / rtf) / std::log(1.0 / kFastRtf), 1.0, 5.0));
-}

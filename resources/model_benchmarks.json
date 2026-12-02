@@ -1424,6 +1424,30 @@
     "cer": 0.1137,
     "wer": 0.2808,
     "n": 102
+   },
+   "csukuangfj/sherpa-onnx-whisper-small": {
+    "score": 7.3,
+    "rtf": 0.484,
+    "metric": "wer",
+    "cer": 0.761,
+    "wer": 0.9267,
+    "n": 102
+   },
+   "parismitaglobalsolutions/indicconformer-sherpa-onnx": {
+    "score": 88.5,
+    "rtf": 0.049,
+    "metric": "wer",
+    "cer": 0.0537,
+    "wer": 0.1149,
+    "n": 102
+   },
+   "daxpatel235/sherpa-onnx-indicconformer-hi-ctc-int8": {
+    "score": 87.8,
+    "rtf": 0.082,
+    "metric": "wer",
+    "cer": 0.0581,
+    "wer": 0.1223,
+    "n": 102
    }
   },
   "Persian": {
@@ -3467,6 +3491,118 @@
     "wer": 1.3392,
     "n": 101
    }
+  },
+  "Bashkir": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 80.9,
+    "rtf": 0.534,
+    "metric": "wer",
+    "cer": 0.045,
+    "wer": 0.1907,
+    "n": 100
+   }
+  },
+  "Breton": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 28.8,
+    "rtf": 0.545,
+    "metric": "wer",
+    "cer": 0.2129,
+    "wer": 0.7121,
+    "n": 100
+   }
+  },
+  "Faroese": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 80.9,
+    "rtf": 0.522,
+    "metric": "wer",
+    "cer": 0.0542,
+    "wer": 0.1915,
+    "n": 100
+   }
+  },
+  "Malagasy": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 60.0,
+    "rtf": 0.595,
+    "metric": "wer",
+    "cer": 0.0827,
+    "wer": 0.3998,
+    "n": 100
+   }
+  },
+  "Tatar": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 49.0,
+    "rtf": 0.549,
+    "metric": "wer",
+    "cer": 0.1728,
+    "wer": 0.5096,
+    "n": 100
+   }
+  },
+  "Turkmen": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 52.7,
+    "rtf": 0.533,
+    "metric": "wer",
+    "cer": 0.2161,
+    "wer": 0.4726,
+    "n": 100
+   }
+  },
+  "Yiddish": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 10.9,
+    "rtf": 0.54,
+    "metric": "wer",
+    "cer": 0.7527,
+    "wer": 0.8905,
+    "n": 47
+   }
+  },
+  "Basque": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 84.9,
+    "rtf": 0.541,
+    "metric": "wer",
+    "cer": 0.0184,
+    "wer": 0.1507,
+    "n": 100
+   }
+  },
+  "Albanian": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 51.7,
+    "rtf": 0.525,
+    "metric": "wer",
+    "cer": 0.1716,
+    "wer": 0.4826,
+    "n": 100
+   }
+  },
+  "Sinhala": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 3.1,
+    "rtf": 0.53,
+    "metric": "wer",
+    "cer": 0.907,
+    "wer": 0.9694,
+    "n": 99
+   }
   }
+ },
+ "datasets": {
+  "Bashkir": "Common Voice 17",
+  "Breton": "Common Voice 17",
+  "Faroese": "Ravnursson test",
+  "Malagasy": "AfriVoice Malagasy",
+  "Tatar": "Common Voice 17",
+  "Turkmen": "Common Voice 17",
+  "Yiddish": "Common Voice 17（全部约 50 句）",
+  "Basque": "Common Voice 17",
+  "Albanian": "Common Voice 17",
+  "Sinhala": "OpenSLR 52 test"
  }
 }

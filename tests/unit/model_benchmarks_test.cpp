@@ -1,0 +1,58 @@
+#include <gtest/gtest.h>
+
+#include <QFile>
+#include <QJsonDocument>
+
+#include "sherpa/ModelBenchmarks.h"
+
+namespace {
+QJsonObject bundledLanguages()
+{
+    QFile f(QStringLiteral(IME_AUDIO_RESOURCES_DIR "/model_benchmarks.json"));
+    if (!f.open(QIODevice::ReadOnly)) return {};
+    return ModelBenchmarks::parseLanguages(f.readAll());
+}
+
+QJsonObject oneScore(const QString& language, const QString& repo, double score)
+{
+    const QByteArray json = QStringLiteral(R"({"languages":{"%1":{"%2":{"score":%3,"rtf":0.1,"metric":"wer"}}}})")
+                                .arg(language, repo).arg(score).toUtf8();
+    return ModelBenchmarks::parseLanguages(json);
+}
+}
+
+// 界面上的准确度分数由这条折线算出；锚点变了，可用门槛对应的实测分也会跟着变
+TEST(ModelBenchmarksTest, AccuracyRatingFollowsAnchors) {
+    EXPECT_DOUBLE_EQ(ModelBenchmarks::accuracyRating(20), 1.0);
+    EXPECT_DOUBLE_EQ(ModelBenchmarks::accuracyRating(60), 2.0);
+    EXPECT_DOUBLE_EQ(ModelBenchmarks::accuracyRating(75), 3.0);
+    EXPECT_DOUBLE_EQ(ModelBenchmarks::accuracyRating(85), 4.0);
+    EXPECT_DOUBLE_EQ(ModelBenchmarks::accuracyRating(99), 5.0);
+}
+
+// 门槛按界面显示的分数判断：84.6 显示为 4.0 要保留，84.4 显示为 3.9 要隐藏
+TEST(ModelBenchmarksTest, UsableWhenDisplayedRatingReachesFour) {
+    EXPECT_TRUE(ModelBenchmarks::isUsable(oneScore("Punjabi", "m", 84.6), "Punjabi", "m"));
+    EXPECT_FALSE(ModelBenchmarks::isUsable(oneScore("Russian", "m", 84.4), "Russian", "m"));
+}
+
+// 没有实测数据的组合不能判它差，照常列出
+TEST(ModelBenchmarksTest, UnmeasuredModelIsUsable) {
+    const QJsonObject langs = oneScore("Chinese", "measured", 50);
+    EXPECT_TRUE(ModelBenchmarks::isUsable(langs, "Chinese", "unmeasured"));
+    EXPECT_TRUE(ModelBenchmarks::isUsable(langs, "Basque", "measured"));
+    EXPECT_FALSE(ModelBenchmarks::find(langs, "Basque", "measured").has_value());
+}
+
+// 随程序发布的基准数据：用户确认过的取舍，数据重测后结论变了这里会提醒
+TEST(ModelBenchmarksTest, BundledDataDropsKnownPoorModels) {
+    const QJsonObject langs = bundledLanguages();
+    ASSERT_FALSE(langs.isEmpty());
+    // 中文 Whisper base 68.6（2.6 分）不再列出
+    EXPECT_FALSE(ModelBenchmarks::isUsable(langs, "Chinese", "csukuangfj/sherpa-onnx-whisper-base"));
+    // 菲律宾语 Qwen3-ASR 57.0 不列出，专用的 NeMo FastConformer 保留
+    EXPECT_FALSE(ModelBenchmarks::isUsable(langs, "Tagalog", "k2-fsa/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25"));
+    EXPECT_TRUE(ModelBenchmarks::isUsable(langs, "Tagalog", "LukeJacob2023/sherpa-onnx-stt_tl_fastconformer_hybrid_large"));
+    // 西班牙语 Parakeet 97.1 保留
+    EXPECT_TRUE(ModelBenchmarks::isUsable(langs, "Spanish", "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8"));
+}

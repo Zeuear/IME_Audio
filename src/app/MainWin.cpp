@@ -3,7 +3,6 @@
 
 #include <QMenu>
 #include <QToolButton>
-#include <QScrollArea>
 #include <QClipboard>
 #include <algorithm>
 #include <QDebug>
@@ -157,7 +156,6 @@ void MainWin::initialize() {
             m_networkManager, AppPaths::translationModelsDir(),
             TranslationModelStore::parseBundledManifest(manifestFile.readAll()), this);
     }
-    // worker 由构建时下载并放在主程序同级目录（macOS 为 Contents/MacOS）；不存在时该项灰显，翻译管线直接跳过
 #ifdef Q_OS_WIN
     const QString workerName = QStringLiteral("translate_worker.exe");
 #else
@@ -267,11 +265,6 @@ void MainWin::initialize() {
 void MainWin::setupUiConnections(){
     auto& configManager = ConfigManager::instance();
 
-    // QTabWidget::sizeHint() 取各页最大值，设置页一高外层 QScrollArea 会把工具条滚走；实时转录时钉住外层高度
-    connect(ui->tabWidget, &QTabWidget::currentChanged, this,
-            [this](int) { syncTranscriptScrollHost(); });
-    ui->settingsScrollArea->viewport()->installEventFilter(this);
-
 	connect(ui->shortcut_edit, &ShortcutEdit::hotkeyActivated, this, &MainWin::onHotkeyPressed);
 	ui->shortcut_edit->setClearable(false);
 
@@ -301,7 +294,7 @@ void MainWin::setupUiConnections(){
             { AsrBackendKind::Gemini, { ui->gemini_key_label, ui->gemini_key_edit, ui->gemini_key_test_btn } },
         };
         // 避免出现闪烁的问题
-        QWidget* page = ui->settingsScrollArea;
+        QWidget* page = ui->tabWidget;
         page->setUpdatesEnabled(false);
         for (const auto& r : keyRows) {
             for (QWidget* w : r.row) w->setVisible(r.kind == backend);
@@ -487,15 +480,18 @@ void MainWin::setupUiConnections(){
     connect(m_textPolishService, &TextPolishService::modelsFetched, this, [this](bool success, const QStringList& models, const QString&) {
         const bool ollama = selectedAiEngine() == AiEngine::Ollama;
         const bool listed = success && !models.isEmpty();
+        m_modelListStale = !listed;
         if (!listed) {
-            LOG_ERROR("Failed to fetch model list");
+            // 具体原因由各 provider 写日志；这里不清空下拉框，已保存的模型照常显示、照常使用
+            LOG_ERROR(QString("Failed to fetch model list: engine=%1 success=%2 count=%3")
+                          .arg(static_cast<int>(selectedAiEngine())).arg(success).arg(models.size()));
             if (!ollama) {
-                ui->ai_model_comb->clear();
+                rebuildPolishModelCombo({}, false);
                 rebuildTranslateModelCombo({});
                 return;
             }
         } else {
-            LOG_INFO("Fetched model list successfully");
+            LOG_INFO(QString("Fetched model list successfully: %1 models").arg(models.size()));
         }
         if (ollama && success) {
             ui->ollama_model_btn->setInstalled(models);
@@ -620,6 +616,7 @@ void MainWin::setupUiConnections(){
     });
     connect(m_transcriptionService, &TranscriptionService::enhancementFailed, this,
             [this](const QString& cause, bool fileMode) {
+                refreshStaleModelList();
                 // 文件转录逐段失败会刷屏，只在听写时提示
                 if (fileMode) return;
                 notify(NotifyLevel::Warning, tr("润色失败，已使用原文"), cause);
@@ -630,6 +627,7 @@ void MainWin::setupUiConnections(){
             });
     connect(m_transcriptionService, &TranscriptionService::translationFailed, this,
             [this](const QString& cause) {
+                refreshStaleModelList();
                 notify(NotifyLevel::Warning, tr("翻译失败，已使用原文"), cause);
             });
 
@@ -721,6 +719,9 @@ void MainWin::setupUiConnections(){
         refreshOpenWebUiModels();
     });
     connect(ui->api_key_edit, &QLineEdit::editingFinished, this, [this]() { refreshOpenWebUiModels(); });
+    connect(ui->tabWidget, &QTabWidget::currentChanged, this, [this](int) {
+        if (ui->tabWidget->currentWidget() == ui->ai_anhancement) refreshStaleModelList();
+    });
     connect(ui->allow_self_signed_checkbox, &QCheckBox::toggled, this, [this]() { refreshOpenWebUiModels(); });
     connect(ui->translate_model_comb, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](int index) {
         if (m_loadingSettings || index < 0) return;
@@ -992,7 +993,6 @@ void MainWin::settleGpuDetection(const char* reason)
 void MainWin::onGpuDetectionFinished(bool ready)
 {
     if (m_detectionTimedOut) {
-        // 已经超时按当前状态加载过了；检测结果才出来且 CUDA 可用时，补一次加载切到 GPU
         m_detectionTimedOut = false;
         if (ready) {
             LOG_INFO("Model load re-triggered by late GPU detection");
@@ -1016,7 +1016,6 @@ void MainWin::onComputeModeChanged(bool toGpu)
     }
     if (repoId.isEmpty()) return;
     if (toGpu) ensureGpuVariant(repoId);
-    // 让加载器按新模式选 CPU 版或 GPU 版；版本没变时它会直接复用已加载的识别器
     m_workflow->preloadModel(cfg);
 }
 
@@ -1047,8 +1046,6 @@ void MainWin::loadConfigToUI() {
     ConfigManager::instance().load();
     AppConfig& cfg = ConfigManager::instance().config();
 
-    // 老版本拖动字幕会把绝对坐标记在 ini 的 [LiveOverlay] 里；换成比例坐标一次，换完删掉，之后以配置为准。
-    // 找不到所在屏幕（屏幕拔了）就丢掉，字幕回到配置里的位置
     if (const auto legacy = FloatingWindow::loadPosition(QStringLiteral("LiveOverlay"))) {
         for (const QRect& area : FloatingWindow::availableScreens()) {
             if (!area.contains(*legacy)) continue;
@@ -1067,18 +1064,27 @@ void MainWin::loadConfigToUI() {
     ui->caption_position_picker->setPlacement(QPointF(cfg.liveCaptionX, cfg.liveCaptionY));
     ui->shortcut_edit->setShortCut(cfg.hotkey);
     ui->gpu_backend_widget->setComputeMode(cfg.sherpa.useGpu ? GpuBackendWidget::ComputeMode::CUDA : GpuBackendWidget::ComputeMode::CPU);
-    // 平台不可检测/后端未就绪时 runtime 会把模式锁回 CPU，配置要跟着回写
     cfg.sherpa.useGpu = m_gpuRuntime->requestedGpu();
     ui->model_list_widget->setGpuMode(cfg.sherpa.useGpu);
     const int index = ui->language_comb->findData(cfg.sherpa.languageModel);
-    if (index != -1) ui->language_comb->setCurrentIndex(index);
-    ui->model_list_widget->setCurrentModel(cfg.sherpa.localModelRepoId);
+    if (index != -1) {
+        ui->language_comb->setCurrentIndex(index);
+    } else if (!cfg.sherpa.languageModel.isEmpty()) {
+        LOG_INFO(QString("Saved language %1 is no longer offered, switching to %2")
+                     .arg(cfg.sherpa.languageModel, currentLanguageKey()));
+        cfg.sherpa.languageModel = currentLanguageKey();
+        cfg.sherpa.localModelRepoId.clear();
+    }
+    if (!cfg.sherpa.localModelRepoId.isEmpty() && !ui->model_list_widget->setCurrentModel(cfg.sherpa.localModelRepoId)) {
+        LOG_INFO(QString("Saved model %1 is no longer offered for %2, switching to %3")
+                     .arg(cfg.sherpa.localModelRepoId, cfg.sherpa.languageModel, ui->model_list_widget->currentModel()));
+        cfg.sherpa.localModelRepoId = ui->model_list_widget->currentModel();
+    }
     ui->ai_vocabulary_edit->setText(cfg.polish.vocab);
     applyDictionaryRules(false);
-    rebuildTranslationLanguages();   // 下拉内容依赖已载入的翻译引擎，要在 loadAll 之后按配置重选
+    rebuildTranslationLanguages();  
     m_workflow->setInjectEnabled(cfg.injectToForeground);
     m_loadingSettings = false;
-    // loadAll 期间设置项的改动不会发通知，启动时的置顶状态要在这里按配置应用一次
     m_controlBar->setAlwaysOnTop(cfg.barAlwaysOnTop);
     m_panel->setAlwaysOnTop(cfg.barAlwaysOnTop);
 
@@ -1128,6 +1134,24 @@ void MainWin::refreshOpenWebUiModels() {
     QTimer::singleShot(0, this, [this]() { requestModelList(); });
 }
 
+void MainWin::refreshStaleModelList() {
+    if (!m_modelListStale || m_loadingSettings) return;
+    if (m_modelRetryTimer.isValid() && m_modelRetryTimer.elapsed() < 30 * 1000) return;
+    m_modelRetryTimer.start();
+    LOG_INFO("Retrying model list fetch after previous failure");
+    requestModelList();
+}
+
+// 可编辑的模型框：输入过程中不逐字写配置（SettingsBinder 会跳过），输完（回车/离开焦点）再提交
+void MainWin::commitTypedModel() {
+    const QString typed = ui->ai_model_comb->currentText().trimmed();
+    PolishConfig& polish = ConfigManager::instance().config().polish;
+    if (typed.isEmpty() || typed == polish.current().model) return;
+    LOG_INFO(QString("Model entered manually: %1").arg(typed));
+    polish.editCurrent().model = typed;
+    applySettings(0);
+}
+
 void MainWin::requestModelList() {
     const AiEngine engine = selectedAiEngine();
     if (!m_textPolishService->capabilities(engine).canFetchModels) return;
@@ -1161,11 +1185,15 @@ void MainWin::rebuildPolishModelCombo(const QStringList& installed, bool listed)
     const QString saved = polish.current().model;
     QStringList missing;
     QStringList items = ollama ? withOllamaCatalog(installed, OllamaPurpose::Polish, &missing) : installed;
-    // 服务没开、列表为空时保留已保存的模型，不能因为暂时连不上就把设置冲掉
-    if (!listed && !saved.isEmpty() && !items.contains(saved)
+    // 服务没开、列表为空时保留已保存的模型，不能因为暂时连不上就把设置冲掉。
+    // 非 Ollama 的服务端（Open WebUI 等）列表只含此刻在线的后端，模型暂时不在列表里也照样保留；
+    // Ollama 列表就是本机已装的模型，不在列表里说明已删除，仍按原逻辑换成可用项
+    QString unlisted;
+    if ((!listed || !ollama) && !saved.isEmpty() && !items.contains(saved)
         && !(ollama && saved.startsWith(QStringLiteral("gemini-"), Qt::CaseInsensitive))) {
         items << saved;
-        missing << saved;
+        if (ollama) missing << saved;
+        else unlisted = saved;
     }
     {
         // 重建列表时不能让下拉框的改动信号把已保存的模型名冲掉
@@ -1174,6 +1202,11 @@ void MainWin::rebuildPolishModelCombo(const QStringList& installed, bool listed)
         ui->ai_model_comb->addItems(items);
         if (ollama) {
             for (const QString& m : missing) markNotDownloaded(ui->ai_model_comb, ui->ai_model_comb->findText(m));
+        }
+        if (!unlisted.isEmpty()) {
+            const int i = ui->ai_model_comb->findText(unlisted);
+            ui->ai_model_comb->setItemData(i, ui->ai_model_comb->palette().color(QPalette::PlaceholderText), Qt::ForegroundRole);
+            ui->ai_model_comb->setItemData(i, tr("Not in the server's model list right now"), Qt::ToolTipRole);
         }
         ui->ai_model_comb->setCurrentIndex(std::max(0, ui->ai_model_comb->findText(saved)));
     }
@@ -1615,6 +1648,20 @@ void MainWin::updateAiEngineUi() {
                                                      : QString());
     ui->allow_self_signed_checkbox->setVisible(openWebUi);
     setEnabled({ ui->ai_model_comb, ui->label_14 }, caps.canFetchModels);
+    // 列表拉不到时可以直接填模型名；Ollama 的模型来自本机安装/目录，不手填
+    const bool typedModel = caps.canFetchModels && !ollama;
+    if (ui->ai_model_comb->isEditable() != typedModel) {
+        const QSignalBlocker block(ui->ai_model_comb);
+        const QString keep = ui->ai_model_comb->currentText();
+        ui->ai_model_comb->setEditable(typedModel);
+        if (typedModel) {
+            ui->ai_model_comb->setInsertPolicy(QComboBox::NoInsert);
+            ui->ai_model_comb->lineEdit()->setPlaceholderText(tr("Model name"));
+            connect(ui->ai_model_comb->lineEdit(), &QLineEdit::editingFinished, this, &MainWin::commitTypedModel,
+                    Qt::UniqueConnection);
+            ui->ai_model_comb->setEditText(keep);
+        }
+    }
     ui->check_connection_btn->setEnabled(caps.canTest);
     // 润色模型只有一个控件：Ollama 时挪进润色卡片，其余在连接卡片里
     placeModelRow(ollama);
@@ -2079,21 +2126,6 @@ void MainWin::showCurrentForm()
     }
 }
 
-void MainWin::syncTranscriptScrollHost()
-{
-    if (!ui || !m_transcriptWidget) return;
-    const bool active = ui->tabWidget->currentWidget() == m_transcriptWidget;
-    LiveTranscriptWidget::fitHostScrolling(ui->settingsScrollArea, active);
-}
-
-bool MainWin::eventFilter(QObject* watched, QEvent* event)
-{
-    // 窗口大小变了，视口高度也变：钉住的高度要跟着更新，否则工具条又会被外层滚走
-    if (ui && watched == ui->settingsScrollArea->viewport() && event->type() == QEvent::Resize)
-        syncTranscriptScrollHost();
-    return QMainWindow::eventFilter(watched, event);
-}
-
 void MainWin::movePagesTo(bool settingsWindow)
 {
     if (m_pagesInSettings == settingsWindow) return;
@@ -2111,7 +2143,6 @@ void MainWin::movePagesTo(bool settingsWindow)
         m_panel->takeBackSharedPages(m_transcriptWidget, m_termWidget, m_fileWidget);
     }
     m_pagesInSettings = settingsWindow;
-    syncTranscriptScrollHost();
 }
 
 void MainWin::refreshFormSwitchIcon()

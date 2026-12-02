@@ -207,16 +207,6 @@ void LiveTranscriptWidget::setupUi()
     updateButtons();
 }
 
-void LiveTranscriptWidget::fitHostScrolling(QScrollArea* host, bool active)
-{
-    if (!host) return;
-    host->setVerticalScrollBarPolicy(active ? Qt::ScrollBarAlwaysOff : Qt::ScrollBarAsNeeded);
-    QWidget* contents = host->widget();
-    if (!contents) return;
-    contents->setMaximumHeight(active ? host->viewport()->height() : QWIDGETSIZE_MAX);
-    contents->adjustSize();
-}
-
 void LiveTranscriptWidget::appendUtterance(const QString& text, const QString& translation, const QDateTime& time)
 {
     // 滚动条已在底部才跟随新内容；用户往上翻看前文时不抢走位置

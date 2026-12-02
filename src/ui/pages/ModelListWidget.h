@@ -43,6 +43,8 @@ private:
     ModelDownloadTracker* m_tracker = nullptr;
     QWidget* m_header = nullptr;
     QListView* m_list = nullptr;
-    ModelInfoModel::SortKey m_sortKey = ModelInfoModel::SortKey::Default;
+    // 默认按准确度从高到低；没有实测分数的模型排在最后
+    static constexpr ModelInfoModel::SortKey kDefaultSortKey = ModelInfoModel::SortKey::Accuracy;
+    ModelInfoModel::SortKey m_sortKey = kDefaultSortKey;
     Qt::SortOrder m_sortOrder = Qt::DescendingOrder;
 };

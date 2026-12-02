@@ -2365,6 +2365,16 @@
         <translation>Not downloaded yet</translation>
     </message>
     <message>
+        <location filename="../../src/app/MainWin.cpp" line="0"/>
+        <source>Not in the server&apos;s model list right now</source>
+        <translation>Not in the server&apos;s model list right now</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/MainWin.cpp" line="0"/>
+        <source>Model name</source>
+        <translation>Model name</translation>
+    </message>
+    <message>
         <location filename="../../src/app/MainWin.cpp" line="1193"/>
         <source>%1 (translation model)</source>
         <translation>%1 (translation model)</translation>

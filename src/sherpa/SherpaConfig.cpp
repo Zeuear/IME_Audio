@@ -5,10 +5,12 @@
 #include <QCoreApplication>
 #include <QDir>
 #include <QHash>
+#include <QSet>
 #include <QDebug>
 #include <QtConcurrent> 
 #include "installers/CudaInstaller.h"
 #include "sherpa/LanguageCatalog.h"
+#include "sherpa/ModelBenchmarks.h"
 #include "sherpa/GpuVariant.h"
 #include "utils/AppPaths.h"
 #include "utils/Logger.h"
@@ -413,14 +415,19 @@ sherpa_onnx::cxx::OfflineRecognizerConfig ModelConfigFactory::buildCohereTranscr
     return config;
 }
 
+// 语言名 → 代码统一由 LanguageCatalog 提供；这里只列各模型支持的代码
 QString ModelConfigFactory::cohereLanguageCode(const QString& languageName)
 {
-    static const QHash<QString, QString> codes = {
-        {"English", "en"}, {"French", "fr"}, {"German", "de"}, {"Italian", "it"}, {"Spanish", "es"},
-        {"Portuguese", "pt"}, {"Greek", "el"}, {"Dutch", "nl"}, {"Polish", "pl"}, {"Chinese", "zh"},
-        {"Japanese", "ja"}, {"Korean", "ko"}, {"Vietnamese", "vi"}, {"Arabic", "ar"},
-    };
-    return codes.value(languageName);
+    static const QSet<QString> kSupported = {"en", "fr", "de", "it", "es", "pt", "el", "nl", "pl", "zh", "ja", "ko", "vi", "ar"};
+    const QString code = LanguageCatalog::codeOf(languageName);
+    return kSupported.contains(code) ? code : QString();
+}
+
+QString ModelConfigFactory::senseVoiceLanguageCode(const QString& languageName)
+{
+    static const QSet<QString> kSupported = {"zh", "en", "ja", "ko", "yue"};
+    const QString code = LanguageCatalog::codeOf(languageName);
+    return kSupported.contains(code) ? code : QStringLiteral("auto");
 }
 
 
@@ -508,7 +515,8 @@ const std::pair<QString, ModelDescriptor> kOmnilingual1B =
         {ModelArch::OmnilingualAsr, SingleFileModelFiles{.modelFile = "model.int8.onnx"}, "Omnilingual (多语言) (base)"}};
 }
 
-// 各语言表按 FLEURS 实测得分从高到低排列（首项为切换语言时的默认选中）；已有更好选择时不列得分低于 50 的模型
+// 各语言表按 FLEURS 实测得分从高到低排列（首项为切换语言时的默认选中）。
+// 表里列的是"能跑这门语言"的模型；实测准确度不够的由 UsableLanguageTables() 统一过滤，不必逐表手删
 const std::vector<std::pair<QString, ModelDescriptor>>& ChineseModels() {
     static const std::vector<std::pair<QString, ModelDescriptor>> table = {
         {"k2-fsa/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25",
@@ -532,7 +540,7 @@ const std::vector<std::pair<QString, ModelDescriptor>>& ChineseModels() {
             }
         }},
         kFunasrSenseVoice,
-        kOmnilingual1B,
+        kOmnilingual1B,        
         kOmnilingual300M,
         kWhisperBase,
         kCohereTranscribe,
@@ -1029,10 +1037,17 @@ const std::vector<std::pair<QString, ModelDescriptor>>& NepaliModels() {
 
 // 印地语：IndicConformer 600M 的 CTC 分支（已烘焙印地语词表掩码），FLEURS 实测 WER 10.9%，Omnilingual 1B 为 18.4%。
 // 需要 sherpa-onnx 1.13.5 及以上，1.13.4 上部分句子会因归一化精度问题整句输出为空
+// 备选两个 IndicConformer（同一 FLEURS 集 WER 11.5% / 12.2%，体积约 200 / 140 MB，比 645 MB 的默认模型小且快），
+// 默认模型出问题时仍有同等准确度的选择
 const std::vector<std::pair<QString, ModelDescriptor>>& HindiModels() {
     static const std::vector<std::pair<QString, ModelDescriptor>> table = {
         {"Sporer/sherpa-onnx-indic-conformer-600m-ctc-hi-int8",
             {ModelArch::NemoCtc, SingleFileModelFiles{.modelFile = "model.int8.onnx"}, "IndicConformer CTC (Hindi)"}},
+        // 多语言版逐语种导出的仓库，只下载印地语子目录和共用的 tokens.txt
+        {"parismitaglobalsolutions/indicconformer-sherpa-onnx",
+            {ModelArch::NemoCtc, SingleFileModelFiles{.modelFile = "hi/model.int8.onnx"}, "IndicConformer multilingual (Hindi)"}},
+        {"daxpatel235/sherpa-onnx-indicconformer-hi-ctc-int8",
+            {ModelArch::NemoCtc, SingleFileModelFiles{.modelFile = "model.int8.onnx"}, "IndicConformer large (Hindi)"}},
         kQwen3Asr,
         kFunasrSenseVoice,
         kFunasrNano,
@@ -1274,6 +1289,35 @@ const QVector<ModelRegistry::LanguageTableEntry>& LanguageTables() {
 }
 
 namespace {
+struct UsableLanguage {
+    QString languageName;
+    std::vector<const std::pair<QString, ModelDescriptor>*> models;
+};
+
+const std::vector<UsableLanguage>& UsableLanguageTables() {
+    static const std::vector<UsableLanguage> tables = [] {
+        std::vector<UsableLanguage> t;
+        QStringList hidden;
+        for (const auto& entry : LanguageTables()) {
+            UsableLanguage lang{ entry.languageName, {} };
+            for (const auto& pair : entry.getter()) {
+                if (ModelBenchmarks::isUsable(entry.languageName, pair.first)) lang.models.push_back(&pair);
+            }
+            if (lang.models.empty()) {
+                hidden << entry.languageName;
+                continue;
+            }
+            t.push_back(std::move(lang));
+        }
+        if (!hidden.isEmpty())
+            LOG_INFO(QString("Languages hidden, no model meets the accuracy bar: %1").arg(hidden.join(", ")));
+        return t;
+    }();
+    return tables;
+}
+}
+
+namespace {
 // 文件名均对照 HuggingFace 仓库实际文件核实过。编码器/联合网络用 int8，解码器很小，用 fp32 精度更稳。
 const std::vector<std::pair<QString, ModelDescriptor>>& StreamingCaptionModels() {
     static const std::vector<std::pair<QString, ModelDescriptor>> table = {
@@ -1467,15 +1511,13 @@ const std::vector<std::pair<QString, QStringList>>& ModelRegistry::LanguageToMod
 {
     static const std::vector<std::pair<QString, QStringList>> table = [] {
         std::vector<std::pair<QString, QStringList>> t;
-        t.reserve(LanguageTables().size());
+        t.reserve(UsableLanguageTables().size());
 
-        for (const auto& entry : LanguageTables()) {
-            const auto& sub = entry.getter();
-
+        for (const auto& entry : UsableLanguageTables()) {
             QStringList models;
-            models.reserve(static_cast<int>(sub.size()));
-            for (const auto& pair : sub) {
-                models << pair.second.displayName; 
+            models.reserve(static_cast<int>(entry.models.size()));
+            for (const auto* pair : entry.models) {
+                models << pair->second.displayName;
             }
             t.emplace_back(entry.languageName, std::move(models));
         }
@@ -1574,10 +1616,10 @@ QStringList ModelRegistry::GetLanguagesByModel(const QString& repoId)
 QList<ModelEntry> ModelRegistry::GetModelEntriesByLanguage(const QString& language)
 {
     QList<ModelEntry> entries;
-    for (const auto& langEntry : LanguageTables()) {
+    for (const auto& langEntry : UsableLanguageTables()) {
         if (langEntry.languageName != language) continue;
-        for (const auto& pair : langEntry.getter()) {
-            entries.push_back({pair.second.displayName, pair.first});
+        for (const auto* pair : langEntry.models) {
+            entries.push_back({pair->second.displayName, pair->first});
         }
         break;
     }
@@ -1587,9 +1629,9 @@ QList<ModelEntry> ModelRegistry::GetModelEntriesByLanguage(const QString& langua
 QStringList ModelRegistry::GetLanguagesByRepo(const QString& repoId)
 {
     QStringList langs;
-    for (const auto& langEntry : LanguageTables()) {
-        for (const auto& pair : langEntry.getter()) {
-            if (pair.first == repoId) {
+    for (const auto& langEntry : UsableLanguageTables()) {
+        for (const auto* pair : langEntry.models) {
+            if (pair->first == repoId) {
                 langs << langEntry.languageName;
                 break;
             }
@@ -1682,6 +1724,12 @@ ModelRegistry::Result ModelRegistry::GetConfig(const QString& repoId, int numThr
     }
     case ModelArch::SenseVoice: {
         auto files = std::get<SenseVoiceFiles>(desc->files);
+        // 自动判断语种在 1~2 秒的短句上经常判错（日语被识别成中文、韩语加噪时过半判错），
+        // 锁定后基本消除，长句准确率不变。语种取当前选中的语言：同一仓库被多个语言表共用
+        if (files.language == QLatin1String("auto")) {
+            files.language = ModelConfigFactory::senseVoiceLanguageCode(ConfigManager::instance().config().sherpa.languageModel);
+            LOG_INFO(QString("SenseVoice language: %1, repo=%2").arg(files.language, repoId));
+        }
         configVar = ModelConfigFactory::buildSenseVoice(repoId, files.modelFile, files.tokenFile, files.language, files.useItn, numThreads);
         result.kind = RecognizerKind::Offline;
         break;
@@ -1892,18 +1940,17 @@ ModelRegistry::Result ModelRegistry::GetConfig(const QString& repoId, int numThr
     }, configVar);
 
     result.repoId = repoId;
-    // 创建失败时上面返回 monostate，不能报告"已加载"，否则上层带空识别器进入可转录态、静默无输出。
     result.isLoaded = !std::holds_alternative<std::monostate>(result.recognizer);
     return result;
 }
 
 const QString ModelRegistry::FindByDisplayName(const QString& language, const QString& displayName)
 {
-    for (const auto& langEntry : LanguageTables()) {
+    for (const auto& langEntry : UsableLanguageTables()) {
         if (langEntry.languageName == language) {
-            for (const auto& modelPair : langEntry.getter()) {
-                if (modelPair.second.displayName == displayName) {
-                    return modelPair.first;
+            for (const auto* modelPair : langEntry.models) {
+                if (modelPair->second.displayName == displayName) {
+                    return modelPair->first;
                 }
             }
         }

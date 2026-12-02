@@ -63,15 +63,15 @@
        <number>0</number>
       </property>
       <item>
-       <widget class="QScrollArea" name="settingsScrollArea">
-        <property name="widgetResizable">
-         <bool>true</bool>
+       <widget class="QTabWidget" name="tabWidget">
+        <property name="currentIndex">
+         <number>1</number>
         </property>
-        <property name="frameShape">
-         <enum>QFrame::NoFrame</enum>
-        </property>
-        <widget class="QWidget" name="settingsScrollAreaContents">
-         <layout class="QVBoxLayout" name="settingsScrollAreaLayout">
+        <widget class="QWidget" name="basic_settings">
+         <attribute name="title">
+          <string>Basic Settings</string>
+         </attribute>
+         <layout class="QVBoxLayout" name="basic_settings_page_layout">
           <property name="leftMargin">
            <number>0</number>
           </property>
@@ -85,641 +85,645 @@
            <number>0</number>
           </property>
           <item>
-       <widget class="QTabWidget" name="tabWidget">
-        <property name="currentIndex">
-         <number>1</number>
-        </property>
-        <widget class="QWidget" name="basic_settings">
-         <attribute name="title">
-          <string>Basic Settings</string>
-         </attribute>
-         <layout class="QVBoxLayout" name="verticalLayout_13">
-          <item>
-           <layout class="QVBoxLayout" name="verticalLayout_8">
-            <property name="spacing">
-             <number>10</number>
+           <widget class="QScrollArea" name="basic_settings_scroll">
+            <property name="widgetResizable">
+             <bool>true</bool>
             </property>
-            <property name="leftMargin">
-             <number>10</number>
+            <property name="frameShape">
+             <enum>QFrame::NoFrame</enum>
             </property>
-            <property name="topMargin">
-             <number>10</number>
-            </property>
-            <property name="rightMargin">
-             <number>10</number>
-            </property>
-            <item>
-             <widget class="QFrame" name="device_card">
-              <property name="card" stdset="0">
-               <bool>true</bool>
-              </property>
-              <layout class="QGridLayout" name="device_card_layout" columnstretch="0,1,0,0,1">
-               <property name="leftMargin">
-                <number>15</number>
-               </property>
-               <property name="topMargin">
-                <number>12</number>
-               </property>
-               <property name="rightMargin">
-                <number>15</number>
-               </property>
-               <property name="bottomMargin">
-                <number>12</number>
-               </property>
-               <property name="horizontalSpacing">
-                <number>15</number>
-               </property>
-               <property name="verticalSpacing">
-                <number>10</number>
-               </property>
-               <item row="0" column="0">
-                <widget class="QLabel" name="label_6">
-                 <property name="text">
-                  <string>Identification Backend</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="0" column="1" colspan="4">
-                <widget class="QComboBox" name="identification_backend_comb">
-                 <property name="sizePolicy">
-                  <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
-                   <horstretch>0</horstretch>
-                   <verstretch>0</verstretch>
-                  </sizepolicy>
-                 </property>
-                 <property name="sizeAdjustPolicy">
-                  <enum>QComboBox::SizeAdjustPolicy::AdjustToContentsOnFirstShow</enum>
-                 </property>
-                </widget>
-               </item>
-               <item row="1" column="0">
-                <widget class="QLabel" name="label">
-                 <property name="text">
-                  <string>Recording Equipment</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="1" column="1" colspan="4">
-                <widget class="QComboBox" name="recording_equ_comb">
-                 <property name="sizePolicy">
-                  <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
-                   <horstretch>0</horstretch>
-                   <verstretch>0</verstretch>
-                  </sizepolicy>
-                 </property>
-                 <property name="sizeAdjustPolicy">
-                  <enum>QComboBox::SizeAdjustPolicy::AdjustToContentsOnFirstShow</enum>
-                 </property>
-                </widget>
-               </item>
-               <item row="3" column="0">
-                <widget class="QLabel" name="grop_key_label">
-                 <property name="text">
-                  <string>Grop Key</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="3" column="1" colspan="3">
-                <widget class="SecretLineEdit" name="grop_key_edit"/>
-               </item>
-               <item row="3" column="4">
-                <widget class="QPushButton" name="grop_key_test_btn">
-                 <property name="text">
-                  <string>Test Key</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="4" column="0">
-                <widget class="QLabel" name="gladia_key_label">
-                 <property name="text">
-                  <string>Gladia Key</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="4" column="1" colspan="3">
-                <widget class="SecretLineEdit" name="gladia_key_edit"/>
-               </item>
-               <item row="4" column="4">
-                <widget class="QPushButton" name="gladia_key_test_btn">
-                 <property name="text">
-                  <string>Test Key</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="5" column="0">
-                <widget class="QLabel" name="gemini_key_label">
-                 <property name="text">
-                  <string>Gemini Key</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="5" column="1" colspan="3">
-                <widget class="SecretLineEdit" name="gemini_key_edit"/>
-               </item>
-               <item row="5" column="4">
-                <widget class="QPushButton" name="gemini_key_test_btn">
-                 <property name="text">
-                  <string>Test Key</string>
-                 </property>
-                </widget>
-               </item>
-              </layout>
-             </widget>
-            </item>
-            <item>
-             <widget class="QFrame" name="recording_card">
-              <property name="card" stdset="0">
-               <bool>true</bool>
-              </property>
-              <layout class="QGridLayout" name="recording_card_layout" columnstretch="0,1,0,0,1">
-               <property name="leftMargin">
-                <number>15</number>
-               </property>
-               <property name="topMargin">
-                <number>12</number>
-               </property>
-               <property name="rightMargin">
-                <number>15</number>
-               </property>
-               <property name="bottomMargin">
-                <number>12</number>
-               </property>
-               <property name="horizontalSpacing">
-                <number>15</number>
-               </property>
-               <property name="verticalSpacing">
-                <number>10</number>
-               </property>
-               <item row="0" column="0">
-                <widget class="QLabel" name="label_21">
-                 <property name="text">
-                  <string>Automatic Monitoring</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="0" column="1" alignment="Qt::AlignmentFlag::AlignLeft">
-                <widget class="AnimatedCheckBox" name="autiomatic_monitoring_checkbox">
-                 <property name="sizePolicy">
-                  <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                   <horstretch>0</horstretch>
-                   <verstretch>0</verstretch>
-                  </sizepolicy>
-                 </property>
-                 <property name="toolTip">
-                  <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;continues automatically after identification&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-                 </property>
-                 <property name="text">
-                  <string/>
-                 </property>
-                 <property name="tristate">
-                  <bool>false</bool>
-                 </property>
-                </widget>
-               </item>
-               <item row="0" column="3">
-                <widget class="QLabel" name="label_7">
-                 <property name="text">
-                  <string>CPU Thread Number</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="0" column="4">
-                <widget class="QSpinBox" name="cpu_thread_number_spin">
-                 <property name="sizePolicy">
-                  <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                   <horstretch>0</horstretch>
-                   <verstretch>0</verstretch>
-                  </sizepolicy>
-                 </property>
-                </widget>
-               </item>
-               <item row="1" column="0">
-                <widget class="QLabel" name="label_2">
-                 <property name="text">
-                  <string>Volume Threshold</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="1" column="1">
-                <widget class="QSpinBox" name="volume_threshold_spin">
-                 <property name="sizePolicy">
-                  <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                   <horstretch>0</horstretch>
-                   <verstretch>0</verstretch>
-                  </sizepolicy>
-                 </property>
-                 <property name="minimum">
-                  <number>120</number>
-                 </property>
-                 <property name="maximum">
-                  <number>6000</number>
-                 </property>
-                 <property name="value">
-                  <number>1800</number>
-                 </property>
-                </widget>
-               </item>
-               <item row="1" column="3">
-                <widget class="QLabel" name="label_3">
-                 <property name="text">
-                  <string>Mute Duration(ms)</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="1" column="4">
-                <widget class="QSpinBox" name="mute_duration_spin">
-                 <property name="sizePolicy">
-                  <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                   <horstretch>0</horstretch>
-                   <verstretch>0</verstretch>
-                  </sizepolicy>
-                 </property>
-                 <property name="minimum">
-                  <number>400</number>
-                 </property>
-                 <property name="maximum">
-                  <number>6000</number>
-                 </property>
-                 <property name="value">
-                  <number>700</number>
-                 </property>
-                </widget>
-               </item>
-               <item row="2" column="0">
-                <widget class="QLabel" name="label_4">
-                 <property name="text">
-                  <string>Shortest Recording(ms)</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="2" column="1">
-                <widget class="QSpinBox" name="shortest_recording_spin">
-                 <property name="sizePolicy">
-                  <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                   <horstretch>0</horstretch>
-                   <verstretch>0</verstretch>
-                  </sizepolicy>
-                 </property>
-                 <property name="minimum">
-                  <number>150</number>
-                 </property>
-                 <property name="maximum">
-                  <number>5000</number>
-                 </property>
-                 <property name="value">
-                  <number>1900</number>
-                 </property>
-                </widget>
-               </item>
-               <item row="2" column="3">
-                <widget class="QLabel" name="label_5">
-                 <property name="text">
-                  <string>Longest Recording(ms)</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="2" column="4">
-                <widget class="QSpinBox" name="longest_recording_spin">
-                 <property name="toolTip">
-                  <string>Auto monitoring only: a sentence longer than this is cut and recognized in pieces</string>
-                 </property>
-                 <property name="sizePolicy">
-                  <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                   <horstretch>0</horstretch>
-                   <verstretch>0</verstretch>
-                  </sizepolicy>
-                 </property>
-                 <property name="minimum">
-                  <number>3000</number>
-                 </property>
-                 <property name="maximum">
-                  <number>30000</number>
-                 </property>
-                 <property name="value">
-                  <number>20000</number>
-                 </property>
-                </widget>
-               </item>
-              </layout>
-             </widget>
-            </item>
-            <item>
-             <widget class="QFrame" name="live_caption_card">
-              <property name="card" stdset="0">
-               <bool>true</bool>
-              </property>
-              <layout class="QGridLayout" name="live_caption_card_layout" columnstretch="0,1,0,0,1">
-               <property name="leftMargin">
-                <number>15</number>
-               </property>
-               <property name="topMargin">
-                <number>12</number>
-               </property>
-               <property name="rightMargin">
-                <number>15</number>
-               </property>
-               <property name="bottomMargin">
-                <number>12</number>
-               </property>
-               <property name="horizontalSpacing">
-                <number>15</number>
-               </property>
-               <property name="verticalSpacing">
-                <number>10</number>
-               </property>
-               <item row="0" column="0">
-                <widget class="QLabel" name="label_live_caption">
-                 <property name="text">
-                  <string>Live Captions</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="0" column="1" alignment="Qt::AlignmentFlag::AlignLeft">
-                <widget class="AnimatedCheckBox" name="live_caption_checkbox">
-                 <property name="sizePolicy">
-                  <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                   <horstretch>0</horstretch>
-                   <verstretch>0</verstretch>
-                  </sizepolicy>
-                 </property>
-                 <property name="toolTip">
-                  <string>Show the recognized text in the floating window while you speak (needs a streaming model for the selected language; it is downloaded together with the language model). The caption language follows the language on the Local Recognition page.</string>
-                 </property>
-                 <property name="text">
-                  <string/>
-                 </property>
-                 <property name="checked">
-                  <bool>true</bool>
-                 </property>
-                 <property name="tristate">
-                  <bool>false</bool>
-                 </property>
-                </widget>
-               </item>
-               <item row="1" column="3" alignment="Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop">
-                <widget class="QLabel" name="label_live_caption_font">
-                 <property name="minimumSize">
-                  <size>
-                   <width>0</width>
-                   <height>28</height>
-                  </size>
-                 </property>
-                 <property name="text">
-                  <string>Caption Font Size</string>
-                 </property>
-                 <property name="alignment">
-                  <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
-                 </property>
-                </widget>
-               </item>
-               <item row="1" column="4" alignment="Qt::AlignmentFlag::AlignTop">
-                <widget class="QSpinBox" name="live_caption_font_spin">
-                 <property name="sizePolicy">
-                  <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                   <horstretch>0</horstretch>
-                   <verstretch>0</verstretch>
-                  </sizepolicy>
-                 </property>
-                 <property name="minimum">
-                  <number>10</number>
-                 </property>
-                 <property name="maximum">
-                  <number>28</number>
-                 </property>
-                 <property name="value">
-                  <number>12</number>
-                 </property>
-                </widget>
-               </item>
-               <item row="1" column="0" alignment="Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop">
-                <widget class="QLabel" name="label_live_caption_position">
-                 <property name="text">
-                  <string>Caption Position</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="1" column="1">
-                <widget class="CaptionPositionPicker" name="caption_position_picker" native="true"/>
-               </item>
-              </layout>
-             </widget>
-            </item>
-            <item>
-             <widget class="QFrame" name="shortcut_card">
-              <property name="card" stdset="0">
-               <bool>true</bool>
-              </property>
-              <layout class="QGridLayout" name="shortcut_card_layout" columnstretch="0,1,0,0,1">
-               <property name="leftMargin">
-                <number>15</number>
-               </property>
-               <property name="topMargin">
-                <number>12</number>
-               </property>
-               <property name="rightMargin">
-                <number>15</number>
-               </property>
-               <property name="bottomMargin">
-                <number>12</number>
-               </property>
-               <property name="horizontalSpacing">
-                <number>15</number>
-               </property>
-               <property name="verticalSpacing">
-                <number>10</number>
-               </property>
-               <item row="0" column="0">
-                <widget class="QLabel" name="label_hotkey_status">
-                 <property name="text">
-                  <string>Record Status</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="0" column="1">
-                <layout class="QHBoxLayout" name="hotkey_status_layout">
-                 <property name="spacing">
-                  <number>8</number>
-                 </property>
-                 <item>
-                  <widget class="StatusIndicator" name="hotkey_status_dot" native="true"/>
-                 </item>
-                 <item>
-                  <widget class="QLabel" name="hotkey_status_text">
-                   <property name="text">
-                    <string>Idle</string>
+            <widget class="QWidget" name="basic_settings_contents">
+             <layout class="QVBoxLayout" name="verticalLayout_13">
+              <item>
+               <layout class="QVBoxLayout" name="verticalLayout_8">
+                <property name="spacing">
+                 <number>10</number>
+                </property>
+                <property name="leftMargin">
+                 <number>10</number>
+                </property>
+                <property name="topMargin">
+                 <number>10</number>
+                </property>
+                <property name="rightMargin">
+                 <number>10</number>
+                </property>
+                <item>
+                 <widget class="QFrame" name="device_card">
+                  <property name="card" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <layout class="QGridLayout" name="device_card_layout" columnstretch="0,1,0,0,1">
+                   <property name="leftMargin">
+                    <number>15</number>
                    </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <spacer name="hotkey_status_spacer">
-                   <property name="orientation">
-                    <enum>Qt::Orientation::Horizontal</enum>
+                   <property name="topMargin">
+                    <number>12</number>
                    </property>
-                   <property name="sizeHint" stdset="0">
-                    <size>
-                     <width>20</width>
-                     <height>20</height>
-                    </size>
+                   <property name="rightMargin">
+                    <number>15</number>
                    </property>
-                  </spacer>
-                 </item>
-                </layout>
-               </item>
-               <item row="1" column="0">
-                <widget class="QLabel" name="label_output">
-                 <property name="text">
-                  <string>Output Location</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="1" column="1">
-                <widget class="QWidget" name="output_seg" native="true">
-                   <property name="sizePolicy">
-                    <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
-                     <horstretch>0</horstretch>
-                     <verstretch>0</verstretch>
-                    </sizepolicy>
+                   <property name="bottomMargin">
+                    <number>12</number>
                    </property>
-                   <property name="styleSheet">
-                    <string notr="true">QWidget#output_seg QPushButton { border: 1px solid palette(mid); border-radius: 0; padding: 4px 8px; min-height: 20px; }
-QWidget#output_seg QPushButton:hover { background: rgba(128, 128, 128, 45); }
-QWidget#output_seg QPushButton:checked { background: #1b60d2; color: white; border-color: #1b60d2; }
-QWidget#output_seg QPushButton[seg=&quot;first&quot;]:checked { border-right: 1px solid rgba(255, 255, 255, 140); }
-QWidget#output_seg QPushButton[seg=&quot;first&quot;] { border-right: none; border-top-left-radius: 6px; border-bottom-left-radius: 6px; }
-QWidget#output_seg QPushButton[seg=&quot;last&quot;] { border-top-right-radius: 6px; border-bottom-right-radius: 6px; }
-</string>
+                   <property name="horizontalSpacing">
+                    <number>15</number>
                    </property>
-                   <layout class="QHBoxLayout" name="output_seg_layout" stretch="1,1">
-                    <property name="spacing">
-                     <number>0</number>
-                    </property>
-                    <property name="leftMargin">
-                     <number>0</number>
-                    </property>
-                    <property name="topMargin">
-                     <number>0</number>
-                    </property>
-                    <property name="rightMargin">
-                     <number>0</number>
-                    </property>
-                    <property name="bottomMargin">
-                     <number>0</number>
-                    </property>
-                    <item>
-                     <widget class="QPushButton" name="inject_toggle_btn">
-                      <property name="sizePolicy">
-                       <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
-                        <horstretch>0</horstretch>
-                        <verstretch>0</verstretch>
-                       </sizepolicy>
-                      </property>
-                      <property name="cursor">
-                       <cursorShape>PointingHandCursor</cursorShape>
-                      </property>
-                      <property name="focusPolicy">
-                       <enum>Qt::FocusPolicy::NoFocus</enum>
-                      </property>
-                      <property name="toolTip">
-                       <string>Type the result into the window you are working in. Lit = on</string>
-                      </property>
-                      <property name="text">
-                       <string>Foreground</string>
-                      </property>
-                      <property name="checkable">
-                       <bool>true</bool>
-                      </property>
-                      <property name="seg" stdset="0">
-                       <string notr="true">first</string>
-                      </property>
-                     </widget>
-                    </item>
-                    <item>
-                     <widget class="QPushButton" name="docs_toggle_btn">
-                      <property name="sizePolicy">
-                       <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
-                        <horstretch>0</horstretch>
-                        <verstretch>0</verstretch>
-                       </sizepolicy>
-                      </property>
-                      <property name="cursor">
-                       <cursorShape>PointingHandCursor</cursorShape>
-                      </property>
-                      <property name="focusPolicy">
-                       <enum>Qt::FocusPolicy::NoFocus</enum>
-                      </property>
-                      <property name="toolTip">
-                       <string>Write the result into a Google Docs tab in Chrome. Lit = on</string>
-                      </property>
-                      <property name="contextMenuPolicy">
-                       <enum>Qt::ContextMenuPolicy::CustomContextMenu</enum>
-                      </property>
-                      <property name="text">
-                       <string>Google Docs</string>
-                      </property>
-                      <property name="checkable">
-                       <bool>true</bool>
-                      </property>
-                      <property name="seg" stdset="0">
-                       <string notr="true">last</string>
-                      </property>
-                     </widget>
-                    </item>
-                   </layout>
-                  </widget>
-               </item>
-               <item row="1" column="3">
-                <widget class="QLabel" name="label_hotkey">
-                 <property name="text">
-                  <string>Shortcut Key</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="1" column="4">
-                <widget class="ShortcutEdit" name="shortcut_edit" native="true">
-                 <property name="sizePolicy">
-                  <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
-                   <horstretch>0</horstretch>
-                   <verstretch>0</verstretch>
-                  </sizepolicy>
-                 </property>
-                 <property name="minimumSize">
-                  <size>
-                   <width>0</width>
-                   <height>30</height>
-                  </size>
-                 </property>
-                </widget>
-               </item>
-               <item row="2" column="0">
-                <widget class="AnimatedCheckBox" name="inject_checkbox">
-                 <property name="visible">
-                  <bool>false</bool>
-                 </property>
-                 <property name="text">
-                  <string/>
-                 </property>
-                </widget>
-               </item>
-              </layout>
-             </widget>
-            </item>
-           </layout>
-          </item>
-          <item>
-           <spacer name="verticalSpacer_2">
-            <property name="orientation">
-             <enum>Qt::Orientation::Vertical</enum>
-            </property>
-            <property name="sizeType">
-             <enum>QSizePolicy::Policy::Expanding</enum>
-            </property>
-            <property name="sizeHint" stdset="0">
-             <size>
-              <width>20</width>
-              <height>20</height>
-             </size>
-            </property>
-           </spacer>
+                   <property name="verticalSpacing">
+                    <number>10</number>
+                   </property>
+                   <item row="0" column="0">
+                    <widget class="QLabel" name="label_6">
+                     <property name="text">
+                      <string>Identification Backend</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="0" column="1" colspan="4">
+                    <widget class="QComboBox" name="identification_backend_comb">
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="sizeAdjustPolicy">
+                      <enum>QComboBox::SizeAdjustPolicy::AdjustToContentsOnFirstShow</enum>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="0">
+                    <widget class="QLabel" name="label">
+                     <property name="text">
+                      <string>Recording Equipment</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="1" colspan="4">
+                    <widget class="QComboBox" name="recording_equ_comb">
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="sizeAdjustPolicy">
+                      <enum>QComboBox::SizeAdjustPolicy::AdjustToContentsOnFirstShow</enum>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="3" column="0">
+                    <widget class="QLabel" name="grop_key_label">
+                     <property name="text">
+                      <string>Grop Key</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="3" column="1" colspan="3">
+                    <widget class="SecretLineEdit" name="grop_key_edit"/>
+                   </item>
+                   <item row="3" column="4">
+                    <widget class="QPushButton" name="grop_key_test_btn">
+                     <property name="text">
+                      <string>Test Key</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="4" column="0">
+                    <widget class="QLabel" name="gladia_key_label">
+                     <property name="text">
+                      <string>Gladia Key</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="4" column="1" colspan="3">
+                    <widget class="SecretLineEdit" name="gladia_key_edit"/>
+                   </item>
+                   <item row="4" column="4">
+                    <widget class="QPushButton" name="gladia_key_test_btn">
+                     <property name="text">
+                      <string>Test Key</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="5" column="0">
+                    <widget class="QLabel" name="gemini_key_label">
+                     <property name="text">
+                      <string>Gemini Key</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="5" column="1" colspan="3">
+                    <widget class="SecretLineEdit" name="gemini_key_edit"/>
+                   </item>
+                   <item row="5" column="4">
+                    <widget class="QPushButton" name="gemini_key_test_btn">
+                     <property name="text">
+                      <string>Test Key</string>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QFrame" name="recording_card">
+                  <property name="card" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <layout class="QGridLayout" name="recording_card_layout" columnstretch="0,1,0,0,1">
+                   <property name="leftMargin">
+                    <number>15</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>12</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>15</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>12</number>
+                   </property>
+                   <property name="horizontalSpacing">
+                    <number>15</number>
+                   </property>
+                   <property name="verticalSpacing">
+                    <number>10</number>
+                   </property>
+                   <item row="0" column="0">
+                    <widget class="QLabel" name="label_21">
+                     <property name="text">
+                      <string>Automatic Monitoring</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="0" column="1" alignment="Qt::AlignmentFlag::AlignLeft">
+                    <widget class="AnimatedCheckBox" name="autiomatic_monitoring_checkbox">
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="toolTip">
+                      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;continues automatically after identification&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                     </property>
+                     <property name="text">
+                      <string/>
+                     </property>
+                     <property name="tristate">
+                      <bool>false</bool>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="0" column="3">
+                    <widget class="QLabel" name="label_7">
+                     <property name="text">
+                      <string>CPU Thread Number</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="0" column="4">
+                    <widget class="QSpinBox" name="cpu_thread_number_spin">
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="0">
+                    <widget class="QLabel" name="label_2">
+                     <property name="text">
+                      <string>Volume Threshold</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="1">
+                    <widget class="QSpinBox" name="volume_threshold_spin">
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="minimum">
+                      <number>120</number>
+                     </property>
+                     <property name="maximum">
+                      <number>6000</number>
+                     </property>
+                     <property name="value">
+                      <number>1800</number>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="3">
+                    <widget class="QLabel" name="label_3">
+                     <property name="text">
+                      <string>Mute Duration(ms)</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="4">
+                    <widget class="QSpinBox" name="mute_duration_spin">
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="minimum">
+                      <number>400</number>
+                     </property>
+                     <property name="maximum">
+                      <number>6000</number>
+                     </property>
+                     <property name="value">
+                      <number>700</number>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="2" column="0">
+                    <widget class="QLabel" name="label_4">
+                     <property name="text">
+                      <string>Shortest Recording(ms)</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="2" column="1">
+                    <widget class="QSpinBox" name="shortest_recording_spin">
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="minimum">
+                      <number>150</number>
+                     </property>
+                     <property name="maximum">
+                      <number>5000</number>
+                     </property>
+                     <property name="value">
+                      <number>1900</number>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="2" column="3">
+                    <widget class="QLabel" name="label_5">
+                     <property name="text">
+                      <string>Longest Recording(ms)</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="2" column="4">
+                    <widget class="QSpinBox" name="longest_recording_spin">
+                     <property name="toolTip">
+                      <string>Auto monitoring only: a sentence longer than this is cut and recognized in pieces</string>
+                     </property>
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="minimum">
+                      <number>3000</number>
+                     </property>
+                     <property name="maximum">
+                      <number>30000</number>
+                     </property>
+                     <property name="value">
+                      <number>20000</number>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QFrame" name="live_caption_card">
+                  <property name="card" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <layout class="QGridLayout" name="live_caption_card_layout" columnstretch="0,1,0,0,1">
+                   <property name="leftMargin">
+                    <number>15</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>12</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>15</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>12</number>
+                   </property>
+                   <property name="horizontalSpacing">
+                    <number>15</number>
+                   </property>
+                   <property name="verticalSpacing">
+                    <number>10</number>
+                   </property>
+                   <item row="0" column="0">
+                    <widget class="QLabel" name="label_live_caption">
+                     <property name="text">
+                      <string>Live Captions</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="0" column="1" alignment="Qt::AlignmentFlag::AlignLeft">
+                    <widget class="AnimatedCheckBox" name="live_caption_checkbox">
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="toolTip">
+                      <string>Show the recognized text in the floating window while you speak (needs a streaming model for the selected language; it is downloaded together with the language model). The caption language follows the language on the Local Recognition page.</string>
+                     </property>
+                     <property name="text">
+                      <string/>
+                     </property>
+                     <property name="checked">
+                      <bool>true</bool>
+                     </property>
+                     <property name="tristate">
+                      <bool>false</bool>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="3" alignment="Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop">
+                    <widget class="QLabel" name="label_live_caption_font">
+                     <property name="minimumSize">
+                      <size>
+                       <width>0</width>
+                       <height>28</height>
+                      </size>
+                     </property>
+                     <property name="text">
+                      <string>Caption Font Size</string>
+                     </property>
+                     <property name="alignment">
+                      <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="4" alignment="Qt::AlignmentFlag::AlignTop">
+                    <widget class="QSpinBox" name="live_caption_font_spin">
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="minimum">
+                      <number>10</number>
+                     </property>
+                     <property name="maximum">
+                      <number>28</number>
+                     </property>
+                     <property name="value">
+                      <number>12</number>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="0" alignment="Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop">
+                    <widget class="QLabel" name="label_live_caption_position">
+                     <property name="text">
+                      <string>Caption Position</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="1">
+                    <widget class="CaptionPositionPicker" name="caption_position_picker" native="true"/>
+                   </item>
+                  </layout>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QFrame" name="shortcut_card">
+                  <property name="card" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <layout class="QGridLayout" name="shortcut_card_layout" columnstretch="0,1,0,0,1">
+                   <property name="leftMargin">
+                    <number>15</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>12</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>15</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>12</number>
+                   </property>
+                   <property name="horizontalSpacing">
+                    <number>15</number>
+                   </property>
+                   <property name="verticalSpacing">
+                    <number>10</number>
+                   </property>
+                   <item row="0" column="0">
+                    <widget class="QLabel" name="label_hotkey_status">
+                     <property name="text">
+                      <string>Record Status</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="0" column="1">
+                    <layout class="QHBoxLayout" name="hotkey_status_layout">
+                     <property name="spacing">
+                      <number>8</number>
+                     </property>
+                     <item>
+                      <widget class="StatusIndicator" name="hotkey_status_dot" native="true"/>
+                     </item>
+                     <item>
+                      <widget class="QLabel" name="hotkey_status_text">
+                       <property name="text">
+                        <string>Idle</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item>
+                      <spacer name="hotkey_status_spacer">
+                       <property name="orientation">
+                        <enum>Qt::Orientation::Horizontal</enum>
+                       </property>
+                       <property name="sizeHint" stdset="0">
+                        <size>
+                         <width>20</width>
+                         <height>20</height>
+                        </size>
+                       </property>
+                      </spacer>
+                     </item>
+                    </layout>
+                   </item>
+                   <item row="1" column="0">
+                    <widget class="QLabel" name="label_output">
+                     <property name="text">
+                      <string>Output Location</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="1">
+                    <widget class="QWidget" name="output_seg" native="true">
+                       <property name="sizePolicy">
+                        <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
+                         <horstretch>0</horstretch>
+                         <verstretch>0</verstretch>
+                        </sizepolicy>
+                       </property>
+                       <property name="styleSheet">
+                        <string notr="true">QWidget#output_seg QPushButton { border: 1px solid palette(mid); border-radius: 0; padding: 4px 8px; min-height: 20px; }
+    QWidget#output_seg QPushButton:hover { background: rgba(128, 128, 128, 45); }
+    QWidget#output_seg QPushButton:checked { background: #1b60d2; color: white; border-color: #1b60d2; }
+    QWidget#output_seg QPushButton[seg=&quot;first&quot;]:checked { border-right: 1px solid rgba(255, 255, 255, 140); }
+    QWidget#output_seg QPushButton[seg=&quot;first&quot;] { border-right: none; border-top-left-radius: 6px; border-bottom-left-radius: 6px; }
+    QWidget#output_seg QPushButton[seg=&quot;last&quot;] { border-top-right-radius: 6px; border-bottom-right-radius: 6px; }
+    </string>
+                       </property>
+                       <layout class="QHBoxLayout" name="output_seg_layout" stretch="1,1">
+                        <property name="spacing">
+                         <number>0</number>
+                        </property>
+                        <property name="leftMargin">
+                         <number>0</number>
+                        </property>
+                        <property name="topMargin">
+                         <number>0</number>
+                        </property>
+                        <property name="rightMargin">
+                         <number>0</number>
+                        </property>
+                        <property name="bottomMargin">
+                         <number>0</number>
+                        </property>
+                        <item>
+                         <widget class="QPushButton" name="inject_toggle_btn">
+                          <property name="sizePolicy">
+                           <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
+                            <horstretch>0</horstretch>
+                            <verstretch>0</verstretch>
+                           </sizepolicy>
+                          </property>
+                          <property name="cursor">
+                           <cursorShape>PointingHandCursor</cursorShape>
+                          </property>
+                          <property name="focusPolicy">
+                           <enum>Qt::FocusPolicy::NoFocus</enum>
+                          </property>
+                          <property name="toolTip">
+                           <string>Type the result into the window you are working in. Lit = on</string>
+                          </property>
+                          <property name="text">
+                           <string>Foreground</string>
+                          </property>
+                          <property name="checkable">
+                           <bool>true</bool>
+                          </property>
+                          <property name="seg" stdset="0">
+                           <string notr="true">first</string>
+                          </property>
+                         </widget>
+                        </item>
+                        <item>
+                         <widget class="QPushButton" name="docs_toggle_btn">
+                          <property name="sizePolicy">
+                           <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
+                            <horstretch>0</horstretch>
+                            <verstretch>0</verstretch>
+                           </sizepolicy>
+                          </property>
+                          <property name="cursor">
+                           <cursorShape>PointingHandCursor</cursorShape>
+                          </property>
+                          <property name="focusPolicy">
+                           <enum>Qt::FocusPolicy::NoFocus</enum>
+                          </property>
+                          <property name="toolTip">
+                           <string>Write the result into a Google Docs tab in Chrome. Lit = on</string>
+                          </property>
+                          <property name="contextMenuPolicy">
+                           <enum>Qt::ContextMenuPolicy::CustomContextMenu</enum>
+                          </property>
+                          <property name="text">
+                           <string>Google Docs</string>
+                          </property>
+                          <property name="checkable">
+                           <bool>true</bool>
+                          </property>
+                          <property name="seg" stdset="0">
+                           <string notr="true">last</string>
+                          </property>
+                         </widget>
+                        </item>
+                       </layout>
+                      </widget>
+                   </item>
+                   <item row="1" column="3">
+                    <widget class="QLabel" name="label_hotkey">
+                     <property name="text">
+                      <string>Shortcut Key</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="4">
+                    <widget class="ShortcutEdit" name="shortcut_edit" native="true">
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="minimumSize">
+                      <size>
+                       <width>0</width>
+                       <height>30</height>
+                      </size>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="2" column="0">
+                    <widget class="AnimatedCheckBox" name="inject_checkbox">
+                     <property name="visible">
+                      <bool>false</bool>
+                     </property>
+                     <property name="text">
+                      <string/>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <spacer name="verticalSpacer_2">
+                <property name="orientation">
+                 <enum>Qt::Orientation::Vertical</enum>
+                </property>
+                <property name="sizeType">
+                 <enum>QSizePolicy::Policy::Expanding</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>20</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+             </layout>
+            </widget>
+           </widget>
           </item>
          </layout>
         </widget>
@@ -727,143 +731,169 @@ QWidget#output_seg QPushButton[seg=&quot;last&quot;] { border-top-right-radius: 
          <attribute name="title">
           <string>Local Recognition</string>
          </attribute>
-         <layout class="QVBoxLayout" name="verticalLayout_14">
+         <layout class="QVBoxLayout" name="local_recognition_page_layout">
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
           <item>
-           <layout class="QVBoxLayout" name="verticalLayout_6">
-            <property name="spacing">
-             <number>5</number>
+           <widget class="QScrollArea" name="local_recognition_scroll">
+            <property name="widgetResizable">
+             <bool>true</bool>
             </property>
-            <item>
-             <layout class="QGridLayout" name="gridLayout_2" columnstretch="0,1,1,1">
-              <property name="leftMargin">
-               <number>10</number>
-              </property>
-              <property name="topMargin">
-               <number>10</number>
-              </property>
-              <property name="rightMargin">
-               <number>10</number>
-              </property>
-              <property name="bottomMargin">
-               <number>10</number>
-              </property>
-              <property name="horizontalSpacing">
-               <number>20</number>
-              </property>
-              <property name="verticalSpacing">
-               <number>6</number>
-              </property>
-              <item row="1" column="0">
-               <widget class="QLabel" name="label_9">
-                <property name="maximumSize">
-                 <size>
-                  <width>16777215</width>
-                  <height>16777215</height>
-                 </size>
-                </property>
-                <property name="text">
-                 <string>Language Model</string>
-                </property>
-               </widget>
-              </item>
-              <item row="2" column="0" colspan="4">
-               <widget class="ModelListWidget" name="model_list_widget" native="true"/>
-              </item>
-              <item row="1" column="3">
-               <layout class="QHBoxLayout" name="model_path_buttons_layout">
+            <property name="frameShape">
+             <enum>QFrame::NoFrame</enum>
+            </property>
+            <widget class="QWidget" name="local_recognition_contents">
+             <layout class="QVBoxLayout" name="verticalLayout_14">
+              <item>
+               <layout class="QVBoxLayout" name="verticalLayout_6">
                 <property name="spacing">
-                 <number>6</number>
+                 <number>5</number>
                 </property>
                 <item>
-                 <widget class="QPushButton" name="open_path_btn">
-                  <property name="text">
-                   <string>Open Path</string>
+                 <layout class="QGridLayout" name="gridLayout_2" columnstretch="0,1,1,1">
+                  <property name="leftMargin">
+                   <number>10</number>
                   </property>
-                 </widget>
+                  <property name="topMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="horizontalSpacing">
+                   <number>20</number>
+                  </property>
+                  <property name="verticalSpacing">
+                   <number>6</number>
+                  </property>
+                  <item row="1" column="0">
+                   <widget class="QLabel" name="label_9">
+                    <property name="maximumSize">
+                     <size>
+                      <width>16777215</width>
+                      <height>16777215</height>
+                     </size>
+                    </property>
+                    <property name="text">
+                     <string>Language Model</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="2" column="0" colspan="4">
+                   <widget class="ModelListWidget" name="model_list_widget" native="true"/>
+                  </item>
+                  <item row="1" column="3">
+                   <layout class="QHBoxLayout" name="model_path_buttons_layout">
+                    <property name="spacing">
+                     <number>6</number>
+                    </property>
+                    <item>
+                     <widget class="QPushButton" name="open_path_btn">
+                      <property name="text">
+                       <string>Open Path</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QPushButton" name="uninstall_sherpa_btn">
+                      <property name="text">
+                       <string>Uninstall All</string>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </item>
+                  <item row="1" column="1" colspan="2">
+                   <widget class="SearchableComboBox" name="language_comb">
+                    <property name="sizePolicy">
+                     <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
+                      <horstretch>0</horstretch>
+                      <verstretch>0</verstretch>
+                     </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                     <size>
+                      <width>0</width>
+                      <height>0</height>
+                     </size>
+                    </property>
+                    <property name="sizeAdjustPolicy">
+                     <enum>QComboBox::SizeAdjustPolicy::AdjustToContentsOnFirstShow</enum>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
                 </item>
                 <item>
-                 <widget class="QPushButton" name="uninstall_sherpa_btn">
-                  <property name="text">
-                   <string>Uninstall All</string>
+                 <layout class="QGridLayout" name="gridLayout_4">
+                  <property name="leftMargin">
+                   <number>10</number>
                   </property>
-                 </widget>
+                  <property name="topMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>10</number>
+                  </property>
+                  <property name="spacing">
+                   <number>10</number>
+                  </property>
+                  <item row="0" column="0">
+                   <widget class="GpuBackendWidget" name="gpu_backend_widget" native="true"/>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <layout class="QHBoxLayout" name="horizontalLayout_12">
+                  <item>
+                   <spacer name="horizontalSpacer_4">
+                    <property name="orientation">
+                     <enum>Qt::Orientation::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>40</width>
+                      <height>20</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                 </layout>
                 </item>
                </layout>
               </item>
-              <item row="1" column="1" colspan="2">
-               <widget class="SearchableComboBox" name="language_comb">
-                <property name="sizePolicy">
-                 <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
-                  <horstretch>0</horstretch>
-                  <verstretch>0</verstretch>
-                 </sizepolicy>
-                </property>
-                <property name="minimumSize">
-                 <size>
-                  <width>0</width>
-                  <height>0</height>
-                 </size>
-                </property>
-                <property name="sizeAdjustPolicy">
-                 <enum>QComboBox::SizeAdjustPolicy::AdjustToContentsOnFirstShow</enum>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </item>
-            <item>
-             <layout class="QGridLayout" name="gridLayout_4">
-              <property name="leftMargin">
-               <number>10</number>
-              </property>
-              <property name="topMargin">
-               <number>10</number>
-              </property>
-              <property name="rightMargin">
-               <number>10</number>
-              </property>
-              <property name="bottomMargin">
-               <number>10</number>
-              </property>
-              <property name="spacing">
-               <number>10</number>
-              </property>
-              <item row="0" column="0">
-               <widget class="GpuBackendWidget" name="gpu_backend_widget" native="true"/>
-              </item>
-             </layout>
-            </item>
-            <item>
-             <layout class="QHBoxLayout" name="horizontalLayout_12">
               <item>
-               <spacer name="horizontalSpacer_4">
+               <spacer name="verticalSpacer">
                 <property name="orientation">
-                 <enum>Qt::Orientation::Horizontal</enum>
+                 <enum>Qt::Orientation::Vertical</enum>
                 </property>
                 <property name="sizeHint" stdset="0">
                  <size>
-                  <width>40</width>
-                  <height>20</height>
+                  <width>20</width>
+                  <height>40</height>
                  </size>
                 </property>
                </spacer>
               </item>
              </layout>
-            </item>
-           </layout>
-          </item>
-          <item>
-           <spacer name="verticalSpacer">
-            <property name="orientation">
-             <enum>Qt::Orientation::Vertical</enum>
-            </property>
-            <property name="sizeHint" stdset="0">
-             <size>
-              <width>20</width>
-              <height>40</height>
-             </size>
-            </property>
-           </spacer>
+            </widget>
+           </widget>
           </item>
          </layout>
         </widget>
@@ -871,364 +901,390 @@ QWidget#output_seg QPushButton[seg=&quot;last&quot;] { border-top-right-radius: 
          <attribute name="title">
           <string>AI Enhancement</string>
          </attribute>
-         <layout class="QVBoxLayout" name="verticalLayout_16">
+         <layout class="QVBoxLayout" name="ai_anhancement_page_layout">
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
           <item>
-           <layout class="QVBoxLayout" name="verticalLayout_15">
-            <property name="spacing">
-             <number>10</number>
+           <widget class="QScrollArea" name="ai_anhancement_scroll">
+            <property name="widgetResizable">
+             <bool>true</bool>
             </property>
-            <property name="leftMargin">
-             <number>10</number>
+            <property name="frameShape">
+             <enum>QFrame::NoFrame</enum>
             </property>
-            <property name="topMargin">
-             <number>10</number>
-            </property>
-            <property name="rightMargin">
-             <number>10</number>
-            </property>
-            <property name="bottomMargin">
-             <number>10</number>
-            </property>
-            <item>
-             <widget class="QFrame" name="ai_service_card">
-              <property name="card" stdset="0">
-               <bool>true</bool>
-              </property>
-              <layout class="QGridLayout" name="ai_service_card_layout" columnstretch="0,1,0,1,0">
-               <property name="leftMargin">
-                <number>15</number>
-               </property>
-               <property name="topMargin">
-                <number>12</number>
-               </property>
-               <property name="rightMargin">
-                <number>15</number>
-               </property>
-               <property name="bottomMargin">
-                <number>12</number>
-               </property>
-               <property name="horizontalSpacing">
-                <number>15</number>
-               </property>
-               <property name="verticalSpacing">
-                <number>10</number>
-               </property>
-               <item row="0" column="0">
-                <widget class="QLabel" name="label_12">
-                 <property name="text">
-                  <string>AI Engine</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="0" column="1">
-                <widget class="QComboBox" name="ai_engine_comb"/>
-               </item>
-               <item row="0" column="2">
-                <widget class="QLabel" name="label_14">
-                 <property name="text">
-                  <string>Model</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="0" column="3">
-                <widget class="QWidget" name="ai_model_row">
-                 <layout class="QHBoxLayout" name="ai_model_row_layout" stretch="1,0">
-                  <property name="spacing">
-                   <number>6</number>
+            <widget class="QWidget" name="ai_anhancement_contents">
+             <layout class="QVBoxLayout" name="verticalLayout_16">
+              <item>
+               <layout class="QVBoxLayout" name="verticalLayout_15">
+                <property name="spacing">
+                 <number>10</number>
+                </property>
+                <property name="leftMargin">
+                 <number>10</number>
+                </property>
+                <property name="topMargin">
+                 <number>10</number>
+                </property>
+                <property name="rightMargin">
+                 <number>10</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>10</number>
+                </property>
+                <item>
+                 <widget class="QFrame" name="ai_service_card">
+                  <property name="card" stdset="0">
+                   <bool>true</bool>
                   </property>
-                  <property name="leftMargin">
-                   <number>0</number>
+                  <layout class="QGridLayout" name="ai_service_card_layout" columnstretch="0,1,0,1,0">
+                   <property name="leftMargin">
+                    <number>15</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>12</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>15</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>12</number>
+                   </property>
+                   <property name="horizontalSpacing">
+                    <number>15</number>
+                   </property>
+                   <property name="verticalSpacing">
+                    <number>10</number>
+                   </property>
+                   <item row="0" column="0">
+                    <widget class="QLabel" name="label_12">
+                     <property name="text">
+                      <string>AI Engine</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="0" column="1">
+                    <widget class="QComboBox" name="ai_engine_comb"/>
+                   </item>
+                   <item row="0" column="2">
+                    <widget class="QLabel" name="label_14">
+                     <property name="text">
+                      <string>Model</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="0" column="3">
+                    <widget class="QWidget" name="ai_model_row">
+                     <layout class="QHBoxLayout" name="ai_model_row_layout" stretch="1,0">
+                      <property name="spacing">
+                       <number>6</number>
+                      </property>
+                      <property name="leftMargin">
+                       <number>0</number>
+                      </property>
+                      <property name="topMargin">
+                       <number>0</number>
+                      </property>
+                      <property name="rightMargin">
+                       <number>0</number>
+                      </property>
+                      <property name="bottomMargin">
+                       <number>0</number>
+                      </property>
+                      <item>
+                       <widget class="QComboBox" name="ai_model_comb"/>
+                      </item>
+                      <item>
+                       <widget class="OllamaModelButton" name="ollama_model_btn"/>
+                      </item>
+                     </layout>
+                    </widget>
+                   </item>
+                   <item row="1" column="0">
+                    <widget class="QLabel" name="label_13">
+                     <property name="text">
+                      <string>API Key</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="1">
+                    <widget class="SecretLineEdit" name="api_key_edit"/>
+                   </item>
+                   <item row="1" column="2">
+                    <widget class="QLabel" name="label_16">
+                     <property name="text">
+                      <string>API Url</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="3" colspan="2">
+                    <widget class="QLineEdit" name="api_url_edit"/>
+                   </item>
+                   <item row="0" column="4">
+                    <widget class="QPushButton" name="check_connection_btn">
+                     <property name="text">
+                      <string>Check Connection</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="2" column="1" colspan="4">
+                    <widget class="AnimatedCheckBox" name="allow_self_signed_checkbox">
+                     <property name="toolTip">
+                      <string>Only applies to localhost and loopback addresses</string>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QFrame" name="polish_card">
+                  <property name="card" stdset="0">
+                   <bool>true</bool>
                   </property>
-                  <property name="topMargin">
-                   <number>0</number>
+                  <layout class="QGridLayout" name="polish_card_layout" columnstretch="0,1,0,1">
+                   <property name="leftMargin">
+                    <number>15</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>12</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>15</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>12</number>
+                   </property>
+                   <property name="horizontalSpacing">
+                    <number>15</number>
+                   </property>
+                   <property name="verticalSpacing">
+                    <number>10</number>
+                   </property>
+                   <item row="0" column="0">
+                    <widget class="QLabel" name="label_24">
+                     <property name="text">
+                      <string>Polishing</string>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <bold>true</bold>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="0" column="1" alignment="Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter">
+                    <widget class="AnimatedCheckBox" name="enable_enhancement_checkbox">
+                     <property name="text">
+                      <string/>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="0">
+                    <widget class="QLabel" name="label_18">
+                     <property name="text">
+                      <string>Style</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="1">
+                    <widget class="QComboBox" name="ai_style_comb"/>
+                   </item>
+                   <item row="2" column="0">
+                    <widget class="QLabel" name="label_20">
+                     <property name="text">
+                      <string>AI vocabulary</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="2" column="1" colspan="3">
+                    <widget class="QLineEdit" name="ai_vocabulary_edit"/>
+                   </item>
+                   <item row="3" column="0">
+                    <widget class="QLabel" name="label_17">
+                     <property name="text">
+                      <string>Custom Commands</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="3" column="1" colspan="3">
+                    <widget class="QLineEdit" name="custom_commands_edit"/>
+                   </item>
+                  </layout>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QFrame" name="translate_card">
+                  <property name="card" stdset="0">
+                   <bool>true</bool>
                   </property>
-                  <property name="rightMargin">
-                   <number>0</number>
+                  <layout class="QGridLayout" name="translate_card_layout" columnstretch="0,1,0,1">
+                   <property name="leftMargin">
+                    <number>15</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>12</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>15</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>12</number>
+                   </property>
+                   <property name="horizontalSpacing">
+                    <number>15</number>
+                   </property>
+                   <property name="verticalSpacing">
+                    <number>10</number>
+                   </property>
+                   <item row="0" column="0">
+                    <widget class="QLabel" name="translate_title_label">
+                     <property name="text">
+                      <string>Translation</string>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <bold>true</bold>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="0" column="1" alignment="Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter">
+                    <widget class="AnimatedCheckBox" name="translate_enabled_checkbox">
+                     <property name="text">
+                      <string/>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="0">
+                    <widget class="QLabel" name="label_19">
+                     <property name="text">
+                      <string>Target language</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="1">
+                    <widget class="QComboBox" name="translate_language_comb"/>
+                   </item>
+                   <item row="1" column="2">
+                    <widget class="QLabel" name="translate_source_label">
+                     <property name="text">
+                      <string>Source language</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="3">
+                    <widget class="QComboBox" name="translate_source_comb"/>
+                   </item>
+                   <item row="2" column="0" colspan="3">
+                    <widget class="QLabel" name="translate_model_status_label">
+                     <property name="text">
+                      <string></string>
+                     </property>
+                     <property name="wordWrap">
+                      <bool>true</bool>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="2" column="3" alignment="Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter">
+                    <widget class="QPushButton" name="translate_model_download_btn">
+                     <property name="text">
+                      <string>Download</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="3" column="0" colspan="4">
+                    <widget class="QLabel" name="translate_hint_label">
+                     <property name="text">
+                      <string></string>
+                     </property>
+                     <property name="wordWrap">
+                      <bool>true</bool>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="4" column="0" colspan="4">
+                    <widget class="QProgressBar" name="translate_progress_bar">
+                     <property name="visible">
+                      <bool>false</bool>
+                     </property>
+                     <property name="maximum">
+                      <number>100</number>
+                     </property>
+                     <property name="value">
+                      <number>0</number>
+                     </property>
+                     <property name="textVisible">
+                      <bool>false</bool>
+                     </property>
+                     <property name="maximumSize">
+                      <size>
+                       <width>16777215</width>
+                       <height>6</height>
+                      </size>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="5" column="0">
+                    <widget class="QLabel" name="translate_model_label">
+                     <property name="text">
+                      <string>Translation model</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="5" column="1" colspan="3">
+                    <layout class="QHBoxLayout" name="translate_model_row" stretch="1,0">
+                     <property name="spacing">
+                      <number>6</number>
+                     </property>
+                     <item>
+                      <widget class="QComboBox" name="translate_model_comb"/>
+                     </item>
+                     <item>
+                      <widget class="OllamaModelButton" name="ollama_translate_btn"/>
+                     </item>
+                    </layout>
+                   </item>
+                  </layout>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLabel" name="pipeline_hint_label">
+                  <property name="wordWrap">
+                   <bool>true</bool>
                   </property>
-                  <property name="bottomMargin">
-                   <number>0</number>
+                  <property name="indent">
+                   <number>15</number>
                   </property>
-                  <item>
-                   <widget class="QComboBox" name="ai_model_comb"/>
-                  </item>
-                  <item>
-                   <widget class="OllamaModelButton" name="ollama_model_btn"/>
-                  </item>
-                 </layout>
-                </widget>
-               </item>
-               <item row="1" column="0">
-                <widget class="QLabel" name="label_13">
-                 <property name="text">
-                  <string>API Key</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="1" column="1">
-                <widget class="SecretLineEdit" name="api_key_edit"/>
-               </item>
-               <item row="1" column="2">
-                <widget class="QLabel" name="label_16">
-                 <property name="text">
-                  <string>API Url</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="1" column="3" colspan="2">
-                <widget class="QLineEdit" name="api_url_edit"/>
-               </item>
-               <item row="0" column="4">
-                <widget class="QPushButton" name="check_connection_btn">
-                 <property name="text">
-                  <string>Check Connection</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="2" column="1" colspan="4">
-                <widget class="AnimatedCheckBox" name="allow_self_signed_checkbox">
-                 <property name="toolTip">
-                  <string>Only applies to localhost and loopback addresses</string>
-                 </property>
-                </widget>
-               </item>
-              </layout>
-             </widget>
-            </item>
-            <item>
-             <widget class="QFrame" name="polish_card">
-              <property name="card" stdset="0">
-               <bool>true</bool>
-              </property>
-              <layout class="QGridLayout" name="polish_card_layout" columnstretch="0,1,0,1">
-               <property name="leftMargin">
-                <number>15</number>
-               </property>
-               <property name="topMargin">
-                <number>12</number>
-               </property>
-               <property name="rightMargin">
-                <number>15</number>
-               </property>
-               <property name="bottomMargin">
-                <number>12</number>
-               </property>
-               <property name="horizontalSpacing">
-                <number>15</number>
-               </property>
-               <property name="verticalSpacing">
-                <number>10</number>
-               </property>
-               <item row="0" column="0">
-                <widget class="QLabel" name="label_24">
-                 <property name="text">
-                  <string>Polishing</string>
-                 </property>
-                 <property name="font">
-                  <font>
-                   <bold>true</bold>
-                  </font>
-                 </property>
-                </widget>
-               </item>
-               <item row="0" column="1" alignment="Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter">
-                <widget class="AnimatedCheckBox" name="enable_enhancement_checkbox">
-                 <property name="text">
-                  <string/>
-                 </property>
-                </widget>
-               </item>
-               <item row="1" column="0">
-                <widget class="QLabel" name="label_18">
-                 <property name="text">
-                  <string>Style</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="1" column="1">
-                <widget class="QComboBox" name="ai_style_comb"/>
-               </item>
-               <item row="2" column="0">
-                <widget class="QLabel" name="label_20">
-                 <property name="text">
-                  <string>AI vocabulary</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="2" column="1" colspan="3">
-                <widget class="QLineEdit" name="ai_vocabulary_edit"/>
-               </item>
-               <item row="3" column="0">
-                <widget class="QLabel" name="label_17">
-                 <property name="text">
-                  <string>Custom Commands</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="3" column="1" colspan="3">
-                <widget class="QLineEdit" name="custom_commands_edit"/>
-               </item>
-              </layout>
-             </widget>
-            </item>
-            <item>
-             <widget class="QFrame" name="translate_card">
-              <property name="card" stdset="0">
-               <bool>true</bool>
-              </property>
-              <layout class="QGridLayout" name="translate_card_layout" columnstretch="0,1,0,1">
-               <property name="leftMargin">
-                <number>15</number>
-               </property>
-               <property name="topMargin">
-                <number>12</number>
-               </property>
-               <property name="rightMargin">
-                <number>15</number>
-               </property>
-               <property name="bottomMargin">
-                <number>12</number>
-               </property>
-               <property name="horizontalSpacing">
-                <number>15</number>
-               </property>
-               <property name="verticalSpacing">
-                <number>10</number>
-               </property>
-               <item row="0" column="0">
-                <widget class="QLabel" name="translate_title_label">
-                 <property name="text">
-                  <string>Translation</string>
-                 </property>
-                 <property name="font">
-                  <font>
-                   <bold>true</bold>
-                  </font>
-                 </property>
-                </widget>
-               </item>
-               <item row="0" column="1" alignment="Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter">
-                <widget class="AnimatedCheckBox" name="translate_enabled_checkbox">
-                 <property name="text">
-                  <string/>
-                 </property>
-                </widget>
-               </item>
-               <item row="1" column="0">
-                <widget class="QLabel" name="label_19">
-                 <property name="text">
-                  <string>Target language</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="1" column="1">
-                <widget class="QComboBox" name="translate_language_comb"/>
-               </item>
-               <item row="1" column="2">
-                <widget class="QLabel" name="translate_source_label">
-                 <property name="text">
-                  <string>Source language</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="1" column="3">
-                <widget class="QComboBox" name="translate_source_comb"/>
-               </item>
-               <item row="2" column="0" colspan="3">
-                <widget class="QLabel" name="translate_model_status_label">
-                 <property name="text">
-                  <string></string>
-                 </property>
-                 <property name="wordWrap">
-                  <bool>true</bool>
-                 </property>
-                </widget>
-               </item>
-               <item row="2" column="3" alignment="Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter">
-                <widget class="QPushButton" name="translate_model_download_btn">
-                 <property name="text">
-                  <string>Download</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="3" column="0" colspan="4">
-                <widget class="QLabel" name="translate_hint_label">
-                 <property name="text">
-                  <string></string>
-                 </property>
-                 <property name="wordWrap">
-                  <bool>true</bool>
-                 </property>
-                </widget>
-               </item>
-               <item row="4" column="0" colspan="4">
-                <widget class="QProgressBar" name="translate_progress_bar">
-                 <property name="visible">
-                  <bool>false</bool>
-                 </property>
-                 <property name="maximum">
-                  <number>100</number>
-                 </property>
-                 <property name="value">
-                  <number>0</number>
-                 </property>
-                 <property name="textVisible">
-                  <bool>false</bool>
-                 </property>
-                 <property name="maximumSize">
-                  <size>
-                   <width>16777215</width>
-                   <height>6</height>
-                  </size>
-                 </property>
-                </widget>
-               </item>
-               <item row="5" column="0">
-                <widget class="QLabel" name="translate_model_label">
-                 <property name="text">
-                  <string>Translation model</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="5" column="1" colspan="3">
-                <layout class="QHBoxLayout" name="translate_model_row" stretch="1,0">
-                 <property name="spacing">
-                  <number>6</number>
-                 </property>
-                 <item>
-                  <widget class="QComboBox" name="translate_model_comb"/>
-                 </item>
-                 <item>
-                  <widget class="OllamaModelButton" name="ollama_translate_btn"/>
-                 </item>
-                </layout>
-               </item>
-              </layout>
-             </widget>
-            </item>
-            <item>
-             <widget class="QLabel" name="pipeline_hint_label">
-              <property name="wordWrap">
-               <bool>true</bool>
-              </property>
-              <property name="indent">
-               <number>15</number>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <spacer name="verticalSpacer_8">
-              <property name="orientation">
-               <enum>Qt::Orientation::Vertical</enum>
-              </property>
-              <property name="sizeHint" stdset="0">
-               <size>
-                <width>20</width>
-                <height>40</height>
-               </size>
-              </property>
-             </spacer>
-            </item>
-           </layout>
+                 </widget>
+                </item>
+                <item>
+                 <spacer name="verticalSpacer_8">
+                  <property name="orientation">
+                   <enum>Qt::Orientation::Vertical</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>20</width>
+                    <height>40</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </widget>
+           </widget>
           </item>
          </layout>
         </widget>
@@ -1246,115 +1302,141 @@ QWidget#output_seg QPushButton[seg=&quot;last&quot;] { border-top-right-radius: 
          <attribute name="title">
           <string>Software Settings</string>
          </attribute>
-         <layout class="QVBoxLayout" name="verticalLayout_appearance">
-          <property name="spacing">
-           <number>10</number>
-          </property>
+         <layout class="QVBoxLayout" name="appearance_page_layout">
           <property name="leftMargin">
-           <number>10</number>
+           <number>0</number>
           </property>
           <property name="topMargin">
-           <number>10</number>
+           <number>0</number>
           </property>
           <property name="rightMargin">
-           <number>10</number>
+           <number>0</number>
           </property>
           <property name="bottomMargin">
-           <number>10</number>
+           <number>0</number>
           </property>
           <item>
-           <widget class="QFrame" name="appearance_card">
-            <property name="card" stdset="0">
+           <widget class="QScrollArea" name="appearance_scroll">
+            <property name="widgetResizable">
              <bool>true</bool>
             </property>
-            <layout class="QGridLayout" name="appearance_card_layout" columnstretch="0,1">
-             <property name="leftMargin">
-              <number>15</number>
-             </property>
-             <property name="topMargin">
-              <number>12</number>
-             </property>
-             <property name="rightMargin">
-              <number>15</number>
-             </property>
-             <property name="bottomMargin">
-              <number>12</number>
-             </property>
-             <property name="horizontalSpacing">
-              <number>15</number>
-             </property>
-             <property name="verticalSpacing">
-              <number>10</number>
-             </property>
-             <item row="0" column="0">
-              <widget class="QLabel" name="appearance_language_label">
-               <property name="text">
-                <string>Interface Language</string>
-               </property>
-              </widget>
-             </item>
-             <item row="0" column="1">
-              <widget class="QComboBox" name="ui_language_comb"/>
-             </item>
-             <item row="1" column="0">
-              <widget class="QLabel" name="appearance_theme_label">
-               <property name="text">
-                <string>Theme</string>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="1">
-              <widget class="QComboBox" name="theme_comb"/>
-             </item>
-            </layout>
-           </widget>
-          </item>
-          <item>
-           <widget class="FirewallCard" name="firewall_card"/>
-          </item>
-          <item>
-           <widget class="QFrame" name="logs_card">
-            <property name="sizePolicy">
-             <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
-              <horstretch>0</horstretch>
-              <verstretch>1</verstretch>
-             </sizepolicy>
+            <property name="frameShape">
+             <enum>QFrame::NoFrame</enum>
             </property>
-            <property name="card" stdset="0">
-             <bool>true</bool>
-            </property>
-            <layout class="QVBoxLayout" name="logs_card_layout">
-             <property name="leftMargin">
-              <number>15</number>
-             </property>
-             <property name="topMargin">
-              <number>12</number>
-             </property>
-             <property name="rightMargin">
-              <number>15</number>
-             </property>
-             <property name="bottomMargin">
-              <number>12</number>
-             </property>
-             <property name="spacing">
-              <number>10</number>
-             </property>
-             <item>
-              <widget class="QLabel" name="label_logs">
-               <property name="font">
-                <font>
-                 <bold>true</bold>
-                </font>
-               </property>
-               <property name="text">
-                <string>Logs</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QTextEdit" name="config_log_edit"/>
-             </item>
-            </layout>
+            <widget class="QWidget" name="appearance_contents">
+             <layout class="QVBoxLayout" name="verticalLayout_appearance">
+              <property name="spacing">
+               <number>10</number>
+              </property>
+              <property name="leftMargin">
+               <number>10</number>
+              </property>
+              <property name="topMargin">
+               <number>10</number>
+              </property>
+              <property name="rightMargin">
+               <number>10</number>
+              </property>
+              <property name="bottomMargin">
+               <number>10</number>
+              </property>
+              <item>
+               <widget class="QFrame" name="appearance_card">
+                <property name="card" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <layout class="QGridLayout" name="appearance_card_layout" columnstretch="0,1">
+                 <property name="leftMargin">
+                  <number>15</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>12</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>15</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>12</number>
+                 </property>
+                 <property name="horizontalSpacing">
+                  <number>15</number>
+                 </property>
+                 <property name="verticalSpacing">
+                  <number>10</number>
+                 </property>
+                 <item row="0" column="0">
+                  <widget class="QLabel" name="appearance_language_label">
+                   <property name="text">
+                    <string>Interface Language</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="1">
+                  <widget class="QComboBox" name="ui_language_comb"/>
+                 </item>
+                 <item row="1" column="0">
+                  <widget class="QLabel" name="appearance_theme_label">
+                   <property name="text">
+                    <string>Theme</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="1">
+                  <widget class="QComboBox" name="theme_comb"/>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+              <item>
+               <widget class="FirewallCard" name="firewall_card"/>
+              </item>
+              <item>
+               <widget class="QFrame" name="logs_card">
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+                  <horstretch>0</horstretch>
+                  <verstretch>1</verstretch>
+                 </sizepolicy>
+                </property>
+                <property name="card" stdset="0">
+                 <bool>true</bool>
+                </property>
+                <layout class="QVBoxLayout" name="logs_card_layout">
+                 <property name="leftMargin">
+                  <number>15</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>12</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>15</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>12</number>
+                 </property>
+                 <property name="spacing">
+                  <number>10</number>
+                 </property>
+                 <item>
+                  <widget class="QLabel" name="label_logs">
+                   <property name="font">
+                    <font>
+                     <bold>true</bold>
+                    </font>
+                   </property>
+                   <property name="text">
+                    <string>Logs</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QTextEdit" name="config_log_edit"/>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+             </layout>
+            </widget>
            </widget>
           </item>
          </layout>
@@ -1363,13 +1445,35 @@ QWidget#output_seg QPushButton[seg=&quot;last&quot;] { border-top-right-radius: 
          <attribute name="title">
           <string>About</string>
          </attribute>
-         <layout class="QVBoxLayout" name="verticalLayout_about">
+         <layout class="QVBoxLayout" name="about_page_layout">
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
           <item>
-           <widget class="AboutPage" name="about_page" native="true"/>
-          </item>
-         </layout>
-        </widget>
-       </widget>
+           <widget class="QScrollArea" name="about_scroll">
+            <property name="widgetResizable">
+             <bool>true</bool>
+            </property>
+            <property name="frameShape">
+             <enum>QFrame::NoFrame</enum>
+            </property>
+            <widget class="QWidget" name="about_contents">
+             <layout class="QVBoxLayout" name="verticalLayout_about">
+              <item>
+               <widget class="AboutPage" name="about_page" native="true"/>
+              </item>
+             </layout>
+            </widget>
+           </widget>
           </item>
          </layout>
         </widget>

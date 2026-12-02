@@ -59,6 +59,7 @@ set(TEST_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/translation_routing_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/translation_model_store_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/language_catalog_test.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/unit/model_benchmarks_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/worker_protocol_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/bergamot_worker_client_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/workflow_manager_test.cpp
@@ -165,6 +166,8 @@ set(TEST_DEPS
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/translation/BergamotWorkerClient.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/translation/BergamotWorkerClient.h
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/sherpa/LanguageCatalog.cpp
+    # 模型基准：准确度分数换算与"可用"判定（纯逻辑）
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/sherpa/ModelBenchmarks.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/sherpa/LanguageCatalog.h
     # GPU 运行时状态机：检测结果 / 计算模式 / 实际 provider 的唯一真相（Q_OBJECT 交给 AUTOMOC）
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/sherpa/GpuRuntime.cpp
