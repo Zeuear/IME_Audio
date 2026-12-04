@@ -6,215 +6,989 @@
  "languages": {
   "Chinese": {
    "csukuangfj/sherpa-onnx-paraformer-zh-2024-03-09": {
-    "score": 92.1,
+    "score": 87.3,
     "rtf": 0.034,
     "metric": "cer",
     "cer": 0.0791,
     "wer": 0.9713,
-    "n": 96
+    "n": 96,
+    "legacy_score": 92.1,
+    "scenarios": {
+     "long": {
+      "score": 90.3,
+      "n": 120
+     },
+     "short": {
+      "score": 84.2,
+      "n": 30
+     },
+     "noisy": {
+      "score": 87.3,
+      "n": 90
+     },
+     "noisy20": {
+      "score": 89.3,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 85.4,
+      "n": 90
+     },
+     "mixed": {
+      "score": 71.7,
+      "n": 12
+     }
+    },
+    "unstable": false,
+    "weak": false,
+    "source": "external:batch1_2_other_ai_20261202.md"
    },
    "csukuangfj/sherpa-onnx-zipformer-ctc-zh-int8-2025-07-03": {
-    "score": 92.9,
+    "score": 90.7,
     "rtf": 0.028,
     "metric": "cer",
     "cer": 0.0714,
     "wer": 0.9841,
-    "n": 96
+    "n": 96,
+    "legacy_score": 92.9,
+    "scenarios": {
+     "long": {
+      "score": 92.1,
+      "lo": 90.1,
+      "hi": 94.0,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 92.3,
+      "lo": 89.8,
+      "hi": 94.5,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 89.5,
+      "lo": 86.3,
+      "hi": 92.4,
+      "n": 90
+     },
+     "mixed": {
+      "score": 70.5,
+      "lo": 65.1,
+      "hi": 76.3,
+      "n": 12
+     },
+     "short": {
+      "score": 89.1,
+      "lo": 82.0,
+      "hi": 94.6,
+      "n": 30
+     },
+     "noisy": {
+      "score": 90.9,
+      "lo": 88.9,
+      "hi": 92.7,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    },
    "zrjin/icefall-asr-zipformer-multi-zh-en-2023-11-22": {
-    "score": 88.3,
+    "score": 77.1,
     "rtf": 0.016,
     "metric": "cer",
     "cer": 0.1172,
     "wer": 0.9873,
-    "n": 96
+    "n": 96,
+    "legacy_score": 88.3,
+    "scenarios": {
+     "long": {
+      "score": 83.3,
+      "n": 120
+     },
+     "short": {
+      "score": 70.1,
+      "n": 30
+     },
+     "noisy": {
+      "score": 77.9,
+      "n": 90
+     },
+     "noisy20": {
+      "score": 81.5,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 74.3,
+      "n": 90
+     },
+     "mixed": {
+      "score": 68.5,
+      "n": 12
+     }
+    },
+    "unstable": false,
+    "weak": false,
+    "source": "external:batch1_2_other_ai_20261202.md"
    },
    "csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17": {
-    "score": 92.4,
+    "score": 87.6,
     "rtf": 0.032,
     "metric": "cer",
     "cer": 0.076,
     "wer": 0.5924,
-    "n": 96
+    "n": 96,
+    "legacy_score": 92.4,
+    "scenarios": {
+     "long": {
+      "score": 90.5,
+      "n": 120
+     },
+     "short": {
+      "score": 84.2,
+      "n": 30
+     },
+     "noisy": {
+      "score": 88.2,
+      "n": 90
+     },
+     "noisy20": {
+      "score": 89.6,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 86.7,
+      "n": 90
+     },
+     "mixed": {
+      "score": 71.9,
+      "n": 12
+     }
+    },
+    "unstable": false,
+    "weak": false,
+    "source": "external:batch1_2_other_ai_20261202.md"
    },
    "k2-fsa/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25": {
-    "score": 93.3,
+    "score": 91.1,
     "rtf": 0.262,
     "metric": "cer",
     "cer": 0.0671,
     "wer": 0.3885,
-    "n": 96
+    "n": 96,
+    "legacy_score": 93.3,
+    "scenarios": {
+     "long": {
+      "score": 93.2,
+      "lo": 91.2,
+      "hi": 95.0,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 93.6,
+      "lo": 91.1,
+      "hi": 95.9,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 90.9,
+      "lo": 87.2,
+      "hi": 94.4,
+      "n": 90
+     },
+     "mixed": {
+      "score": 71.7,
+      "lo": 65.9,
+      "hi": 78.2,
+      "n": 12
+     },
+     "short": {
+      "score": 88.0,
+      "lo": 79.7,
+      "hi": 94.3,
+      "n": 30
+     },
+     "noisy": {
+      "score": 92.2,
+      "lo": 90.1,
+      "hi": 94.4,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
-    "score": 93.0,
+    "score": 90.5,
     "rtf": 0.164,
     "metric": "cer",
     "cer": 0.0704,
     "wer": 0.449,
-    "n": 96
+    "n": 96,
+    "legacy_score": 93.0,
+    "scenarios": {
+     "long": {
+      "score": 92.8,
+      "n": 120
+     },
+     "short": {
+      "score": 86.4,
+      "n": 30
+     },
+     "noisy": {
+      "score": 92.2,
+      "n": 90
+     },
+     "noisy20": {
+      "score": 93.2,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 91.2,
+      "n": 90
+     },
+     "mixed": {
+      "score": 70.7,
+      "n": 12
+     }
+    },
+    "unstable": false,
+    "weak": false,
+    "source": "external:batch1_2_other_ai_20261202.md"
    },
    "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
-    "score": 90.9,
+    "score": 87.0,
     "rtf": 0.065,
     "metric": "cer",
     "cer": 0.0914,
     "wer": 0.9936,
-    "n": 96
+    "n": 96,
+    "legacy_score": 90.9,
+    "scenarios": {
+     "long": {
+      "score": 88.5,
+      "n": 120
+     },
+     "short": {
+      "score": 85.3,
+      "n": 30
+     },
+     "noisy": {
+      "score": 87.2,
+      "n": 90
+     },
+     "noisy20": {
+      "score": 89.3,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 85.1,
+      "n": 90
+     },
+     "mixed": {
+      "score": 70.5,
+      "n": 12
+     }
+    },
+    "unstable": false,
+    "weak": false,
+    "source": "external:batch1_2_other_ai_20261202.md"
    },
    "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
-    "score": 85.7,
+    "score": 78.7,
     "rtf": 0.787,
     "metric": "cer",
     "cer": 0.143,
     "wer": 0.7611,
-    "n": 96
+    "n": 96,
+    "legacy_score": 85.7,
+    "scenarios": {
+     "long": {
+      "score": 82.2,
+      "lo": 79.7,
+      "hi": 84.8,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 81.0,
+      "lo": 77.5,
+      "hi": 84.4,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 76.6,
+      "lo": 72.4,
+      "hi": 80.8,
+      "n": 90
+     },
+     "mixed": {
+      "score": 66.8,
+      "lo": 60.6,
+      "hi": 73.2,
+      "n": 12
+     },
+     "short": {
+      "score": 75.0,
+      "lo": 66.3,
+      "hi": 82.7,
+      "n": 30
+     },
+     "noisy": {
+      "score": 78.8,
+      "lo": 76.0,
+      "hi": 81.5,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
-    "score": 82.3,
+    "score": 73.2,
     "rtf": 0.193,
     "metric": "cer",
     "cer": 0.1766,
     "wer": 0.8949,
-    "n": 96
+    "n": 96,
+    "legacy_score": 82.3,
+    "scenarios": {
+     "long": {
+      "score": 78.5,
+      "n": 120
+     },
+     "short": {
+      "score": 67.9,
+      "n": 30
+     },
+     "noisy": {
+      "score": 73.1,
+      "n": 90
+     },
+     "noisy20": {
+      "score": 76.7,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 69.5,
+      "n": 90
+     },
+     "mixed": {
+      "score": 64.6,
+      "n": 12
+     }
+    },
+    "unstable": false,
+    "weak": true,
+    "source": "external:batch1_2_other_ai_20261202.md"
    },
    "csukuangfj/sherpa-onnx-whisper-base": {
-    "score": 68.6,
+    "score": 50.3,
     "rtf": 0.121,
     "metric": "cer",
     "cer": 0.3141,
     "wer": 0.965,
-    "n": 96
+    "n": 96,
+    "legacy_score": 68.6,
+    "scenarios": {
+     "long": {
+      "score": 61.1,
+      "n": 120
+     },
+     "short": {
+      "score": 38.6,
+      "n": 30
+     },
+     "noisy": {
+      "score": 51.2,
+      "n": 90
+     },
+     "noisy20": {
+      "score": 55.1,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 47.2,
+      "n": 90
+     },
+     "mixed": {
+      "score": 53.1,
+      "n": 12
+     }
+    },
+    "unstable": true,
+    "weak": true,
+    "source": "external:batch1_2_other_ai_20261202.md"
    },
    "csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01": {
-    "score": 70.2,
+    "score": 71.6,
     "rtf": 0.389,
     "metric": "cer",
     "cer": 0.2981,
     "wer": 0.879,
-    "n": 96
+    "n": 96,
+    "legacy_score": 70.2,
+    "scenarios": {
+     "long": {
+      "score": 70.1,
+      "lo": 64.7,
+      "hi": 75.0,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 73.6,
+      "lo": 68.6,
+      "hi": 78.5,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 68.9,
+      "lo": 62.9,
+      "hi": 75.1,
+      "n": 90
+     },
+     "mixed": {
+      "score": 41.1,
+      "lo": 13.8,
+      "hi": 63.7,
+      "n": 12
+     },
+     "short": {
+      "score": 73.4,
+      "lo": 64.1,
+      "hi": 81.0,
+      "n": 30
+     },
+     "noisy": {
+      "score": 71.2,
+      "lo": 67.1,
+      "hi": 75.3,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    }
   },
   "English": {
    "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
-    "score": 92.7,
+    "score": 86.5,
     "rtf": 0.07,
     "metric": "wer",
     "cer": 0.0365,
     "wer": 0.0733,
-    "n": 100
+    "n": 100,
+    "legacy_score": 92.7,
+    "scenarios": {
+     "long": {
+      "score": 89.9,
+      "n": 120
+     },
+     "short": {
+      "score": 88.0,
+      "n": 60
+     },
+     "noisy": {
+      "score": 81.6,
+      "n": 90
+     },
+     "noisy20": {
+      "score": 87.0,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 76.2,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": false,
+    "source": "external:batch1_2_other_ai_20261202.md"
    },
    "csukuangfj/sherpa-onnx-whisper-tiny.en": {
-    "score": 89.5,
+    "score": 73.0,
     "rtf": 0.062,
     "metric": "wer",
     "cer": 0.0482,
     "wer": 0.1045,
-    "n": 100
+    "n": 100,
+    "legacy_score": 89.5,
+    "scenarios": {
+     "long": {
+      "score": 80.6,
+      "n": 120
+     },
+     "short": {
+      "score": 69.8,
+      "n": 60
+     },
+     "noisy": {
+      "score": 68.5,
+      "n": 90
+     },
+     "noisy20": {
+      "score": 77.0,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 60.0,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": true,
+    "source": "external:batch1_2_other_ai_20261202.md"
    },
    "csukuangfj/sherpa-onnx-whisper-base.en": {
-    "score": 92.3,
+    "score": 81.9,
     "rtf": 0.092,
     "metric": "wer",
     "cer": 0.0354,
     "wer": 0.0771,
-    "n": 100
+    "n": 100,
+    "legacy_score": 92.3,
+    "scenarios": {
+     "long": {
+      "score": 85.9,
+      "n": 120
+     },
+     "short": {
+      "score": 83.8,
+      "n": 60
+     },
+     "noisy": {
+      "score": 75.9,
+      "n": 90
+     },
+     "noisy20": {
+      "score": 82.1,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 69.8,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false,
+    "source": "external:batch1_2_other_ai_20261202.md"
    },
    "csukuangfj/sherpa-onnx-whisper-small.en": {
-    "score": 94.9,
+    "score": 87.0,
     "rtf": 0.286,
     "metric": "wer",
     "cer": 0.0244,
     "wer": 0.0506,
-    "n": 100
+    "n": 100,
+    "legacy_score": 94.9,
+    "scenarios": {
+     "long": {
+      "score": 89.9,
+      "lo": 86.6,
+      "hi": 92.9,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 90.2,
+      "lo": 87.3,
+      "hi": 92.7,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 79.0,
+      "lo": 73.6,
+      "hi": 83.7,
+      "n": 90
+     },
+     "short": {
+      "score": 86.6,
+      "lo": 81.4,
+      "hi": 91.5,
+      "n": 60
+     },
+     "noisy": {
+      "score": 84.6,
+      "lo": 81.7,
+      "hi": 87.3,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-moonshine-base-en-int8": {
-    "score": 87.1,
+    "score": 75.8,
     "rtf": 0.036,
     "metric": "wer",
     "cer": 0.0757,
     "wer": 0.1291,
-    "n": 100
+    "n": 100,
+    "legacy_score": 87.1,
+    "scenarios": {
+     "long": {
+      "score": 79.5,
+      "n": 120
+     },
+     "short": {
+      "score": 77.8,
+      "n": 60
+     },
+     "noisy": {
+      "score": 70.2,
+      "n": 90
+     },
+     "noisy20": {
+      "score": 76.7,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 63.7,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": false,
+    "source": "external:batch1_2_other_ai_20261202.md"
    },
    "csukuangfj/sherpa-onnx-paraformer-en-2024-03-09": {
-    "score": 91.0,
+    "score": 82.0,
     "rtf": 0.023,
     "metric": "wer",
     "cer": 0.0377,
     "wer": 0.0899,
-    "n": 100
+    "n": 100,
+    "legacy_score": 91.0,
+    "scenarios": {
+     "long": {
+      "score": 87.9,
+      "lo": 85.4,
+      "hi": 90.2,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 82.9,
+      "lo": 79.5,
+      "hi": 85.9,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 72.7,
+      "lo": 67.7,
+      "hi": 77.0,
+      "n": 90
+     },
+     "short": {
+      "score": 80.3,
+      "lo": 73.5,
+      "hi": 87.1,
+      "n": 60
+     },
+     "noisy": {
+      "score": 77.8,
+      "lo": 74.7,
+      "hi": 80.5,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17": {
-    "score": 93.5,
+    "score": 83.9,
     "rtf": 0.032,
     "metric": "wer",
     "cer": 0.0317,
     "wer": 0.0653,
-    "n": 100
+    "n": 100,
+    "legacy_score": 93.5,
+    "scenarios": {
+     "long": {
+      "score": 90.7,
+      "n": 120
+     },
+     "short": {
+      "score": 79.5,
+      "n": 60
+     },
+     "noisy": {
+      "score": 81.5,
+      "n": 90
+     },
+     "noisy20": {
+      "score": 86.6,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 76.4,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": false,
+    "source": "external:batch1_2_other_ai_20261202.md"
    },
    "csukuangfj/sherpa-onnx-nemo-fast-conformer-transducer-be-de-en-es-fr-hr-it-pl-ru-uk-20k": {
-    "score": 88.3,
+    "score": 84.7,
     "rtf": 0.022,
     "metric": "wer",
     "cer": 0.0758,
     "wer": 0.1168,
-    "n": 100
+    "n": 100,
+    "legacy_score": 88.3,
+    "scenarios": {
+     "long": {
+      "score": 90.7,
+      "n": 120
+     },
+     "short": {
+      "score": 84.0,
+      "n": 60
+     },
+     "noisy": {
+      "score": 79.3,
+      "n": 90
+     },
+     "noisy20": {
+      "score": 88.2,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 70.5,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": false,
+    "source": "external:batch1_2_other_ai_20261202.md"
    },
    "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
-    "score": 90.4,
+    "score": 81.6,
     "rtf": 0.043,
     "metric": "wer",
     "cer": 0.0503,
     "wer": 0.0965,
-    "n": 100
+    "n": 100,
+    "legacy_score": 90.4,
+    "scenarios": {
+     "long": {
+      "score": 85.5,
+      "n": 120
+     },
+     "short": {
+      "score": 81.5,
+      "n": 60
+     },
+     "noisy": {
+      "score": 77.9,
+      "n": 90
+     },
+     "noisy20": {
+      "score": 82.8,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 73.1,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false,
+    "source": "external:batch1_2_other_ai_20261202.md"
    },
    "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
-    "score": 95.2,
+    "score": 89.4,
     "rtf": 0.216,
     "metric": "wer",
     "cer": 0.0225,
     "wer": 0.0482,
-    "n": 100
+    "n": 100,
+    "legacy_score": 95.2,
+    "scenarios": {
+     "long": {
+      "score": 92.6,
+      "n": 120
+     },
+     "short": {
+      "score": 89.5,
+      "n": 60
+     },
+     "noisy": {
+      "score": 86.2,
+      "n": 90
+     },
+     "noisy20": {
+      "score": 90.9,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 81.6,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": false,
+    "source": "external:batch1_2_other_ai_20261202.md"
    },
    "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
-    "score": 89.8,
+    "score": 77.9,
     "rtf": 0.905,
     "metric": "wer",
     "cer": 0.0357,
     "wer": 0.1022,
-    "n": 100
+    "n": 100,
+    "legacy_score": 89.8,
+    "scenarios": {
+     "long": {
+      "score": 86.1,
+      "lo": 83.3,
+      "hi": 88.7,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 76.2,
+      "lo": 70.6,
+      "hi": 81.0,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 62.8,
+      "lo": 56.5,
+      "hi": 67.9,
+      "n": 90
+     },
+     "short": {
+      "score": 78.1,
+      "lo": 71.1,
+      "hi": 84.8,
+      "n": 60
+     },
+     "noisy": {
+      "score": 69.5,
+      "lo": 65.3,
+      "hi": 73.2,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": true
    },
    "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
-    "score": 81.7,
+    "score": 63.4,
     "rtf": 0.3,
     "metric": "wer",
     "cer": 0.0657,
     "wer": 0.1831,
-    "n": 100
+    "n": 100,
+    "legacy_score": 81.7,
+    "scenarios": {
+     "long": {
+      "score": 76.0,
+      "n": 120
+     },
+     "short": {
+      "score": 66.4,
+      "n": 60
+     },
+     "noisy": {
+      "score": 47.8,
+      "n": 90
+     },
+     "noisy20": {
+      "score": 57.2,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 38.3,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": true,
+    "source": "external:batch1_2_other_ai_20261202.md"
    },
    "csukuangfj/sherpa-onnx-whisper-base": {
-    "score": 90.2,
+    "score": 75.5,
     "rtf": 0.104,
     "metric": "wer",
     "cer": 0.0495,
     "wer": 0.0984,
-    "n": 100
+    "n": 100,
+    "legacy_score": 90.2,
+    "scenarios": {
+     "long": {
+      "score": 80.7,
+      "n": 120
+     },
+     "short": {
+      "score": 76.6,
+      "n": 60
+     },
+     "noisy": {
+      "score": 69.3,
+      "n": 90
+     },
+     "noisy20": {
+      "score": 77.8,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 60.9,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": true,
+    "source": "external:batch1_2_other_ai_20261202.md"
    },
    "csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01": {
-    "score": 91.7,
+    "score": 92.3,
     "rtf": 0.227,
     "metric": "wer",
     "cer": 0.0609,
     "wer": 0.0828,
-    "n": 100
+    "n": 100,
+    "legacy_score": 91.7,
+    "scenarios": {
+     "long": {
+      "score": 95.2,
+      "lo": 93.8,
+      "hi": 96.6,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 92.7,
+      "lo": 89.9,
+      "hi": 94.9,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 88.7,
+      "lo": 85.0,
+      "hi": 91.9,
+      "n": 90
+     },
+     "short": {
+      "score": 90.9,
+      "lo": 84.1,
+      "hi": 96.1,
+      "n": 60
+     },
+     "noisy": {
+      "score": 90.7,
+      "lo": 88.4,
+      "hi": 92.6,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    }
   },
   "Georgian": {
    "LukeJacob2023/sherpa-onnx-stt_ka_fastconformer_hybrid_large_pc": {
-    "score": 69.1,
-    "rtf": 0.044,
+    "score": 81.8,
+    "rtf": 0.081,
     "metric": "wer",
-    "cer": 0.2006,
-    "wer": 0.3087,
+    "cer": 0.0537,
+    "wer": 0.1818,
     "n": 98
    },
    "csukuangfj/sherpa-onnx-whisper-base": {
@@ -240,15 +1014,23 @@
     "cer": 0.0353,
     "wer": 0.1889,
     "n": 98
+   },
+   "csukuangfj2/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-v2-int8-2026-02-05": {
+    "score": 81.5,
+    "rtf": 1.585,
+    "metric": "wer",
+    "cer": 0.035,
+    "wer": 0.1847,
+    "n": 98
    }
   },
   "Armenian": {
    "LukeJacob2023/sherpa-onnx-fastconformer-hybrid-arm-as": {
-    "score": 82.0,
-    "rtf": 0.02,
+    "score": 92.8,
+    "rtf": 0.08,
     "metric": "wer",
-    "cer": 0.1401,
-    "wer": 0.1795,
+    "cer": 0.0181,
+    "wer": 0.0723,
     "n": 99
    },
    "csukuangfj/sherpa-onnx-whisper-base": {
@@ -273,6 +1055,14 @@
     "metric": "wer",
     "cer": 0.0189,
     "wer": 0.1103,
+    "n": 99
+   },
+   "csukuangfj2/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-v2-int8-2026-02-05": {
+    "score": 89.6,
+    "rtf": 1.644,
+    "metric": "wer",
+    "cer": 0.0193,
+    "wer": 0.104,
     "n": 99
    }
   },
@@ -654,28 +1444,133 @@
   },
   "German": {
    "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
-    "score": 93.4,
+    "score": 79.8,
     "rtf": 0.068,
     "metric": "wer",
     "cer": 0.0259,
     "wer": 0.0665,
-    "n": 95
+    "n": 95,
+    "legacy_score": 93.4,
+    "scenarios": {
+     "long": {
+      "score": 91.3,
+      "lo": 88.5,
+      "hi": 93.9,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 83.9,
+      "lo": 77.9,
+      "hi": 89.2,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 53.0,
+      "lo": 44.0,
+      "hi": 61.1,
+      "n": 90
+     },
+     "short": {
+      "score": 79.5,
+      "lo": 70.2,
+      "hi": 87.8,
+      "n": 60
+     },
+     "noisy": {
+      "score": 68.5,
+      "lo": 63.2,
+      "hi": 73.5,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": true
    },
    "csukuangfj/sherpa-onnx-nemo-transducer-stt_de_fastconformer_hybrid_large_pc-int8": {
-    "score": 95.4,
+    "score": 88.1,
     "rtf": 0.021,
     "metric": "wer",
     "cer": 0.0092,
     "wer": 0.0464,
-    "n": 95
+    "n": 95,
+    "legacy_score": 95.4,
+    "scenarios": {
+     "long": {
+      "score": 94.2,
+      "lo": 92.1,
+      "hi": 96.0,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 90.6,
+      "lo": 87.5,
+      "hi": 93.3,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 76.7,
+      "lo": 71.6,
+      "hi": 81.1,
+      "n": 90
+     },
+     "short": {
+      "score": 86.3,
+      "lo": 79.1,
+      "hi": 92.2,
+      "n": 60
+     },
+     "noisy": {
+      "score": 83.7,
+      "lo": 80.8,
+      "hi": 86.3,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-nemo-stt_de_fastconformer_hybrid_large_pc-int8": {
-    "score": 93.4,
+    "score": 86.4,
     "rtf": 0.027,
     "metric": "wer",
     "cer": 0.0201,
     "wer": 0.0665,
-    "n": 95
+    "n": 95,
+    "legacy_score": 93.4,
+    "scenarios": {
+     "long": {
+      "score": 91.5,
+      "lo": 89.0,
+      "hi": 93.8,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 89.1,
+      "lo": 85.8,
+      "hi": 91.8,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 71.8,
+      "lo": 66.4,
+      "hi": 77.0,
+      "n": 90
+     },
+     "short": {
+      "score": 87.3,
+      "lo": 79.7,
+      "hi": 93.4,
+      "n": 60
+     },
+     "noisy": {
+      "score": 80.4,
+      "lo": 77.3,
+      "hi": 83.5,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-whisper-base": {
     "score": 78.6,
@@ -686,128 +1581,631 @@
     "n": 95
    },
    "csukuangfj/sherpa-onnx-nemo-fast-conformer-transducer-be-de-en-es-fr-hr-it-pl-ru-uk-20k": {
-    "score": 94.3,
+    "score": 84.0,
     "rtf": 0.046,
     "metric": "wer",
     "cer": 0.0134,
     "wer": 0.0569,
-    "n": 95
+    "n": 95,
+    "legacy_score": 94.3,
+    "scenarios": {
+     "long": {
+      "score": 92.0,
+      "lo": 90.1,
+      "hi": 93.8,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 85.9,
+      "lo": 82.4,
+      "hi": 89.2,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 68.1,
+      "lo": 62.0,
+      "hi": 73.6,
+      "n": 90
+     },
+     "short": {
+      "score": 83.1,
+      "lo": 75.1,
+      "hi": 90.3,
+      "n": 60
+     },
+     "noisy": {
+      "score": 77.0,
+      "lo": 73.4,
+      "hi": 80.2,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
-    "score": 93.4,
+    "score": 82.8,
     "rtf": 0.724,
     "metric": "wer",
     "cer": 0.014,
     "wer": 0.0665,
-    "n": 95
+    "n": 95,
+    "legacy_score": 93.4,
+    "scenarios": {
+     "long": {
+      "score": 91.0,
+      "lo": 89.2,
+      "hi": 92.6,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 83.0,
+      "lo": 78.7,
+      "hi": 86.8,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 73.2,
+      "lo": 68.2,
+      "hi": 78.0,
+      "n": 90
+     },
+     "short": {
+      "score": 79.2,
+      "lo": 71.4,
+      "hi": 86.0,
+      "n": 60
+     },
+     "noisy": {
+      "score": 78.1,
+      "lo": 74.6,
+      "hi": 81.1,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
-    "score": 85.2,
+    "score": 68.8,
     "rtf": 0.303,
     "metric": "wer",
     "cer": 0.0315,
     "wer": 0.148,
-    "n": 95
+    "n": 95,
+    "legacy_score": 85.2,
+    "scenarios": {
+     "long": {
+      "score": 82.4,
+      "lo": 80.0,
+      "hi": 84.7,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 67.1,
+      "lo": 62.1,
+      "hi": 71.6,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 50.1,
+      "lo": 44.1,
+      "hi": 56.1,
+      "n": 90
+     },
+     "short": {
+      "score": 65.5,
+      "lo": 56.3,
+      "hi": 73.5,
+      "n": 60
+     },
+     "noisy": {
+      "score": 58.6,
+      "lo": 54.6,
+      "hi": 62.3,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": true
    },
    "csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01": {
-    "score": 95.3,
+    "score": 93.1,
     "rtf": 0.429,
     "metric": "wer",
     "cer": 0.0211,
     "wer": 0.0469,
-    "n": 95
+    "n": 95,
+    "legacy_score": 95.3,
+    "scenarios": {
+     "long": {
+      "score": 94.9,
+      "lo": 93.3,
+      "hi": 96.5,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 94.3,
+      "lo": 92.1,
+      "hi": 96.3,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 87.8,
+      "lo": 83.7,
+      "hi": 91.3,
+      "n": 90
+     },
+     "short": {
+      "score": 93.5,
+      "lo": 89.0,
+      "hi": 97.1,
+      "n": 60
+     },
+     "noisy": {
+      "score": 91.0,
+      "lo": 88.7,
+      "hi": 92.9,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    }
   },
   "Japanese": {
    "reazon-research/reazonspeech-k2-v2": {
-    "score": 92.4,
+    "score": 87.8,
     "rtf": 0.039,
     "metric": "cer",
     "cer": 0.0756,
     "wer": 0.9728,
-    "n": 76
+    "n": 76,
+    "legacy_score": 92.4,
+    "scenarios": {
+     "long": {
+      "score": 91.5,
+      "lo": 88.8,
+      "hi": 94.2,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 88.2,
+      "lo": 83.6,
+      "hi": 92.0,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 86.7,
+      "lo": 82.4,
+      "hi": 90.8,
+      "n": 90
+     },
+     "mixed": {
+      "score": 89.9,
+      "lo": 83.7,
+      "hi": 98.7,
+      "n": 7
+     },
+     "short": {
+      "score": 84.3,
+      "lo": 79.0,
+      "hi": 89.6,
+      "n": 55
+     },
+     "noisy": {
+      "score": 87.5,
+      "lo": 84.2,
+      "hi": 90.5,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17": {
-    "score": 92.7,
+    "score": 79.3,
     "rtf": 0.031,
     "metric": "cer",
     "cer": 0.0735,
     "wer": 1.2062,
-    "n": 76
+    "n": 76,
+    "legacy_score": 92.7,
+    "scenarios": {
+     "long": {
+      "score": 88.2,
+      "n": 120
+     },
+     "short": {
+      "score": 70.8,
+      "n": 55
+     },
+     "noisy": {
+      "score": 79.0,
+      "n": 90
+     },
+     "noisy20": {
+      "score": 80.4,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 77.6,
+      "n": 90
+     },
+     "mixed": {
+      "score": 82.3,
+      "n": 7
+     }
+    },
+    "unstable": true,
+    "weak": false,
+    "source": "external:batch1_2_other_ai_20261202.md"
    },
    "csukuangfj/sherpa-onnx-whisper-base": {
-    "score": 68.9,
+    "score": 58.5,
     "rtf": 0.117,
     "metric": "cer",
     "cer": 0.3113,
     "wer": 1.0661,
-    "n": 76
+    "n": 76,
+    "legacy_score": 68.9,
+    "scenarios": {
+     "long": {
+      "score": 65.4,
+      "n": 120
+     },
+     "short": {
+      "score": 56.7,
+      "n": 55
+     },
+     "noisy": {
+      "score": 53.4,
+      "n": 90
+     },
+     "noisy20": {
+      "score": 59.0,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 47.7,
+      "n": 90
+     },
+     "mixed": {
+      "score": 65.2,
+      "n": 7
+     }
+    },
+    "unstable": true,
+    "weak": true,
+    "source": "external:batch1_2_other_ai_20261202.md"
    },
    "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
-    "score": 89.5,
+    "score": 82.6,
     "rtf": 0.046,
     "metric": "cer",
     "cer": 0.1049,
     "wer": 0.9961,
-    "n": 76
+    "n": 76,
+    "legacy_score": 89.5,
+    "scenarios": {
+     "long": {
+      "score": 86.8,
+      "n": 120
+     },
+     "short": {
+      "score": 77.8,
+      "n": 55
+     },
+     "noisy": {
+      "score": 83.3,
+      "n": 90
+     },
+     "noisy20": {
+      "score": 85.1,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 81.6,
+      "n": 90
+     },
+     "mixed": {
+      "score": 82.1,
+      "n": 7
+     }
+    },
+    "unstable": true,
+    "weak": false,
+    "source": "external:batch1_2_other_ai_20261202.md"
    },
    "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
-    "score": 92.0,
+    "score": 85.0,
     "rtf": 0.199,
     "metric": "cer",
     "cer": 0.0802,
     "wer": 0.716,
-    "n": 76
+    "n": 76,
+    "legacy_score": 92.0,
+    "scenarios": {
+     "long": {
+      "score": 90.1,
+      "n": 120
+     },
+     "short": {
+      "score": 79.5,
+      "n": 55
+     },
+     "noisy": {
+      "score": 85.3,
+      "n": 90
+     },
+     "noisy20": {
+      "score": 86.8,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 83.8,
+      "n": 90
+     },
+     "mixed": {
+      "score": 73.1,
+      "n": 7
+     }
+    },
+    "unstable": true,
+    "weak": false,
+    "source": "external:batch1_2_other_ai_20261202.md"
    },
    "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
-    "score": 84.6,
+    "score": 69.6,
     "rtf": 0.857,
     "metric": "cer",
     "cer": 0.1545,
     "wer": 1.0156,
-    "n": 76
+    "n": 76,
+    "legacy_score": 84.6,
+    "scenarios": {
+     "long": {
+      "score": 79.0,
+      "lo": 71.9,
+      "hi": 83.8,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 76.2,
+      "lo": 70.7,
+      "hi": 80.9,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 69.9,
+      "lo": 63.4,
+      "hi": 75.4,
+      "n": 90
+     },
+     "mixed": {
+      "score": 74.2,
+      "lo": 68.1,
+      "hi": 82.4,
+      "n": 7
+     },
+     "short": {
+      "score": 56.7,
+      "lo": 41.5,
+      "hi": 69.4,
+      "n": 55
+     },
+     "noisy": {
+      "score": 73.1,
+      "lo": 68.8,
+      "hi": 76.8,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": true
    },
    "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
-    "score": 79.7,
+    "score": 60.0,
     "rtf": 0.337,
     "metric": "cer",
     "cer": 0.203,
     "wer": 1.0856,
-    "n": 76
+    "n": 76,
+    "legacy_score": 79.7,
+    "scenarios": {
+     "long": {
+      "score": 70.5,
+      "n": 120
+     },
+     "short": {
+      "score": 43.7,
+      "n": 55
+     },
+     "noisy": {
+      "score": 65.7,
+      "n": 90
+     },
+     "noisy20": {
+      "score": 69.7,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 61.6,
+      "n": 90
+     },
+     "mixed": {
+      "score": 71.5,
+      "n": 7
+     }
+    },
+    "unstable": true,
+    "weak": true,
+    "source": "external:batch1_2_other_ai_20261202.md"
    },
    "csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01": {
-    "score": 87.4,
+    "score": 90.1,
     "rtf": 0.414,
     "metric": "cer",
     "cer": 0.1263,
     "wer": 0.6848,
-    "n": 76
+    "n": 76,
+    "legacy_score": 87.4,
+    "scenarios": {
+     "long": {
+      "score": 89.4,
+      "lo": 85.6,
+      "hi": 92.7,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 89.3,
+      "lo": 85.3,
+      "hi": 92.8,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 88.7,
+      "lo": 85.0,
+      "hi": 91.7,
+      "n": 90
+     },
+     "mixed": {
+      "score": 85.4,
+      "lo": 79.9,
+      "hi": 93.2,
+      "n": 7
+     },
+     "short": {
+      "score": 91.9,
+      "lo": 88.5,
+      "hi": 95.0,
+      "n": 55
+     },
+     "noisy": {
+      "score": 89.0,
+      "lo": 86.2,
+      "hi": 91.4,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    }
   },
   "Korean": {
    "csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17": {
-    "score": 93.8,
+    "score": 80.4,
     "rtf": 0.033,
     "metric": "cer",
     "cer": 0.0622,
     "wer": 0.2036,
-    "n": 93
+    "n": 93,
+    "legacy_score": 93.8,
+    "scenarios": {
+     "long": {
+      "score": 91.8,
+      "n": 120
+     },
+     "short": {
+      "score": 70.9,
+      "n": 60
+     },
+     "noisy": {
+      "score": 78.6,
+      "n": 90
+     },
+     "noisy20": {
+      "score": 85.5,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 71.7,
+      "n": 90
+     },
+     "mixed": {
+      "score": 82.9,
+      "n": 14
+     }
+    },
+    "unstable": true,
+    "weak": false,
+    "source": "external:batch1_2_other_ai_20261202.md"
    },
    "csukuangfj/sherpa-onnx-whisper-base": {
-    "score": 75.2,
+    "score": 62.9,
     "rtf": 0.111,
     "metric": "cer",
     "cer": 0.2485,
     "wer": 0.5223,
-    "n": 93
+    "n": 93,
+    "legacy_score": 75.2,
+    "scenarios": {
+     "long": {
+      "score": 70.8,
+      "n": 120
+     },
+     "short": {
+      "score": 60.9,
+      "n": 60
+     },
+     "noisy": {
+      "score": 56.9,
+      "n": 90
+     },
+     "noisy20": {
+      "score": 63.2,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 50.5,
+      "n": 90
+     },
+     "mixed": {
+      "score": 67.2,
+      "n": 14
+     }
+    },
+    "unstable": true,
+    "weak": true,
+    "source": "external:batch1_2_other_ai_20261202.md"
    },
    "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
-    "score": 66.2,
+    "score": 56.0,
     "rtf": 0.061,
     "metric": "cer",
     "cer": 0.3382,
     "wer": 0.6686,
-    "n": 93
+    "n": 93,
+    "legacy_score": 66.2,
+    "scenarios": {
+     "long": {
+      "score": 62.5,
+      "n": 120
+     },
+     "short": {
+      "score": 51.8,
+      "n": 60
+     },
+     "noisy": {
+      "score": 53.6,
+      "n": 90
+     },
+     "noisy20": {
+      "score": 58.4,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 48.8,
+      "n": 90
+     },
+     "mixed": {
+      "score": 56.9,
+      "n": 14
+     }
+    },
+    "unstable": true,
+    "weak": true,
+    "source": "external:batch1_2_other_ai_20261202.md"
    },
    "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
     "score": 0.0,
@@ -815,65 +2213,347 @@
     "metric": "cer",
     "cer": 3.882,
     "wer": 3.1241,
-    "n": 93
+    "n": 93,
+    "legacy_score": 0.0,
+    "scenarios": {
+     "long": {
+      "score": 0.0,
+      "n": 120
+     },
+     "short": {
+      "score": 0.0,
+      "n": 60
+     },
+     "noisy": {
+      "score": 0.0,
+      "n": 90
+     },
+     "noisy20": {
+      "score": 0.0,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 0.0,
+      "n": 90
+     },
+     "mixed": {
+      "score": 0.0,
+      "n": 14
+     }
+    },
+    "unstable": true,
+    "weak": true,
+    "source": "external:batch1_2_other_ai_20261202.md"
    },
    "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
-    "score": 91.5,
+    "score": 84.3,
     "rtf": 0.811,
     "metric": "cer",
     "cer": 0.0852,
     "wer": 0.2571,
-    "n": 93
+    "n": 93,
+    "legacy_score": 91.5,
+    "scenarios": {
+     "long": {
+      "score": 88.7,
+      "lo": 87.2,
+      "hi": 90.3,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 86.1,
+      "lo": 83.7,
+      "hi": 88.5,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 76.6,
+      "lo": 73.0,
+      "hi": 79.9,
+      "n": 90
+     },
+     "mixed": {
+      "score": 81.5,
+      "lo": 76.0,
+      "hi": 86.0,
+      "n": 14
+     },
+     "short": {
+      "score": 83.0,
+      "lo": 78.7,
+      "hi": 86.8,
+      "n": 60
+     },
+     "noisy": {
+      "score": 81.3,
+      "lo": 79.3,
+      "hi": 83.4,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
-    "score": 88.1,
+    "score": 79.2,
     "rtf": 0.366,
     "metric": "cer",
     "cer": 0.1187,
     "wer": 0.3425,
-    "n": 93
+    "n": 93,
+    "legacy_score": 88.1,
+    "scenarios": {
+     "long": {
+      "score": 84.6,
+      "n": 120
+     },
+     "short": {
+      "score": 75.9,
+      "n": 60
+     },
+     "noisy": {
+      "score": 77.2,
+      "n": 90
+     },
+     "noisy20": {
+      "score": 82.5,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 72.0,
+      "n": 90
+     },
+     "mixed": {
+      "score": 78.0,
+      "n": 14
+     }
+    },
+    "unstable": true,
+    "weak": false,
+    "source": "external:batch1_2_other_ai_20261202.md"
    },
    "csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01": {
-    "score": 93.6,
+    "score": 88.7,
     "rtf": 0.389,
     "metric": "cer",
     "cer": 0.0644,
     "wer": 0.1701,
-    "n": 93
+    "n": 93,
+    "legacy_score": 93.6,
+    "scenarios": {
+     "long": {
+      "score": 91.9,
+      "lo": 90.2,
+      "hi": 93.6,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 90.1,
+      "lo": 87.1,
+      "hi": 92.7,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 83.0,
+      "lo": 79.5,
+      "hi": 86.2,
+      "n": 90
+     },
+     "mixed": {
+      "score": 81.9,
+      "lo": 74.3,
+      "hi": 87.5,
+      "n": 14
+     },
+     "short": {
+      "score": 87.6,
+      "lo": 83.1,
+      "hi": 92.0,
+      "n": 60
+     },
+     "noisy": {
+      "score": 86.5,
+      "lo": 84.3,
+      "hi": 88.8,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    }
   },
   "Portuguese": {
    "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
-    "score": 94.0,
+    "score": 87.8,
     "rtf": 0.077,
     "metric": "wer",
     "cer": 0.0244,
     "wer": 0.0603,
-    "n": 88
+    "n": 88,
+    "legacy_score": 94.0,
+    "scenarios": {
+     "long": {
+      "score": 94.4,
+      "lo": 92.8,
+      "hi": 95.9,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 88.0,
+      "lo": 83.8,
+      "hi": 91.8,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 81.2,
+      "lo": 75.6,
+      "hi": 86.2,
+      "n": 90
+     },
+     "short": {
+      "score": 84.3,
+      "lo": 76.2,
+      "hi": 91.3,
+      "n": 60
+     },
+     "noisy": {
+      "score": 84.6,
+      "lo": 81.0,
+      "hi": 87.7,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-nemo-stt_pt_fastconformer_hybrid_large_pc-int8": {
-    "score": 93.1,
+    "score": 90.0,
     "rtf": 0.027,
     "metric": "wer",
     "cer": 0.0258,
     "wer": 0.0695,
-    "n": 88
+    "n": 88,
+    "legacy_score": 93.1,
+    "scenarios": {
+     "long": {
+      "score": 94.3,
+      "lo": 92.8,
+      "hi": 95.7,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 91.6,
+      "lo": 89.1,
+      "hi": 94.0,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 85.1,
+      "lo": 81.1,
+      "hi": 89.3,
+      "n": 90
+     },
+     "short": {
+      "score": 87.5,
+      "lo": 81.1,
+      "hi": 93.4,
+      "n": 60
+     },
+     "noisy": {
+      "score": 88.3,
+      "lo": 86.0,
+      "hi": 90.6,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-nemo-transducer-stt_pt_fastconformer_hybrid_large_pc-int8": {
-    "score": 93.2,
+    "score": 91.5,
     "rtf": 0.021,
     "metric": "wer",
     "cer": 0.0241,
     "wer": 0.0685,
-    "n": 88
+    "n": 88,
+    "legacy_score": 93.2,
+    "scenarios": {
+     "long": {
+      "score": 94.8,
+      "lo": 93.5,
+      "hi": 96.0,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 92.2,
+      "lo": 89.9,
+      "hi": 94.3,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 87.6,
+      "lo": 84.1,
+      "hi": 91.0,
+      "n": 90
+     },
+     "short": {
+      "score": 89.7,
+      "lo": 83.8,
+      "hi": 94.8,
+      "n": 60
+     },
+     "noisy": {
+      "score": 89.9,
+      "lo": 87.9,
+      "hi": 91.9,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-whisper-base": {
-    "score": 84.8,
+    "score": 65.4,
     "rtf": 0.106,
     "metric": "wer",
     "cer": 0.0578,
     "wer": 0.152,
-    "n": 88
+    "n": 88,
+    "legacy_score": 84.8,
+    "scenarios": {
+     "long": {
+      "score": 77.8,
+      "lo": 73.4,
+      "hi": 82.1,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 65.8,
+      "lo": 58.5,
+      "hi": 72.4,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 53.6,
+      "lo": 46.2,
+      "hi": 61.4,
+      "n": 90
+     },
+     "short": {
+      "score": 58.7,
+      "lo": 45.0,
+      "hi": 71.6,
+      "n": 60
+     },
+     "noisy": {
+      "score": 59.7,
+      "lo": 54.3,
+      "hi": 64.6,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": true
    },
    "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
     "score": 7.9,
@@ -892,94 +2572,479 @@
     "n": 88
    },
    "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
-    "score": 92.6,
+    "score": 85.3,
     "rtf": 0.947,
     "metric": "wer",
     "cer": 0.0218,
     "wer": 0.0738,
-    "n": 88
+    "n": 88,
+    "legacy_score": 92.6,
+    "scenarios": {
+     "long": {
+      "score": 92.7,
+      "lo": 90.4,
+      "hi": 94.5,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 85.8,
+      "lo": 82.3,
+      "hi": 89.0,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 75.2,
+      "lo": 69.3,
+      "hi": 80.7,
+      "n": 90
+     },
+     "short": {
+      "score": 82.6,
+      "lo": 74.1,
+      "hi": 89.9,
+      "n": 60
+     },
+     "noisy": {
+      "score": 80.5,
+      "lo": 77.2,
+      "hi": 83.4,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
-    "score": 85.0,
+    "score": 72.8,
     "rtf": 0.339,
     "metric": "wer",
     "cer": 0.0421,
     "wer": 0.15,
-    "n": 88
+    "n": 88,
+    "legacy_score": 85.0,
+    "scenarios": {
+     "long": {
+      "score": 84.5,
+      "lo": 81.6,
+      "hi": 87.4,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 73.9,
+      "lo": 68.8,
+      "hi": 78.6,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 61.0,
+      "lo": 54.8,
+      "hi": 67.1,
+      "n": 90
+     },
+     "short": {
+      "score": 66.5,
+      "lo": 56.8,
+      "hi": 76.5,
+      "n": 60
+     },
+     "noisy": {
+      "score": 67.5,
+      "lo": 63.5,
+      "hi": 71.3,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": true
    },
    "csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01": {
-    "score": 95.4,
+    "score": 93.6,
     "rtf": 0.446,
     "metric": "wer",
     "cer": 0.0186,
     "wer": 0.0458,
-    "n": 88
+    "n": 88,
+    "legacy_score": 95.4,
+    "scenarios": {
+     "long": {
+      "score": 97.0,
+      "lo": 96.0,
+      "hi": 97.8,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 96.0,
+      "lo": 94.1,
+      "hi": 97.6,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 91.5,
+      "lo": 88.0,
+      "hi": 94.7,
+      "n": 90
+     },
+     "short": {
+      "score": 90.0,
+      "lo": 82.1,
+      "hi": 95.8,
+      "n": 60
+     },
+     "noisy": {
+      "score": 93.8,
+      "lo": 91.8,
+      "hi": 95.6,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    }
   },
   "Russian": {
    "csukuangfj/sherpa-onnx-nemo-ctc-giga-am-v3-russian-2025-12-16": {
-    "score": 95.2,
+    "score": 94.3,
     "rtf": 0.067,
     "metric": "wer",
     "cer": 0.0091,
     "wer": 0.0482,
-    "n": 97
+    "n": 97,
+    "legacy_score": 95.2,
+    "scenarios": {
+     "long": {
+      "score": 96.1,
+      "lo": 94.6,
+      "hi": 97.4,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 95.0,
+      "lo": 92.6,
+      "hi": 97.0,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 90.6,
+      "lo": 86.7,
+      "hi": 93.9,
+      "n": 90
+     },
+     "short": {
+      "score": 94.0,
+      "lo": 89.3,
+      "hi": 98.0,
+      "n": 51
+     },
+     "noisy": {
+      "score": 92.8,
+      "lo": 90.7,
+      "hi": 94.8,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-nemo-ctc-giga-am-v2-russian-2025-04-19": {
-    "score": 95.2,
+    "score": 94.4,
     "rtf": 0.118,
     "metric": "wer",
     "cer": 0.0089,
     "wer": 0.0476,
-    "n": 97
+    "n": 97,
+    "legacy_score": 95.2,
+    "scenarios": {
+     "long": {
+      "score": 95.8,
+      "lo": 94.1,
+      "hi": 97.1,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 94.2,
+      "lo": 92.0,
+      "hi": 96.2,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 90.8,
+      "lo": 87.6,
+      "hi": 94.0,
+      "n": 90
+     },
+     "short": {
+      "score": 95.0,
+      "lo": 90.9,
+      "hi": 98.6,
+      "n": 51
+     },
+     "noisy": {
+      "score": 92.5,
+      "lo": 90.7,
+      "hi": 94.3,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-nemo-ctc-giga-am-russian-2024-10-24": {
-    "score": 93.3,
+    "score": 92.5,
     "rtf": 0.13,
     "metric": "wer",
     "cer": 0.0135,
     "wer": 0.0672,
-    "n": 97
+    "n": 97,
+    "legacy_score": 93.3,
+    "scenarios": {
+     "long": {
+      "score": 95.9,
+      "lo": 94.4,
+      "hi": 97.0,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 93.3,
+      "lo": 91.0,
+      "hi": 95.4,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 84.7,
+      "lo": 79.9,
+      "hi": 89.2,
+      "n": 90
+     },
+     "short": {
+      "score": 92.5,
+      "lo": 85.7,
+      "hi": 97.8,
+      "n": 51
+     },
+     "noisy": {
+      "score": 89.0,
+      "lo": 86.3,
+      "hi": 91.4,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-nemo-transducer-giga-am-v3-russian-2025-12-16": {
-    "score": 95.9,
+    "score": 94.7,
     "rtf": 0.044,
     "metric": "wer",
     "cer": 0.0083,
     "wer": 0.0415,
-    "n": 97
+    "n": 97,
+    "legacy_score": 95.9,
+    "scenarios": {
+     "long": {
+      "score": 96.7,
+      "lo": 95.3,
+      "hi": 97.8,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 95.5,
+      "lo": 93.4,
+      "hi": 97.2,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 91.6,
+      "lo": 88.1,
+      "hi": 94.7,
+      "n": 90
+     },
+     "short": {
+      "score": 94.0,
+      "lo": 89.3,
+      "hi": 98.0,
+      "n": 51
+     },
+     "noisy": {
+      "score": 93.5,
+      "lo": 91.5,
+      "hi": 95.4,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-nemo-transducer-giga-am-v2-russian-2025-04-19": {
-    "score": 94.9,
+    "score": 95.3,
     "rtf": 0.087,
     "metric": "wer",
     "cer": 0.0093,
     "wer": 0.051,
-    "n": 97
+    "n": 97,
+    "legacy_score": 94.9,
+    "scenarios": {
+     "long": {
+      "score": 96.0,
+      "lo": 94.4,
+      "hi": 97.2,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 95.4,
+      "lo": 93.2,
+      "hi": 97.2,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 92.3,
+      "lo": 89.7,
+      "hi": 94.8,
+      "n": 90
+     },
+     "short": {
+      "score": 96.0,
+      "lo": 92.5,
+      "hi": 99.0,
+      "n": 51
+     },
+     "noisy": {
+      "score": 93.8,
+      "lo": 92.2,
+      "hi": 95.4,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-nemo-transducer-giga-am-russian-2024-10-24": {
-    "score": 94.3,
+    "score": 93.5,
     "rtf": 0.097,
     "metric": "wer",
     "cer": 0.0116,
     "wer": 0.0566,
-    "n": 97
+    "n": 97,
+    "legacy_score": 94.3,
+    "scenarios": {
+     "long": {
+      "score": 96.8,
+      "lo": 95.6,
+      "hi": 97.8,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 92.4,
+      "lo": 87.7,
+      "hi": 95.9,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 82.8,
+      "lo": 76.0,
+      "hi": 89.7,
+      "n": 90
+     },
+     "short": {
+      "score": 96.0,
+      "lo": 90.9,
+      "hi": 99.5,
+      "n": 51
+     },
+     "noisy": {
+      "score": 87.6,
+      "lo": 83.6,
+      "hi": 91.6,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-nemo-transducer-punct-giga-am-v3-russian-2025-12-16": {
-    "score": 95.7,
+    "score": 93.8,
     "rtf": 0.045,
     "metric": "wer",
     "cer": 0.0096,
     "wer": 0.0426,
-    "n": 97
+    "n": 97,
+    "legacy_score": 95.7,
+    "scenarios": {
+     "long": {
+      "score": 95.3,
+      "lo": 93.8,
+      "hi": 96.7,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 93.7,
+      "lo": 91.3,
+      "hi": 95.8,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 90.2,
+      "lo": 86.8,
+      "hi": 93.2,
+      "n": 90
+     },
+     "short": {
+      "score": 94.0,
+      "lo": 90.2,
+      "hi": 97.4,
+      "n": 51
+     },
+     "noisy": {
+      "score": 92.0,
+      "lo": 89.9,
+      "hi": 93.9,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
-    "score": 92.8,
+    "score": 82.8,
     "rtf": 0.065,
     "metric": "wer",
     "cer": 0.0151,
     "wer": 0.0723,
-    "n": 97
+    "n": 97,
+    "legacy_score": 92.8,
+    "scenarios": {
+     "long": {
+      "score": 90.6,
+      "lo": 88.1,
+      "hi": 92.6,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 82.4,
+      "lo": 77.5,
+      "hi": 86.9,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 70.0,
+      "lo": 63.9,
+      "hi": 76.1,
+      "n": 90
+     },
+     "short": {
+      "score": 81.6,
+      "lo": 71.4,
+      "hi": 89.9,
+      "n": 51
+     },
+     "noisy": {
+      "score": 76.2,
+      "lo": 72.0,
+      "hi": 80.0,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-whisper-base": {
     "score": 76.2,
@@ -990,28 +3055,133 @@
     "n": 97
    },
    "alphacep/vosk-model-ru": {
-    "score": 93.7,
+    "score": 88.9,
     "rtf": 0.015,
     "metric": "wer",
     "cer": 0.0139,
     "wer": 0.0633,
-    "n": 97
+    "n": 97,
+    "legacy_score": 93.7,
+    "scenarios": {
+     "long": {
+      "score": 91.6,
+      "lo": 89.2,
+      "hi": 93.6,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 86.9,
+      "lo": 83.3,
+      "hi": 90.3,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 81.4,
+      "lo": 76.9,
+      "hi": 85.8,
+      "n": 90
+     },
+     "short": {
+      "score": 91.0,
+      "lo": 86.2,
+      "hi": 95.3,
+      "n": 51
+     },
+     "noisy": {
+      "score": 84.2,
+      "lo": 81.4,
+      "hi": 86.9,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-nemo-fast-conformer-transducer-be-de-en-es-fr-hr-it-pl-ru-uk-20k": {
-    "score": 89.3,
+    "score": 76.6,
     "rtf": 0.043,
     "metric": "wer",
     "cer": 0.038,
     "wer": 0.107,
-    "n": 97
+    "n": 97,
+    "legacy_score": 89.3,
+    "scenarios": {
+     "long": {
+      "score": 87.4,
+      "lo": 83.3,
+      "hi": 90.9,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 84.5,
+      "lo": 80.5,
+      "hi": 88.0,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 72.1,
+      "lo": 67.3,
+      "hi": 77.3,
+      "n": 90
+     },
+     "short": {
+      "score": 64.2,
+      "lo": 53.7,
+      "hi": 74.2,
+      "n": 51
+     },
+     "noisy": {
+      "score": 78.3,
+      "lo": 75.2,
+      "hi": 81.5,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": true
    },
    "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
-    "score": 89.7,
+    "score": 78.6,
     "rtf": 0.87,
     "metric": "wer",
     "cer": 0.0202,
     "wer": 0.1031,
-    "n": 97
+    "n": 97,
+    "legacy_score": 89.7,
+    "scenarios": {
+     "long": {
+      "score": 88.8,
+      "lo": 86.0,
+      "hi": 91.2,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 78.2,
+      "lo": 73.1,
+      "hi": 82.7,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 66.5,
+      "lo": 61.0,
+      "hi": 72.0,
+      "n": 90
+     },
+     "short": {
+      "score": 74.6,
+      "lo": 65.4,
+      "hi": 82.9,
+      "n": 51
+     },
+     "noisy": {
+      "score": 72.3,
+      "lo": 68.5,
+      "hi": 75.8,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
     "score": 73.3,
@@ -1489,32 +3659,153 @@
     "cer": 0.4038,
     "wer": 1.031,
     "n": 100
+   },
+   "csukuangfj2/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-v2-int8-2026-02-05": {
+    "score": 89.0,
+    "rtf": 1.717,
+    "metric": "wer",
+    "cer": 0.0268,
+    "wer": 0.1102,
+    "n": 100
+   },
+   "csukuangfj/sherpa-onnx-whisper-turbo": {
+    "score": 88.4,
+    "rtf": 2.858,
+    "metric": "wer",
+    "cer": 0.0287,
+    "wer": 0.1157,
+    "n": 100
    }
   },
   "Italian": {
    "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
-    "score": 96.3,
+    "score": 89.0,
     "rtf": 0.062,
     "metric": "wer",
     "cer": 0.014,
     "wer": 0.037,
-    "n": 92
+    "n": 92,
+    "legacy_score": 96.3,
+    "scenarios": {
+     "long": {
+      "score": 95.2,
+      "lo": 93.6,
+      "hi": 96.5,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 89.3,
+      "lo": 85.0,
+      "hi": 93.5,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 79.1,
+      "lo": 72.5,
+      "hi": 85.4,
+      "n": 90
+     },
+     "short": {
+      "score": 87.5,
+      "lo": 77.2,
+      "hi": 95.7,
+      "n": 60
+     },
+     "noisy": {
+      "score": 84.2,
+      "lo": 80.5,
+      "hi": 88.1,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-nemo-fast-conformer-transducer-be-de-en-es-fr-hr-it-pl-ru-uk-20k": {
-    "score": 93.0,
+    "score": 89.4,
     "rtf": 0.02,
     "metric": "wer",
     "cer": 0.0172,
     "wer": 0.0697,
-    "n": 92
+    "n": 92,
+    "legacy_score": 93.0,
+    "scenarios": {
+     "long": {
+      "score": 93.6,
+      "lo": 92.2,
+      "hi": 95.0,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 89.1,
+      "lo": 85.6,
+      "hi": 92.4,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 81.1,
+      "lo": 76.0,
+      "hi": 85.6,
+      "n": 90
+     },
+     "short": {
+      "score": 89.4,
+      "lo": 84.6,
+      "hi": 94.2,
+      "n": 60
+     },
+     "noisy": {
+      "score": 85.1,
+      "lo": 82.1,
+      "hi": 88.2,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": false
    },
    "k2-fsa/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25": {
-    "score": 91.1,
+    "score": 83.5,
     "rtf": 0.232,
     "metric": "wer",
     "cer": 0.0394,
     "wer": 0.089,
-    "n": 92
+    "n": 92,
+    "legacy_score": 91.1,
+    "scenarios": {
+     "long": {
+      "score": 89.1,
+      "lo": 86.3,
+      "hi": 91.4,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 84.5,
+      "lo": 79.4,
+      "hi": 89.0,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 77.9,
+      "lo": 72.2,
+      "hi": 83.1,
+      "n": 90
+     },
+     "short": {
+      "score": 80.2,
+      "lo": 72.6,
+      "hi": 87.0,
+      "n": 60
+     },
+     "noisy": {
+      "score": 81.2,
+      "lo": 77.3,
+      "hi": 84.7,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-whisper-base": {
     "score": 79.6,
@@ -1525,28 +3816,133 @@
     "n": 92
    },
    "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
-    "score": 94.6,
+    "score": 88.4,
     "rtf": 0.69,
     "metric": "wer",
     "cer": 0.0152,
     "wer": 0.0539,
-    "n": 92
+    "n": 92,
+    "legacy_score": 94.6,
+    "scenarios": {
+     "long": {
+      "score": 93.0,
+      "lo": 90.9,
+      "hi": 94.9,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 89.0,
+      "lo": 85.6,
+      "hi": 92.2,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 78.6,
+      "lo": 72.8,
+      "hi": 84.1,
+      "n": 90
+     },
+     "short": {
+      "score": 88.3,
+      "lo": 82.0,
+      "hi": 94.1,
+      "n": 60
+     },
+     "noisy": {
+      "score": 83.8,
+      "lo": 80.5,
+      "hi": 87.1,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": false
    },
    "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
-    "score": 89.8,
+    "score": 77.4,
     "rtf": 0.39,
     "metric": "wer",
     "cer": 0.0228,
     "wer": 0.1021,
-    "n": 92
+    "n": 92,
+    "legacy_score": 89.8,
+    "scenarios": {
+     "long": {
+      "score": 86.8,
+      "lo": 84.6,
+      "hi": 89.1,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 75.2,
+      "lo": 71.0,
+      "hi": 79.1,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 65.3,
+      "lo": 59.5,
+      "hi": 70.4,
+      "n": 90
+     },
+     "short": {
+      "score": 75.1,
+      "lo": 67.7,
+      "hi": 82.0,
+      "n": 60
+     },
+     "noisy": {
+      "score": 70.2,
+      "lo": 66.9,
+      "hi": 73.7,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": false
    },
    "csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01": {
-    "score": 97.5,
+    "score": 94.8,
     "rtf": 0.202,
     "metric": "wer",
     "cer": 0.0085,
     "wer": 0.025,
-    "n": 92
+    "n": 92,
+    "legacy_score": 97.5,
+    "scenarios": {
+     "long": {
+      "score": 97.3,
+      "lo": 96.2,
+      "hi": 98.2,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 94.5,
+      "lo": 91.9,
+      "hi": 96.8,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 91.5,
+      "lo": 87.9,
+      "hi": 94.5,
+      "n": 90
+     },
+     "short": {
+      "score": 94.1,
+      "lo": 89.1,
+      "hi": 97.9,
+      "n": 60
+     },
+     "noisy": {
+      "score": 93.0,
+      "lo": 90.9,
+      "hi": 94.9,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    }
   },
   "Ukrainian": {
@@ -1825,12 +4221,47 @@
   },
   "Hindi": {
    "Sporer/sherpa-onnx-indic-conformer-600m-ctc-hi-int8": {
-    "score": 89.2,
+    "score": 84.7,
     "rtf": 0.37,
     "metric": "wer",
     "cer": 0.0377,
     "wer": 0.108,
-    "n": 102
+    "n": 102,
+    "legacy_score": 89.2,
+    "scenarios": {
+     "long": {
+      "score": 86.4,
+      "lo": 83.2,
+      "hi": 89.2,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 86.4,
+      "lo": 83.5,
+      "hi": 89.3,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 78.9,
+      "lo": 75.0,
+      "hi": 82.4,
+      "n": 90
+     },
+     "short": {
+      "score": 85.0,
+      "lo": 80.5,
+      "hi": 89.1,
+      "n": 60
+     },
+     "noisy": {
+      "score": 82.7,
+      "lo": 80.4,
+      "hi": 85.1,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    },
    "k2-fsa/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25": {
     "score": 67.5,
@@ -1889,20 +4320,90 @@
     "n": 102
    },
    "parismitaglobalsolutions/indicconformer-sherpa-onnx": {
-    "score": 88.5,
+    "score": 85.5,
     "rtf": 0.049,
     "metric": "wer",
     "cer": 0.0537,
     "wer": 0.1149,
-    "n": 102
+    "n": 102,
+    "legacy_score": 88.5,
+    "scenarios": {
+     "long": {
+      "score": 88.6,
+      "lo": 85.6,
+      "hi": 91.0,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 87.9,
+      "lo": 85.5,
+      "hi": 90.2,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 80.0,
+      "lo": 76.7,
+      "hi": 83.4,
+      "n": 90
+     },
+     "short": {
+      "score": 83.9,
+      "lo": 79.0,
+      "hi": 88.5,
+      "n": 60
+     },
+     "noisy": {
+      "score": 84.0,
+      "lo": 81.8,
+      "hi": 85.9,
+      "n": 90
+     }
+    },
+    "unstable": false,
+    "weak": false
    },
    "daxpatel235/sherpa-onnx-indicconformer-hi-ctc-int8": {
-    "score": 87.8,
+    "score": 83.6,
     "rtf": 0.082,
     "metric": "wer",
     "cer": 0.0581,
     "wer": 0.1223,
-    "n": 102
+    "n": 102,
+    "legacy_score": 87.8,
+    "scenarios": {
+     "long": {
+      "score": 87.4,
+      "lo": 84.3,
+      "hi": 89.8,
+      "n": 120
+     },
+     "noisy20": {
+      "score": 86.5,
+      "lo": 84.1,
+      "hi": 88.9,
+      "n": 90
+     },
+     "noisy10": {
+      "score": 76.8,
+      "lo": 73.2,
+      "hi": 80.7,
+      "n": 90
+     },
+     "short": {
+      "score": 81.8,
+      "lo": 76.8,
+      "hi": 86.9,
+      "n": 60
+     },
+     "noisy": {
+      "score": 81.7,
+      "lo": 79.7,
+      "hi": 84.1,
+      "n": 90
+     }
+    },
+    "unstable": true,
+    "weak": false
    }
   },
   "Persian": {
@@ -2321,6 +4822,14 @@
     "cer": 0.3901,
     "wer": 0.8518,
     "n": 94
+   },
+   "fussraider/canary-1b-v2-sherpa-onnx-int8": {
+    "score": 78.4,
+    "rtf": 1.139,
+    "metric": "wer",
+    "cer": 0.0854,
+    "wer": 0.2162,
+    "n": 94
    }
   },
   "Lithuanian": {
@@ -2629,6 +5138,14 @@
     "cer": 0.3985,
     "wer": 0.8873,
     "n": 94
+   },
+   "fussraider/canary-1b-v2-sherpa-onnx-int8": {
+    "score": 76.8,
+    "rtf": 0.425,
+    "metric": "wer",
+    "cer": 0.2564,
+    "wer": 0.2315,
+    "n": 94
    }
   },
   "Swedish": {
@@ -2752,6 +5269,14 @@
     "metric": "wer",
     "cer": 0.225,
     "wer": 0.7326,
+    "n": 93
+   },
+   "fussraider/canary-1b-v2-sherpa-onnx-int8": {
+    "score": 84.0,
+    "rtf": 1.09,
+    "metric": "wer",
+    "cer": 0.0655,
+    "wer": 0.1602,
     "n": 93
    }
   },
@@ -4062,8 +6587,8 @@
  },
  "scenario_method": {
   "version": 1,
-  "generated": "2026-12-02",
+  "generated": "2026-12-03",
   "overall": "mean(long, short, noisy=mean(snr20,snr10))",
-  "note": "score = 综合分；legacy_score = 旧 FLEURS 长句分"
+  "note": "score = 综合分；legacy_score = 旧 FLEURS 长句分；source 标明数据来自其他机器的报告"
  }
 }
