@@ -17,12 +17,10 @@ void dispatch(uiohook_event* const event)
     if (!pressed && event->type != EVENT_MOUSE_RELEASED) return;
 
     const int button = event->data.mouse.button;
-    if (button != MOUSE_BUTTON3 && button != MOUSE_BUTTON4 && button != MOUSE_BUTTON5) return;
+    if (button != MOUSE_BUTTON1) return;
 
     MouseHook* hook = g_hook.load();
     if (!hook) return;
-    // 钩子回调必须立刻返回：Windows 低层钩子超时（默认约 300ms）会被系统直接摘掉。
-    // 以 hook 为上下文对象：它先于回调析构时，排队的调用会被 Qt 丢弃
     QMetaObject::invokeMethod(hook, [hook, pressed, button]() {
         if (pressed) emit hook->buttonPressed(button);
         else emit hook->buttonReleased(button);

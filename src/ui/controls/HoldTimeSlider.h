@@ -14,7 +14,7 @@ public:
     explicit HoldTimeSlider(QWidget* parent = nullptr);
 
     int value() const;
-    void setValue(int ms);   // 不会触发 valueChanged 之外的副作用；超出范围按边界取
+    void setValue(int ms); 
 
 signals:
     void valueChanged(int ms);
@@ -25,13 +25,12 @@ protected:
 private:
     void setupUi();
     void retranslate();
+    void applyAccent();   // 按当前主题的高亮色刷新滑块与档位配色
     void syncPresets(int ms);
 
     struct Preset { int ms; QPushButton* button; };
 
     QSlider* m_slider = nullptr;
     QLabel* m_valueLabel = nullptr;
-    QLabel* m_minLabel = nullptr;
-    QLabel* m_maxLabel = nullptr;
     QList<Preset> m_presets;
 };

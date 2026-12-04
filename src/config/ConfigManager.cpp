@@ -83,7 +83,6 @@ bool ConfigManager::load() {
     if (m_config.hotkey.isEmpty()) m_config.hotkey = kDefaultHotkey;
     m_config.backend = static_cast<AsrBackendKind>(s.value("backend").toInt());
     m_config.mouseHold.enabled = s.value("mouseHoldEnabled", false).toBool();
-    m_config.mouseHold.button = static_cast<MouseHoldButton>(std::clamp(s.value("mouseHoldButton", 0).toInt(), 0, 2));
     m_config.mouseHold.holdMs = std::clamp(s.value("mouseHoldMs", kMouseHoldDefaultMs).toInt(), kMouseHoldMinMs, kMouseHoldMaxMs);
     m_config.groqKey = s.value("groqKey").toString();
     m_config.replaceRules = s.value("replaceRules").toString();
@@ -95,7 +94,6 @@ bool ConfigManager::load() {
         m_config.liveCaptionX = std::clamp(s.value("liveCaptionX", 0.5).toDouble(), 0.0, 1.0);
         m_config.liveCaptionY = std::clamp(s.value("liveCaptionY", 1.0).toDouble(), 0.0, 1.0);
     } else {
-        // 老版本只有「上/下 × 左/中/右」六个预设：x = 0/0.5/1、y = 0/1 与预设落点完全一致（CaptionPlacement.h）
         m_config.liveCaptionX = std::clamp(s.value("liveCaptionAlign", 1).toInt(), 0, 2) / 2.0;
         m_config.liveCaptionY = s.value("liveCaptionAtTop", false).toBool() ? 0.0 : 1.0;
     }
@@ -116,7 +114,6 @@ bool ConfigManager::load() {
     m_config.audio.voiceThreshold = s.value("voiceThreshold", 500).toInt();
     m_config.audio.silenceTimeoutMs = s.value("silenceTimeoutMs", 800).toInt();
     m_config.audio.minRecordMs = s.value("minRecordMs", 300).toInt();
-    // 旧键 maxRecordMs 默认 60000 但实际被写死的 20 秒截断，从未生效；换新键名，旧值不沿用
     m_config.audio.maxSegmentMs = s.value("maxSegmentMs", 20000).toInt();
     s.endGroup();
 
@@ -185,7 +182,6 @@ bool ConfigManager::save() {
     s.setValue("hotkey", m_config.hotkey);
     s.setValue("backend", static_cast<int>(m_config.backend));
     s.setValue("mouseHoldEnabled", m_config.mouseHold.enabled);
-    s.setValue("mouseHoldButton", static_cast<int>(m_config.mouseHold.button));
     s.setValue("mouseHoldMs", m_config.mouseHold.holdMs);
     s.setValue("replaceRules", m_config.replaceRules);
     s.setValue("continuousMode", m_config.continuousMode.load());

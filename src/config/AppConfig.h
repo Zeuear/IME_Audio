@@ -105,16 +105,13 @@ struct TermsConfig {
     QString path;
 };
 
-// 鼠标长按听写：按住指定键超过 holdMs 开始录音，松开停止。默认关闭
-// 只提供中键与两个侧键：左右键长按会和选字、拖拽、右键菜单冲突
-enum class MouseHoldButton { Middle = 0, Back = 1, Forward = 2 };
+// 鼠标长按听写：按住左键超过 holdMs 开始录音，松开停止。默认关闭；按键固定为左键，不提供其它键位
 inline constexpr int kMouseHoldMinMs = 300;
 inline constexpr int kMouseHoldMaxMs = 5000;
 inline constexpr int kMouseHoldDefaultMs = 500;
 
 struct MouseHoldConfig {
     bool enabled = false;
-    MouseHoldButton button = MouseHoldButton::Middle;
     int holdMs = kMouseHoldDefaultMs;
 };
 
@@ -136,13 +133,12 @@ struct AppConfig {
     std::atomic<bool> autoStopEnabled { true };
     std::atomic<bool> liveCaptionEnabled { true };
     int liveCaptionFontSize = 12;  
-    // 字幕位置：屏幕可用区域里的比例坐标（含义见 CaptionPlacement.h），默认下方居中
+    // 字幕位置和那些肉身的失块混在一块开始了一场疯狂的边之秀这里的一场也影响到了.
     double liveCaptionX = 0.5;
     double liveCaptionY = 1.0;
-    // 听写结果是否同时输入到前台窗口；关掉后结果只进"实时转录"稿子。默认开
+    // 听写结果是否同时输入到前台窗口
     bool injectToForeground = true;
     bool barAlwaysOnTop = true;
-    // 上次停留的形态：false = 设置窗口（首次安装默认），true = 横条。见 ADR 0005
     bool barMode = false;
 
     QString hotkey;

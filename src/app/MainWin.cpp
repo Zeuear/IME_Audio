@@ -126,13 +126,13 @@ void alignColumns(const QList<QGridLayout*>& grids, const QList<int>& cols)
 void MainWin::alignSettingsCards()
 {
     alignColumns({ ui->device_card_layout, ui->recording_card_layout, ui->live_caption_card_layout,
-                   ui->shortcut_card_layout }, { 0, 3 });
+                   ui->shortcut_card_layout, ui->mouse_hold_card_layout }, { 0, 3 });
     for (QGridLayout* grid : { ui->device_card_layout, ui->recording_card_layout, ui->live_caption_card_layout,
-                               ui->shortcut_card_layout })
+                               ui->shortcut_card_layout, ui->mouse_hold_card_layout })
         grid->setColumnMinimumWidth(2, 24);
 
     alignColumns({ ui->device_card_layout, ui->recording_card_layout,
-                   ui->live_caption_card_layout, ui->shortcut_card_layout }, { 0 });
+                   ui->live_caption_card_layout, ui->shortcut_card_layout, ui->mouse_hold_card_layout }, { 0 });
     alignColumns({ ui->ai_service_card_layout, ui->polish_card_layout, ui->translate_card_layout }, { 0, 2 });
 }
 
@@ -284,9 +284,7 @@ void MainWin::setupUiConnections(){
         notify(NotifyLevel::Warning, QStringLiteral("鼠标长按录音不可用"), MouseHook::describeError(code));
     });
     connect(ui->mouse_hold_checkbox, &QCheckBox::toggled, this, [this](bool on) {
-        const QList<QWidget*> options{ ui->label_mouse_hold_button, ui->mouse_hold_button_comb,
-                                       ui->label_mouse_hold_time, ui->mouse_hold_time };
-        for (QWidget* w : options) w->setEnabled(on);
+        for (QWidget* w : std::initializer_list<QWidget*>{ ui->label_mouse_hold_time, ui->mouse_hold_time }) w->setEnabled(on);
     });
 
     // 在位置选择器里拖字幕条：在真实屏幕的对应位置画一条示例字幕，大小跟随当前字号（缩略图里的字幕条只是把手，大小固定）
@@ -1089,9 +1087,7 @@ void MainWin::loadConfigToUI() {
     ui->shortcut_edit->setShortCut(cfg.hotkey);
     ui->mouse_hold_time->setValue(cfg.mouseHold.holdMs);
     // 复选框的 toggled 在载入时同样会触发，但初始即未选中时不会，这里显式同步一次子控件的可用状态
-    for (QWidget* w : { static_cast<QWidget*>(ui->label_mouse_hold_button), static_cast<QWidget*>(ui->mouse_hold_button_comb),
-                        static_cast<QWidget*>(ui->label_mouse_hold_time), static_cast<QWidget*>(ui->mouse_hold_time) })
-        w->setEnabled(cfg.mouseHold.enabled);
+    for (QWidget* w : std::initializer_list<QWidget*>{ ui->label_mouse_hold_time, ui->mouse_hold_time }) w->setEnabled(cfg.mouseHold.enabled);
     ui->gpu_backend_widget->setComputeMode(cfg.sherpa.useGpu ? GpuBackendWidget::ComputeMode::CUDA : GpuBackendWidget::ComputeMode::CPU);
     cfg.sherpa.useGpu = m_gpuRuntime->requestedGpu();
     ui->model_list_widget->setGpuMode(cfg.sherpa.useGpu);
@@ -1869,10 +1865,7 @@ void MainWin::onHotkeyPressed() {
 
 void MainWin::syncMouseHold() {
     const MouseHoldConfig& c = ConfigManager::instance().config().mouseHold;
-    constexpr int kButtons[] = { MouseHoldGesture::kButtonMiddle, MouseHoldGesture::kButtonBack,
-                                 MouseHoldGesture::kButtonForward };
-    const int index = std::clamp(static_cast<int>(c.button), 0, 2);
-    m_holdGesture->configure(kButtons[index], c.holdMs);
+    m_holdGesture->configure(MouseHoldGesture::kButtonLeft, c.holdMs);
     m_holdGesture->setEnabled(c.enabled);
     // 关闭时彻底摘掉钩子：全局钩子会让每次鼠标事件都先经过本进程，没必要常驻
     if (c.enabled) m_mouseHook->start();
@@ -1882,6 +1875,9 @@ void MainWin::syncMouseHold() {
 void MainWin::onMouseHoldStarted() {
     // 已在听写（快捷键开的或上一次长按还没收尾）时不抢：停止权属于发起方
     if (m_workflow->state() != WorkflowState::Idle) return;
+    // 左键在本程序自己的窗口里按住是在拖滑块、点按钮之类的操作，不是要听写；
+    // 按下后光标可能已移动，这里按当前光标位置判断，拖动滑块时光标仍在窗口内
+    if (QApplication::widgetAt(QCursor::pos())) return;
     if (!startDictation()) return;
     m_holdOwned = true;
     // start() 失败时会同步退回 Idle，此时不该再亮浮标

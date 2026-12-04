@@ -114,11 +114,6 @@ void MainWin::registerSettings()
         [](const AppConfig& c) { return c.mouseHold.enabled; },
         [](AppConfig& c, bool v) { c.mouseHold.enabled = v; },
         Opt{ Apply::Instant, kMouseHold });
-    s->bindIndex(ui->mouse_hold_button_comb,
-        [](const AppConfig& c) { return static_cast<int>(c.mouseHold.button); },
-        [](AppConfig& c, int v) { c.mouseHold.button = static_cast<MouseHoldButton>(v); },
-        Opt{ Apply::Instant, kMouseHold });
-    // 长按时间滑块不是标准输入控件，读写由这里负责
     connect(ui->mouse_hold_time, &HoldTimeSlider::valueChanged, this, [this](int ms) {
         if (m_loadingSettings) return;
         AppConfig& cfg = ConfigManager::instance().config();

@@ -57,30 +57,34 @@
 <context>
     <name>AudioRecorderService</name>
     <message>
-        <location filename="../../src/services/RecorderService.cpp" line="144"/>
-        <location filename="../../src/services/RecorderService.cpp" line="152"/>
+        <location filename="../../src/services/RecorderService.cpp" line="146"/>
+        <location filename="../../src/services/RecorderService.cpp" line="154"/>
+        <location filename="../../src/services/RecorderService.cpp" line="214"/>
         <source>录音启动失败</source>
         <translation>Failed to start recording</translation>
     </message>
     <message>
-        <location filename="../../src/services/RecorderService.cpp" line="145"/>
+        <location filename="../../src/services/RecorderService.cpp" line="147"/>
         <source>请在系统弹出的授权框中允许使用麦克风，然后重新开始录音</source>
         <translation>Please allow microphone access in the system prompt, then start recording again</translation>
     </message>
     <message>
-        <location filename="../../src/services/RecorderService.cpp" line="153"/>
+        <location filename="../../src/services/RecorderService.cpp" line="155"/>
         <source>麦克风权限已被拒绝，请在「系统设置 → 隐私与安全性 → 麦克风」中允许本应用后重试</source>
         <translation>Microphone access was denied. Allow this app in System Settings → Privacy &amp; Security → Microphone, then try again</translation>
     </message>
     <message>
+        <location filename="../../src/services/RecorderService.cpp" line="202"/>
         <source>录音中断</source>
         <translation>Recording interrupted</translation>
     </message>
     <message>
+        <location filename="../../src/services/RecorderService.cpp" line="202"/>
         <source>麦克风已断开或不可用，请检查设备后重新开始</source>
         <translation>The microphone was disconnected or is unavailable. Check the device, then start again</translation>
     </message>
     <message>
+        <location filename="../../src/services/RecorderService.cpp" line="214"/>
         <source>无法打开麦克风，请检查设备是否已连接或被其他程序独占</source>
         <translation>Cannot open the microphone. Check that it is connected and not in exclusive use by another program</translation>
     </message>
@@ -88,120 +92,120 @@
 <context>
     <name>BatchImportDialog</name>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="16"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="18"/>
         <source>Batch Import</source>
         <translation>Batch Import</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="23"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="24"/>
         <source>One entry per line: source =&gt; translation.</source>
         <translation>One entry per line: source =&gt; translation.</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="24"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="25"/>
         <source>One entry per line: heard as =&gt; write as.</source>
         <translation>One entry per line: heard as =&gt; write as.</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="31"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="32"/>
         <source>One entry per line, with a separator between the source word and its translation:</source>
         <translation>One entry per line, with a separator between the source word and its translation:</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="32"/>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="37"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="33"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="38"/>
         <source>basic (-&gt; = tab or comma also work)</source>
         <translation>basic (-&gt; = tab or comma also work)</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="33"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="34"/>
         <source>several source words: separate with / or comma</source>
         <translation>several source words: separate with / or comma</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="34"/>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="40"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="35"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="41"/>
         <source>several rules on one line: separate with ;</source>
         <translation>several rules on one line: separate with ;</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="35"/>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="41"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="36"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="42"/>
         <source>You can also paste JSON or an exported TSV.</source>
         <translation>You can also paste JSON or an exported TSV.</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="36"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="37"/>
         <source>One entry per line, &quot;heard as&quot; =&gt; &quot;write as&quot;:</source>
         <translation>One entry per line, &quot;heard as&quot; =&gt; &quot;write as&quot;:</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="38"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="39"/>
         <source>several ways it is heard: separate with / or comma</source>
         <translation>several ways it is heard: separate with / or comma</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="39"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="40"/>
         <source>a single word: only teaches the recognizer this word</source>
         <translation>a single word: only teaches the recognizer this word</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="50"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="51"/>
         <source>Open File...</source>
         <translation>Open File...</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="51"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="52"/>
         <source>Swap the two columns</source>
         <translation>Swap the two columns</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="53"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="56"/>
         <source>Formats</source>
         <translation>Formats</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="77"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="91"/>
         <source>Import</source>
         <translation>Import</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="110"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="124"/>
         <source>Open File</source>
         <translation>Open File</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="111"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="125"/>
         <source>Dictionary files (*.json *.tsv *.csv *.txt);;All files (*)</source>
         <translation>Dictionary files (*.json *.tsv *.csv *.txt);;All files (*)</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="133"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="147"/>
         <source>%1 entries recognised</source>
         <translation>%1 entries recognised</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="134"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="148"/>
         <source> · %1 lines skipped</source>
         <translation> · %1 lines skipped</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="135"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="149"/>
         <source> · columns will be swapped</source>
         <translation> · columns will be swapped</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="140"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="154"/>
         <source>Line %1: %2 (%3)</source>
         <translation>Line %1: %2 (%3)</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="141"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="155"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="143"/>
+        <location filename="../../src/ui/controls/BatchImportDialog.cpp" line="157"/>
         <source>... and %1 more</source>
         <translation>... and %1 more</translation>
     </message>
@@ -625,229 +629,229 @@
 <context>
     <name>FileTranscribeWidget</name>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="339"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="340"/>
         <source>Add Files</source>
         <translation>Add Files</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="635"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="657"/>
         <source>Transcribe</source>
         <translation>Transcribe</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="632"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="654"/>
         <source>Cancel</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="578"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="600"/>
         <source>Transcription</source>
         <translation>Transcription</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="353"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="354"/>
         <source>Copy</source>
         <translation>Copy</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="340"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="341"/>
         <source>Add Links</source>
         <translation>Add Links</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="341"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="342"/>
         <source>Download the audio of public Facebook or YouTube links and transcribe it</source>
         <translation>Download the audio of public Facebook or YouTube links and transcribe it</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="342"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="343"/>
         <source>Clear Cache</source>
         <translation>Clear Cache</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="343"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="344"/>
         <source>Delete the audio downloaded from links and the temporary separated vocals. Finished transcriptions stay; links are downloaded again if you re-transcribe them</source>
         <translation>Delete the audio downloaded from links and the temporary separated vocals. Finished transcriptions stay; links are downloaded again if you re-transcribe them</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="345"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="346"/>
         <source>TXT</source>
         <translation>TXT</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="346"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="347"/>
         <source>SRT subtitles</source>
         <translation>SRT subtitles</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="347"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="348"/>
         <source>Timestamps follow speech pauses, one subtitle per detected sentence</source>
         <translation>Timestamps follow speech pauses, one subtitle per detected sentence</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="352"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="353"/>
         <source>Drop audio files here, or click &quot;Add Files&quot; / &quot;Add Links&quot;</source>
         <translation>Drop audio files here, or click &quot;Add Files&quot; / &quot;Add Links&quot;</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="354"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="355"/>
         <source>Select a file to view its transcription</source>
         <translation>Select a file to view its transcription</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="355"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="356"/>
         <source>Translation</source>
         <translation>Translation</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="356"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="357"/>
         <source>Also export the translation as name.&lt;language&gt;.txt / .srt</source>
         <translation>Also export the translation as name.&lt;language&gt;.txt / .srt</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="357"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="358"/>
         <source>Copy Translation</source>
         <translation>Copy Translation</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="358"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="359"/>
         <source>The translation appears here as each segment finishes</source>
         <translation>The translation appears here as each segment finishes</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="359"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="360"/>
         <source>Open Folder</source>
         <translation>Open Folder</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="389"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="390"/>
         <source>Choose Audio Files</source>
         <translation>Choose Audio Files</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="390"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="391"/>
         <source>Audio Files (*.wav *.mp3 *.m4a *.aac *.flac *.ogg *.opus *.wma *.mp4 *.mkv);;All Files (*)</source>
         <translation>Audio Files (*.wav *.mp3 *.m4a *.aac *.flac *.ogg *.opus *.wma *.mp4 *.mkv);;All Files (*)</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="413"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="414"/>
         <source>%1 invalid lines ignored</source>
         <translation>%1 invalid lines ignored</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="90"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="91"/>
         <source>Downloading audio...</source>
         <translation>Downloading audio...</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="426"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="427"/>
         <source>Added %1 links</source>
         <translation>Added %1 links</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="426"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="427"/>
         <source>No new links added</source>
         <translation>No new links added</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="460"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="461"/>
         <source>%1 links failed to download</source>
         <translation>%1 links failed to download</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="484"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="506"/>
         <source>No new files added</source>
         <translation>No new files added</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="489"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="511"/>
         <source>Added %1 files</source>
         <translation>Added %1 files</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="548"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="570"/>
         <source>Cache cleared, freed %1</source>
         <translation>Cache cleared, freed %1</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="559"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="581"/>
         <source>Re-transcribe</source>
         <translation>Re-transcribe</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="560"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="582"/>
         <source>Remove</source>
         <translation>Remove</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="562"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="584"/>
         <source>Clear All</source>
         <translation>Clear All</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="644"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="666"/>
         <source>Export Selected (%1)</source>
         <translation>Export Selected (%1)</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="645"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="667"/>
         <source>Export All (%1)</source>
         <translation>Export All (%1)</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="731"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="771"/>
         <source>Processing file %1/%2</source>
         <translation>Processing file %1/%2</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="632"/>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="812"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="654"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="852"/>
         <source>Cancelling...</source>
         <translation>Cancelling...</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="853"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="893"/>
         <source>Cancelled</source>
         <translation>Cancelled</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="855"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="895"/>
         <source>Finished: %1 succeeded, %2 failed, %3 no speech</source>
         <translation>Finished: %1 succeeded, %2 failed, %3 no speech</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="877"/>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="885"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="917"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="925"/>
         <source>Copied to clipboard</source>
         <translation>Copied to clipboard</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="914"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="954"/>
         <source>Choose Export Folder</source>
         <translation>Choose Export Folder</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="945"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="985"/>
         <source>Exported %1 files to %2, %3 failed</source>
         <translation>Exported %1 files to %2, %3 failed</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="946"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="986"/>
         <source>Exported %1 files to %2</source>
         <translation>Exported %1 files to %2</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="348"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="349"/>
         <source>Separate vocals</source>
         <translation>Separate vocals</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="350"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="351"/>
         <source>Remove music and background sound before transcribing. Downloads a 67 MB model on first use; slower on long files</source>
         <translation>Remove music and background sound before transcribing. Downloads a 67 MB model on first use; slower on long files</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="351"/>
+        <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="352"/>
         <source>Vocal separation is not available on this platform</source>
         <translation>Vocal separation is not available on this platform</translation>
     </message>
@@ -855,7 +859,7 @@
 <context>
     <name>FileTranscriptionPipeline</name>
     <message>
-        <location filename="../../src/services/FileTranscriptionPipeline.cpp" line="237"/>
+        <location filename="../../src/services/FileTranscriptionPipeline.cpp" line="242"/>
         <source>No audio data decoded</source>
         <translation type="unfinished">No audio data decoded</translation>
     </message>
@@ -1267,6 +1271,29 @@
         <location filename="../../src/ui/pages/GpuBackendWidget.cpp" line="243"/>
         <source>Exchange GPU (CUDA)</source>
         <translation type="unfinished">Exchange GPU (CUDA)</translation>
+    </message>
+</context>
+<context>
+    <name>HoldRecordingBadge</name>
+    <message>
+        <location filename="../../src/ui/controls/HoldRecordingBadge.cpp" line="111"/>
+        <source>Recording · %1</source>
+        <translation type="unfinished">Recording · %1</translation>
+    </message>
+</context>
+<context>
+    <name>HoldTimeSlider</name>
+    <message>
+        <location filename="../../src/ui/controls/HoldTimeSlider.cpp" line="77"/>
+        <location filename="../../src/ui/controls/HoldTimeSlider.cpp" line="84"/>
+        <location filename="../../src/ui/controls/HoldTimeSlider.cpp" line="105"/>
+        <source>%1 ms</source>
+        <translation type="unfinished">%1 ms</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/HoldTimeSlider.cpp" line="106"/>
+        <source>%1 s</source>
+        <translation type="unfinished">%1 s</translation>
     </message>
 </context>
 <context>
@@ -1828,122 +1855,124 @@
 <context>
     <name>LiveTranscriptWidget</name>
     <message>
-        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="267"/>
+        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="258"/>
         <source>Stop</source>
         <translation>Stop</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="267"/>
+        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="258"/>
         <source>Start</source>
         <translation>Start</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="274"/>
+        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="265"/>
         <source>Copy Original (%1)</source>
         <translation>Copy Original (%1)</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="150"/>
+        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="151"/>
         <source>Copy Original</source>
         <translation>Copy Original</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="277"/>
+        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="268"/>
         <source>Copy Translation (%1)</source>
         <translation>Copy Translation (%1)</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="151"/>
+        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="152"/>
         <source>Copy Translation</source>
         <translation>Copy Translation</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="273"/>
-        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="570"/>
+        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="264"/>
+        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="568"/>
         <source>Copy (%1)</source>
         <translation>Copy (%1)</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="273"/>
+        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="264"/>
         <source>Copy</source>
         <translation>Copy</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="274"/>
+        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="265"/>
         <source>Copy Original (All)</source>
         <translation>Copy Original (All)</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="277"/>
+        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="268"/>
         <source>Copy Translation (All)</source>
         <translation>Copy Translation (All)</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="322"/>
+        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="313"/>
         <source>Export Transcript</source>
         <translation>Export Transcript</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="323"/>
+        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="314"/>
         <source>Text files (*.txt)</source>
         <translation>Text files (*.txt)</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="562"/>
+        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="560"/>
         <source>Swap recognition and target languages</source>
         <translation>Swap recognition and target languages</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="563"/>
+        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="561"/>
         <source>Target language</source>
         <translation>Target language</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="564"/>
+        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="562"/>
         <source>Also type into the foreground window</source>
         <translation>Also type into the foreground window</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="565"/>
+        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="563"/>
         <source>Turn off when you are typing yourself, so the transcript only goes here</source>
         <translation>Turn off when you are typing yourself, so the transcript only goes here</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="566"/>
+        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="564"/>
         <source>Timestamps</source>
         <translation>Timestamps</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="567"/>
+        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="565"/>
         <source>Show the time of each line and include it when copying all or exporting</source>
         <translation>Show the time of each line and include it when copying all or exporting</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="575"/>
+        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="573"/>
         <source>Each sentence appears here on its own line as you speak. Click to select lines (Ctrl/Shift+click for several, drag a box on empty space), double-click a text to edit it, right-click to copy.</source>
         <translation>Each sentence appears here on its own line as you speak. Click to select lines (Ctrl/Shift+click for several, drag a box on empty space), double-click a text to edit it, right-click to copy.</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="573"/>
+        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="571"/>
         <source>Export</source>
         <translation>Export</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="561"/>
+        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="559"/>
         <source>Recognition language (switches the local recognition model)</source>
         <translation>Recognition language (switches the local recognition model)</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="568"/>
+        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="566"/>
         <source>Copy the original text of the selected lines, or of all lines when none are selected. Hover for the translation</source>
         <translation>Copy the original text of the selected lines, or of all lines when none are selected. Hover for the translation</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="574"/>
+        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="369"/>
+        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="572"/>
         <source>Clear</source>
         <translation>Clear</translation>
     </message>
     <message>
+        <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="369"/>
         <source>Clear the whole transcript? The saved copy is deleted too.</source>
         <translation>Clear the whole transcript? The saved copy is deleted too.</translation>
     </message>
@@ -1951,44 +1980,17 @@
 <context>
     <name>MainWin</name>
     <message>
-        <source>Mouse Hold Recording</source>
-        <translation type="unfinished">Mouse Hold Recording</translation>
-    </message>
-    <message>
-        <source>Hold a mouse button to start recording and release it to stop. Off by default.</source>
-        <translation type="unfinished">Hold a mouse button to start recording and release it to stop. Off by default.</translation>
-    </message>
-    <message>
-        <source>Mouse Button</source>
-        <translation type="unfinished">Mouse Button</translation>
-    </message>
-    <message>
-        <source>Middle button</source>
-        <translation type="unfinished">Middle button</translation>
-    </message>
-    <message>
-        <source>Side button (back)</source>
-        <translation type="unfinished">Side button (back)</translation>
-    </message>
-    <message>
-        <source>Side button (forward)</source>
-        <translation type="unfinished">Side button (forward)</translation>
-    </message>
-    <message>
+        <location filename="../../src/app/MainWin.ui" line="750"/>
         <source>Hold Time</source>
         <translation type="unfinished">Hold Time</translation>
     </message>
     <message>
-        <source>Hold the button to record, release to stop. The click is still delivered to the app under the cursor, so a side button is recommended. On Linux this works under X11 only.</source>
-        <translation type="unfinished">Hold the button to record, release to stop. The click is still delivered to the app under the cursor, so a side button is recommended. On Linux this works under X11 only.</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/MainWin.ui" line="1302"/>
+        <location filename="../../src/app/MainWin.ui" line="1434"/>
         <source>Theme</source>
         <translation>Theme</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="94"/>
+        <location filename="../../src/app/MainWin.ui" line="72"/>
         <source>Basic Settings</source>
         <translation type="unfinished">Basic Settings</translation>
     </message>
@@ -2039,7 +2041,7 @@
     </message>
     <message>
         <location filename="../../src/app/MainWin.ui" line="651"/>
-        <location filename="../../src/app/MainWin.cpp" line="1297"/>
+        <location filename="../../src/app/MainWin.cpp" line="1358"/>
         <source>Write the result into a Google Docs tab in Chrome. Lit = on</source>
         <translation>Write the result into a Google Docs tab in Chrome. Lit = on</translation>
     </message>
@@ -2049,17 +2051,17 @@
         <translation>Google Docs</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="582"/>
+        <location filename="../../src/app/MainWin.cpp" line="602"/>
         <source>Install Google Docs Extension...</source>
         <translation>Install Google Docs Extension...</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="728"/>
+        <location filename="../../src/app/MainWin.ui" line="786"/>
         <source>Local Recognition</source>
         <translation type="unfinished">Local Recognition</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="780"/>
+        <location filename="../../src/app/MainWin.ui" line="860"/>
         <source>Open Path</source>
         <translation type="unfinished">Open Path</translation>
     </message>
@@ -2074,22 +2076,22 @@
         <translation type="unfinished">Gladia Key</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="872"/>
+        <location filename="../../src/app/MainWin.ui" line="956"/>
         <source>AI Enhancement</source>
         <translation type="unfinished">AI Enhancement</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="983"/>
+        <location filename="../../src/app/MainWin.ui" line="1089"/>
         <source>Check Connection</source>
         <translation type="unfinished">Check Connection</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="929"/>
+        <location filename="../../src/app/MainWin.ui" line="1035"/>
         <source>Model</source>
         <translation type="unfinished">Model</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1063"/>
+        <location filename="../../src/app/MainWin.ui" line="1169"/>
         <source>Custom Commands</source>
         <translation type="unfinished">Custom Commands</translation>
     </message>
@@ -2099,33 +2101,33 @@
         <translation type="unfinished">Identification Backend</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="963"/>
+        <location filename="../../src/app/MainWin.ui" line="1069"/>
         <source>API Key</source>
         <translation type="unfinished">API Key</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1306"/>
+        <location filename="../../src/app/MainWin.cpp" line="1367"/>
         <source>Allow local self-signed certificate</source>
         <translation>Allow local self-signed certificate</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="990"/>
+        <location filename="../../src/app/MainWin.ui" line="1096"/>
         <source>Only applies to localhost and loopback addresses</source>
         <translation>Only applies to localhost and loopback addresses</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1024"/>
-        <location filename="../../src/app/MainWin.cpp" line="1640"/>
+        <location filename="../../src/app/MainWin.ui" line="1130"/>
+        <location filename="../../src/app/MainWin.cpp" line="1714"/>
         <source>Polishing</source>
         <translation>Polishing</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1043"/>
+        <location filename="../../src/app/MainWin.ui" line="1149"/>
         <source>Style</source>
         <translation type="unfinished">Style</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1053"/>
+        <location filename="../../src/app/MainWin.ui" line="1159"/>
         <source>AI vocabulary</source>
         <translation type="unfinished">AI vocabulary</translation>
     </message>
@@ -2152,38 +2154,43 @@
         <translation>Live Captions</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="973"/>
+        <location filename="../../src/app/MainWin.ui" line="733"/>
+        <source>Mouse Hold</source>
+        <translation>Mouse Hold</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/MainWin.ui" line="1079"/>
         <source>API Url</source>
         <translation type="unfinished">API Url</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="919"/>
+        <location filename="../../src/app/MainWin.ui" line="1025"/>
         <source>AI Engine</source>
         <translation type="unfinished">AI Engine</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1100"/>
-        <location filename="../../src/app/MainWin.cpp" line="1641"/>
+        <location filename="../../src/app/MainWin.ui" line="1206"/>
+        <location filename="../../src/app/MainWin.cpp" line="1715"/>
         <source>Translation</source>
         <translation>Translation</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1129"/>
+        <location filename="../../src/app/MainWin.ui" line="1235"/>
         <source>Source language</source>
         <translation>Source language</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1119"/>
+        <location filename="../../src/app/MainWin.ui" line="1225"/>
         <source>Target language</source>
         <translation>Target language</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1149"/>
+        <location filename="../../src/app/MainWin.ui" line="1255"/>
         <source>Download</source>
         <translation type="unfinished">Download</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="765"/>
+        <location filename="../../src/app/MainWin.ui" line="845"/>
         <source>Language Model</source>
         <translation type="unfinished">Language Model</translation>
     </message>
@@ -2193,7 +2200,8 @@
         <translation type="unfinished">Gemini Key</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="787"/>
+        <location filename="../../src/app/MainWin.ui" line="867"/>
+        <location filename="../../src/app/MainWin.cpp" line="342"/>
         <source>Uninstall All</source>
         <translation type="unfinished">Uninstall All</translation>
     </message>
@@ -2219,7 +2227,7 @@
     </message>
     <message>
         <location filename="../../src/app/MainWin.ui" line="549"/>
-        <location filename="../../src/app/MainWin.cpp" line="1795"/>
+        <location filename="../../src/app/MainWin.cpp" line="1897"/>
         <source>Idle</source>
         <translation>Idle</translation>
     </message>
@@ -2234,22 +2242,27 @@
         <translation>Foreground</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1237"/>
+        <location filename="../../src/app/MainWin.ui" line="740"/>
+        <source>Hold the left mouse button to start recording and release it to stop. Off by default.</source>
+        <translation>Hold the left mouse button to start recording and release it to stop. Off by default.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/MainWin.ui" line="1347"/>
         <source>Command Settings</source>
         <translation>Command Settings</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1292"/>
+        <location filename="../../src/app/MainWin.ui" line="1424"/>
         <source>Interface Language</source>
         <translation>Interface Language</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1745"/>
+        <location filename="../../src/app/MainWin.cpp" line="1819"/>
         <source>Light</source>
         <translation>Light</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1747"/>
+        <location filename="../../src/app/MainWin.cpp" line="1821"/>
         <source>Dark</source>
         <translation>Dark</translation>
     </message>
@@ -2259,7 +2272,7 @@
         <translation>English</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1746"/>
+        <location filename="../../src/app/MainWin.cpp" line="1820"/>
         <source>Gray</source>
         <translation>Gray</translation>
     </message>
@@ -2269,210 +2282,210 @@
         <translation type="unfinished">Shortcut Key</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1188"/>
+        <location filename="../../src/app/MainWin.ui" line="1294"/>
         <source>Translation model</source>
         <translation>Translation model</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1247"/>
+        <location filename="../../src/app/MainWin.ui" line="1357"/>
         <source>Software Settings</source>
         <translation>Software Settings</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1350"/>
+        <location filename="../../src/app/MainWin.ui" line="1482"/>
         <source>Logs</source>
         <translation>Logs</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1364"/>
+        <location filename="../../src/app/MainWin.ui" line="1500"/>
         <source>About</source>
         <translation type="unfinished">About</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="935"/>
+        <location filename="../../src/app/MainWin.cpp" line="973"/>
         <source>该模型正在安装....</source>
         <translation>This model is being installed....</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="347"/>
+        <location filename="../../src/app/MainWin.cpp" line="369"/>
         <source>开始下载模型...</source>
         <translation>Downloading model...</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="316"/>
+        <location filename="../../src/app/MainWin.cpp" line="335"/>
         <source>Key 可用</source>
         <translation>Key is valid</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="317"/>
+        <location filename="../../src/app/MainWin.cpp" line="336"/>
         <source>Key 测试失败</source>
         <translation>Key test failed</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="357"/>
+        <location filename="../../src/app/MainWin.cpp" line="379"/>
         <source>模型下载完成</source>
         <translation>Model downloaded</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="360"/>
+        <location filename="../../src/app/MainWin.cpp" line="382"/>
         <source>模型下载失败</source>
         <translation>Model download failed</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="359"/>
+        <location filename="../../src/app/MainWin.cpp" line="381"/>
         <source>模型解压失败</source>
         <translation>Model extraction failed</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="220"/>
-        <location filename="../../src/app/MainWin.cpp" line="1308"/>
+        <location filename="../../src/app/MainWin.cpp" line="222"/>
+        <location filename="../../src/app/MainWin.cpp" line="1369"/>
         <source>Compact mode</source>
         <translation>Compact mode</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="221"/>
-        <location filename="../../src/app/MainWin.cpp" line="1309"/>
+        <location filename="../../src/app/MainWin.cpp" line="223"/>
+        <location filename="../../src/app/MainWin.cpp" line="1370"/>
         <source>Switch to the compact toolbar</source>
         <translation>Switch to the compact toolbar</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="360"/>
+        <location filename="../../src/app/MainWin.cpp" line="382"/>
         <source>请检查网络后重试</source>
         <translation>Check your network and try again</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="368"/>
+        <location filename="../../src/app/MainWin.cpp" line="390"/>
         <source>VAD 模型下载失败</source>
         <translation>VAD model download failed</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="368"/>
+        <location filename="../../src/app/MainWin.cpp" line="390"/>
         <source>请检查网络后重试，或前往 &quot;下载列表&quot; 查看进度</source>
         <translation>Check your network and try again, or see the Downloads page for progress</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="620"/>
+        <location filename="../../src/app/MainWin.cpp" line="641"/>
         <source>润色失败，已使用原文</source>
         <translation>Polishing failed, original text used</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="624"/>
+        <location filename="../../src/app/MainWin.cpp" line="645"/>
         <source>翻译模型安装失败</source>
         <translation>Failed to install translation model</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="628"/>
+        <location filename="../../src/app/MainWin.cpp" line="650"/>
         <source>翻译失败，已使用原文</source>
         <translation>Translation failed, original text used</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="650"/>
+        <location filename="../../src/app/MainWin.cpp" line="682"/>
         <source>实时字幕不可用</source>
         <translation>Live captions unavailable</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="650"/>
+        <location filename="../../src/app/MainWin.cpp" line="682"/>
         <source>流式识别模型加载或解码失败，听写不受影响</source>
         <translation>The streaming model failed to load or decode; dictation is not affected</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="673"/>
+        <location filename="../../src/app/MainWin.cpp" line="705"/>
         <source>模型加载成功</source>
         <translation>Model loaded</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="721"/>
-        <location filename="../../src/app/MainWin.cpp" line="728"/>
+        <location filename="../../src/app/MainWin.cpp" line="756"/>
+        <location filename="../../src/app/MainWin.cpp" line="763"/>
         <source>成功</source>
         <translation>Success</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="722"/>
+        <location filename="../../src/app/MainWin.cpp" line="757"/>
         <source>冲突</source>
         <translation>Conflict</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1154"/>
+        <location filename="../../src/app/MainWin.cpp" line="1205"/>
         <source>Not downloaded yet</source>
         <translation>Not downloaded yet</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="0"/>
+        <location filename="../../src/app/MainWin.cpp" line="1235"/>
         <source>Not in the server&apos;s model list right now</source>
         <translation>Not in the server&apos;s model list right now</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="0"/>
+        <location filename="../../src/app/MainWin.cpp" line="1685"/>
         <source>Model name</source>
         <translation>Model name</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1193"/>
+        <location filename="../../src/app/MainWin.cpp" line="1254"/>
         <source>%1 (translation model)</source>
         <translation>%1 (translation model)</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1228"/>
+        <location filename="../../src/app/MainWin.cpp" line="1289"/>
         <source>Local (Sherpa)</source>
         <translation>Local (Sherpa)</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1229"/>
+        <location filename="../../src/app/MainWin.cpp" line="1290"/>
         <source>Gemini voice input</source>
         <translation>Gemini voice input</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1230"/>
+        <location filename="../../src/app/MainWin.cpp" line="1291"/>
         <source>Groq voice input</source>
         <translation>Groq voice input</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1231"/>
+        <location filename="../../src/app/MainWin.cpp" line="1292"/>
         <source>Gladia voice input</source>
         <translation>Gladia voice input</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1235"/>
+        <location filename="../../src/app/MainWin.cpp" line="1296"/>
         <source>Google Gemini API</source>
         <translation>Google Gemini API</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1236"/>
+        <location filename="../../src/app/MainWin.cpp" line="1297"/>
         <source>Local / custom (OpenAI compatible)</source>
         <translation>Local / custom (OpenAI compatible)</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1237"/>
+        <location filename="../../src/app/MainWin.cpp" line="1298"/>
         <source>Ollama (local)</source>
         <translation>Ollama (local)</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1238"/>
+        <location filename="../../src/app/MainWin.cpp" line="1299"/>
         <source>Local model (offline translation)</source>
         <translation>Local model (offline translation)</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1243"/>
+        <location filename="../../src/app/MainWin.cpp" line="1304"/>
         <source>Smart default</source>
         <translation>Smart default</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1244"/>
+        <location filename="../../src/app/MainWin.cpp" line="1305"/>
         <source>Business formal</source>
         <translation>Business formal</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1245"/>
+        <location filename="../../src/app/MainWin.cpp" line="1306"/>
         <source>Casual spoken</source>
         <translation>Casual spoken</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1246"/>
+        <location filename="../../src/app/MainWin.cpp" line="1307"/>
         <source>Concise</source>
         <translation>Concise</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1247"/>
+        <location filename="../../src/app/MainWin.cpp" line="1308"/>
         <source>Custom prompt</source>
         <translation>Custom prompt</translation>
     </message>
@@ -2662,264 +2675,265 @@
         <translation>Urdu</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1328"/>
-        <location filename="../../src/app/MainWin.cpp" line="1336"/>
+        <location filename="../../src/app/MainWin.cpp" line="1389"/>
+        <location filename="../../src/app/MainWin.cpp" line="1397"/>
         <location filename="../../src/translation/LanguageRouting.cpp" line="82"/>
         <source>Traditional Chinese</source>
         <translation>Traditional Chinese</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1327"/>
-        <location filename="../../src/app/MainWin.cpp" line="1335"/>
+        <location filename="../../src/app/MainWin.cpp" line="1388"/>
+        <location filename="../../src/app/MainWin.cpp" line="1396"/>
         <location filename="../../src/translation/LanguageRouting.cpp" line="83"/>
         <source>Simplified Chinese</source>
         <translation>Simplified Chinese</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1312"/>
-        <location filename="../../src/app/MainWin.cpp" line="2100"/>
+        <location filename="../../src/app/MainWin.cpp" line="1373"/>
+        <location filename="../../src/app/MainWin.cpp" line="2203"/>
         <source>Live Transcript</source>
         <translation>Live Transcript</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1611"/>
+        <location filename="../../src/app/MainWin.cpp" line="1672"/>
         <source>Leave empty to use the default (http://localhost:11434)</source>
         <translation>Leave empty to use the default (http://localhost:11434)</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1639"/>
+        <location filename="../../src/app/MainWin.cpp" line="1713"/>
         <source>Recognition</source>
         <translation>Recognition</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="358"/>
+        <location filename="../../src/app/MainWin.cpp" line="380"/>
         <source>已取消下载</source>
         <translation>Download cancelled</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1012"/>
+        <location filename="../../src/app/MainWin.cpp" line="1048"/>
         <source>当前模型不支持 GPU</source>
         <translation>This model does not support GPU</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1012"/>
+        <location filename="../../src/app/MainWin.cpp" line="1048"/>
         <source>继续使用 CPU 运行</source>
         <translation>Continuing on CPU</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1023"/>
+        <location filename="../../src/app/MainWin.cpp" line="1059"/>
         <source>正在下载 GPU 版</source>
         <translation>Downloading the GPU version</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1024"/>
+        <location filename="../../src/app/MainWin.cpp" line="1060"/>
         <source>约 %1 GB，下载期间继续使用 CPU，完成后自动切换</source>
         <translation>About %1 GB. CPU stays in use during the download, then it switches automatically</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1239"/>
+        <location filename="../../src/app/MainWin.cpp" line="1300"/>
         <source>Open WebUI (translation only)</source>
         <translation>Open WebUI (translation only)</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="582"/>
+        <location filename="../../src/app/MainWin.cpp" line="602"/>
         <source>Google Docs Setup...</source>
         <translation>Google Docs Setup...</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1289"/>
+        <location filename="../../src/app/MainWin.cpp" line="1350"/>
         <source>Writing to Google Docs; typing into the foreground window is paused</source>
         <translation>Writing to Google Docs; typing into the foreground window is paused</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1290"/>
+        <location filename="../../src/app/MainWin.cpp" line="1351"/>
         <source>Writing to &quot;%1&quot;; typing into the foreground window is paused</source>
         <translation>Writing to &quot;%1&quot;; typing into the foreground window is paused</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1292"/>
+        <location filename="../../src/app/MainWin.cpp" line="1353"/>
         <source>Disconnected: results are held until you bind a document again</source>
         <translation>Disconnected: results are held until you bind a document again</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1294"/>
+        <location filename="../../src/app/MainWin.cpp" line="1355"/>
         <source>Extension connected. Click Google Docs to use the current Chrome tab</source>
         <translation>Extension connected. Click Google Docs to use the current Chrome tab</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1299"/>
+        <location filename="../../src/app/MainWin.cpp" line="1360"/>
         <source>Right-click for extension setup</source>
         <translation>Right-click for extension setup</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1299"/>
+        <location filename="../../src/app/MainWin.cpp" line="1360"/>
         <source>Right-click to install the Chrome extension</source>
         <translation>Right-click to install the Chrome extension</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1313"/>
-        <location filename="../../src/app/MainWin.cpp" line="2101"/>
+        <location filename="../../src/app/MainWin.cpp" line="1374"/>
+        <location filename="../../src/app/MainWin.cpp" line="2204"/>
         <source>Dictionary</source>
         <translation>Dictionary</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1314"/>
-        <location filename="../../src/app/MainWin.cpp" line="2102"/>
+        <location filename="../../src/app/MainWin.cpp" line="1375"/>
+        <location filename="../../src/app/MainWin.cpp" line="2205"/>
         <source>File Transcription</source>
         <translation>File Transcription</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1385"/>
+        <location filename="../../src/app/MainWin.cpp" line="1446"/>
         <source>Quality not evaluated</source>
         <translation>Quality not evaluated</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1408"/>
+        <location filename="../../src/app/MainWin.cpp" line="1469"/>
         <source>Auto</source>
         <translation>Auto</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1523"/>
+        <location filename="../../src/app/MainWin.cpp" line="1583"/>
         <source>Source and target are the same language</source>
         <translation>Source and target are the same language</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1526"/>
+        <location filename="../../src/app/MainWin.cpp" line="1586"/>
         <source>Cannot detect the source language; choose one manually</source>
         <translation>Cannot detect the source language; choose one manually</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1527"/>
+        <location filename="../../src/app/MainWin.cpp" line="1587"/>
         <source>This language pair is not supported</source>
         <translation>This language pair is not supported</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1530"/>
+        <location filename="../../src/app/MainWin.cpp" line="1590"/>
         <source>Model ready</source>
         <translation>Model ready</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1536"/>
-        <location filename="../../src/app/MainWin.cpp" line="1536"/>
+        <location filename="../../src/app/MainWin.cpp" line="1596"/>
+        <location filename="../../src/app/MainWin.cpp" line="1596"/>
         <source>Downloading model...</source>
         <translation>Downloading model...</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1540"/>
+        <location filename="../../src/app/MainWin.cpp" line="1600"/>
         <source>Model download required: %1 MB</source>
         <translation>Model download required: %1 MB</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1598"/>
+        <location filename="../../src/app/MainWin.cpp" line="1658"/>
         <source>Not available in this version yet</source>
         <translation>Not available in this version yet</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1612"/>
+        <location filename="../../src/app/MainWin.cpp" line="1673"/>
         <source>Open WebUI address, e.g. https://127.0.0.1:8081</source>
         <translation>Open WebUI address, e.g. https://127.0.0.1:8081</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1642"/>
+        <location filename="../../src/app/MainWin.cpp" line="1716"/>
         <source>Output</source>
         <translation>Output</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1649"/>
+        <location filename="../../src/app/MainWin.cpp" line="1723"/>
         <source>Not available with the local translation engine</source>
         <translation>Not available with the local translation engine</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1650"/>
+        <location filename="../../src/app/MainWin.cpp" line="1724"/>
         <source>Not available with the Open WebUI engine</source>
         <translation>Not available with the Open WebUI engine</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1742"/>
+        <location filename="../../src/app/MainWin.cpp" line="1816"/>
         <source>Follow system</source>
         <translation>Follow system</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1795"/>
+        <location filename="../../src/app/MainWin.cpp" line="1897"/>
         <source>Recording</source>
         <translation>Recording</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1811"/>
+        <location filename="../../src/app/MainWin.cpp" line="1913"/>
         <source>本地模型未安装</source>
         <translation>Local model not installed</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1811"/>
+        <location filename="../../src/app/MainWin.cpp" line="1913"/>
         <source>请先在&quot;本地识别&quot;页下载当前语言的模型</source>
         <translation>Download the model for the current language on the Local Recognition page first</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1817"/>
+        <location filename="../../src/app/MainWin.cpp" line="1919"/>
         <source>模型正在下载</source>
         <translation>Model is downloading</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1817"/>
+        <location filename="../../src/app/MainWin.cpp" line="1919"/>
         <source>下载完成后即可开始听写</source>
         <translation>You can start dictating once the download finishes</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1965"/>
+        <location filename="../../src/app/MainWin.cpp" line="2083"/>
         <source>Update Available</source>
         <translation type="unfinished">Update Available</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1966"/>
+        <location filename="../../src/app/MainWin.cpp" line="2084"/>
         <source>A new version (%1) is available!</source>
         <translation type="unfinished">A new version (%1) is available!</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1967"/>
+        <location filename="../../src/app/MainWin.cpp" line="2085"/>
         <source>Would you like to download and install it now?</source>
         <translation type="unfinished">Would you like to download and install it now?</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1975"/>
+        <location filename="../../src/app/MainWin.cpp" line="2093"/>
         <source>Do not remind me again</source>
         <translation type="unfinished">Do not remind me again</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1993"/>
+        <location filename="../../src/app/MainWin.cpp" line="2111"/>
         <source>Restart Required</source>
         <translation type="unfinished">Restart Required</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1994"/>
+        <location filename="../../src/app/MainWin.cpp" line="2112"/>
         <source>Update downloaded successfully. The application will now close and restart to apply the update. Continue?</source>
         <translation type="unfinished">Update downloaded successfully. The application will now close and restart to apply the update. Continue?</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="2003"/>
+        <location filename="../../src/app/MainWin.cpp" line="2121"/>
         <source>更新失败</source>
         <translation type="unfinished">Update failed</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="2041"/>
+        <location filename="../../src/app/MainWin.cpp" line="2159"/>
         <source>隐藏</source>
         <translation>Hide</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="2041"/>
+        <location filename="../../src/app/MainWin.cpp" line="2159"/>
         <source>显示</source>
         <translation>Show</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="2043"/>
+        <location filename="../../src/app/MainWin.cpp" line="2161"/>
         <source>Show dictation window</source>
         <translation>Show dictation window</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="2048"/>
+        <location filename="../../src/app/MainWin.cpp" line="2166"/>
         <source>退出</source>
         <translation>Quit</translation>
     </message>
     <message>
+        <location filename="../../src/app/MainWin.cpp" line="343"/>
         <source>Delete every downloaded recognition model? They will have to be downloaded again.</source>
         <translation>Delete every downloaded recognition model? They will have to be downloaded again.</translation>
     </message>
@@ -2988,17 +3002,17 @@
         <translation>Not benchmarked for this language yet</translation>
     </message>
     <message>
-        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="257"/>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="259"/>
         <source>%1 s to transcribe 10 s of speech (CPU)</source>
         <translation>%1 s to transcribe 10 s of speech (CPU)</translation>
     </message>
     <message>
-        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="257"/>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="270"/>
         <source>%1 error rate %2% · %3</source>
         <translation>%1 error rate %2% · %3</translation>
     </message>
     <message>
-        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="257"/>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="262"/>
         <source>Overall %1 (%2 accuracy)
 Long sentences %3 · Short phrases %4 · Noisy %5
 %6</source>
@@ -3007,21 +3021,21 @@ Long sentences %3 · Short phrases %4 · Noisy %5
 %6</translation>
     </message>
     <message>
-        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="257"/>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="267"/>
         <source>
 Weak in at least one scenario</source>
         <translation>
 Weak in at least one scenario</translation>
     </message>
     <message>
-        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="257"/>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="268"/>
         <source>
 May output empty or wrong-language text</source>
         <translation>
 May output empty or wrong-language text</translation>
     </message>
     <message>
-        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="265"/>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="277"/>
         <source>The GPU version (about %1 GB) is downloaded automatically when GPU mode is switched on</source>
         <translation>The GPU version (about %1 GB) is downloaded automatically when GPU mode is switched on</translation>
     </message>
@@ -3047,55 +3061,6 @@ May output empty or wrong-language text</translation>
         <location filename="../../src/ui/pages/ModelListWidget.cpp" line="114"/>
         <source>FEATURES</source>
         <translation>FEATURES</translation>
-    </message>
-</context>
-<context>
-    <name>ModelRegistry</name>
-    <message>
-        <location filename="../../src/sherpa/SherpaConfig.cpp" line="1635"/>
-        <location filename="../../src/sherpa/SherpaConfig.cpp" line="1922"/>
-        <source>Model not registered in ModelRegistry: %1</source>
-        <translation type="unfinished">Model not registered in ModelRegistry: %1</translation>
-    </message>
-    <message>
-        <location filename="../../src/sherpa/SherpaConfig.cpp" line="1639"/>
-        <source>This model only has a TorchScript(.pt) version, which is not supported by cxx-api: %1</source>
-        <translation type="unfinished">This model only has a TorchScript(.pt) version, which is not supported by cxx-api: %1</translation>
-    </message>
-    <message>
-        <location filename="../../src/sherpa/SherpaConfig.cpp" line="1803"/>
-        <source>Qwen3-ASR model files not found, please install the model first: %1</source>
-        <translation type="unfinished">Qwen3-ASR model files not found, please install the model first: %1</translation>
-    </message>
-    <message>
-        <location filename="../../src/sherpa/SherpaConfig.cpp" line="1832"/>
-        <source>Hotwords applied for arch=%1, score=%2</source>
-        <translation type="unfinished">Hotwords applied for arch=%1, score=%2</translation>
-    </message>
-    <message>
-        <location filename="../../src/sherpa/SherpaConfig.cpp" line="1835"/>
-        <source>Hotwords configured but architecture does not support contextual biasing, ignored: %1</source>
-        <translation type="unfinished">Hotwords configured but architecture does not support contextual biasing, ignored: %1</translation>
-    </message>
-    <message>
-        <location filename="../../src/sherpa/SherpaConfig.cpp" line="1885"/>
-        <source>Failed to create recognizer on CPU: %1</source>
-        <translation type="unfinished">Failed to create recognizer on CPU: %1</translation>
-    </message>
-    <message>
-        <location filename="../../src/sherpa/SherpaConfig.cpp" line="1888"/>
-        <source>Failed to create recognizer on CPU due to an unknown error.</source>
-        <translation type="unfinished">Failed to create recognizer on CPU due to an unknown error.</translation>
-    </message>
-    <message>
-        <location filename="../../src/sherpa/SherpaConfig.cpp" line="1940"/>
-        <source>ModelDescriptor.files type mismatch for %1, using default values</source>
-        <translation type="unfinished">ModelDescriptor.files type mismatch for %1, using default values</translation>
-    </message>
-    <message>
-        <location filename="../../src/sherpa/SherpaConfig.cpp" line="2061"/>
-        <source>BuildManifest: unsupported or unmapped ModelArch for %1</source>
-        <translation type="unfinished">BuildManifest: unsupported or unmapped ModelArch for %1</translation>
     </message>
 </context>
 <context>
@@ -3231,76 +3196,76 @@ May output empty or wrong-language text</translation>
     </message>
 </context>
 <context>
+    <name>SecretLineEdit</name>
+    <message>
+        <location filename="../../src/ui/controls/SecretLineEdit.cpp" line="28"/>
+        <source>Hide</source>
+        <translation>Hide</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/SecretLineEdit.cpp" line="28"/>
+        <source>Show</source>
+        <translation>Show</translation>
+    </message>
+</context>
+<context>
     <name>SherpaInstaller</name>
     <message>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="554"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="561"/>
         <source>%1 is exist.</source>
         <translation type="unfinished">%1 is exist.</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="555"/>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="692"/>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="708"/>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="709"/>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="745"/>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="746"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="562"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="699"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="715"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="716"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="752"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="753"/>
         <source>Download Complete</source>
         <translation type="unfinished">Download Complete</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="634"/>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="652"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="641"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="659"/>
         <source>VAD model ready</source>
         <translation>VAD model ready</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="643"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="650"/>
         <source>VAD Voice Activity Model</source>
         <translation>VAD Voice Activity Model</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="652"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="659"/>
         <source>VAD model download failed</source>
         <translation>VAD model download failed</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="664"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="671"/>
         <source>Neural punctuation model download failed</source>
         <translation>Neural punctuation model download failed</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="678"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="685"/>
         <source>Neural punctuation model ready</source>
         <translation>Neural punctuation model ready</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="678"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="685"/>
         <source>Neural punctuation decompression failed</source>
         <translation>Neural punctuation decompression failed</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="688"/>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="701"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="695"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="708"/>
         <source>Download Error</source>
         <translation type="unfinished">Download Error</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="714"/>
-        <source>Decoding in progress %1 ...</source>
-        <translation type="unfinished">Decoding in progress %1 ...</translation>
-    </message>
-    <message>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="741"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="748"/>
         <source>Extract Error</source>
         <translation type="unfinished">Extract Error</translation>
-    </message>
-</context>
-<context>
-    <name>SherpaManager</name>
-    <message>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="183"/>
-        <source>Model or tokens file does not exist! %1</source>
-        <translation>Model or tokens file does not exist! %1</translation>
     </message>
 </context>
 <context>
@@ -3974,29 +3939,30 @@ May output empty or wrong-language text</translation>
 <context>
     <name>TermWidget</name>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="818"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="835"/>
         <source>Reload Terms</source>
         <translation>Reload Terms</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="825"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="842"/>
         <source>Select All</source>
         <translation>Select All</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="826"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="843"/>
         <source>Reverse Select</source>
         <translation>Reverse Select</translation>
     </message>
     <message>
         <location filename="../../src/ui/pages/TermWidget.cpp" line="610"/>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="822"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="622"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="839"/>
         <source>Import TSV</source>
         <translation>Import TSV</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="622"/>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="823"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="639"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="840"/>
         <source>Export TSV</source>
         <translation>Export TSV</translation>
     </message>
@@ -4007,7 +3973,7 @@ May output empty or wrong-language text</translation>
     </message>
     <message>
         <location filename="../../src/ui/pages/TermWidget.cpp" line="368"/>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="814"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="831"/>
         <source>+ New Dictionary</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4053,7 +4019,7 @@ May output empty or wrong-language text</translation>
     </message>
     <message>
         <location filename="../../src/ui/pages/TermWidget.cpp" line="501"/>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="813"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="830"/>
         <source>Translation</source>
         <translation>Translation</translation>
     </message>
@@ -4113,116 +4079,118 @@ May output empty or wrong-language text</translation>
         <translation>Term conflicts detected</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="613"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="634"/>
         <source>术语库导入成功</source>
         <translation>Terms imported</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="616"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="614"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="618"/>
         <source>术语库导入失败</source>
         <translation>Failed to import terms</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="616"/>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="628"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="614"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="645"/>
         <source>文件读写失败，请检查路径与权限</source>
         <translation>File read/write failed; check the path and permissions</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="625"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="642"/>
         <source>术语库导出成功</source>
         <translation>Terms exported</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="628"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="645"/>
         <source>术语库导出失败</source>
         <translation>Failed to export terms</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="663"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="680"/>
         <source>新增 %1 条</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="664"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="681"/>
         <source>重复跳过 %1 条</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="665"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="682"/>
         <source>缺少必填栏跳过 %1 条</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="666"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="683"/>
         <source>%1 条的文字与词典语言不符（已导入，未标记语言）</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="667"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="684"/>
         <source>批量导入完成</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="667"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="684"/>
         <source>没有新增词条</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="667"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="684"/>
         <source>，</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="727"/>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="738"/>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="752"/>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="758"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="744"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="755"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="769"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="775"/>
         <source>导入失败</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="727"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="744"/>
         <source>无法读取文件，请检查路径与权限</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="738"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="755"/>
         <source>请先选择或新建一个词典，再拖入文件</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="753"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="770"/>
         <source>无法识别词典语言「%1 → %2」。请先新建对应语言的翻译词典，再用「批量导入」导入。</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="758"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="618"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="775"/>
         <source>文件里没有可导入的词条</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="762"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="779"/>
         <source>Imported dictionary</source>
         <translation>Imported dictionary</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="774"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="791"/>
         <source>Import &quot;%1&quot; (%2 entries, %3 ↔ %4) as a new translation dictionary?</source>
         <translation>Import &quot;%1&quot; (%2 entries, %3 ↔ %4) as a new translation dictionary?</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="776"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="793"/>
         <source>A dictionary named &quot;%1&quot; already exists. Merge %2 entries into it? Existing terms are kept.</source>
         <translation>A dictionary named &quot;%1&quot; already exists. Merge %2 entries into it? Existing terms are kept.</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="778"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="795"/>
         <source>Import Dictionary</source>
         <translation>Import Dictionary</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="808"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="825"/>
         <source>Search terms...</source>
         <translation>Search terms...</translation>
     </message>
@@ -4252,50 +4220,50 @@ May output empty or wrong-language text</translation>
         <translation>未找到词典文件</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="809"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="826"/>
         <source>+ Add</source>
         <translation>+ Add</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="810"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="827"/>
         <source>Batch Import</source>
         <translation>Batch Import</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="811"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="828"/>
         <source>More</source>
         <translation>More</translation>
     </message>
     <message>
         <location filename="../../src/ui/pages/TermWidget.cpp" line="375"/>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="827"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="844"/>
         <source>Enable</source>
         <translation>Enable</translation>
     </message>
     <message>
         <location filename="../../src/ui/pages/TermWidget.cpp" line="375"/>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="828"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="845"/>
         <source>Disable</source>
         <translation>Disable</translation>
     </message>
     <message>
         <location filename="../../src/ui/pages/TermWidget.cpp" line="378"/>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="829"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="846"/>
         <source>Delete</source>
         <translation>Delete</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="812"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="829"/>
         <source>Recognition</source>
         <translation type="unfinished">Recognition</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="821"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="838"/>
         <source>Batch Import...</source>
         <translation>Batch Import...</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="830"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="847"/>
         <source>Done</source>
         <translation>Done</translation>
     </message>
@@ -4311,19 +4279,22 @@ May output empty or wrong-language text</translation>
         <translation>Delete %1 selected rows?</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/TermWidget.cpp" line="819"/>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="836"/>
         <source>Check Conflicts</source>
         <translation>Check Conflicts</translation>
     </message>
     <message>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="623"/>
         <source>The file has %1 entries. Merge them into this dictionary, or replace all of its entries?</source>
         <translation>The file has %1 entries. Merge them into this dictionary, or replace all of its entries?</translation>
     </message>
     <message>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="626"/>
         <source>Merge</source>
         <translation>Merge</translation>
     </message>
     <message>
+        <location filename="../../src/ui/pages/TermWidget.cpp" line="627"/>
         <source>Replace</source>
         <translation>Replace</translation>
     </message>
@@ -4339,12 +4310,12 @@ May output empty or wrong-language text</translation>
 <context>
     <name>UpdateManager</name>
     <message>
-        <location filename="../../src/services/UpdateManager.cpp" line="148"/>
+        <location filename="../../src/services/UpdateManager.cpp" line="156"/>
         <source>Could not find an executable asset in the latest release.</source>
         <translation type="unfinished">Could not find an executable asset in the latest release.</translation>
     </message>
     <message>
-        <location filename="../../src/services/UpdateManager.cpp" line="159"/>
+        <location filename="../../src/services/UpdateManager.cpp" line="168"/>
         <source>No download URL available. Call checkForUpdates() first.</source>
         <translation type="unfinished">No download URL available. Call checkForUpdates() first.</translation>
     </message>
@@ -4403,46 +4374,15 @@ May output empty or wrong-language text</translation>
 <context>
     <name>YtDlpManager</name>
     <message>
-        <location filename="../../src/services/media/YtDlpManager.cpp" line="191"/>
+        <location filename="../../src/services/media/YtDlpManager.cpp" line="193"/>
         <source>Checking downloader update...</source>
         <translation>Checking downloader update...</translation>
     </message>
     <message>
-        <location filename="../../src/services/media/YtDlpManager.cpp" line="242"/>
-        <location filename="../../src/services/media/YtDlpManager.cpp" line="252"/>
+        <location filename="../../src/services/media/YtDlpManager.cpp" line="244"/>
+        <location filename="../../src/services/media/YtDlpManager.cpp" line="254"/>
         <source>Downloading media component... %1%</source>
         <translation>Downloading media component... %1%</translation>
-    </message>
-</context>
-<context>
-    <name>SecretLineEdit</name>
-    <message>
-        <location filename="../../src/ui/controls/SecretLineEdit.cpp" line="31"/>
-        <source>Hide</source>
-        <translation>Hide</translation>
-    </message>
-    <message>
-        <location filename="../../src/ui/controls/SecretLineEdit.cpp" line="31"/>
-        <source>Show</source>
-        <translation>Show</translation>
-    </message>
-</context>
-<context>
-    <name>HoldRecordingBadge</name>
-    <message>
-        <source>Recording · %1</source>
-        <translation type="unfinished">Recording · %1</translation>
-    </message>
-</context>
-<context>
-    <name>HoldTimeSlider</name>
-    <message>
-        <source>%1 ms</source>
-        <translation type="unfinished">%1 ms</translation>
-    </message>
-    <message>
-        <source>%1 s</source>
-        <translation type="unfinished">%1 s</translation>
     </message>
 </context>
 </TS>

@@ -8,10 +8,8 @@ class MouseHoldGesture : public QObject
 {
     Q_OBJECT
 public:
-    // 与 libuiohook 的 MOUSE_BUTTON3/4/5 同值（见 uiohook.h）；写在这里是为了让手势逻辑不依赖该库的头文件
-    static constexpr int kButtonMiddle  = 3;
-    static constexpr int kButtonBack    = 4;
-    static constexpr int kButtonForward = 5;
+    // 与 libuiohook 的 MOUSE_BUTTON1（左键）同值（见 uiohook.h）；写在这里是为了让手势逻辑不依赖该库的头文件
+    static constexpr int kButtonLeft = 1;
 
     explicit MouseHoldGesture(QObject* parent = nullptr);
 
@@ -35,7 +33,7 @@ private:
     void cancel();
 
     bool m_enabled = false;
-    int m_button = kButtonMiddle;
+    int m_button = kButtonLeft;
     int m_holdMs = 500;
     bool m_down = false;       // 目标键当前是否按着
     bool m_holding = false;    // 已越过阈值

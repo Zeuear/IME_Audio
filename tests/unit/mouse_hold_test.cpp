@@ -10,8 +10,8 @@
 #include "ui/controls/HoldTimeSlider.h"
 
 namespace {
-constexpr int kMiddle = MouseHoldGesture::kButtonMiddle;
-constexpr int kBack = MouseHoldGesture::kButtonBack;
+constexpr int kLeft = MouseHoldGesture::kButtonLeft;
+constexpr int kOther = MouseHoldGesture::kButtonLeft + 1;   // 右键：手势只认左键，其它键必须被忽略
 
 struct Probe {
     int started = 0;
@@ -27,10 +27,10 @@ struct Probe {
 TEST(MouseHoldGesture, ReleaseBeforeThresholdDoesNothing) {
     MouseHoldGesture g;
     Probe p(g);
-    g.configure(kMiddle, 80);
+    g.configure(kLeft, 80);
     g.setEnabled(true);
-    g.onButtonPressed(kMiddle);
-    g.onButtonReleased(kMiddle);
+    g.onButtonPressed(kLeft);
+    g.onButtonReleased(kLeft);
     pumpUntil([&] { return false; }, 200, 0);   // 过了阈值也不应触发
     EXPECT_EQ(p.started, 0);
     EXPECT_EQ(p.ended, 0);
@@ -39,13 +39,13 @@ TEST(MouseHoldGesture, ReleaseBeforeThresholdDoesNothing) {
 TEST(MouseHoldGesture, HoldPastThresholdStartsThenReleaseEnds) {
     MouseHoldGesture g;
     Probe p(g);
-    g.configure(kMiddle, 50);
+    g.configure(kLeft, 50);
     g.setEnabled(true);
-    g.onButtonPressed(kMiddle);
+    g.onButtonPressed(kLeft);
     ASSERT_TRUE(pumpUntil([&] { return p.started == 1; }, 1000, 0));
     EXPECT_TRUE(g.isHolding());
     EXPECT_EQ(p.ended, 0);
-    g.onButtonReleased(kMiddle);
+    g.onButtonReleased(kLeft);
     EXPECT_EQ(p.ended, 1);
     EXPECT_FALSE(g.isHolding());
 }
@@ -53,11 +53,11 @@ TEST(MouseHoldGesture, HoldPastThresholdStartsThenReleaseEnds) {
 TEST(MouseHoldGesture, OtherButtonsAreIgnored) {
     MouseHoldGesture g;
     Probe p(g);
-    g.configure(kMiddle, 40);
+    g.configure(kLeft, 40);
     g.setEnabled(true);
-    g.onButtonPressed(kBack);
+    g.onButtonPressed(kOther);
     pumpUntil([&] { return false; }, 150, 0);
-    g.onButtonReleased(kBack);
+    g.onButtonReleased(kOther);
     EXPECT_EQ(p.started, 0);
     EXPECT_EQ(p.ended, 0);
 }
@@ -65,8 +65,8 @@ TEST(MouseHoldGesture, OtherButtonsAreIgnored) {
 TEST(MouseHoldGesture, DisabledIgnoresPress) {
     MouseHoldGesture g;
     Probe p(g);
-    g.configure(kMiddle, 40);
-    g.onButtonPressed(kMiddle);
+    g.configure(kLeft, 40);
+    g.onButtonPressed(kLeft);
     pumpUntil([&] { return false; }, 150, 0);
     EXPECT_EQ(p.started, 0);
 }
@@ -75,13 +75,13 @@ TEST(MouseHoldGesture, DisabledIgnoresPress) {
 TEST(MouseHoldGesture, DisablingWhileHoldingEmitsEnd) {
     MouseHoldGesture g;
     Probe p(g);
-    g.configure(kMiddle, 40);
+    g.configure(kLeft, 40);
     g.setEnabled(true);
-    g.onButtonPressed(kMiddle);
+    g.onButtonPressed(kLeft);
     ASSERT_TRUE(pumpUntil([&] { return p.started == 1; }, 1000, 0));
     g.setEnabled(false);
     EXPECT_EQ(p.ended, 1);
-    g.onButtonReleased(kMiddle);   // 之后的松开不能再算一次
+    g.onButtonReleased(kLeft);   // 之后的松开不能再算一次
     EXPECT_EQ(p.ended, 1);
 }
 
@@ -89,10 +89,10 @@ TEST(MouseHoldGesture, DisablingWhileHoldingEmitsEnd) {
 TEST(MouseHoldGesture, ReconfigureCancelsPendingPress) {
     MouseHoldGesture g;
     Probe p(g);
-    g.configure(kMiddle, 60);
+    g.configure(kLeft, 60);
     g.setEnabled(true);
-    g.onButtonPressed(kMiddle);
-    g.configure(kMiddle, 60);
+    g.onButtonPressed(kLeft);
+    g.configure(kLeft, 60);
     pumpUntil([&] { return false; }, 200, 0);
     EXPECT_EQ(p.started, 0);
 }
@@ -105,18 +105,16 @@ TEST(MouseHoldConfig, DefaultsOffAndRoundTrips) {
         ConfigManager fresh;
         fresh.load();
         EXPECT_FALSE(fresh.config().mouseHold.enabled);
-        EXPECT_EQ(fresh.config().mouseHold.button, MouseHoldButton::Middle);
         EXPECT_EQ(fresh.config().mouseHold.holdMs, kMouseHoldDefaultMs);
     }
     {
         ConfigManager w;
-        w.config().mouseHold = { true, MouseHoldButton::Forward, 2000 };
+        w.config().mouseHold = { true, 2000 };
         ASSERT_TRUE(w.save());
     }
     ConfigManager r;
     r.load();
     EXPECT_TRUE(r.config().mouseHold.enabled);
-    EXPECT_EQ(r.config().mouseHold.button, MouseHoldButton::Forward);
     EXPECT_EQ(r.config().mouseHold.holdMs, 2000);
     ConfigManager::setConfigFilePath(oldPath);
 }
@@ -130,12 +128,10 @@ TEST(MouseHoldConfig, OutOfRangeValuesAreClamped) {
     {
         QSettings s(path, QSettings::IniFormat);
         s.setValue("mouseHoldMs", 10);
-        s.setValue("mouseHoldButton", 9);
     }
     ConfigManager m;
     m.load();
     EXPECT_EQ(m.config().mouseHold.holdMs, kMouseHoldMinMs);
-    EXPECT_EQ(m.config().mouseHold.button, MouseHoldButton::Forward);
     ConfigManager::setConfigFilePath(oldPath);
 }
 
@@ -158,5 +154,8 @@ TEST(HoldRecordingBadge, TimerTextFormatsMinutesAndSeconds) {
     EXPECT_TRUE(b.isVisible());
     EXPECT_TRUE(b.timerText().endsWith(QStringLiteral("00:00")));
     b.end();
+    // 结束时先淡出再隐藏：淡出期间仍可见，淡出结束后才真正消失
+    EXPECT_TRUE(b.isVisible());
+    pumpUntil([&] { return !b.isVisible(); }, 2000);
     EXPECT_FALSE(b.isVisible());
 }
