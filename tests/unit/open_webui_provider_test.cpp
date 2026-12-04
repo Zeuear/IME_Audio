@@ -17,6 +17,7 @@
 #include "config/AppConfig.h"
 #include "config/ConfigManager.h"
 #include "services/TextPolishService.h"
+#include "services/textpolish/ModelPrecheck.h"
 #include "services/textpolish/OpenWebUiProvider.h"
 #include "services/textpolish/TextPolishProvider.h"
 
@@ -482,4 +483,74 @@ TEST_F(OpenWebUiProviderTest, ConnectionTestReportsModelCount) {
     ASSERT_TRUE(waitFor([&]() { return done; }));
     EXPECT_TRUE(ok);
     EXPECT_TRUE(message.contains(QStringLiteral("3")));
+}
+
+TEST(ModelPrecheckTest, MissingOnlyWhenListWasFetchedAndLacksTheModel) {
+    const QStringList list{ "qwen3", "llama3" };
+    EXPECT_EQ(classifyModel(true, list, "qwen3"), ModelCheck::Ok);
+    EXPECT_EQ(classifyModel(true, list, " qwen3 "), ModelCheck::Ok);
+    EXPECT_EQ(classifyModel(true, list, "gone"), ModelCheck::Missing);
+    // 列表没拿到、或为空时什么也证明不了，不能当成模型失效
+    EXPECT_EQ(classifyModel(false, list, "gone"), ModelCheck::Unknown);
+    EXPECT_EQ(classifyModel(true, {}, "gone"), ModelCheck::Unknown);
+    EXPECT_EQ(classifyModel(true, list, ""), ModelCheck::Unknown);
+}
+
+namespace {
+ModelCheck runCheck(TextPolishService& service, const QString& url, const QString& model,
+                    AiEngine engine = AiEngine::OpenWebUi) {
+    TextPolishService::RequestParams params;
+    params.aiEngine = engine;
+    params.customUrl = url;
+    params.model = model;
+    bool done = false;
+    ModelCheck result = ModelCheck::Ok;
+    service.checkModel(params, [&](ModelCheck c) { done = true; result = c; });
+    QElapsedTimer t;
+    t.start();
+    while (!done && t.elapsed() < 8000) QCoreApplication::processEvents(QEventLoop::AllEvents, 20);
+    EXPECT_TRUE(done);
+    return result;
+}
+}  // namespace
+
+TEST_F(OpenWebUiProviderTest, CheckModelReportsPresentMissingAndUnknown) {
+    QNetworkAccessManager nam;
+    TextPolishService service(&nam);
+    {
+        FakeServer server;
+        server.queue({ 200, {}, R"({"data":[{"id":"qwen3"},{"id":"llama3"}]})" });
+        EXPECT_EQ(runCheck(service, server.root(), "qwen3"), ModelCheck::Ok);
+    }
+    {
+        FakeServer server;
+        server.queue({ 200, {}, R"({"data":[{"id":"qwen3"},{"id":"llama3"}]})" });
+        EXPECT_EQ(runCheck(service, server.root(), "removed-model"), ModelCheck::Missing);
+    }
+    {
+        // 认证失败拿不到列表：不能判成模型失效
+        FakeServer server;
+        server.queue({ 401, {}, "{}" });
+        EXPECT_EQ(runCheck(service, server.root(), "qwen3"), ModelCheck::Unknown);
+    }
+}
+
+TEST_F(OpenWebUiProviderTest, CheckModelTreatsUnreachableServerAsUnknown) {
+    QNetworkAccessManager nam;
+    TextPolishService service(&nam);
+    service.setPrecheckTimeoutMsForTest(300);   // Windows 对关闭的端口会重试连接，不等满默认超时
+    QString deadUrl;
+    {
+        FakeServer server;     // 取到端口后立刻关掉，模拟 Open WebUI 还没启动
+        deadUrl = server.root();
+    }
+    EXPECT_EQ(runCheck(service, deadUrl, "qwen3"), ModelCheck::Unknown);
+}
+
+TEST_F(OpenWebUiProviderTest, CheckModelSkipsOtherEnginesWithoutRequest) {
+    QNetworkAccessManager nam;
+    TextPolishService service(&nam);
+    FakeServer server;
+    EXPECT_EQ(runCheck(service, server.root(), "qwen3", AiEngine::OpenAi), ModelCheck::Unknown);
+    EXPECT_TRUE(server.seen().isEmpty());
 }

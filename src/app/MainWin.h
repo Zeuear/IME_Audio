@@ -55,6 +55,9 @@ class DictationHistoryModel;
 class DocsBridge;
 class DocsSetupDialog;
 class CaptionPreview;
+class MouseHook;
+class MouseHoldGesture;
+class HoldRecordingBadge;
 
 
 namespace Ui {
@@ -101,6 +104,9 @@ private slots:
     void onUpdateDownloaded(const QString& filePath);
     void onLoadConfig();
     void onHotkeyPressed();
+    // 鼠标长按听写：钩子 → 手势识别 → 开始/停止听写，见 MouseHoldGesture
+    void onMouseHoldStarted();
+    void onMouseHoldEnded();
     // 「输出」卡片：按钮亮灭、状态文字跟随 Google 文档的绑定状态
     void refreshDocsOutputUi();
     void openDocsSetup();
@@ -131,6 +137,8 @@ private:
     void registerSettings();
     void applySettings(unsigned effects);
     void loadConfigToUI();
+    // 按配置装上或摘掉鼠标钩子，并把按键与时长交给手势识别
+    void syncMouseHold();
     void updateAiEngineUi();
     void placeModelRow(bool inPolishCard);
     void placeUrlRow(bool alone);
@@ -157,6 +165,8 @@ private:
     void resumeDictationAfterSwitch();
 
     bool startDictation();
+
+    quint64 m_dictationSession = 0;
     void setDictationIndicator(bool recording);
     void stopDictation();
 
@@ -218,6 +228,10 @@ private:
     DocsBridge* m_docsBridge = nullptr;
     DocsSetupDialog* m_docsDialog = nullptr;
     CaptionPreview* m_captionPreview = nullptr;
+    MouseHook* m_mouseHook = nullptr;
+    MouseHoldGesture* m_holdGesture = nullptr;
+    HoldRecordingBadge* m_holdBadge = nullptr;
+    bool m_holdOwned = false;   // 这次录音由长按手势发起：只有它发起的，松开时才替它停
     QElapsedTimer m_injectWarnTimer;
     QElapsedTimer m_docsWarnTimer;
     QElapsedTimer m_modelRetryTimer;   // 失败后补拉的节流，服务长时间不在线时不连续请求

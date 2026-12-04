@@ -49,6 +49,10 @@ public:
     // 文件模式下转录结果本身保持原文，译文只经这里另外生成
     using TranslateCallback = std::function<void(bool ok, const QString& text, const QString& error)>;
     bool fileTranslationActive() const;
+    // 开始转录前确认 Open WebUI 的翻译模型还在服务端。翻译没开、不是 Open WebUI、列表拿不到时都回 Unknown/Ok，
+    // 不拦截；只有"列表拿到了而模型不在里面"回 Missing，由调用方提示用户重选（配置不动）。回调只触发一次
+    using ModelCheckCallback = std::function<void(ModelCheck check, const QString& model)>;
+    void checkTranslationModel(ModelCheckCallback done);
     QString fileTranslationTarget() const { return m_config.polish.activeTargetLang(); }
     // 请求排队发出（同时在途数有上限）：整部视频、多个文件的句子一次涌进来时，不排队会让本地后端
     // 后面的请求在队列里等满 30 秒超时，云端则撞上限流，这些句子都会没有译文

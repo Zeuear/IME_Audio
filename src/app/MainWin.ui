@@ -703,6 +703,102 @@
                   </layout>
                  </widget>
                 </item>
+                <item>
+                 <widget class="QFrame" name="mouse_hold_card">
+                  <property name="card" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <layout class="QGridLayout" name="mouse_hold_card_layout" columnstretch="0,1,0,0,1">
+                   <property name="leftMargin">
+                    <number>15</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>12</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>15</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>12</number>
+                   </property>
+                   <property name="horizontalSpacing">
+                    <number>15</number>
+                   </property>
+                   <property name="verticalSpacing">
+                    <number>10</number>
+                   </property>
+                   <item row="0" column="0">
+                    <widget class="QLabel" name="label_mouse_hold">
+                     <property name="text">
+                      <string>Mouse Hold Recording</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="0" column="1" alignment="Qt::AlignmentFlag::AlignLeft">
+                    <widget class="AnimatedCheckBox" name="mouse_hold_checkbox">
+                     <property name="toolTip">
+                      <string>Hold a mouse button to start recording and release it to stop. Off by default.</string>
+                     </property>
+                     <property name="text">
+                      <string/>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="0" column="3">
+                    <widget class="QLabel" name="label_mouse_hold_button">
+                     <property name="text">
+                      <string>Mouse Button</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="0" column="4">
+                    <widget class="QComboBox" name="mouse_hold_button_comb">
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <item>
+                      <property name="text">
+                       <string>Middle button</string>
+                      </property>
+                     </item>
+                     <item>
+                      <property name="text">
+                       <string>Side button (back)</string>
+                      </property>
+                     </item>
+                     <item>
+                      <property name="text">
+                       <string>Side button (forward)</string>
+                      </property>
+                     </item>
+                    </widget>
+                   </item>
+                   <item row="1" column="0" alignment="Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop">
+                    <widget class="QLabel" name="label_mouse_hold_time">
+                     <property name="text">
+                      <string>Hold Time</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="1" colspan="4">
+                    <widget class="HoldTimeSlider" name="mouse_hold_time" native="true"/>
+                   </item>
+                   <item row="2" column="0" colspan="5">
+                    <widget class="QLabel" name="mouse_hold_hint">
+                     <property name="text">
+                      <string>Hold the button to record, release to stop. The click is still delivered to the app under the cursor, so a side button is recommended. On Linux this works under X11 only.</string>
+                     </property>
+                     <property name="wordWrap">
+                      <bool>true</bool>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </widget>
+                </item>
                </layout>
               </item>
               <item>
@@ -1517,6 +1613,11 @@
    <class>OllamaModelButton</class>
    <extends>QPushButton</extends>
    <header>ui/controls/OllamaModelButton.h</header>
+  </customwidget>
+  <customwidget>
+   <class>HoldTimeSlider</class>
+   <extends>QWidget</extends>
+   <header>ui/controls/HoldTimeSlider.h</header>
   </customwidget>
   <customwidget>
    <class>AnimatedCheckBox</class>

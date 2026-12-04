@@ -91,6 +91,7 @@ enable_testing()
 include(Platform)
 include(DeployQt)
 include(LibArchive)
+include(UioHook)
 add_subdirectory(src)
 
 # tests

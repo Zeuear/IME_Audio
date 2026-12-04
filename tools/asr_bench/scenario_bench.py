@@ -381,7 +381,7 @@ def cmd_export(args) -> None:
     print(f"{'语言':12s} {'模型':34s} {'旧分':>6s} {'综合分':>6s} {'旧星':>5s} {'新星':>5s}")
     for lang, name, b, a, unst in sorted(changes):
         rb = f"{sc.rating(b):.1f}" if b is not None else "-"
-        flag = "  ← 跌出可用(<4.0)" if b is not None and sc.rating(b) >= 4.0 > sc.rating(a) else ""
+        flag = f"  ← 跌出可用(<{sc.MIN_USABLE})" if b is not None and sc.rating(b) >= sc.MIN_USABLE > sc.rating(a) else ""
         print(f"{lang:12s} {name[:34]:34s} {b if b is not None else '-':>6} {a:6.1f} {rb:>5s} {sc.rating(a):5.1f}"
               f"{'  ⚠不稳定' if unst else ''}{flag}")
     if not args.write:

@@ -189,6 +189,12 @@ _ALT = {
     "Amharic": ["omnilingual-v2-1b"], "Luxembourgish": ["omnilingual-v2-1b"], "Maori": ["omnilingual-v2-1b"],
     "Occitan": ["omnilingual-v2-1b"], "Somali": ["omnilingual-v2-1b"], "Yoruba": ["omnilingual-v2-1b"],
     "Irish": ["omnilingual-v2-1b"],
+    # HF 上 sherpa 格式的菲律宾语专用模型只有现用的 NeMo FastConformer，补测通用大模型
+    "Tagalog": ["omnilingual-v2-1b", "whisper-turbo"],
+    # 格鲁吉亚/亚美尼亚：sherpa 格式只有 NeMo 专用模型和 Omnilingual，补测 v2
+    "Georgian": ["omnilingual-v2-1b"], "Armenian": ["omnilingual-v2-1b"],
+    # Canary 1B v2 覆盖 25 种欧洲语言，补测已下架的克罗地亚/匈牙利/斯洛文尼亚语
+    "Croatian": ["canary-1b-v2"], "Hungarian": ["canary-1b-v2"], "Slovenian": ["canary-1b-v2"],
     # 现有只有单个专用模型的印度语种：补多语言 IndicConformer
     "Bengali": ["indic-multi-bn"], "Gujarati": ["indic-multi-gu"], "Kannada": ["indic-multi-kn"],
     "Nepali": ["indic-multi-ne"], "Punjabi": ["indic-multi-pa"], "Sanskrit": ["indic-multi-sa"],
@@ -363,6 +369,10 @@ MODELS: dict[str, Model] = {
                                _CTC_INT8, 4, "FireRedASR2 CTC", in_app=False),
     # Cohere Transcribe 2B：14 种语言，必须指定语言（按 COHERE_LANGS 传入，与软件按当前语言传入一致）；
     # encoder 权重在 encoder.int8.onnx.data，与 .onnx 同目录即可
+    # NVIDIA Canary 1B v2（25 种欧洲语言，可指定源语言）社区 sherpa 导出，int8 约 1.4 GB，附导出脚本
+    "canary-1b-v2": Model("fussraider/canary-1b-v2-sherpa-onnx-int8", "canary",
+                          {"encoder": "encoder.int8.onnx", "decoder": "decoder.int8.onnx", "tokens": "tokens.txt"},
+                          4, "Canary 1B v2", in_app=False),
     "cohere-transcribe": Model("csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01", "cohere",
                                {"encoder": "encoder.int8.onnx", "encoder_data": "encoder.int8.onnx.data",
                                 "decoder": "decoder.int8.onnx", "tokens": "tokens.txt"},
@@ -497,6 +507,9 @@ STREAMING_CURRENT: dict[str, str] = {
 }
 
 
+CANARY_LANGS = {"Croatian": "hr", "Hungarian": "hu", "Slovenian": "sl", "English": "en", "German": "de"}
+
+
 def create_recognizer(key: str, models_root, language: str = ""):
     """按 ModelRegistry::GetConfig 的参数构建识别器（CPU）。返回 (recognizer, is_online)。
     language 只对需要指定语种的模型（Cohere）有效，传软件语言名。"""
@@ -553,6 +566,22 @@ def create_recognizer(key: str, models_root, language: str = ""):
     if m.arch == "cohere":
         return R.from_cohere_transcribe(encoder=f["encoder"], decoder=f["decoder"], tokens=f["tokens"],
                                         language=COHERE_LANGS[language], num_threads=t), False
+    if m.arch == "canary":
+        # sherpa C++ 的 Canary 只认 en/es/de/fr 四个语种名（其它语种名会把提示词拼错，输出夹杂 <|hr|> 等控制符并反复循环）；
+        # 但语种 token 是按 tokens.txt 里的字符串查的，把目标语种和 <|es|> 的 id 对调，再传 es 即可转写任意语种
+        code = CANARY_LANGS[language]
+        tokens = f["tokens"]
+        if code not in ("en", "es", "de", "fr"):
+            lines = open(tokens, encoding="utf-8").read().split("\n")
+            pos = {l.rsplit(" ", 1)[0]: i for i, l in enumerate(lines) if " " in l}
+            a, b = pos["<|es|>"], pos[f"<|{code}|>"]
+            (sa, ia), (sb, ib) = lines[a].rsplit(" ", 1), lines[b].rsplit(" ", 1)
+            lines[a], lines[b] = f"{sb} {ia}", f"{sa} {ib}"
+            tokens = str(d / f"tokens_{code}.txt")
+            open(tokens, "w", encoding="utf-8", newline="").write("\n".join(lines))
+            code = "es"
+        return R.from_nemo_canary(encoder=f["encoder"], decoder=f["decoder"], tokens=tokens,
+                                  src_lang=code, tgt_lang=code, num_threads=t), False
     if m.arch == "qwen3":
         return R.from_qwen3_asr(conv_frontend=f["conv_frontend"], encoder=f["encoder"], decoder=f["decoder"],
                                 tokenizer=f["tokenizer"], num_threads=t), False

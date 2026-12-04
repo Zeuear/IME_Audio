@@ -35,6 +35,10 @@
 #include "services/docs/DocsBridge.h"
 #include "ui/controls/DocsSetupDialog.h"
 #include "ui/controls/CaptionPreview.h"
+#include "ui/controls/HoldRecordingBadge.h"
+#include "ui/controls/HoldTimeSlider.h"
+#include "services/MouseHook.h"
+#include "services/MouseHoldGesture.h"
 #include "ui/format/CaptionPlacement.h"
 #include "snippets/SnippetStore.h"
 #include "services/PrefixWatcher.h"
@@ -267,6 +271,23 @@ void MainWin::setupUiConnections(){
 
 	connect(ui->shortcut_edit, &ShortcutEdit::hotkeyActivated, this, &MainWin::onHotkeyPressed);
 	ui->shortcut_edit->setClearable(false);
+
+    m_mouseHook = new MouseHook(this);
+    m_holdGesture = new MouseHoldGesture(this);
+    m_holdBadge = new HoldRecordingBadge();
+    connect(m_mouseHook, &MouseHook::buttonPressed, m_holdGesture, &MouseHoldGesture::onButtonPressed);
+    connect(m_mouseHook, &MouseHook::buttonReleased, m_holdGesture, &MouseHoldGesture::onButtonReleased);
+    connect(m_holdGesture, &MouseHoldGesture::holdStarted, this, &MainWin::onMouseHoldStarted);
+    connect(m_holdGesture, &MouseHoldGesture::holdEnded, this, &MainWin::onMouseHoldEnded);
+    connect(m_mouseHook, &MouseHook::failed, this, [this](int code) {
+        m_mouseHook->stop();
+        notify(NotifyLevel::Warning, QStringLiteral("鼠标长按录音不可用"), MouseHook::describeError(code));
+    });
+    connect(ui->mouse_hold_checkbox, &QCheckBox::toggled, this, [this](bool on) {
+        const QList<QWidget*> options{ ui->label_mouse_hold_button, ui->mouse_hold_button_comb,
+                                       ui->label_mouse_hold_time, ui->mouse_hold_time };
+        for (QWidget* w : options) w->setEnabled(on);
+    });
 
     // 在位置选择器里拖字幕条：在真实屏幕的对应位置画一条示例字幕，大小跟随当前字号（缩略图里的字幕条只是把手，大小固定）
     m_captionPreview = new CaptionPreview(this);
@@ -808,6 +829,9 @@ void MainWin::setupUiConnections(){
 }
 
 MainWin::~MainWin() {
+  // 先摘钩子：钩子线程的回调会排队到本对象，必须在对象析构前停掉线程
+  m_mouseHook->stop();
+  delete m_holdBadge;
   delete m_captionEngine;
   m_captionEngine = nullptr;
   delete m_suggestBar;
@@ -1063,6 +1087,11 @@ void MainWin::loadConfigToUI() {
     m_settings->loadAll();
     ui->caption_position_picker->setPlacement(QPointF(cfg.liveCaptionX, cfg.liveCaptionY));
     ui->shortcut_edit->setShortCut(cfg.hotkey);
+    ui->mouse_hold_time->setValue(cfg.mouseHold.holdMs);
+    // 复选框的 toggled 在载入时同样会触发，但初始即未选中时不会，这里显式同步一次子控件的可用状态
+    for (QWidget* w : { static_cast<QWidget*>(ui->label_mouse_hold_button), static_cast<QWidget*>(ui->mouse_hold_button_comb),
+                        static_cast<QWidget*>(ui->label_mouse_hold_time), static_cast<QWidget*>(ui->mouse_hold_time) })
+        w->setEnabled(cfg.mouseHold.enabled);
     ui->gpu_backend_widget->setComputeMode(cfg.sherpa.useGpu ? GpuBackendWidget::ComputeMode::CUDA : GpuBackendWidget::ComputeMode::CPU);
     cfg.sherpa.useGpu = m_gpuRuntime->requestedGpu();
     ui->model_list_widget->setGpuMode(cfg.sherpa.useGpu);
@@ -1085,6 +1114,7 @@ void MainWin::loadConfigToUI() {
     rebuildTranslationLanguages();  
     m_workflow->setInjectEnabled(cfg.injectToForeground);
     m_loadingSettings = false;
+    syncMouseHold();   // 载入期间控件改动不触发联动，这里按配置装一次钩子
     m_controlBar->setAlwaysOnTop(cfg.barAlwaysOnTop);
     m_panel->setAlwaysOnTop(cfg.barAlwaysOnTop);
 
@@ -1837,6 +1867,34 @@ void MainWin::onHotkeyPressed() {
     else stopDictation();
 }
 
+void MainWin::syncMouseHold() {
+    const MouseHoldConfig& c = ConfigManager::instance().config().mouseHold;
+    constexpr int kButtons[] = { MouseHoldGesture::kButtonMiddle, MouseHoldGesture::kButtonBack,
+                                 MouseHoldGesture::kButtonForward };
+    const int index = std::clamp(static_cast<int>(c.button), 0, 2);
+    m_holdGesture->configure(kButtons[index], c.holdMs);
+    m_holdGesture->setEnabled(c.enabled);
+    // 关闭时彻底摘掉钩子：全局钩子会让每次鼠标事件都先经过本进程，没必要常驻
+    if (c.enabled) m_mouseHook->start();
+    else m_mouseHook->stop();
+}
+
+void MainWin::onMouseHoldStarted() {
+    // 已在听写（快捷键开的或上一次长按还没收尾）时不抢：停止权属于发起方
+    if (m_workflow->state() != WorkflowState::Idle) return;
+    if (!startDictation()) return;
+    m_holdOwned = true;
+    // start() 失败时会同步退回 Idle，此时不该再亮浮标
+    if (m_workflow->state() != WorkflowState::Idle) m_holdBadge->begin(QCursor::pos());
+}
+
+void MainWin::onMouseHoldEnded() {
+    m_holdBadge->end();
+    if (!m_holdOwned) return;
+    m_holdOwned = false;
+    if (m_workflow->state() != WorkflowState::Idle) stopDictation();
+}
+
 void MainWin::setDictationIndicator(bool recording) {
     m_indicatorRecording = recording;
     ui->hotkey_status_dot->setListening(recording);
@@ -1870,6 +1928,16 @@ bool MainWin::startDictation() {
 
     m_workflow->start();
     setDictationIndicator(m_workflow->state() != WorkflowState::Idle);
+
+    const quint64 session = ++m_dictationSession;
+    if (m_transcriptionService) {
+        m_transcriptionService->checkTranslationModel([this, session](ModelCheck check, const QString& model) {
+            if (check != ModelCheck::Missing || session != m_dictationSession
+                || m_workflow->state() == WorkflowState::Idle) return;
+            stopDictation();
+            notify(NotifyLevel::Warning, QStringLiteral("翻译模型不可用"), missingModelMessage(model));
+        });
+    }
     return true;
 }
 
@@ -1922,6 +1990,9 @@ void MainWin::onStateChanged(WorkflowState state)
         break;
     case WorkflowState::Idle:
         setDictationIndicator(false);
+        // 录音被别的途径结束（快捷键、出错）时浮标不能留着
+        m_holdBadge->end();
+        m_holdOwned = false;
         if (m_pendingSwitch) {
             const auto pending = std::move(m_pendingSwitch);
             m_pendingSwitch = nullptr;

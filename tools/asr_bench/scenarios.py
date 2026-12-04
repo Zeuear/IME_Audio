@@ -177,6 +177,10 @@ def boot_scores(groups: dict[str, np.ndarray], reps: int = 1000, seed: int = 0) 
     return np.mean(per, axis=0)
 
 
+# 与 ModelBenchmarks::kMinUsableRating 保持一致；预演里据此标"跌出可用"
+MIN_USABLE = 3.5
+
+
 def rating(score: float) -> float:
     """与 ModelBenchmarks::accuracyRating 同一映射（锚点 30/60/75/85/95 → 1..5）。"""
     anchors = [(30, 1.0), (60, 2.0), (75, 3.0), (85, 4.0), (95, 5.0)]

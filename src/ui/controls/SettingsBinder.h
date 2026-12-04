@@ -22,6 +22,7 @@ public:
         Recorder    = 1 << 0,
         LiveCaption = 1 << 1,
         Hotkey      = 1 << 2,
+        MouseHold   = 1 << 3,
     };
 
     enum class Apply {

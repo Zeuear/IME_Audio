@@ -1951,6 +1951,38 @@
 <context>
     <name>MainWin</name>
     <message>
+        <source>Mouse Hold Recording</source>
+        <translation>鼠标长按录音</translation>
+    </message>
+    <message>
+        <source>Hold a mouse button to start recording and release it to stop. Off by default.</source>
+        <translation>按住鼠标键开始录音，松开即停止。默认关闭。</translation>
+    </message>
+    <message>
+        <source>Mouse Button</source>
+        <translation>鼠标按键</translation>
+    </message>
+    <message>
+        <source>Middle button</source>
+        <translation>中键</translation>
+    </message>
+    <message>
+        <source>Side button (back)</source>
+        <translation>侧键（后退）</translation>
+    </message>
+    <message>
+        <source>Side button (forward)</source>
+        <translation>侧键（前进）</translation>
+    </message>
+    <message>
+        <source>Hold Time</source>
+        <translation>长按时间</translation>
+    </message>
+    <message>
+        <source>Hold the button to record, release to stop. The click is still delivered to the app under the cursor, so a side button is recommended. On Linux this works under X11 only.</source>
+        <translation>按住按键开始录音，松开停止。按键的点击仍会送达光标下的程序，建议选侧键。Linux 下仅支持 X11。</translation>
+    </message>
+    <message>
         <location filename="../../src/app/MainWin.ui" line="1302"/>
         <source>Theme</source>
         <translation>主题</translation>
@@ -4393,6 +4425,24 @@ May output empty or wrong-language text</source>
         <location filename="../../src/ui/controls/SecretLineEdit.cpp" line="31"/>
         <source>Show</source>
         <translation>显示</translation>
+    </message>
+</context>
+<context>
+    <name>HoldRecordingBadge</name>
+    <message>
+        <source>Recording · %1</source>
+        <translation>正在录音 · %1</translation>
+    </message>
+</context>
+<context>
+    <name>HoldTimeSlider</name>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1 毫秒</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 秒</translation>
     </message>
 </context>
 </TS>

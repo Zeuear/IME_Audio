@@ -30,10 +30,11 @@ TEST(ModelBenchmarksTest, AccuracyRatingFollowsAnchors) {
     EXPECT_DOUBLE_EQ(ModelBenchmarks::accuracyRating(99), 5.0);
 }
 
-// 门槛按界面显示的分数判断：84.6 显示为 4.0 要保留，84.4 显示为 3.9 要隐藏
-TEST(ModelBenchmarksTest, UsableWhenDisplayedRatingReachesFour) {
-    EXPECT_TRUE(ModelBenchmarks::isUsable(oneScore("Punjabi", "m", 84.6), "Punjabi", "m"));
-    EXPECT_FALSE(ModelBenchmarks::isUsable(oneScore("Russian", "m", 84.4), "Russian", "m"));
+// 门槛按界面显示的分数判断（kMinUsableRating = 3.5）：79.6 显示为 3.5 要保留，79.4 显示为 3.4 要隐藏
+TEST(ModelBenchmarksTest, UsableWhenDisplayedRatingReachesThreshold) {
+    EXPECT_DOUBLE_EQ(ModelBenchmarks::kMinUsableRating, 3.5);
+    EXPECT_TRUE(ModelBenchmarks::isUsable(oneScore("Punjabi", "m", 79.6), "Punjabi", "m"));
+    EXPECT_FALSE(ModelBenchmarks::isUsable(oneScore("Russian", "m", 79.4), "Russian", "m"));
 }
 
 // 没有实测数据的组合不能判它差，照常列出

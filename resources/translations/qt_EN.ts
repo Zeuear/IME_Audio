@@ -1951,6 +1951,38 @@
 <context>
     <name>MainWin</name>
     <message>
+        <source>Mouse Hold Recording</source>
+        <translation type="unfinished">Mouse Hold Recording</translation>
+    </message>
+    <message>
+        <source>Hold a mouse button to start recording and release it to stop. Off by default.</source>
+        <translation type="unfinished">Hold a mouse button to start recording and release it to stop. Off by default.</translation>
+    </message>
+    <message>
+        <source>Mouse Button</source>
+        <translation type="unfinished">Mouse Button</translation>
+    </message>
+    <message>
+        <source>Middle button</source>
+        <translation type="unfinished">Middle button</translation>
+    </message>
+    <message>
+        <source>Side button (back)</source>
+        <translation type="unfinished">Side button (back)</translation>
+    </message>
+    <message>
+        <source>Side button (forward)</source>
+        <translation type="unfinished">Side button (forward)</translation>
+    </message>
+    <message>
+        <source>Hold Time</source>
+        <translation type="unfinished">Hold Time</translation>
+    </message>
+    <message>
+        <source>Hold the button to record, release to stop. The click is still delivered to the app under the cursor, so a side button is recommended. On Linux this works under X11 only.</source>
+        <translation type="unfinished">Hold the button to record, release to stop. The click is still delivered to the app under the cursor, so a side button is recommended. On Linux this works under X11 only.</translation>
+    </message>
+    <message>
         <location filename="../../src/app/MainWin.ui" line="1302"/>
         <source>Theme</source>
         <translation>Theme</translation>
@@ -4393,6 +4425,24 @@ May output empty or wrong-language text</translation>
         <location filename="../../src/ui/controls/SecretLineEdit.cpp" line="31"/>
         <source>Show</source>
         <translation>Show</translation>
+    </message>
+</context>
+<context>
+    <name>HoldRecordingBadge</name>
+    <message>
+        <source>Recording · %1</source>
+        <translation type="unfinished">Recording · %1</translation>
+    </message>
+</context>
+<context>
+    <name>HoldTimeSlider</name>
+    <message>
+        <source>%1 ms</source>
+        <translation type="unfinished">%1 ms</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation type="unfinished">%1 s</translation>
     </message>
 </context>
 </TS>

@@ -90,6 +90,7 @@ target_link_libraries(${TARGET_NAME} PRIVATE
     qhotkey
     kissfft
     imeaudio_archive
+    uiohook
 )
 
 if(WIN32)

@@ -7,6 +7,7 @@
 #include <memory>
 #include <utility>
 #include "config/AppConfig.h"
+#include "services/textpolish/ModelPrecheck.h"
 
 class TextPolishProvider;
 
@@ -46,6 +47,12 @@ public:
     void testConnection(const RequestParams &params);
     void fetchModels(const RequestParams& params);
 
+    // 翻译开始前确认所选模型还在服务端：只对 Open WebUI 生效（它的模型随后端上下线），其余引擎直接回 Unknown。
+    // 列表拿不到（服务未起、超时、认证失败）也回 Unknown，由翻译请求自己报错；回调只触发一次
+    using ModelCheckCallback = std::function<void(ModelCheck check)>;
+    void checkModel(const RequestParams& params, ModelCheckCallback done);
+    void setPrecheckTimeoutMsForTest(int ms) { m_precheckTimeoutMs = ms; }
+
     Capabilities capabilities(AiEngine aiEngine) const;
 
     static RequestParams paramsFor(const PolishConfig& config);
@@ -62,4 +69,5 @@ private:
 
     QNetworkAccessManager *m_manager;
     ProviderFactory m_providerFactory;
+    int m_precheckTimeoutMs = 4000;
 };

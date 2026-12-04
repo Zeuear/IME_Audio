@@ -73,6 +73,7 @@ private:
 
     void transcribeClicked();
     void startRun(const QList<int>& rows);
+    void beginRun(const QList<int>& rows);
     void startNextFile();
     void collectAppendedRows();
     void cancel();
@@ -130,13 +131,13 @@ private:
     QString m_lastError;
     QString m_lastExportDir;
     bool m_translationErrorShown = false;   // 同一批次翻译失败只弹一次，避免逐句弹窗
-    // 翻译设置是否生效的缓存：预览刷新很频繁，只在页面显示和批次开始时重新查询
     bool m_translationActive = false;
 
-    int m_linkFailed = 0;          // 本轮下载失败的个数，全部下完时汇总提示一次
+    int m_linkFailed = 0;                   // 本轮下载失败的个数，全部下完时汇总提示一次
     QString m_lastLinkError;
 
     bool m_busy = false;
+    bool m_modelCheckPending = false;       // 开始前核对翻译模型的请求在途，期间不接受第二次开始
     bool m_dictating = false;
     QList<QPersistentModelIndex> m_deferred;
     bool m_fileActive = false;

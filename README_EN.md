@@ -48,11 +48,12 @@ ImeAudio is a high-performance, AI-driven real-time speech transcription and tex
 
 ### Installation
 1. Download the latest release from the [Releases](#) page.
-2. Run the installer or extract the portable version.
+2. Run the installer, or download `ImeAudio_Windows_x64_portable.zip` and extract it to a **writable folder** (not under `C:\Program Files`), then run `ImeAudio.exe`. Settings and models live next to the executable, so the folder can be moved freely.
 3. Configure your preferred API keys in the Settings menu.
 
 ## ⚙️ Configuration
 * **Engine Selection:** Local vs Cloud; the Local Recognition page lets you pick a model per language.
+* **Mouse hold recording:** bottom of Basic Settings, off by default. Hold the middle or a side mouse button past the set time (300–5000 ms) to start recording and release to stop; a badge with a timer is shown. The click is still delivered to the app under the cursor, so a side button is recommended. Linux needs X11; macOS needs the Accessibility permission.
 * **API Credentials:** Gemini, Groq, Gladia, etc.; you can test a key directly in Settings.
 * **Live Captions:** Toggle in Settings; supports streaming languages such as Chinese, English, Korean, and French.
 * **UI Themes:** Light, Dark, Gray, or System default.

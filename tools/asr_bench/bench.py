@@ -308,7 +308,7 @@ def run_model(key: str, pairs: list[str], failures: list, rtf_only: int = 0, raw
         head = {"load_s": load_s, "size_mb": round(size_mb, 1)}
         for lang in todo:
             # Cohere 的语种在构建时固定，换语种要重建（软件里切换语言同样会重载模型）
-            if MODELS[key].arch == "cohere" and lang != todo[0]:
+            if MODELS[key].arch in ("cohere", "canary") and lang != todo[0]:
                 rec = None
                 gc.collect()
                 rec, online = create_recognizer(key, root, lang)

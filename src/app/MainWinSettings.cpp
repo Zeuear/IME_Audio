@@ -10,12 +10,14 @@
 #include "ui/pages/FileTranscribeWidget.h"
 #include "ui/controls/ControlBar.h"
 #include "ui/controls/ExpandPanel.h"
+#include "ui/controls/HoldTimeSlider.h"
 
 namespace {
 using Apply = SettingsBinder::Apply;
 using Opt = SettingsBinder::Options;
 constexpr auto kRecorder = SettingsBinder::Recorder;
 constexpr auto kCaption = SettingsBinder::LiveCaption;
+constexpr auto kMouseHold = SettingsBinder::MouseHold;
 } 
 
 void MainWin::registerSettings()
@@ -106,6 +108,23 @@ void MainWin::registerSettings()
         if (hotkey.isEmpty()) return;
         ConfigManager::instance().config().hotkey = hotkey;
         applySettings(0);
+    });
+
+    s->bind(ui->mouse_hold_checkbox,
+        [](const AppConfig& c) { return c.mouseHold.enabled; },
+        [](AppConfig& c, bool v) { c.mouseHold.enabled = v; },
+        Opt{ Apply::Instant, kMouseHold });
+    s->bindIndex(ui->mouse_hold_button_comb,
+        [](const AppConfig& c) { return static_cast<int>(c.mouseHold.button); },
+        [](AppConfig& c, int v) { c.mouseHold.button = static_cast<MouseHoldButton>(v); },
+        Opt{ Apply::Instant, kMouseHold });
+    // 长按时间滑块不是标准输入控件，读写由这里负责
+    connect(ui->mouse_hold_time, &HoldTimeSlider::valueChanged, this, [this](int ms) {
+        if (m_loadingSettings) return;
+        AppConfig& cfg = ConfigManager::instance().config();
+        if (cfg.mouseHold.holdMs == ms) return;
+        cfg.mouseHold.holdMs = ms;
+        applySettings(kMouseHold);
     });
 
     s->addLockedWidget(ui->language_comb);
@@ -204,6 +223,7 @@ void MainWin::applySettings(unsigned effects)
     const AppConfig& cfg = ConfigManager::instance().config();
 
     if (effects & SettingsBinder::Recorder) m_workflow->applyRecorderConfig();
+    if (effects & SettingsBinder::MouseHold) syncMouseHold();
     if (effects & SettingsBinder::LiveCaption) {
         if (cfg.liveCaptionEnabled.load()) m_sherpaInstaller->ensureStreamingModel(cfg.sherpa.languageModel);
         syncLiveCaption();

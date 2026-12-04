@@ -546,6 +546,18 @@ bool TranscriptionService::fileTranslationActive() const {
     return p.cloudEngineConfigured() && m_textPolishService->capabilities(p.engine).canTranslate;
 }
 
+void TranscriptionService::checkTranslationModel(ModelCheckCallback done) {
+    const PolishConfig& p = m_config.polish;
+    const QString model = p.effectiveTranslateModel();
+    if (p.engine != AiEngine::OpenWebUi || !fileTranslationActive()) {
+        done(ModelCheck::Ok, model);
+        return;
+    }
+    TextPolishService::RequestParams params = TextPolishService::paramsFor(p);
+    params.model = model;
+    m_textPolishService->checkModel(params, [done = std::move(done), model](ModelCheck check) { done(check, model); });
+}
+
 void TranscriptionService::translateForFile(const QString& text, TranslateCallback done) {
     m_fileTranslateQueue.enqueue({text, std::move(done)});
     pumpFileTranslations();

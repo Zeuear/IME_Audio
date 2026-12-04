@@ -82,6 +82,9 @@ bool ConfigManager::load() {
     m_config.hotkey = s.value("hotkey", kDefaultHotkey).toString();
     if (m_config.hotkey.isEmpty()) m_config.hotkey = kDefaultHotkey;
     m_config.backend = static_cast<AsrBackendKind>(s.value("backend").toInt());
+    m_config.mouseHold.enabled = s.value("mouseHoldEnabled", false).toBool();
+    m_config.mouseHold.button = static_cast<MouseHoldButton>(std::clamp(s.value("mouseHoldButton", 0).toInt(), 0, 2));
+    m_config.mouseHold.holdMs = std::clamp(s.value("mouseHoldMs", kMouseHoldDefaultMs).toInt(), kMouseHoldMinMs, kMouseHoldMaxMs);
     m_config.groqKey = s.value("groqKey").toString();
     m_config.replaceRules = s.value("replaceRules").toString();
     m_config.continuousMode = s.value("continuousMode", false).toBool();
@@ -181,6 +184,9 @@ bool ConfigManager::save() {
 
     s.setValue("hotkey", m_config.hotkey);
     s.setValue("backend", static_cast<int>(m_config.backend));
+    s.setValue("mouseHoldEnabled", m_config.mouseHold.enabled);
+    s.setValue("mouseHoldButton", static_cast<int>(m_config.mouseHold.button));
+    s.setValue("mouseHoldMs", m_config.mouseHold.holdMs);
     s.setValue("replaceRules", m_config.replaceRules);
     s.setValue("continuousMode", m_config.continuousMode.load());
     s.setValue("autoStopEnabled", m_config.autoStopEnabled.load());

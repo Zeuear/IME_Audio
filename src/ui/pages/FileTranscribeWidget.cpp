@@ -3,6 +3,7 @@
 #include "ui/controls/AnimatedCheckbox.h"
 #include "ui/controls/LinkInputDialog.h"
 #include <QNetworkAccessManager>
+#include <QPointer>
 #include <QStandardPaths>
 #include <QLabel>
 #include <QListView>
@@ -709,6 +710,24 @@ QList<int> FileTranscribeWidget::runnableRows(const QList<int>& candidates, bool
 }
 
 void FileTranscribeWidget::startRun(const QList<int>& rows)
+{
+    if (m_busy || m_dictating || m_modelCheckPending || !m_transcription || rows.isEmpty()) return;
+
+    // 翻译模型失效时整批文件译文都会失败，开始前先拦下；列表拿不到则照常开始
+    m_modelCheckPending = true;
+    QPointer<FileTranscribeWidget> self(this);
+    m_transcription->checkTranslationModel([self, rows](ModelCheck check, const QString& model) {
+        if (!self) return;
+        self->m_modelCheckPending = false;
+        if (check == ModelCheck::Missing) {
+            emit self->errorOccurred(QStringLiteral("翻译模型不可用"), missingModelMessage(model));
+            return;
+        }
+        self->beginRun(rows);
+    });
+}
+
+void FileTranscribeWidget::beginRun(const QList<int>& rows)
 {
     if (m_busy || m_dictating || !m_transcription || rows.isEmpty()) return;
 

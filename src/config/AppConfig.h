@@ -105,6 +105,19 @@ struct TermsConfig {
     QString path;
 };
 
+// 鼠标长按听写：按住指定键超过 holdMs 开始录音，松开停止。默认关闭
+// 只提供中键与两个侧键：左右键长按会和选字、拖拽、右键菜单冲突
+enum class MouseHoldButton { Middle = 0, Back = 1, Forward = 2 };
+inline constexpr int kMouseHoldMinMs = 300;
+inline constexpr int kMouseHoldMaxMs = 5000;
+inline constexpr int kMouseHoldDefaultMs = 500;
+
+struct MouseHoldConfig {
+    bool enabled = false;
+    MouseHoldButton button = MouseHoldButton::Middle;
+    int holdMs = kMouseHoldDefaultMs;
+};
+
 struct AppConfig {
     AsrBackendKind backend = AsrBackendKind::Sherpa;
     AudioConfig audio;
@@ -133,6 +146,7 @@ struct AppConfig {
     bool barMode = false;
 
     QString hotkey;
+    MouseHoldConfig mouseHold;
 
     QString style;
     QString Language;
@@ -162,6 +176,7 @@ struct AppConfig {
         barAlwaysOnTop = other.barAlwaysOnTop;
         barMode = other.barMode;
         hotkey = other.hotkey;
+        mouseHold = other.mouseHold;
         style = other.style;
         Language = other.Language;
         skipUpdateReminder = other.skipUpdateReminder;

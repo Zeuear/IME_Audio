@@ -101,6 +101,7 @@ set(TEST_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/docs_extension_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/docs_bridge_delivery_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/mdx_dsp_test.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/unit/mouse_hold_test.cpp
 )
 
 # Production translation units needed by the hermetic tests (logic decoupling:
@@ -274,6 +275,13 @@ set(TEST_DEPS
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/extension.qrc
     # 人声分离的 STFT / ISTFT（纯 DSP，用 kissfft）
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/audio/separation/MdxDsp.cpp
+    # 鼠标长按听写：手势识别（纯逻辑，不含钩子）、长按时间滑块、录音浮标（Q_OBJECT，.h 交给 AUTOMOC）
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/MouseHoldGesture.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/MouseHoldGesture.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/HoldTimeSlider.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/HoldTimeSlider.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/HoldRecordingBadge.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/HoldRecordingBadge.h
 )
 
 # 平台层实现按宿主平台选取，与主程序一致（ProcessManager.h 的 moc 代码引用

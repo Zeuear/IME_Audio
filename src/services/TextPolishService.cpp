@@ -8,6 +8,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonParseError>
+#include <QTimer>
 
 #include "utils/Logger.h"
 
@@ -94,6 +95,35 @@ void TextPolishService::testConnection(const RequestParams& params) {
     }
     provider->test(params, m_manager, [this](bool success, QString message) {
         emit connectionTested(success, message);
+    });
+}
+
+void TextPolishService::checkModel(const RequestParams& params, ModelCheckCallback done) {
+    if (params.aiEngine != AiEngine::OpenWebUi) {
+        done(ModelCheck::Unknown);
+        return;
+    }
+    auto provider = createProvider(params);
+    if (!provider || !provider->canFetchModels()) {
+        done(ModelCheck::Unknown);
+        return;
+    }
+    // 预检不能拖住开始转录：超时按"不知道"处理，晚到的列表结果直接忽略
+    auto settled = std::make_shared<bool>(false);
+    auto finish = [settled, done = std::move(done)](ModelCheck check) {
+        if (*settled) return;
+        *settled = true;
+        done(check);
+    };
+    QTimer::singleShot(m_precheckTimeoutMs, this, [finish]() {
+        LOG_WARN("Model precheck timed out, continuing without it");
+        finish(ModelCheck::Unknown);
+    });
+    const QString model = params.model;
+    provider->fetchModels(params.customUrl, m_manager, [finish, model](bool success, QStringList models, QString) {
+        const ModelCheck check = classifyModel(success, models, model);
+        if (check == ModelCheck::Missing) LOG_WARN(QString("Selected model is not in the server list: %1").arg(model));
+        finish(check);
     });
 }
 
