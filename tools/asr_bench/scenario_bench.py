@@ -46,6 +46,7 @@ CORPORA = {
     "Italian": ["it_it", "cv_it"],
     "Portuguese": ["pt_br", "cv_pt"],
     "Russian": ["ru_ru", "cv_ru"],
+    "Nepali": ["ne_np", "cv_ne"],
 }
 # 中英混说场景只对"句中常夹英文单词"的语种有意义
 MIXED_LANGS = {"Chinese", "Cantonese", "Japanese", "Korean"}

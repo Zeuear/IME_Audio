@@ -50,6 +50,7 @@ SOURCES: dict[str, Source] = {
     "cv_yi": Source("cv", "fsicoli/common_voice_17_0", "yi", label="Common Voice 17 test"),
     "cv_nn": Source("cv", "fsicoli/common_voice_17_0", "nn-NO", label="Common Voice 17 test"),
     # 场景基准（scenario_bench.py）用：大语种取 test 前若干句，其中含自然短句
+    "cv_ne": Source("cv", "fsicoli/common_voice_17_0", "ne-NP", label="Common Voice 17 test"),
     "cv_zh": Source("cv", "fsicoli/common_voice_17_0", "zh-CN", label="Common Voice 17 test"),
     "cv_en": Source("cv", "fsicoli/common_voice_17_0", "en", label="Common Voice 17 test"),
     "cv_ja": Source("cv", "fsicoli/common_voice_17_0", "ja", label="Common Voice 17 test"),

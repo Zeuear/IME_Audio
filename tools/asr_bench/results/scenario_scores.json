@@ -1,4 +1,526 @@
 {
+ "Cantonese": {
+  "funasr-nano": {
+   "scenarios": {
+    "long": {
+     "score": 93.7,
+     "lo": 92.1,
+     "hi": 95.2,
+     "n": 120,
+     "corpora": {
+      "yue_hant_hk": {
+       "score": 94.5,
+       "n": 60
+      },
+      "cv_yue": {
+       "score": 93.0,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 93.2,
+     "lo": 91.2,
+     "hi": 95.1,
+     "n": 90,
+     "corpora": {
+      "yue_hant_hk": {
+       "score": 95.1,
+       "n": 30
+      },
+      "cv_yue": {
+       "score": 91.3,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 89.5,
+     "lo": 86.7,
+     "hi": 92.1,
+     "n": 90,
+     "corpora": {
+      "yue_hant_hk": {
+       "score": 93.0,
+       "n": 30
+      },
+      "cv_yue": {
+       "score": 86.1,
+       "n": 60
+      }
+     }
+    },
+    "mixed": {
+     "score": 87.3,
+     "lo": 80.3,
+     "hi": 93.9,
+     "n": 8,
+     "corpora": {
+      "yue_hant_hk": {
+       "score": 87.3,
+       "n": 8
+      }
+     }
+    },
+    "short": {
+     "score": 91.8,
+     "lo": 88.8,
+     "hi": 94.7,
+     "n": 60,
+     "corpora": {
+      "cv_yue": {
+       "score": 91.8,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 91.3,
+     "lo": 89.8,
+     "hi": 93.0,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "cer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 92.3,
+   "worst": 91.3,
+   "weak": false,
+   "gate_lo": 91.1,
+   "gate_hi": 93.5,
+   "empty_rate": 0.0,
+   "wrong_script": {
+    "noisy10": 0.0,
+    "crop1.0": 0.05,
+    "crop2.0": 0.025,
+    "short": 0.0
+   },
+   "english_kept": 0.455,
+   "rtf": 0.163,
+   "unstable": false
+  },
+  "funasr-sense-voice": {
+   "scenarios": {
+    "long": {
+     "score": 89.6,
+     "lo": 88.0,
+     "hi": 91.3,
+     "n": 120,
+     "corpora": {
+      "yue_hant_hk": {
+       "score": 89.7,
+       "n": 60
+      },
+      "cv_yue": {
+       "score": 89.6,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 87.7,
+     "lo": 85.6,
+     "hi": 89.9,
+     "n": 90,
+     "corpora": {
+      "yue_hant_hk": {
+       "score": 89.8,
+       "n": 30
+      },
+      "cv_yue": {
+       "score": 85.7,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 83.8,
+     "lo": 81.1,
+     "hi": 86.3,
+     "n": 90,
+     "corpora": {
+      "yue_hant_hk": {
+       "score": 87.1,
+       "n": 30
+      },
+      "cv_yue": {
+       "score": 80.5,
+       "n": 60
+      }
+     }
+    },
+    "mixed": {
+     "score": 83.9,
+     "lo": 81.9,
+     "hi": 86.0,
+     "n": 8,
+     "corpora": {
+      "yue_hant_hk": {
+       "score": 83.9,
+       "n": 8
+      }
+     }
+    },
+    "short": {
+     "score": 88.8,
+     "lo": 85.0,
+     "hi": 92.4,
+     "n": 60,
+     "corpora": {
+      "cv_yue": {
+       "score": 88.8,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 85.8,
+     "lo": 84.1,
+     "hi": 87.4,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "cer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 88.1,
+   "worst": 85.8,
+   "weak": false,
+   "gate_lo": 86.7,
+   "gate_hi": 89.5,
+   "empty_rate": 0.0019,
+   "wrong_script": {
+    "noisy10": 0.0,
+    "crop1.0": 0.05,
+    "crop2.0": 0.025,
+    "short": 0.0
+   },
+   "english_kept": 0.091,
+   "rtf": 0.03,
+   "unstable": false
+  },
+  "omnilingual-1b": {
+   "scenarios": {
+    "long": {
+     "score": 80.0,
+     "lo": 75.3,
+     "hi": 83.4,
+     "n": 120,
+     "corpora": {
+      "yue_hant_hk": {
+       "score": 79.2,
+       "n": 60
+      },
+      "cv_yue": {
+       "score": 80.8,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 71.8,
+     "lo": 65.5,
+     "hi": 77.0,
+     "n": 90,
+     "corpora": {
+      "yue_hant_hk": {
+       "score": 80.4,
+       "n": 30
+      },
+      "cv_yue": {
+       "score": 63.2,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 54.1,
+     "lo": 43.3,
+     "hi": 64.2,
+     "n": 90,
+     "corpora": {
+      "yue_hant_hk": {
+       "score": 76.5,
+       "n": 30
+      },
+      "cv_yue": {
+       "score": 31.6,
+       "n": 60
+      }
+     }
+    },
+    "mixed": {
+     "score": 77.2,
+     "lo": 73.8,
+     "hi": 81.2,
+     "n": 8,
+     "corpora": {
+      "yue_hant_hk": {
+       "score": 77.2,
+       "n": 8
+      }
+     }
+    },
+    "short": {
+     "score": 80.3,
+     "lo": 71.5,
+     "hi": 87.4,
+     "n": 60,
+     "corpora": {
+      "cv_yue": {
+       "score": 80.3,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 63.0,
+     "lo": 57.0,
+     "hi": 68.8,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "cer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 74.4,
+   "worst": 63.0,
+   "weak": true,
+   "gate_lo": 70.5,
+   "gate_hi": 77.8,
+   "empty_rate": 0.0076,
+   "wrong_script": {
+    "noisy10": 0.1556,
+    "crop1.0": 0.2375,
+    "crop2.0": 0.15,
+    "short": 0.0
+   },
+   "english_kept": 0.273,
+   "rtf": 0.252,
+   "unstable": true
+  },
+  "sense-voice": {
+   "scenarios": {
+    "long": {
+     "score": 92.7,
+     "lo": 91.1,
+     "hi": 94.1,
+     "n": 120,
+     "corpora": {
+      "yue_hant_hk": {
+       "score": 94.1,
+       "n": 60
+      },
+      "cv_yue": {
+       "score": 91.3,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 92.4,
+     "lo": 90.4,
+     "hi": 94.2,
+     "n": 90,
+     "corpora": {
+      "yue_hant_hk": {
+       "score": 94.3,
+       "n": 30
+      },
+      "cv_yue": {
+       "score": 90.5,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 89.1,
+     "lo": 86.7,
+     "hi": 91.3,
+     "n": 90,
+     "corpora": {
+      "yue_hant_hk": {
+       "score": 91.5,
+       "n": 30
+      },
+      "cv_yue": {
+       "score": 86.7,
+       "n": 60
+      }
+     }
+    },
+    "mixed": {
+     "score": 87.7,
+     "lo": 83.7,
+     "hi": 90.2,
+     "n": 8,
+     "corpora": {
+      "yue_hant_hk": {
+       "score": 87.7,
+       "n": 8
+      }
+     }
+    },
+    "short": {
+     "score": 90.4,
+     "lo": 87.4,
+     "hi": 93.4,
+     "n": 60,
+     "corpora": {
+      "cv_yue": {
+       "score": 90.4,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 90.8,
+     "lo": 89.2,
+     "hi": 92.1,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "cer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 91.3,
+   "worst": 90.4,
+   "weak": false,
+   "gate_lo": 90.0,
+   "gate_hi": 92.5,
+   "empty_rate": 0.0019,
+   "wrong_script": {
+    "noisy10": 0.0,
+    "crop1.0": 0.0125,
+    "crop2.0": 0.0,
+    "short": 0.0
+   },
+   "english_kept": 0.0,
+   "rtf": 0.032,
+   "unstable": false
+  },
+  "wenet-yue": {
+   "scenarios": {
+    "long": {
+     "score": 92.7,
+     "lo": 91.3,
+     "hi": 93.9,
+     "n": 120,
+     "corpora": {
+      "yue_hant_hk": {
+       "score": 91.9,
+       "n": 60
+      },
+      "cv_yue": {
+       "score": 93.5,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 91.0,
+     "lo": 89.0,
+     "hi": 93.0,
+     "n": 90,
+     "corpora": {
+      "yue_hant_hk": {
+       "score": 92.2,
+       "n": 30
+      },
+      "cv_yue": {
+       "score": 89.9,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 85.5,
+     "lo": 82.7,
+     "hi": 88.2,
+     "n": 90,
+     "corpora": {
+      "yue_hant_hk": {
+       "score": 88.0,
+       "n": 30
+      },
+      "cv_yue": {
+       "score": 82.9,
+       "n": 60
+      }
+     }
+    },
+    "mixed": {
+     "score": 86.1,
+     "lo": 82.9,
+     "hi": 88.4,
+     "n": 8,
+     "corpora": {
+      "yue_hant_hk": {
+       "score": 86.1,
+       "n": 8
+      }
+     }
+    },
+    "short": {
+     "score": 91.5,
+     "lo": 88.3,
+     "hi": 94.4,
+     "n": 60,
+     "corpora": {
+      "cv_yue": {
+       "score": 91.5,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 88.2,
+     "lo": 86.7,
+     "hi": 90.0,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "cer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 90.8,
+   "worst": 88.2,
+   "weak": false,
+   "gate_lo": 89.6,
+   "gate_hi": 92.0,
+   "empty_rate": 0.0038,
+   "wrong_script": {
+    "noisy10": 0.0,
+    "crop1.0": 0.0125,
+    "crop2.0": 0.0125,
+    "short": 0.0
+   },
+   "english_kept": 0.0,
+   "rtf": 0.02,
+   "unstable": false
+  }
+ },
  "Chinese": {
   "cohere-transcribe": {
    "scenarios": {
@@ -787,6 +1309,2294 @@
    "unstable": false
   }
  },
+ "French": {
+  "cohere-transcribe": {
+   "scenarios": {
+    "long": {
+     "score": 95.6,
+     "lo": 94.6,
+     "hi": 96.5,
+     "n": 120,
+     "corpora": {
+      "fr_fr": {
+       "score": 93.0,
+       "n": 60
+      },
+      "cv_fr": {
+       "score": 98.2,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 95.3,
+     "lo": 93.8,
+     "hi": 96.7,
+     "n": 90,
+     "corpora": {
+      "fr_fr": {
+       "score": 93.6,
+       "n": 30
+      },
+      "cv_fr": {
+       "score": 97.0,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 87.0,
+     "lo": 83.2,
+     "hi": 90.3,
+     "n": 90,
+     "corpora": {
+      "fr_fr": {
+       "score": 82.0,
+       "n": 30
+      },
+      "cv_fr": {
+       "score": 91.9,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 92.9,
+     "lo": 88.2,
+     "hi": 96.7,
+     "n": 60,
+     "corpora": {
+      "cv_fr": {
+       "score": 92.9,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 91.2,
+     "lo": 89.2,
+     "hi": 92.9,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 93.2,
+   "worst": 91.2,
+   "weak": false,
+   "gate_lo": 91.4,
+   "gate_hi": 94.7,
+   "empty_rate": 0.0,
+   "wrong_script": {
+    "noisy10": 0.0,
+    "crop1.0": 0.0,
+    "crop2.0": 0.0,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.225,
+   "unstable": false
+  },
+  "nemo-fc-20k": {
+   "scenarios": {
+    "long": {
+     "score": 92.3,
+     "lo": 89.9,
+     "hi": 94.1,
+     "n": 120,
+     "corpora": {
+      "fr_fr": {
+       "score": 90.8,
+       "n": 60
+      },
+      "cv_fr": {
+       "score": 93.8,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 87.5,
+     "lo": 83.8,
+     "hi": 90.4,
+     "n": 90,
+     "corpora": {
+      "fr_fr": {
+       "score": 84.4,
+       "n": 30
+      },
+      "cv_fr": {
+       "score": 90.5,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 72.3,
+     "lo": 66.0,
+     "hi": 77.8,
+     "n": 90,
+     "corpora": {
+      "fr_fr": {
+       "score": 65.7,
+       "n": 30
+      },
+      "cv_fr": {
+       "score": 78.8,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 90.6,
+     "lo": 85.8,
+     "hi": 94.8,
+     "n": 60,
+     "corpora": {
+      "cv_fr": {
+       "score": 90.6,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 79.9,
+     "lo": 76.3,
+     "hi": 83.1,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 87.6,
+   "worst": 79.9,
+   "weak": false,
+   "gate_lo": 85.3,
+   "gate_hi": 89.4,
+   "empty_rate": 0.0154,
+   "wrong_script": {
+    "noisy10": 0.0556,
+    "crop1.0": 0.0625,
+    "crop2.0": 0.0,
+    "short": 0.0167
+   },
+   "english_kept": null,
+   "rtf": 0.035,
+   "unstable": true
+  },
+  "omnilingual-1b": {
+   "scenarios": {
+    "long": {
+     "score": 90.0,
+     "lo": 88.1,
+     "hi": 91.7,
+     "n": 120,
+     "corpora": {
+      "fr_fr": {
+       "score": 89.6,
+       "n": 60
+      },
+      "cv_fr": {
+       "score": 90.5,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 85.1,
+     "lo": 80.7,
+     "hi": 88.4,
+     "n": 90,
+     "corpora": {
+      "fr_fr": {
+       "score": 83.4,
+       "n": 30
+      },
+      "cv_fr": {
+       "score": 86.9,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 74.8,
+     "lo": 69.2,
+     "hi": 79.9,
+     "n": 90,
+     "corpora": {
+      "fr_fr": {
+       "score": 73.0,
+       "n": 30
+      },
+      "cv_fr": {
+       "score": 76.6,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 89.6,
+     "lo": 85.8,
+     "hi": 93.1,
+     "n": 60,
+     "corpora": {
+      "cv_fr": {
+       "score": 89.6,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 79.9,
+     "lo": 76.4,
+     "hi": 83.2,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 86.5,
+   "worst": 79.9,
+   "weak": false,
+   "gate_lo": 84.7,
+   "gate_hi": 88.2,
+   "empty_rate": 0.0538,
+   "wrong_script": {
+    "noisy10": 0.0444,
+    "crop1.0": 0.2125,
+    "crop2.0": 0.25,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.549,
+   "unstable": true
+  },
+  "omnilingual-300m": {
+   "scenarios": {
+    "long": {
+     "score": 80.4,
+     "lo": 77.3,
+     "hi": 83.0,
+     "n": 120,
+     "corpora": {
+      "fr_fr": {
+       "score": 80.0,
+       "n": 60
+      },
+      "cv_fr": {
+       "score": 80.9,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 69.4,
+     "lo": 62.9,
+     "hi": 74.5,
+     "n": 90,
+     "corpora": {
+      "fr_fr": {
+       "score": 69.8,
+       "n": 30
+      },
+      "cv_fr": {
+       "score": 68.9,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 50.8,
+     "lo": 43.6,
+     "hi": 57.3,
+     "n": 90,
+     "corpora": {
+      "fr_fr": {
+       "score": 44.0,
+       "n": 30
+      },
+      "cv_fr": {
+       "score": 57.6,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 79.9,
+     "lo": 73.6,
+     "hi": 85.5,
+     "n": 60,
+     "corpora": {
+      "cv_fr": {
+       "score": 79.9,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 60.1,
+     "lo": 55.7,
+     "hi": 64.3,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 73.5,
+   "worst": 60.1,
+   "weak": true,
+   "gate_lo": 70.5,
+   "gate_hi": 76.1,
+   "empty_rate": 0.0308,
+   "wrong_script": {
+    "noisy10": 0.0778,
+    "crop1.0": 0.4625,
+    "crop2.0": 0.25,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.149,
+   "unstable": true
+  },
+  "parakeet-tdt-v3": {
+   "scenarios": {
+    "long": {
+     "score": 93.4,
+     "lo": 91.6,
+     "hi": 94.9,
+     "n": 120,
+     "corpora": {
+      "fr_fr": {
+       "score": 92.1,
+       "n": 60
+      },
+      "cv_fr": {
+       "score": 94.7,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 84.6,
+     "lo": 80.2,
+     "hi": 88.4,
+     "n": 90,
+     "corpora": {
+      "fr_fr": {
+       "score": 84.0,
+       "n": 30
+      },
+      "cv_fr": {
+       "score": 85.3,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 66.9,
+     "lo": 59.3,
+     "hi": 74.0,
+     "n": 90,
+     "corpora": {
+      "fr_fr": {
+       "score": 58.5,
+       "n": 30
+      },
+      "cv_fr": {
+       "score": 75.4,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 88.6,
+     "lo": 82.5,
+     "hi": 93.9,
+     "n": 60,
+     "corpora": {
+      "cv_fr": {
+       "score": 88.6,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 75.8,
+     "lo": 71.3,
+     "hi": 79.8,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 85.9,
+   "worst": 75.8,
+   "weak": false,
+   "gate_lo": 83.2,
+   "gate_hi": 88.2,
+   "empty_rate": 0.0308,
+   "wrong_script": {
+    "noisy10": 0.0,
+    "crop1.0": 0.0,
+    "crop2.0": 0.0,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.105,
+   "unstable": true
+  },
+  "whisper-base": {
+   "scenarios": {
+    "long": {
+     "score": 67.5,
+     "lo": 62.8,
+     "hi": 71.6,
+     "n": 120,
+     "corpora": {
+      "fr_fr": {
+       "score": 67.1,
+       "n": 60
+      },
+      "cv_fr": {
+       "score": 67.9,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 51.4,
+     "lo": 44.4,
+     "hi": 57.7,
+     "n": 90,
+     "corpora": {
+      "fr_fr": {
+       "score": 50.1,
+       "n": 30
+      },
+      "cv_fr": {
+       "score": 52.7,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 29.0,
+     "lo": 19.3,
+     "hi": 38.3,
+     "n": 90,
+     "corpora": {
+      "fr_fr": {
+       "score": 16.6,
+       "n": 30
+      },
+      "cv_fr": {
+       "score": 41.4,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 53.9,
+     "lo": 42.5,
+     "hi": 64.3,
+     "n": 60,
+     "corpora": {
+      "cv_fr": {
+       "score": 53.9,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 40.2,
+     "lo": 34.1,
+     "hi": 46.0,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 53.9,
+   "worst": 40.2,
+   "weak": true,
+   "gate_lo": 49.0,
+   "gate_hi": 58.2,
+   "empty_rate": 0.0,
+   "wrong_script": {
+    "noisy10": 0.0444,
+    "crop1.0": 0.0375,
+    "crop2.0": 0.0375,
+    "short": 0.1167
+   },
+   "english_kept": null,
+   "rtf": 0.203,
+   "unstable": true
+  }
+ },
+ "German": {
+  "cohere-transcribe": {
+   "scenarios": {
+    "long": {
+     "score": 94.9,
+     "lo": 93.3,
+     "hi": 96.5,
+     "n": 120,
+     "corpora": {
+      "de_de": {
+       "score": 95.1,
+       "n": 60
+      },
+      "cv_de": {
+       "score": 94.7,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 94.3,
+     "lo": 92.1,
+     "hi": 96.3,
+     "n": 90,
+     "corpora": {
+      "de_de": {
+       "score": 96.2,
+       "n": 30
+      },
+      "cv_de": {
+       "score": 92.4,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 87.8,
+     "lo": 83.7,
+     "hi": 91.3,
+     "n": 90,
+     "corpora": {
+      "de_de": {
+       "score": 90.1,
+       "n": 30
+      },
+      "cv_de": {
+       "score": 85.5,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 93.5,
+     "lo": 89.0,
+     "hi": 97.1,
+     "n": 60,
+     "corpora": {
+      "cv_de": {
+       "score": 93.5,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 91.0,
+     "lo": 88.7,
+     "hi": 92.9,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 93.1,
+   "worst": 91.0,
+   "weak": false,
+   "gate_lo": 91.4,
+   "gate_hi": 94.6,
+   "empty_rate": 0.0,
+   "wrong_script": {
+    "noisy10": 0.0,
+    "crop1.0": 0.0,
+    "crop2.0": 0.0,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.311,
+   "unstable": false
+  },
+  "nemo-ctc-de": {
+   "scenarios": {
+    "long": {
+     "score": 91.5,
+     "lo": 89.0,
+     "hi": 93.8,
+     "n": 120,
+     "corpora": {
+      "de_de": {
+       "score": 93.0,
+       "n": 60
+      },
+      "cv_de": {
+       "score": 90.0,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 89.1,
+     "lo": 85.8,
+     "hi": 91.8,
+     "n": 90,
+     "corpora": {
+      "de_de": {
+       "score": 91.6,
+       "n": 30
+      },
+      "cv_de": {
+       "score": 86.5,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 71.8,
+     "lo": 66.4,
+     "hi": 77.0,
+     "n": 90,
+     "corpora": {
+      "de_de": {
+       "score": 70.3,
+       "n": 30
+      },
+      "cv_de": {
+       "score": 73.2,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 87.3,
+     "lo": 79.7,
+     "hi": 93.4,
+     "n": 60,
+     "corpora": {
+      "cv_de": {
+       "score": 87.3,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 80.4,
+     "lo": 77.3,
+     "hi": 83.5,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 86.4,
+   "worst": 80.4,
+   "weak": false,
+   "gate_lo": 83.6,
+   "gate_hi": 88.9,
+   "empty_rate": 0.0096,
+   "wrong_script": {
+    "noisy10": 0.0,
+    "crop1.0": 0.0,
+    "crop2.0": 0.0,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.023,
+   "unstable": false
+  },
+  "nemo-fc-20k": {
+   "scenarios": {
+    "long": {
+     "score": 92.0,
+     "lo": 90.1,
+     "hi": 93.8,
+     "n": 120,
+     "corpora": {
+      "de_de": {
+       "score": 94.3,
+       "n": 60
+      },
+      "cv_de": {
+       "score": 89.6,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 85.9,
+     "lo": 82.4,
+     "hi": 89.2,
+     "n": 90,
+     "corpora": {
+      "de_de": {
+       "score": 92.0,
+       "n": 30
+      },
+      "cv_de": {
+       "score": 79.9,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 68.1,
+     "lo": 62.0,
+     "hi": 73.6,
+     "n": 90,
+     "corpora": {
+      "de_de": {
+       "score": 71.5,
+       "n": 30
+      },
+      "cv_de": {
+       "score": 64.6,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 83.1,
+     "lo": 75.1,
+     "hi": 90.3,
+     "n": 60,
+     "corpora": {
+      "cv_de": {
+       "score": 83.1,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 77.0,
+     "lo": 73.4,
+     "hi": 80.2,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 84.0,
+   "worst": 77.0,
+   "weak": false,
+   "gate_lo": 81.1,
+   "gate_hi": 86.9,
+   "empty_rate": 0.0096,
+   "wrong_script": {
+    "noisy10": 0.1333,
+    "crop1.0": 0.15,
+    "crop2.0": 0.0,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.023,
+   "unstable": true
+  },
+  "nemo-transducer-de": {
+   "scenarios": {
+    "long": {
+     "score": 94.2,
+     "lo": 92.1,
+     "hi": 96.0,
+     "n": 120,
+     "corpora": {
+      "de_de": {
+       "score": 95.4,
+       "n": 60
+      },
+      "cv_de": {
+       "score": 92.9,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 90.6,
+     "lo": 87.5,
+     "hi": 93.3,
+     "n": 90,
+     "corpora": {
+      "de_de": {
+       "score": 92.8,
+       "n": 30
+      },
+      "cv_de": {
+       "score": 88.5,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 76.7,
+     "lo": 71.6,
+     "hi": 81.1,
+     "n": 90,
+     "corpora": {
+      "de_de": {
+       "score": 75.7,
+       "n": 30
+      },
+      "cv_de": {
+       "score": 77.6,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 86.3,
+     "lo": 79.1,
+     "hi": 92.2,
+     "n": 60,
+     "corpora": {
+      "cv_de": {
+       "score": 86.3,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 83.7,
+     "lo": 80.8,
+     "hi": 86.3,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 88.1,
+   "worst": 83.7,
+   "weak": false,
+   "gate_lo": 85.3,
+   "gate_hi": 90.3,
+   "empty_rate": 0.0115,
+   "wrong_script": {
+    "noisy10": 0.0,
+    "crop1.0": 0.0,
+    "crop2.0": 0.0,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.038,
+   "unstable": false
+  },
+  "omnilingual-1b": {
+   "scenarios": {
+    "long": {
+     "score": 91.0,
+     "lo": 89.2,
+     "hi": 92.6,
+     "n": 120,
+     "corpora": {
+      "de_de": {
+       "score": 93.2,
+       "n": 60
+      },
+      "cv_de": {
+       "score": 88.8,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 83.0,
+     "lo": 78.7,
+     "hi": 86.8,
+     "n": 90,
+     "corpora": {
+      "de_de": {
+       "score": 90.3,
+       "n": 30
+      },
+      "cv_de": {
+       "score": 75.7,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 73.2,
+     "lo": 68.2,
+     "hi": 78.0,
+     "n": 90,
+     "corpora": {
+      "de_de": {
+       "score": 82.1,
+       "n": 30
+      },
+      "cv_de": {
+       "score": 64.4,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 79.2,
+     "lo": 71.4,
+     "hi": 86.0,
+     "n": 60,
+     "corpora": {
+      "cv_de": {
+       "score": 79.2,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 78.1,
+     "lo": 74.6,
+     "hi": 81.1,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 82.8,
+   "worst": 78.1,
+   "weak": false,
+   "gate_lo": 79.7,
+   "gate_hi": 85.3,
+   "empty_rate": 0.0019,
+   "wrong_script": {
+    "noisy10": 0.0556,
+    "crop1.0": 0.3125,
+    "crop2.0": 0.075,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.288,
+   "unstable": true
+  },
+  "omnilingual-300m": {
+   "scenarios": {
+    "long": {
+     "score": 82.4,
+     "lo": 80.0,
+     "hi": 84.7,
+     "n": 120,
+     "corpora": {
+      "de_de": {
+       "score": 84.0,
+       "n": 60
+      },
+      "cv_de": {
+       "score": 80.9,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 67.1,
+     "lo": 62.1,
+     "hi": 71.6,
+     "n": 90,
+     "corpora": {
+      "de_de": {
+       "score": 76.4,
+       "n": 30
+      },
+      "cv_de": {
+       "score": 57.7,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 50.1,
+     "lo": 44.1,
+     "hi": 56.1,
+     "n": 90,
+     "corpora": {
+      "de_de": {
+       "score": 54.5,
+       "n": 30
+      },
+      "cv_de": {
+       "score": 45.7,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 65.5,
+     "lo": 56.3,
+     "hi": 73.5,
+     "n": 60,
+     "corpora": {
+      "cv_de": {
+       "score": 65.5,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 58.6,
+     "lo": 54.6,
+     "hi": 62.3,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 68.8,
+   "worst": 58.6,
+   "weak": true,
+   "gate_lo": 65.6,
+   "gate_hi": 72.2,
+   "empty_rate": 0.0115,
+   "wrong_script": {
+    "noisy10": 0.0778,
+    "crop1.0": 0.325,
+    "crop2.0": 0.1,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.117,
+   "unstable": true
+  },
+  "parakeet-tdt-v3": {
+   "scenarios": {
+    "long": {
+     "score": 91.3,
+     "lo": 88.5,
+     "hi": 93.9,
+     "n": 120,
+     "corpora": {
+      "de_de": {
+       "score": 92.4,
+       "n": 60
+      },
+      "cv_de": {
+       "score": 90.2,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 83.9,
+     "lo": 77.9,
+     "hi": 89.2,
+     "n": 90,
+     "corpora": {
+      "de_de": {
+       "score": 84.8,
+       "n": 30
+      },
+      "cv_de": {
+       "score": 83.0,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 53.0,
+     "lo": 44.0,
+     "hi": 61.1,
+     "n": 90,
+     "corpora": {
+      "de_de": {
+       "score": 44.5,
+       "n": 30
+      },
+      "cv_de": {
+       "score": 61.4,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 79.5,
+     "lo": 70.2,
+     "hi": 87.8,
+     "n": 60,
+     "corpora": {
+      "cv_de": {
+       "score": 79.5,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 68.5,
+     "lo": 63.2,
+     "hi": 73.5,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 79.8,
+   "worst": 68.5,
+   "weak": true,
+   "gate_lo": 76.0,
+   "gate_hi": 83.3,
+   "empty_rate": 0.0462,
+   "wrong_script": {
+    "noisy10": 0.0,
+    "crop1.0": 0.0125,
+    "crop2.0": 0.0,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.073,
+   "unstable": true
+  },
+  "whisper-base": {
+   "scenarios": {
+    "long": {
+     "score": 75.6,
+     "lo": 71.6,
+     "hi": 79.4,
+     "n": 120,
+     "corpora": {
+      "de_de": {
+       "score": 77.7,
+       "n": 60
+      },
+      "cv_de": {
+       "score": 73.6,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 60.7,
+     "lo": 54.7,
+     "hi": 65.9,
+     "n": 90,
+     "corpora": {
+      "de_de": {
+       "score": 62.9,
+       "n": 30
+      },
+      "cv_de": {
+       "score": 58.5,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 32.9,
+     "lo": 24.1,
+     "hi": 40.7,
+     "n": 90,
+     "corpora": {
+      "de_de": {
+       "score": 23.2,
+       "n": 30
+      },
+      "cv_de": {
+       "score": 42.5,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 48.2,
+     "lo": 36.7,
+     "hi": 59.3,
+     "n": 60,
+     "corpora": {
+      "cv_de": {
+       "score": 48.2,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 46.8,
+     "lo": 41.7,
+     "hi": 51.8,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 56.9,
+   "worst": 46.8,
+   "weak": true,
+   "gate_lo": 52.4,
+   "gate_hi": 61.2,
+   "empty_rate": 0.0,
+   "wrong_script": {
+    "noisy10": 0.0222,
+    "crop1.0": 0.1125,
+    "crop2.0": 0.0375,
+    "short": 0.0333
+   },
+   "english_kept": null,
+   "rtf": 0.093,
+   "unstable": true
+  }
+ },
+ "Hindi": {
+  "indic-large-hi": {
+   "scenarios": {
+    "long": {
+     "score": 87.4,
+     "lo": 84.3,
+     "hi": 89.8,
+     "n": 120,
+     "corpora": {
+      "hi_in": {
+       "score": 87.7,
+       "n": 60
+      },
+      "cv_hi": {
+       "score": 87.1,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 86.5,
+     "lo": 84.1,
+     "hi": 88.9,
+     "n": 90,
+     "corpora": {
+      "hi_in": {
+       "score": 88.7,
+       "n": 30
+      },
+      "cv_hi": {
+       "score": 84.4,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 76.8,
+     "lo": 73.2,
+     "hi": 80.7,
+     "n": 90,
+     "corpora": {
+      "hi_in": {
+       "score": 80.4,
+       "n": 30
+      },
+      "cv_hi": {
+       "score": 73.3,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 81.8,
+     "lo": 76.8,
+     "hi": 86.9,
+     "n": 60,
+     "corpora": {
+      "cv_hi": {
+       "score": 81.8,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 81.7,
+     "lo": 79.7,
+     "hi": 84.1,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 83.6,
+   "worst": 81.7,
+   "weak": false,
+   "gate_lo": 81.5,
+   "gate_hi": 85.8,
+   "empty_rate": 0.0308,
+   "wrong_script": {},
+   "english_kept": null,
+   "rtf": 0.058,
+   "unstable": true
+  },
+  "indic-multi-hi": {
+   "scenarios": {
+    "long": {
+     "score": 88.6,
+     "lo": 85.6,
+     "hi": 91.0,
+     "n": 120,
+     "corpora": {
+      "hi_in": {
+       "score": 88.3,
+       "n": 60
+      },
+      "cv_hi": {
+       "score": 89.0,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 87.9,
+     "lo": 85.5,
+     "hi": 90.2,
+     "n": 90,
+     "corpora": {
+      "hi_in": {
+       "score": 90.1,
+       "n": 30
+      },
+      "cv_hi": {
+       "score": 85.6,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 80.0,
+     "lo": 76.7,
+     "hi": 83.4,
+     "n": 90,
+     "corpora": {
+      "hi_in": {
+       "score": 83.1,
+       "n": 30
+      },
+      "cv_hi": {
+       "score": 76.9,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 83.9,
+     "lo": 79.0,
+     "hi": 88.5,
+     "n": 60,
+     "corpora": {
+      "cv_hi": {
+       "score": 83.9,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 84.0,
+     "lo": 81.8,
+     "hi": 85.9,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 85.5,
+   "worst": 83.9,
+   "weak": false,
+   "gate_lo": 83.6,
+   "gate_hi": 87.3,
+   "empty_rate": 0.0,
+   "wrong_script": {},
+   "english_kept": null,
+   "rtf": 0.039,
+   "unstable": false
+  },
+  "indic600-hi": {
+   "scenarios": {
+    "long": {
+     "score": 86.4,
+     "lo": 83.2,
+     "hi": 89.2,
+     "n": 120,
+     "corpora": {
+      "hi_in": {
+       "score": 86.5,
+       "n": 60
+      },
+      "cv_hi": {
+       "score": 86.3,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 86.4,
+     "lo": 83.5,
+     "hi": 89.3,
+     "n": 90,
+     "corpora": {
+      "hi_in": {
+       "score": 89.3,
+       "n": 30
+      },
+      "cv_hi": {
+       "score": 83.6,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 78.9,
+     "lo": 75.0,
+     "hi": 82.4,
+     "n": 90,
+     "corpora": {
+      "hi_in": {
+       "score": 82.4,
+       "n": 30
+      },
+      "cv_hi": {
+       "score": 75.4,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 85.0,
+     "lo": 80.5,
+     "hi": 89.1,
+     "n": 60,
+     "corpora": {
+      "cv_hi": {
+       "score": 85.0,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 82.7,
+     "lo": 80.4,
+     "hi": 85.1,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 84.7,
+   "worst": 82.7,
+   "weak": false,
+   "gate_lo": 82.8,
+   "gate_hi": 86.5,
+   "empty_rate": 0.0058,
+   "wrong_script": {},
+   "english_kept": null,
+   "rtf": 0.068,
+   "unstable": false
+  },
+  "omnilingual-1b": {
+   "scenarios": {
+    "long": {
+     "score": 61.4,
+     "lo": 55.8,
+     "hi": 66.9,
+     "n": 120,
+     "corpora": {
+      "hi_in": {
+       "score": 81.1,
+       "n": 60
+      },
+      "cv_hi": {
+       "score": 41.8,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 28.0,
+     "lo": 18.7,
+     "hi": 37.8,
+     "n": 90,
+     "corpora": {
+      "hi_in": {
+       "score": 38.9,
+       "n": 30
+      },
+      "cv_hi": {
+       "score": 17.2,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 28.0,
+     "lo": 19.0,
+     "hi": 37.1,
+     "n": 90,
+     "corpora": {
+      "hi_in": {
+       "score": 38.6,
+       "n": 30
+      },
+      "cv_hi": {
+       "score": 17.4,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 28.3,
+     "lo": 18.3,
+     "hi": 38.6,
+     "n": 60,
+     "corpora": {
+      "cv_hi": {
+       "score": 28.3,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 28.0,
+     "lo": 21.6,
+     "hi": 34.4,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 39.2,
+   "worst": 28.0,
+   "weak": true,
+   "gate_lo": 34.9,
+   "gate_hi": 43.9,
+   "empty_rate": 0.0077,
+   "wrong_script": {},
+   "english_kept": null,
+   "rtf": 0.267,
+   "unstable": false
+  }
+ },
+ "Italian": {
+  "cohere-transcribe": {
+   "scenarios": {
+    "long": {
+     "score": 97.3,
+     "lo": 96.2,
+     "hi": 98.2,
+     "n": 120,
+     "corpora": {
+      "it_it": {
+       "score": 96.8,
+       "n": 60
+      },
+      "cv_it": {
+       "score": 97.7,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 94.5,
+     "lo": 91.9,
+     "hi": 96.8,
+     "n": 90,
+     "corpora": {
+      "it_it": {
+       "score": 95.5,
+       "n": 30
+      },
+      "cv_it": {
+       "score": 93.4,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 91.5,
+     "lo": 87.9,
+     "hi": 94.5,
+     "n": 90,
+     "corpora": {
+      "it_it": {
+       "score": 93.8,
+       "n": 30
+      },
+      "cv_it": {
+       "score": 89.1,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 94.1,
+     "lo": 89.1,
+     "hi": 97.9,
+     "n": 60,
+     "corpora": {
+      "cv_it": {
+       "score": 94.1,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 93.0,
+     "lo": 90.9,
+     "hi": 94.9,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 94.8,
+   "worst": 93.0,
+   "weak": false,
+   "gate_lo": 93.1,
+   "gate_hi": 96.2,
+   "empty_rate": 0.0,
+   "wrong_script": {
+    "noisy10": 0.0,
+    "crop1.0": 0.0125,
+    "crop2.0": 0.0,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.221,
+   "unstable": false
+  },
+  "nemo-fc-20k": {
+   "scenarios": {
+    "long": {
+     "score": 93.6,
+     "lo": 92.2,
+     "hi": 95.0,
+     "n": 120,
+     "corpora": {
+      "it_it": {
+       "score": 93.1,
+       "n": 60
+      },
+      "cv_it": {
+       "score": 94.1,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 89.1,
+     "lo": 85.6,
+     "hi": 92.4,
+     "n": 90,
+     "corpora": {
+      "it_it": {
+       "score": 91.8,
+       "n": 30
+      },
+      "cv_it": {
+       "score": 86.4,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 81.1,
+     "lo": 76.0,
+     "hi": 85.6,
+     "n": 90,
+     "corpora": {
+      "it_it": {
+       "score": 89.3,
+       "n": 30
+      },
+      "cv_it": {
+       "score": 72.8,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 89.4,
+     "lo": 84.6,
+     "hi": 94.2,
+     "n": 60,
+     "corpora": {
+      "cv_it": {
+       "score": 89.4,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 85.1,
+     "lo": 82.1,
+     "hi": 88.2,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 89.4,
+   "worst": 85.1,
+   "weak": false,
+   "gate_lo": 87.6,
+   "gate_hi": 91.2,
+   "empty_rate": 0.0692,
+   "wrong_script": {
+    "noisy10": 0.0556,
+    "crop1.0": 0.0375,
+    "crop2.0": 0.0,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.042,
+   "unstable": true
+  },
+  "omnilingual-1b": {
+   "scenarios": {
+    "long": {
+     "score": 93.0,
+     "lo": 90.9,
+     "hi": 94.9,
+     "n": 120,
+     "corpora": {
+      "it_it": {
+       "score": 93.8,
+       "n": 60
+      },
+      "cv_it": {
+       "score": 92.2,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 89.0,
+     "lo": 85.6,
+     "hi": 92.2,
+     "n": 90,
+     "corpora": {
+      "it_it": {
+       "score": 93.0,
+       "n": 30
+      },
+      "cv_it": {
+       "score": 85.0,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 78.6,
+     "lo": 72.8,
+     "hi": 84.1,
+     "n": 90,
+     "corpora": {
+      "it_it": {
+       "score": 88.7,
+       "n": 30
+      },
+      "cv_it": {
+       "score": 68.5,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 88.3,
+     "lo": 82.0,
+     "hi": 94.1,
+     "n": 60,
+     "corpora": {
+      "cv_it": {
+       "score": 88.3,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 83.8,
+     "lo": 80.5,
+     "hi": 87.1,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 88.4,
+   "worst": 83.8,
+   "weak": false,
+   "gate_lo": 85.9,
+   "gate_hi": 90.9,
+   "empty_rate": 0.0327,
+   "wrong_script": {
+    "noisy10": 0.0667,
+    "crop1.0": 0.25,
+    "crop2.0": 0.175,
+    "short": 0.0167
+   },
+   "english_kept": null,
+   "rtf": 0.543,
+   "unstable": true
+  },
+  "omnilingual-300m": {
+   "scenarios": {
+    "long": {
+     "score": 86.8,
+     "lo": 84.6,
+     "hi": 89.1,
+     "n": 120,
+     "corpora": {
+      "it_it": {
+       "score": 89.1,
+       "n": 60
+      },
+      "cv_it": {
+       "score": 84.5,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 75.2,
+     "lo": 71.0,
+     "hi": 79.1,
+     "n": 90,
+     "corpora": {
+      "it_it": {
+       "score": 86.9,
+       "n": 30
+      },
+      "cv_it": {
+       "score": 63.6,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 65.3,
+     "lo": 59.5,
+     "hi": 70.4,
+     "n": 90,
+     "corpora": {
+      "it_it": {
+       "score": 79.9,
+       "n": 30
+      },
+      "cv_it": {
+       "score": 50.6,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 75.1,
+     "lo": 67.7,
+     "hi": 82.0,
+     "n": 60,
+     "corpora": {
+      "cv_it": {
+       "score": 75.1,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 70.2,
+     "lo": 66.9,
+     "hi": 73.7,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 77.4,
+   "worst": 70.2,
+   "weak": false,
+   "gate_lo": 74.7,
+   "gate_hi": 80.1,
+   "empty_rate": 0.0154,
+   "wrong_script": {
+    "noisy10": 0.0889,
+    "crop1.0": 0.425,
+    "crop2.0": 0.1625,
+    "short": 0.0333
+   },
+   "english_kept": null,
+   "rtf": 0.142,
+   "unstable": true
+  },
+  "parakeet-tdt-v3": {
+   "scenarios": {
+    "long": {
+     "score": 95.2,
+     "lo": 93.6,
+     "hi": 96.5,
+     "n": 120,
+     "corpora": {
+      "it_it": {
+       "score": 95.2,
+       "n": 60
+      },
+      "cv_it": {
+       "score": 95.1,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 89.3,
+     "lo": 85.0,
+     "hi": 93.5,
+     "n": 90,
+     "corpora": {
+      "it_it": {
+       "score": 94.9,
+       "n": 30
+      },
+      "cv_it": {
+       "score": 83.7,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 79.1,
+     "lo": 72.5,
+     "hi": 85.4,
+     "n": 90,
+     "corpora": {
+      "it_it": {
+       "score": 91.8,
+       "n": 30
+      },
+      "cv_it": {
+       "score": 66.5,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 87.5,
+     "lo": 77.2,
+     "hi": 95.7,
+     "n": 60,
+     "corpora": {
+      "cv_it": {
+       "score": 87.5,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 84.2,
+     "lo": 80.5,
+     "hi": 88.1,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 89.0,
+   "worst": 84.2,
+   "weak": false,
+   "gate_lo": 85.5,
+   "gate_hi": 92.1,
+   "empty_rate": 0.0846,
+   "wrong_script": {
+    "noisy10": 0.0,
+    "crop1.0": 0.0,
+    "crop2.0": 0.0,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.116,
+   "unstable": true
+  },
+  "qwen3-asr": {
+   "scenarios": {
+    "long": {
+     "score": 89.1,
+     "lo": 86.3,
+     "hi": 91.4,
+     "n": 120,
+     "corpora": {
+      "it_it": {
+       "score": 91.6,
+       "n": 60
+      },
+      "cv_it": {
+       "score": 86.6,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 84.5,
+     "lo": 79.4,
+     "hi": 89.0,
+     "n": 90,
+     "corpora": {
+      "it_it": {
+       "score": 87.2,
+       "n": 30
+      },
+      "cv_it": {
+       "score": 81.9,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 77.9,
+     "lo": 72.2,
+     "hi": 83.1,
+     "n": 90,
+     "corpora": {
+      "it_it": {
+       "score": 86.6,
+       "n": 30
+      },
+      "cv_it": {
+       "score": 69.3,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 80.2,
+     "lo": 72.6,
+     "hi": 87.0,
+     "n": 60,
+     "corpora": {
+      "cv_it": {
+       "score": 80.2,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 81.2,
+     "lo": 77.3,
+     "hi": 84.7,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 83.5,
+   "worst": 80.2,
+   "weak": false,
+   "gate_lo": 80.6,
+   "gate_hi": 86.3,
+   "empty_rate": 0.0173,
+   "wrong_script": {
+    "noisy10": 0.0444,
+    "crop1.0": 0.075,
+    "crop2.0": 0.0,
+    "short": 0.0667
+   },
+   "english_kept": null,
+   "rtf": 0.442,
+   "unstable": true
+  },
+  "whisper-base": {
+   "scenarios": {
+    "long": {
+     "score": 74.2,
+     "lo": 70.6,
+     "hi": 77.5,
+     "n": 120,
+     "corpora": {
+      "it_it": {
+       "score": 79.3,
+       "n": 60
+      },
+      "cv_it": {
+       "score": 69.1,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 61.0,
+     "lo": 54.9,
+     "hi": 67.6,
+     "n": 90,
+     "corpora": {
+      "it_it": {
+       "score": 75.3,
+       "n": 30
+      },
+      "cv_it": {
+       "score": 46.7,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 41.1,
+     "lo": 30.8,
+     "hi": 50.0,
+     "n": 90,
+     "corpora": {
+      "it_it": {
+       "score": 60.1,
+       "n": 30
+      },
+      "cv_it": {
+       "score": 22.0,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 49.1,
+     "lo": 37.8,
+     "hi": 60.3,
+     "n": 60,
+     "corpora": {
+      "cv_it": {
+       "score": 49.1,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 51.0,
+     "lo": 45.1,
+     "hi": 56.8,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 58.1,
+   "worst": 49.1,
+   "weak": true,
+   "gate_lo": 53.6,
+   "gate_hi": 62.5,
+   "empty_rate": 0.0,
+   "wrong_script": {
+    "noisy10": 0.0556,
+    "crop1.0": 0.0625,
+    "crop2.0": 0.025,
+    "short": 0.0667
+   },
+   "english_kept": null,
+   "rtf": 0.092,
+   "unstable": true
+  }
+ },
  "Japanese": {
   "cohere-transcribe": {
    "scenarios": {
@@ -1099,6 +3909,2698 @@
    "english_kept": 0.538,
    "rtf": 0.043,
    "unstable": false
+  }
+ },
+ "Korean": {
+  "cohere-transcribe": {
+   "scenarios": {
+    "long": {
+     "score": 91.9,
+     "lo": 90.2,
+     "hi": 93.6,
+     "n": 120,
+     "corpora": {
+      "ko_kr": {
+       "score": 93.7,
+       "n": 60
+      },
+      "cv_ko": {
+       "score": 90.2,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 90.1,
+     "lo": 87.1,
+     "hi": 92.7,
+     "n": 90,
+     "corpora": {
+      "ko_kr": {
+       "score": 92.5,
+       "n": 30
+      },
+      "cv_ko": {
+       "score": 87.8,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 83.0,
+     "lo": 79.5,
+     "hi": 86.2,
+     "n": 90,
+     "corpora": {
+      "ko_kr": {
+       "score": 91.6,
+       "n": 30
+      },
+      "cv_ko": {
+       "score": 74.4,
+       "n": 60
+      }
+     }
+    },
+    "mixed": {
+     "score": 81.9,
+     "lo": 74.3,
+     "hi": 87.5,
+     "n": 14,
+     "corpora": {
+      "ko_kr": {
+       "score": 81.9,
+       "n": 14
+      }
+     }
+    },
+    "short": {
+     "score": 87.6,
+     "lo": 83.1,
+     "hi": 92.0,
+     "n": 60,
+     "corpora": {
+      "cv_ko": {
+       "score": 87.6,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 86.5,
+     "lo": 84.3,
+     "hi": 88.8,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "cer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 88.7,
+   "worst": 86.5,
+   "weak": false,
+   "gate_lo": 87.0,
+   "gate_hi": 90.4,
+   "empty_rate": 0.0,
+   "wrong_script": {
+    "noisy10": 0.0222,
+    "crop1.0": 0.0125,
+    "crop2.0": 0.0,
+    "short": 0.0
+   },
+   "english_kept": 0.2,
+   "rtf": 0.255,
+   "unstable": false
+  },
+  "omnilingual-1b": {
+   "scenarios": {
+    "long": {
+     "score": 88.7,
+     "lo": 87.2,
+     "hi": 90.3,
+     "n": 120,
+     "corpora": {
+      "ko_kr": {
+       "score": 92.2,
+       "n": 60
+      },
+      "cv_ko": {
+       "score": 85.2,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 86.1,
+     "lo": 83.7,
+     "hi": 88.5,
+     "n": 90,
+     "corpora": {
+      "ko_kr": {
+       "score": 91.9,
+       "n": 30
+      },
+      "cv_ko": {
+       "score": 80.3,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 76.6,
+     "lo": 73.0,
+     "hi": 79.9,
+     "n": 90,
+     "corpora": {
+      "ko_kr": {
+       "score": 89.6,
+       "n": 30
+      },
+      "cv_ko": {
+       "score": 63.5,
+       "n": 60
+      }
+     }
+    },
+    "mixed": {
+     "score": 81.5,
+     "lo": 76.0,
+     "hi": 86.0,
+     "n": 14,
+     "corpora": {
+      "ko_kr": {
+       "score": 81.5,
+       "n": 14
+      }
+     }
+    },
+    "short": {
+     "score": 83.0,
+     "lo": 78.7,
+     "hi": 86.8,
+     "n": 60,
+     "corpora": {
+      "cv_ko": {
+       "score": 83.0,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 81.3,
+     "lo": 79.3,
+     "hi": 83.4,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "cer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 84.3,
+   "worst": 81.3,
+   "weak": false,
+   "gate_lo": 82.7,
+   "gate_hi": 85.9,
+   "empty_rate": 0.0075,
+   "wrong_script": {
+    "noisy10": 0.0889,
+    "crop1.0": 0.3125,
+    "crop2.0": 0.0375,
+    "short": 0.05
+   },
+   "english_kept": 0.15,
+   "rtf": 0.348,
+   "unstable": true
+  }
+ },
+ "Nepali": {
+  "indic-canary-ne": {
+   "scenarios": {
+    "long": {
+     "score": 78.5,
+     "lo": 75.1,
+     "hi": 81.8,
+     "n": 120,
+     "corpora": {
+      "ne_np": {
+       "score": 79.5,
+       "n": 60
+      },
+      "cv_ne": {
+       "score": 77.5,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 78.0,
+     "lo": 73.9,
+     "hi": 81.9,
+     "n": 90,
+     "corpora": {
+      "ne_np": {
+       "score": 77.8,
+       "n": 30
+      },
+      "cv_ne": {
+       "score": 78.2,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 74.8,
+     "lo": 70.6,
+     "hi": 78.6,
+     "n": 90,
+     "corpora": {
+      "ne_np": {
+       "score": 74.7,
+       "n": 30
+      },
+      "cv_ne": {
+       "score": 74.9,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 74.1,
+     "lo": 67.2,
+     "hi": 80.7,
+     "n": 60,
+     "corpora": {
+      "cv_ne": {
+       "score": 74.1,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 76.4,
+     "lo": 73.5,
+     "hi": 79.2,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 76.3,
+   "worst": 74.1,
+   "weak": false,
+   "gate_lo": 73.6,
+   "gate_hi": 79.1,
+   "empty_rate": 0.0,
+   "wrong_script": {},
+   "english_kept": null,
+   "rtf": 0.21,
+   "unstable": false
+  },
+  "indic600-ne": {
+   "scenarios": {
+    "long": {
+     "score": 74.0,
+     "lo": 70.6,
+     "hi": 77.5,
+     "n": 120,
+     "corpora": {
+      "ne_np": {
+       "score": 75.2,
+       "n": 60
+      },
+      "cv_ne": {
+       "score": 72.7,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 71.5,
+     "lo": 66.4,
+     "hi": 76.3,
+     "n": 90,
+     "corpora": {
+      "ne_np": {
+       "score": 71.0,
+       "n": 30
+      },
+      "cv_ne": {
+       "score": 71.9,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 62.6,
+     "lo": 56.6,
+     "hi": 68.4,
+     "n": 90,
+     "corpora": {
+      "ne_np": {
+       "score": 64.5,
+       "n": 30
+      },
+      "cv_ne": {
+       "score": 60.7,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 63.3,
+     "lo": 55.7,
+     "hi": 71.0,
+     "n": 60,
+     "corpora": {
+      "cv_ne": {
+       "score": 63.3,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 67.0,
+     "lo": 63.4,
+     "hi": 70.8,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 68.1,
+   "worst": 63.3,
+   "weak": true,
+   "gate_lo": 65.2,
+   "gate_hi": 71.2,
+   "empty_rate": 0.0,
+   "wrong_script": {},
+   "english_kept": null,
+   "rtf": 0.06,
+   "unstable": false
+  }
+ },
+ "Portuguese": {
+  "cohere-transcribe": {
+   "scenarios": {
+    "long": {
+     "score": 97.0,
+     "lo": 96.0,
+     "hi": 97.8,
+     "n": 120,
+     "corpora": {
+      "pt_br": {
+       "score": 95.1,
+       "n": 60
+      },
+      "cv_pt": {
+       "score": 99.0,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 96.0,
+     "lo": 94.1,
+     "hi": 97.6,
+     "n": 90,
+     "corpora": {
+      "pt_br": {
+       "score": 94.8,
+       "n": 30
+      },
+      "cv_pt": {
+       "score": 97.1,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 91.5,
+     "lo": 88.0,
+     "hi": 94.7,
+     "n": 90,
+     "corpora": {
+      "pt_br": {
+       "score": 92.1,
+       "n": 30
+      },
+      "cv_pt": {
+       "score": 90.9,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 90.0,
+     "lo": 82.1,
+     "hi": 95.8,
+     "n": 60,
+     "corpora": {
+      "cv_pt": {
+       "score": 90.0,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 93.8,
+     "lo": 91.8,
+     "hi": 95.6,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 93.6,
+   "worst": 90.0,
+   "weak": false,
+   "gate_lo": 91.0,
+   "gate_hi": 95.7,
+   "empty_rate": 0.0,
+   "wrong_script": {
+    "noisy10": 0.0,
+    "crop1.0": 0.0,
+    "crop2.0": 0.0,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.262,
+   "unstable": false
+  },
+  "nemo-ctc-pt": {
+   "scenarios": {
+    "long": {
+     "score": 94.3,
+     "lo": 92.8,
+     "hi": 95.7,
+     "n": 120,
+     "corpora": {
+      "pt_br": {
+       "score": 92.9,
+       "n": 60
+      },
+      "cv_pt": {
+       "score": 95.7,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 91.6,
+     "lo": 89.1,
+     "hi": 94.0,
+     "n": 90,
+     "corpora": {
+      "pt_br": {
+       "score": 91.7,
+       "n": 30
+      },
+      "cv_pt": {
+       "score": 91.4,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 85.1,
+     "lo": 81.1,
+     "hi": 89.3,
+     "n": 90,
+     "corpora": {
+      "pt_br": {
+       "score": 87.9,
+       "n": 30
+      },
+      "cv_pt": {
+       "score": 82.4,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 87.5,
+     "lo": 81.1,
+     "hi": 93.4,
+     "n": 60,
+     "corpora": {
+      "cv_pt": {
+       "score": 87.5,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 88.3,
+     "lo": 86.0,
+     "hi": 90.6,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 90.0,
+   "worst": 87.5,
+   "weak": false,
+   "gate_lo": 87.7,
+   "gate_hi": 92.2,
+   "empty_rate": 0.0058,
+   "wrong_script": {
+    "noisy10": 0.0,
+    "crop1.0": 0.0,
+    "crop2.0": 0.0,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.039,
+   "unstable": false
+  },
+  "nemo-transducer-pt": {
+   "scenarios": {
+    "long": {
+     "score": 94.8,
+     "lo": 93.5,
+     "hi": 96.0,
+     "n": 120,
+     "corpora": {
+      "pt_br": {
+       "score": 92.8,
+       "n": 60
+      },
+      "cv_pt": {
+       "score": 96.7,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 92.2,
+     "lo": 89.9,
+     "hi": 94.3,
+     "n": 90,
+     "corpora": {
+      "pt_br": {
+       "score": 92.4,
+       "n": 30
+      },
+      "cv_pt": {
+       "score": 92.0,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 87.6,
+     "lo": 84.1,
+     "hi": 91.0,
+     "n": 90,
+     "corpora": {
+      "pt_br": {
+       "score": 89.3,
+       "n": 30
+      },
+      "cv_pt": {
+       "score": 85.8,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 89.7,
+     "lo": 83.8,
+     "hi": 94.8,
+     "n": 60,
+     "corpora": {
+      "cv_pt": {
+       "score": 89.7,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 89.9,
+     "lo": 87.9,
+     "hi": 91.9,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 91.5,
+   "worst": 89.7,
+   "weak": false,
+   "gate_lo": 89.3,
+   "gate_hi": 93.3,
+   "empty_rate": 0.0019,
+   "wrong_script": {
+    "noisy10": 0.0,
+    "crop1.0": 0.0,
+    "crop2.0": 0.0,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.043,
+   "unstable": false
+  },
+  "omnilingual-1b": {
+   "scenarios": {
+    "long": {
+     "score": 92.7,
+     "lo": 90.4,
+     "hi": 94.5,
+     "n": 120,
+     "corpora": {
+      "pt_br": {
+       "score": 92.3,
+       "n": 60
+      },
+      "cv_pt": {
+       "score": 93.2,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 85.8,
+     "lo": 82.3,
+     "hi": 89.0,
+     "n": 90,
+     "corpora": {
+      "pt_br": {
+       "score": 88.5,
+       "n": 30
+      },
+      "cv_pt": {
+       "score": 83.2,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 75.2,
+     "lo": 69.3,
+     "hi": 80.7,
+     "n": 90,
+     "corpora": {
+      "pt_br": {
+       "score": 85.3,
+       "n": 30
+      },
+      "cv_pt": {
+       "score": 65.0,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 82.6,
+     "lo": 74.1,
+     "hi": 89.9,
+     "n": 60,
+     "corpora": {
+      "cv_pt": {
+       "score": 82.6,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 80.5,
+     "lo": 77.2,
+     "hi": 83.4,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 85.3,
+   "worst": 80.5,
+   "weak": false,
+   "gate_lo": 82.1,
+   "gate_hi": 88.2,
+   "empty_rate": 0.0538,
+   "wrong_script": {
+    "noisy10": 0.0667,
+    "crop1.0": 0.3875,
+    "crop2.0": 0.15,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.424,
+   "unstable": true
+  },
+  "omnilingual-300m": {
+   "scenarios": {
+    "long": {
+     "score": 84.5,
+     "lo": 81.6,
+     "hi": 87.4,
+     "n": 120,
+     "corpora": {
+      "pt_br": {
+       "score": 84.9,
+       "n": 60
+      },
+      "cv_pt": {
+       "score": 84.2,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 73.9,
+     "lo": 68.8,
+     "hi": 78.6,
+     "n": 90,
+     "corpora": {
+      "pt_br": {
+       "score": 82.4,
+       "n": 30
+      },
+      "cv_pt": {
+       "score": 65.5,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 61.0,
+     "lo": 54.8,
+     "hi": 67.1,
+     "n": 90,
+     "corpora": {
+      "pt_br": {
+       "score": 75.4,
+       "n": 30
+      },
+      "cv_pt": {
+       "score": 46.5,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 66.5,
+     "lo": 56.8,
+     "hi": 76.5,
+     "n": 60,
+     "corpora": {
+      "cv_pt": {
+       "score": 66.5,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 67.5,
+     "lo": 63.5,
+     "hi": 71.3,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 72.8,
+   "worst": 66.5,
+   "weak": true,
+   "gate_lo": 69.2,
+   "gate_hi": 76.4,
+   "empty_rate": 0.0288,
+   "wrong_script": {
+    "noisy10": 0.1222,
+    "crop1.0": 0.5,
+    "crop2.0": 0.225,
+    "short": 0.05
+   },
+   "english_kept": null,
+   "rtf": 0.172,
+   "unstable": true
+  },
+  "parakeet-tdt-v3": {
+   "scenarios": {
+    "long": {
+     "score": 94.4,
+     "lo": 92.8,
+     "hi": 95.9,
+     "n": 120,
+     "corpora": {
+      "pt_br": {
+       "score": 94.0,
+       "n": 60
+      },
+      "cv_pt": {
+       "score": 94.9,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 88.0,
+     "lo": 83.8,
+     "hi": 91.8,
+     "n": 90,
+     "corpora": {
+      "pt_br": {
+       "score": 91.3,
+       "n": 30
+      },
+      "cv_pt": {
+       "score": 84.8,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 81.2,
+     "lo": 75.6,
+     "hi": 86.2,
+     "n": 90,
+     "corpora": {
+      "pt_br": {
+       "score": 87.8,
+       "n": 30
+      },
+      "cv_pt": {
+       "score": 74.6,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 84.3,
+     "lo": 76.2,
+     "hi": 91.3,
+     "n": 60,
+     "corpora": {
+      "cv_pt": {
+       "score": 84.3,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 84.6,
+     "lo": 81.0,
+     "hi": 87.7,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 87.8,
+   "worst": 84.3,
+   "weak": false,
+   "gate_lo": 84.8,
+   "gate_hi": 90.4,
+   "empty_rate": 0.0269,
+   "wrong_script": {
+    "noisy10": 0.0,
+    "crop1.0": 0.0,
+    "crop2.0": 0.0,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.118,
+   "unstable": false
+  },
+  "whisper-base": {
+   "scenarios": {
+    "long": {
+     "score": 77.8,
+     "lo": 73.4,
+     "hi": 82.1,
+     "n": 120,
+     "corpora": {
+      "pt_br": {
+       "score": 84.3,
+       "n": 60
+      },
+      "cv_pt": {
+       "score": 71.2,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 65.8,
+     "lo": 58.5,
+     "hi": 72.4,
+     "n": 90,
+     "corpora": {
+      "pt_br": {
+       "score": 82.1,
+       "n": 30
+      },
+      "cv_pt": {
+       "score": 49.5,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 53.6,
+     "lo": 46.2,
+     "hi": 61.4,
+     "n": 90,
+     "corpora": {
+      "pt_br": {
+       "score": 71.9,
+       "n": 30
+      },
+      "cv_pt": {
+       "score": 35.3,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 58.7,
+     "lo": 45.0,
+     "hi": 71.6,
+     "n": 60,
+     "corpora": {
+      "cv_pt": {
+       "score": 58.7,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 59.7,
+     "lo": 54.3,
+     "hi": 64.6,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 65.4,
+   "worst": 58.7,
+   "weak": true,
+   "gate_lo": 60.2,
+   "gate_hi": 70.1,
+   "empty_rate": 0.0,
+   "wrong_script": {
+    "noisy10": 0.0667,
+    "crop1.0": 0.1375,
+    "crop2.0": 0.025,
+    "short": 0.0833
+   },
+   "english_kept": null,
+   "rtf": 0.15,
+   "unstable": true
+  }
+ },
+ "Russian": {
+  "gigaam-ctc-v1": {
+   "scenarios": {
+    "long": {
+     "score": 95.9,
+     "lo": 94.4,
+     "hi": 97.0,
+     "n": 120,
+     "corpora": {
+      "ru_ru": {
+       "score": 93.4,
+       "n": 60
+      },
+      "cv_ru": {
+       "score": 98.3,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 93.3,
+     "lo": 91.0,
+     "hi": 95.4,
+     "n": 90,
+     "corpora": {
+      "ru_ru": {
+       "score": 92.2,
+       "n": 30
+      },
+      "cv_ru": {
+       "score": 94.3,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 84.7,
+     "lo": 79.9,
+     "hi": 89.2,
+     "n": 90,
+     "corpora": {
+      "ru_ru": {
+       "score": 87.7,
+       "n": 30
+      },
+      "cv_ru": {
+       "score": 81.7,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 92.5,
+     "lo": 85.7,
+     "hi": 97.8,
+     "n": 51,
+     "corpora": {
+      "cv_ru": {
+       "score": 92.5,
+       "n": 51
+      }
+     }
+    },
+    "noisy": {
+     "score": 89.0,
+     "lo": 86.3,
+     "hi": 91.4,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 92.5,
+   "worst": 89.0,
+   "weak": false,
+   "gate_lo": 90.1,
+   "gate_hi": 94.4,
+   "empty_rate": 0.0235,
+   "wrong_script": {
+    "noisy10": 0.0,
+    "crop1.0": 0.0,
+    "crop2.0": 0.0,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.117,
+   "unstable": false
+  },
+  "gigaam-ctc-v2": {
+   "scenarios": {
+    "long": {
+     "score": 95.8,
+     "lo": 94.1,
+     "hi": 97.1,
+     "n": 120,
+     "corpora": {
+      "ru_ru": {
+       "score": 95.4,
+       "n": 60
+      },
+      "cv_ru": {
+       "score": 96.1,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 94.2,
+     "lo": 92.0,
+     "hi": 96.2,
+     "n": 90,
+     "corpora": {
+      "ru_ru": {
+       "score": 94.3,
+       "n": 30
+      },
+      "cv_ru": {
+       "score": 94.1,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 90.8,
+     "lo": 87.6,
+     "hi": 94.0,
+     "n": 90,
+     "corpora": {
+      "ru_ru": {
+       "score": 92.4,
+       "n": 30
+      },
+      "cv_ru": {
+       "score": 89.2,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 95.0,
+     "lo": 90.9,
+     "hi": 98.6,
+     "n": 51,
+     "corpora": {
+      "cv_ru": {
+       "score": 95.0,
+       "n": 51
+      }
+     }
+    },
+    "noisy": {
+     "score": 92.5,
+     "lo": 90.7,
+     "hi": 94.3,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 94.4,
+   "worst": 92.5,
+   "weak": false,
+   "gate_lo": 92.9,
+   "gate_hi": 95.8,
+   "empty_rate": 0.0176,
+   "wrong_script": {
+    "noisy10": 0.0,
+    "crop1.0": 0.0,
+    "crop2.0": 0.0,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.11,
+   "unstable": false
+  },
+  "gigaam-ctc-v3": {
+   "scenarios": {
+    "long": {
+     "score": 96.1,
+     "lo": 94.6,
+     "hi": 97.4,
+     "n": 120,
+     "corpora": {
+      "ru_ru": {
+       "score": 95.3,
+       "n": 60
+      },
+      "cv_ru": {
+       "score": 97.0,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 95.0,
+     "lo": 92.6,
+     "hi": 97.0,
+     "n": 90,
+     "corpora": {
+      "ru_ru": {
+       "score": 94.8,
+       "n": 30
+      },
+      "cv_ru": {
+       "score": 95.1,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 90.6,
+     "lo": 86.7,
+     "hi": 93.9,
+     "n": 90,
+     "corpora": {
+      "ru_ru": {
+       "score": 90.8,
+       "n": 30
+      },
+      "cv_ru": {
+       "score": 90.5,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 94.0,
+     "lo": 89.3,
+     "hi": 98.0,
+     "n": 51,
+     "corpora": {
+      "cv_ru": {
+       "score": 94.0,
+       "n": 51
+      }
+     }
+    },
+    "noisy": {
+     "score": 92.8,
+     "lo": 90.7,
+     "hi": 94.8,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 94.3,
+   "worst": 92.8,
+   "weak": false,
+   "gate_lo": 92.6,
+   "gate_hi": 95.9,
+   "empty_rate": 0.0137,
+   "wrong_script": {
+    "noisy10": 0.0,
+    "crop1.0": 0.0,
+    "crop2.0": 0.0,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.065,
+   "unstable": false
+  },
+  "gigaam-rnnt-punct-v3": {
+   "scenarios": {
+    "long": {
+     "score": 95.3,
+     "lo": 93.8,
+     "hi": 96.7,
+     "n": 120,
+     "corpora": {
+      "ru_ru": {
+       "score": 95.8,
+       "n": 60
+      },
+      "cv_ru": {
+       "score": 94.8,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 93.7,
+     "lo": 91.3,
+     "hi": 95.8,
+     "n": 90,
+     "corpora": {
+      "ru_ru": {
+       "score": 95.6,
+       "n": 30
+      },
+      "cv_ru": {
+       "score": 91.8,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 90.2,
+     "lo": 86.8,
+     "hi": 93.2,
+     "n": 90,
+     "corpora": {
+      "ru_ru": {
+       "score": 92.5,
+       "n": 30
+      },
+      "cv_ru": {
+       "score": 87.9,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 94.0,
+     "lo": 90.2,
+     "hi": 97.4,
+     "n": 51,
+     "corpora": {
+      "cv_ru": {
+       "score": 94.0,
+       "n": 51
+      }
+     }
+    },
+    "noisy": {
+     "score": 92.0,
+     "lo": 89.9,
+     "hi": 93.9,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 93.8,
+   "worst": 92.0,
+   "weak": false,
+   "gate_lo": 92.3,
+   "gate_hi": 95.2,
+   "empty_rate": 0.0176,
+   "wrong_script": {
+    "noisy10": 0.0,
+    "crop1.0": 0.0,
+    "crop2.0": 0.0,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.08,
+   "unstable": false
+  },
+  "gigaam-rnnt-v1": {
+   "scenarios": {
+    "long": {
+     "score": 96.8,
+     "lo": 95.6,
+     "hi": 97.8,
+     "n": 120,
+     "corpora": {
+      "ru_ru": {
+       "score": 94.3,
+       "n": 60
+      },
+      "cv_ru": {
+       "score": 99.3,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 92.4,
+     "lo": 87.7,
+     "hi": 95.9,
+     "n": 90,
+     "corpora": {
+      "ru_ru": {
+       "score": 92.4,
+       "n": 30
+      },
+      "cv_ru": {
+       "score": 92.5,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 82.8,
+     "lo": 76.0,
+     "hi": 89.7,
+     "n": 90,
+     "corpora": {
+      "ru_ru": {
+       "score": 84.4,
+       "n": 30
+      },
+      "cv_ru": {
+       "score": 81.2,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 96.0,
+     "lo": 90.9,
+     "hi": 99.5,
+     "n": 51,
+     "corpora": {
+      "cv_ru": {
+       "score": 96.0,
+       "n": 51
+      }
+     }
+    },
+    "noisy": {
+     "score": 87.6,
+     "lo": 83.6,
+     "hi": 91.6,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 93.5,
+   "worst": 87.6,
+   "weak": false,
+   "gate_lo": 91.3,
+   "gate_hi": 95.3,
+   "empty_rate": 0.047,
+   "wrong_script": {
+    "noisy10": 0.0,
+    "crop1.0": 0.0,
+    "crop2.0": 0.0,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.143,
+   "unstable": true
+  },
+  "gigaam-rnnt-v2": {
+   "scenarios": {
+    "long": {
+     "score": 96.0,
+     "lo": 94.4,
+     "hi": 97.2,
+     "n": 120,
+     "corpora": {
+      "ru_ru": {
+       "score": 95.1,
+       "n": 60
+      },
+      "cv_ru": {
+       "score": 96.8,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 95.4,
+     "lo": 93.2,
+     "hi": 97.2,
+     "n": 90,
+     "corpora": {
+      "ru_ru": {
+       "score": 95.2,
+       "n": 30
+      },
+      "cv_ru": {
+       "score": 95.6,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 92.3,
+     "lo": 89.7,
+     "hi": 94.8,
+     "n": 90,
+     "corpora": {
+      "ru_ru": {
+       "score": 92.4,
+       "n": 30
+      },
+      "cv_ru": {
+       "score": 92.3,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 96.0,
+     "lo": 92.5,
+     "hi": 99.0,
+     "n": 51,
+     "corpora": {
+      "cv_ru": {
+       "score": 96.0,
+       "n": 51
+      }
+     }
+    },
+    "noisy": {
+     "score": 93.8,
+     "lo": 92.2,
+     "hi": 95.4,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 95.3,
+   "worst": 93.8,
+   "weak": false,
+   "gate_lo": 93.9,
+   "gate_hi": 96.4,
+   "empty_rate": 0.0196,
+   "wrong_script": {
+    "noisy10": 0.0,
+    "crop1.0": 0.0,
+    "crop2.0": 0.0,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.137,
+   "unstable": false
+  },
+  "gigaam-rnnt-v3": {
+   "scenarios": {
+    "long": {
+     "score": 96.7,
+     "lo": 95.3,
+     "hi": 97.8,
+     "n": 120,
+     "corpora": {
+      "ru_ru": {
+       "score": 96.2,
+       "n": 60
+      },
+      "cv_ru": {
+       "score": 97.2,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 95.5,
+     "lo": 93.4,
+     "hi": 97.2,
+     "n": 90,
+     "corpora": {
+      "ru_ru": {
+       "score": 94.7,
+       "n": 30
+      },
+      "cv_ru": {
+       "score": 96.4,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 91.6,
+     "lo": 88.1,
+     "hi": 94.7,
+     "n": 90,
+     "corpora": {
+      "ru_ru": {
+       "score": 92.5,
+       "n": 30
+      },
+      "cv_ru": {
+       "score": 90.7,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 94.0,
+     "lo": 89.3,
+     "hi": 98.0,
+     "n": 51,
+     "corpora": {
+      "cv_ru": {
+       "score": 94.0,
+       "n": 51
+      }
+     }
+    },
+    "noisy": {
+     "score": 93.5,
+     "lo": 91.5,
+     "hi": 95.4,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 94.7,
+   "worst": 93.5,
+   "weak": false,
+   "gate_lo": 93.0,
+   "gate_hi": 96.2,
+   "empty_rate": 0.0176,
+   "wrong_script": {
+    "noisy10": 0.0,
+    "crop1.0": 0.0,
+    "crop2.0": 0.0,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.099,
+   "unstable": false
+  },
+  "nemo-fc-20k": {
+   "scenarios": {
+    "long": {
+     "score": 87.4,
+     "lo": 83.3,
+     "hi": 90.9,
+     "n": 120,
+     "corpora": {
+      "ru_ru": {
+       "score": 88.6,
+       "n": 60
+      },
+      "cv_ru": {
+       "score": 86.1,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 84.5,
+     "lo": 80.5,
+     "hi": 88.0,
+     "n": 90,
+     "corpora": {
+      "ru_ru": {
+       "score": 89.2,
+       "n": 30
+      },
+      "cv_ru": {
+       "score": 79.9,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 72.1,
+     "lo": 67.3,
+     "hi": 77.3,
+     "n": 90,
+     "corpora": {
+      "ru_ru": {
+       "score": 74.6,
+       "n": 30
+      },
+      "cv_ru": {
+       "score": 69.6,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 64.2,
+     "lo": 53.7,
+     "hi": 74.2,
+     "n": 51,
+     "corpora": {
+      "cv_ru": {
+       "score": 64.2,
+       "n": 51
+      }
+     }
+    },
+    "noisy": {
+     "score": 78.3,
+     "lo": 75.2,
+     "hi": 81.5,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 76.6,
+   "worst": 64.2,
+   "weak": true,
+   "gate_lo": 72.9,
+   "gate_hi": 80.5,
+   "empty_rate": 0.0196,
+   "wrong_script": {
+    "noisy10": 0.0,
+    "crop1.0": 0.0625,
+    "crop2.0": 0.0,
+    "short": 0.0784
+   },
+   "english_kept": null,
+   "rtf": 0.022,
+   "unstable": true
+  },
+  "omnilingual-1b": {
+   "scenarios": {
+    "long": {
+     "score": 88.8,
+     "lo": 86.0,
+     "hi": 91.2,
+     "n": 120,
+     "corpora": {
+      "ru_ru": {
+       "score": 90.0,
+       "n": 60
+      },
+      "cv_ru": {
+       "score": 87.6,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 78.2,
+     "lo": 73.1,
+     "hi": 82.7,
+     "n": 90,
+     "corpora": {
+      "ru_ru": {
+       "score": 88.3,
+       "n": 30
+      },
+      "cv_ru": {
+       "score": 68.0,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 66.5,
+     "lo": 61.0,
+     "hi": 72.0,
+     "n": 90,
+     "corpora": {
+      "ru_ru": {
+       "score": 78.9,
+       "n": 30
+      },
+      "cv_ru": {
+       "score": 54.1,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 74.6,
+     "lo": 65.4,
+     "hi": 82.9,
+     "n": 51,
+     "corpora": {
+      "cv_ru": {
+       "score": 74.6,
+       "n": 51
+      }
+     }
+    },
+    "noisy": {
+     "score": 72.3,
+     "lo": 68.5,
+     "hi": 75.8,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 78.6,
+   "worst": 72.3,
+   "weak": false,
+   "gate_lo": 75.1,
+   "gate_hi": 81.6,
+   "empty_rate": 0.0176,
+   "wrong_script": {
+    "noisy10": 0.1556,
+    "crop1.0": 0.2375,
+    "crop2.0": 0.0625,
+    "short": 0.1176
+   },
+   "english_kept": null,
+   "rtf": 0.337,
+   "unstable": true
+  },
+  "parakeet-tdt-v3": {
+   "scenarios": {
+    "long": {
+     "score": 90.6,
+     "lo": 88.1,
+     "hi": 92.6,
+     "n": 120,
+     "corpora": {
+      "ru_ru": {
+       "score": 92.7,
+       "n": 60
+      },
+      "cv_ru": {
+       "score": 88.5,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 82.4,
+     "lo": 77.5,
+     "hi": 86.9,
+     "n": 90,
+     "corpora": {
+      "ru_ru": {
+       "score": 89.5,
+       "n": 30
+      },
+      "cv_ru": {
+       "score": 75.3,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 70.0,
+     "lo": 63.9,
+     "hi": 76.1,
+     "n": 90,
+     "corpora": {
+      "ru_ru": {
+       "score": 78.0,
+       "n": 30
+      },
+      "cv_ru": {
+       "score": 62.1,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 81.6,
+     "lo": 71.4,
+     "hi": 89.9,
+     "n": 51,
+     "corpora": {
+      "cv_ru": {
+       "score": 81.6,
+       "n": 51
+      }
+     }
+    },
+    "noisy": {
+     "score": 76.2,
+     "lo": 72.0,
+     "hi": 80.0,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 82.8,
+   "worst": 76.2,
+   "weak": false,
+   "gate_lo": 79.1,
+   "gate_hi": 85.9,
+   "empty_rate": 0.0489,
+   "wrong_script": {
+    "noisy10": 0.0778,
+    "crop1.0": 0.2,
+    "crop2.0": 0.0375,
+    "short": 0.0392
+   },
+   "english_kept": null,
+   "rtf": 0.103,
+   "unstable": true
+  },
+  "vosk-ru": {
+   "scenarios": {
+    "long": {
+     "score": 91.6,
+     "lo": 89.2,
+     "hi": 93.6,
+     "n": 120,
+     "corpora": {
+      "ru_ru": {
+       "score": 94.0,
+       "n": 60
+      },
+      "cv_ru": {
+       "score": 89.2,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 86.9,
+     "lo": 83.3,
+     "hi": 90.3,
+     "n": 90,
+     "corpora": {
+      "ru_ru": {
+       "score": 91.7,
+       "n": 30
+      },
+      "cv_ru": {
+       "score": 82.2,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 81.4,
+     "lo": 76.9,
+     "hi": 85.8,
+     "n": 90,
+     "corpora": {
+      "ru_ru": {
+       "score": 85.4,
+       "n": 30
+      },
+      "cv_ru": {
+       "score": 77.3,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 91.0,
+     "lo": 86.2,
+     "hi": 95.3,
+     "n": 51,
+     "corpora": {
+      "cv_ru": {
+       "score": 91.0,
+       "n": 51
+      }
+     }
+    },
+    "noisy": {
+     "score": 84.2,
+     "lo": 81.4,
+     "hi": 86.9,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 88.9,
+   "worst": 84.2,
+   "weak": false,
+   "gate_lo": 87.0,
+   "gate_hi": 90.8,
+   "empty_rate": 0.0059,
+   "wrong_script": {
+    "noisy10": 0.0,
+    "crop1.0": 0.0,
+    "crop2.0": 0.0,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.023,
+   "unstable": false
+  }
+ },
+ "Spanish": {
+  "cohere-transcribe": {
+   "scenarios": {
+    "long": {
+     "score": 96.2,
+     "lo": 94.5,
+     "hi": 97.7,
+     "n": 120,
+     "corpora": {
+      "es_419": {
+       "score": 96.6,
+       "n": 60
+      },
+      "cv_es": {
+       "score": 95.9,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 94.0,
+     "lo": 91.8,
+     "hi": 96.0,
+     "n": 90,
+     "corpora": {
+      "es_419": {
+       "score": 96.6,
+       "n": 30
+      },
+      "cv_es": {
+       "score": 91.3,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 89.6,
+     "lo": 86.2,
+     "hi": 92.5,
+     "n": 90,
+     "corpora": {
+      "es_419": {
+       "score": 95.6,
+       "n": 30
+      },
+      "cv_es": {
+       "score": 83.7,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 92.1,
+     "lo": 87.1,
+     "hi": 96.5,
+     "n": 60,
+     "corpora": {
+      "cv_es": {
+       "score": 92.1,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 91.8,
+     "lo": 89.8,
+     "hi": 93.6,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 93.4,
+   "worst": 91.8,
+   "weak": false,
+   "gate_lo": 91.5,
+   "gate_hi": 95.1,
+   "empty_rate": 0.0,
+   "wrong_script": {
+    "noisy10": 0.0,
+    "crop1.0": 0.0,
+    "crop2.0": 0.0,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.183,
+   "unstable": false
+  },
+  "nemo-ctc-es": {
+   "scenarios": {
+    "long": {
+     "score": 91.8,
+     "lo": 89.7,
+     "hi": 93.8,
+     "n": 120,
+     "corpora": {
+      "es_419": {
+       "score": 93.4,
+       "n": 60
+      },
+      "cv_es": {
+       "score": 90.2,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 88.9,
+     "lo": 85.7,
+     "hi": 91.8,
+     "n": 90,
+     "corpora": {
+      "es_419": {
+       "score": 93.6,
+       "n": 30
+      },
+      "cv_es": {
+       "score": 84.2,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 84.9,
+     "lo": 81.1,
+     "hi": 88.1,
+     "n": 90,
+     "corpora": {
+      "es_419": {
+       "score": 90.2,
+       "n": 30
+      },
+      "cv_es": {
+       "score": 79.6,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 88.8,
+     "lo": 83.1,
+     "hi": 93.9,
+     "n": 60,
+     "corpora": {
+      "cv_es": {
+       "score": 88.8,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 86.9,
+     "lo": 84.4,
+     "hi": 89.1,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 89.2,
+   "worst": 86.9,
+   "weak": false,
+   "gate_lo": 87.0,
+   "gate_hi": 91.2,
+   "empty_rate": 0.0019,
+   "wrong_script": {
+    "noisy10": 0.0,
+    "crop1.0": 0.0,
+    "crop2.0": 0.0,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.022,
+   "unstable": false
+  },
+  "nemo-fc-20k": {
+   "scenarios": {
+    "long": {
+     "score": 91.3,
+     "lo": 88.4,
+     "hi": 93.8,
+     "n": 120,
+     "corpora": {
+      "es_419": {
+       "score": 95.0,
+       "n": 60
+      },
+      "cv_es": {
+       "score": 87.6,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 84.3,
+     "lo": 79.9,
+     "hi": 88.3,
+     "n": 90,
+     "corpora": {
+      "es_419": {
+       "score": 93.1,
+       "n": 30
+      },
+      "cv_es": {
+       "score": 75.6,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 75.0,
+     "lo": 68.9,
+     "hi": 80.1,
+     "n": 90,
+     "corpora": {
+      "es_419": {
+       "score": 90.0,
+       "n": 30
+      },
+      "cv_es": {
+       "score": 60.1,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 75.5,
+     "lo": 65.2,
+     "hi": 86.3,
+     "n": 60,
+     "corpora": {
+      "cv_es": {
+       "score": 75.5,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 79.7,
+     "lo": 76.0,
+     "hi": 83.0,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 82.2,
+   "worst": 75.5,
+   "weak": false,
+   "gate_lo": 78.5,
+   "gate_hi": 85.8,
+   "empty_rate": 0.0212,
+   "wrong_script": {
+    "noisy10": 0.1333,
+    "crop1.0": 0.05,
+    "crop2.0": 0.025,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.023,
+   "unstable": true
+  },
+  "omnilingual-1b": {
+   "scenarios": {
+    "long": {
+     "score": 90.2,
+     "lo": 86.8,
+     "hi": 92.9,
+     "n": 120,
+     "corpora": {
+      "es_419": {
+       "score": 95.3,
+       "n": 60
+      },
+      "cv_es": {
+       "score": 85.0,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 85.4,
+     "lo": 81.5,
+     "hi": 89.0,
+     "n": 90,
+     "corpora": {
+      "es_419": {
+       "score": 94.3,
+       "n": 30
+      },
+      "cv_es": {
+       "score": 76.6,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 77.4,
+     "lo": 72.5,
+     "hi": 81.6,
+     "n": 90,
+     "corpora": {
+      "es_419": {
+       "score": 90.5,
+       "n": 30
+      },
+      "cv_es": {
+       "score": 64.4,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 74.5,
+     "lo": 65.3,
+     "hi": 82.8,
+     "n": 60,
+     "corpora": {
+      "cv_es": {
+       "score": 74.5,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 81.4,
+     "lo": 78.1,
+     "hi": 84.3,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 82.0,
+   "worst": 74.5,
+   "weak": false,
+   "gate_lo": 78.6,
+   "gate_hi": 85.0,
+   "empty_rate": 0.0269,
+   "wrong_script": {
+    "noisy10": 0.0333,
+    "crop1.0": 0.2625,
+    "crop2.0": 0.225,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.458,
+   "unstable": true
+  },
+  "omnilingual-300m": {
+   "scenarios": {
+    "long": {
+     "score": 84.6,
+     "lo": 81.3,
+     "hi": 87.6,
+     "n": 120,
+     "corpora": {
+      "es_419": {
+       "score": 89.6,
+       "n": 60
+      },
+      "cv_es": {
+       "score": 79.6,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 72.0,
+     "lo": 66.6,
+     "hi": 76.8,
+     "n": 90,
+     "corpora": {
+      "es_419": {
+       "score": 87.5,
+       "n": 30
+      },
+      "cv_es": {
+       "score": 56.5,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 61.5,
+     "lo": 55.6,
+     "hi": 66.9,
+     "n": 90,
+     "corpora": {
+      "es_419": {
+       "score": 80.9,
+       "n": 30
+      },
+      "cv_es": {
+       "score": 42.2,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 63.3,
+     "lo": 53.6,
+     "hi": 73.2,
+     "n": 60,
+     "corpora": {
+      "cv_es": {
+       "score": 63.3,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 66.8,
+     "lo": 62.6,
+     "hi": 70.4,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 71.6,
+   "worst": 63.3,
+   "weak": true,
+   "gate_lo": 67.6,
+   "gate_hi": 75.3,
+   "empty_rate": 0.0231,
+   "wrong_script": {
+    "noisy10": 0.0778,
+    "crop1.0": 0.5,
+    "crop2.0": 0.4,
+    "short": 0.0333
+   },
+   "english_kept": null,
+   "rtf": 0.148,
+   "unstable": true
+  },
+  "parakeet-tdt-v3": {
+   "scenarios": {
+    "long": {
+     "score": 92.0,
+     "lo": 88.5,
+     "hi": 94.9,
+     "n": 120,
+     "corpora": {
+      "es_419": {
+       "score": 97.2,
+       "n": 60
+      },
+      "cv_es": {
+       "score": 86.8,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 86.5,
+     "lo": 82.5,
+     "hi": 90.1,
+     "n": 90,
+     "corpora": {
+      "es_419": {
+       "score": 95.7,
+       "n": 30
+      },
+      "cv_es": {
+       "score": 77.4,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 81.1,
+     "lo": 75.5,
+     "hi": 85.6,
+     "n": 90,
+     "corpora": {
+      "es_419": {
+       "score": 93.0,
+       "n": 30
+      },
+      "cv_es": {
+       "score": 69.2,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 78.8,
+     "lo": 69.6,
+     "hi": 87.4,
+     "n": 60,
+     "corpora": {
+      "cv_es": {
+       "score": 78.8,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 83.8,
+     "lo": 80.3,
+     "hi": 86.9,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 84.9,
+   "worst": 78.8,
+   "weak": false,
+   "gate_lo": 81.5,
+   "gate_hi": 88.0,
+   "empty_rate": 0.0558,
+   "wrong_script": {
+    "noisy10": 0.0,
+    "crop1.0": 0.0,
+    "crop2.0": 0.0,
+    "short": 0.0
+   },
+   "english_kept": null,
+   "rtf": 0.076,
+   "unstable": true
+  },
+  "whisper-base": {
+   "scenarios": {
+    "long": {
+     "score": 77.2,
+     "lo": 71.6,
+     "hi": 81.8,
+     "n": 120,
+     "corpora": {
+      "es_419": {
+       "score": 88.7,
+       "n": 60
+      },
+      "cv_es": {
+       "score": 65.7,
+       "n": 60
+      }
+     }
+    },
+    "noisy20": {
+     "score": 70.8,
+     "lo": 65.2,
+     "hi": 76.1,
+     "n": 90,
+     "corpora": {
+      "es_419": {
+       "score": 84.5,
+       "n": 30
+      },
+      "cv_es": {
+       "score": 57.0,
+       "n": 60
+      }
+     }
+    },
+    "noisy10": {
+     "score": 54.3,
+     "lo": 45.6,
+     "hi": 61.1,
+     "n": 90,
+     "corpora": {
+      "es_419": {
+       "score": 72.5,
+       "n": 30
+      },
+      "cv_es": {
+       "score": 36.1,
+       "n": 60
+      }
+     }
+    },
+    "short": {
+     "score": 43.9,
+     "lo": 31.2,
+     "hi": 57.1,
+     "n": 60,
+     "corpora": {
+      "cv_es": {
+       "score": 43.9,
+       "n": 60
+      }
+     }
+    },
+    "noisy": {
+     "score": 62.5,
+     "lo": 57.3,
+     "hi": 67.5,
+     "n": 90,
+     "corpora": {}
+    }
+   },
+   "metric": "wer",
+   "gate_from": [
+    "long",
+    "short",
+    "noisy"
+   ],
+   "gate": 61.2,
+   "worst": 43.9,
+   "weak": true,
+   "gate_lo": 56.1,
+   "gate_hi": 66.3,
+   "empty_rate": 0.0038,
+   "wrong_script": {
+    "noisy10": 0.0333,
+    "crop1.0": 0.075,
+    "crop2.0": 0.0375,
+    "short": 0.0833
+   },
+   "english_kept": null,
+   "rtf": 0.176,
+   "unstable": true
   }
  }
 }
