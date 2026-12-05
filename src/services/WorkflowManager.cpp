@@ -267,7 +267,8 @@ bool WorkflowManager::canTransition(WorkflowState from, WorkflowEvent evt, Workf
     case E::ModelLoadFailed:     if (from == S::Loading)     { out = S::Error; return true; } break;
     case E::UtteranceCaptured:   if (from == S::Recording)   { out = S::Transcribing; return true; }
                                  if (from == S::Processing)  { out = S::Transcribing; return true; }
-                                 if (from == S::Stopping)    { out = S::Transcribing; return true; } break;
+                                 if (from == S::Stopping)    { out = S::Transcribing; return true; }
+                                 if (from == S::Transcribing){ out = S::Transcribing; return true; } break;
     case E::UtteranceTranscribed:if (from == S::Transcribing){ out = S::Processing; return true; }
                                  if (from == S::Processing)  { out = S::Processing; return true; } break;
     case E::AllTranscribed:      if (from == S::Stopping)    { out = S::Idle; return true; }   

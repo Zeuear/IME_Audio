@@ -19,6 +19,12 @@ QList<Choice> choices() {
         const QString key = LanguageCatalog::keyOfCode(code);
         out.append({ code, key.isEmpty() ? QCoreApplication::translate("MainWin", lang.label) : LanguageCatalog::plainName(key) });
     }
+    for (const QString& key : LanguageCatalog::allKeys()) {
+        const QString code = LanguageScript::family(LanguageCatalog::codeOf(key));
+        if (seen.contains(code) || (code == QLatin1String("no") && seen.contains(QStringLiteral("nb")))) continue;
+        seen.insert(code);
+        out.append({ code, LanguageCatalog::plainName(key) });
+    }
     return out;
 }
 
@@ -57,6 +63,11 @@ QString codeFromName(const QString& name) {
     }
     for (const CloudTargetLanguage& lang : cloudTargetLanguages()) {
         if (stem(QString::fromUtf8(lang.zhName)) == s) return LanguageScript::family(QString::fromLatin1(lang.code));
+    }
+    // 云端列表之外的语种：按固定的中文名、英文名匹配，不受界面语言影响
+    for (const QString& k : LanguageCatalog::allKeys()) {
+        const QString zh = LanguageCatalog::chineseName(k).toLower();
+        if (k.toLower() == key || (!zh.isEmpty() && stem(zh) == s)) return LanguageScript::family(LanguageCatalog::codeOf(k));
     }
     return {};
 }

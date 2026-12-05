@@ -900,6 +900,9 @@ void MainWin::changeEvent(QEvent* event)
     else if (event->type() == QEvent::WindowStateChange) {
         if ((windowState() & Qt::WindowMinimized) && QSystemTrayIcon::isSystemTrayAvailable()) {
             hide();
+            // 隐藏后必须清掉最小化标志：否则标志残留，之后被系统（macOS Dock 点击）直接 show 出来时
+            // 窗口按「最小化」状态不曝光、内容不绘制，表现为白窗；托盘走 showNormal 会清标志所以正常
+            setWindowState(windowState() & ~Qt::WindowMinimized);
         }
     }
     QMainWindow::changeEvent(event);
@@ -911,7 +914,6 @@ void MainWin::closeEvent(QCloseEvent* event)
     // 关窗口只隐藏不退出；没有托盘时隐藏就找不回来，改为切到横条
     if (QSystemTrayIcon::isSystemTrayAvailable()) {
         hide();
-        setWindowState(Qt::WindowMinimized);
     } else {
         switchToBar();
     }
@@ -2273,8 +2275,8 @@ void MainWin::onShowWindow()
 
 void MainWin::onHideWindow()
 {
+    // 只 hide，不能再置最小化标志，见 changeEvent 注释
     hide();
-    setWindowState(Qt::WindowMinimized);
 }
 
 void MainWin::onQuitApplication()

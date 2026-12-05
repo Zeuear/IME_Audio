@@ -201,10 +201,7 @@ void ModelListWidget::applySort()
 void ModelListWidget::setLanguage(const QString& language)
 {
     m_model->setLanguage(language);
-    // 默认选中的仍是模型表里的第一个（兼顾速度与体积的推荐项），排序只改显示顺序，
-    // 否则换语言时会默认选到最准但又大又慢的模型
-    const QString recommended = m_model->rowCount() > 0 ? m_model->index(0).data(Qt::DisplayRole).toString()
-                                                        : QString();
+    const QString recommended = m_model->preferredDisplayName();
     m_sortKey = kDefaultSortKey;
     m_sortOrder = Qt::DescendingOrder;
     m_model->setSort(m_sortKey, m_sortOrder);

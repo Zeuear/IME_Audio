@@ -79,6 +79,7 @@ set(TEST_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/google_sheets_parse_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/dictation_pipeline_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/audio_normalizer_test.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/unit/segment_padding_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/transcript_line_model_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/transcript_store_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/file_task_model_test.cpp

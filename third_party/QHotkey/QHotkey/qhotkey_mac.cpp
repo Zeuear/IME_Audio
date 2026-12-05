@@ -139,10 +139,10 @@ quint32 QHotkeyPrivateMac::nativeKeycode(Qt::Key keycode, bool &ok)
 	if (currentKeyboard == NULL)
 		return 0;
 
-	currentLayoutData = (CFDataRef)TISGetInputSourceProperty(currentKeyboard, kTISPropertyUnicodeKeyLayoutData);
-	CFRelease(currentKeyboard);
-	if (currentLayoutData == NULL)
-		return 0;
+		currentLayoutData = (CFDataRef)TISGetInputSourceProperty(currentKeyboard, kTISPropertyUnicodeKeyLayoutData);
+		CFRelease(currentKeyboard);
+		if (currentLayoutData == NULL)
+			return 0;
 
 	UCKeyboardLayout* header = (UCKeyboardLayout*)CFDataGetBytePtr(currentLayoutData);
 	UCKeyboardTypeHeader* table = header->keyboardTypeList;

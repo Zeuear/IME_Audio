@@ -153,6 +153,19 @@ void ModelInfoModel::refreshInstalled()
     }
 }
 
+QString ModelInfoModel::preferredDisplayName() const
+{
+    if (m_items.isEmpty()) return {};
+    const ModelInfo* best = nullptr;
+    for (const ModelInfo& m : m_items) {
+        if (!m.installed) continue;
+        const double s = m.benchmarked ? m.score : -1.0;
+        const double bestScore = best ? (best->benchmarked ? best->score : -1.0) : -2.0;
+        if (s > bestScore) best = &m;
+    }
+    return (best ? *best : m_items.first()).displayName;
+}
+
 int ModelInfoModel::rowOfDisplayName(const QString& displayName) const
 {
     for (int i = 0; i < m_items.size(); ++i) {

@@ -14,6 +14,7 @@
 #include <QToolButton>
 
 #include "services/dictionary/DictionaryLanguages.h"
+#include "sherpa/LanguageCatalog.h"
 #include "services/dictionary/DictionaryProfiles.h"
 #include "ui/controls/BatchImportDialog.h"
 #include "ui/pages/TermWidget.h"
@@ -132,6 +133,12 @@ TEST(DictionaryLanguagesTest, CodeFromNameAcceptsChineseEnglishAndCodes) {
     EXPECT_EQ(DictionaryLanguages::codeFromName(QStringLiteral("Bulgarian")), "bg");
     EXPECT_EQ(DictionaryLanguages::codeFromName(QStringLiteral("bg")), "bg");
     EXPECT_EQ(DictionaryLanguages::codeFromName(QStringLiteral("西班牙语")), "es");
+    // 云端翻译目标之外的语种（词典文件里常见）也要认
+    // 中文名取自内嵌的 zh_CN.qm；测试程序没链进这份资源时只验英文名，中文名要在真实程序里验
+    if (!LanguageCatalog::chineseName(QStringLiteral("Nepali")).isEmpty())
+        EXPECT_EQ(DictionaryLanguages::codeFromName(QStringLiteral("尼泊尔语")), "ne");
+    EXPECT_EQ(DictionaryLanguages::codeFromName(QStringLiteral("Nepali")), "ne");
+    EXPECT_FALSE(DictionaryLanguages::label(QStringLiteral("ne")).isEmpty());
     EXPECT_TRUE(DictionaryLanguages::codeFromName(QStringLiteral("火星语")).isEmpty());
 }
 

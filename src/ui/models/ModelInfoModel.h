@@ -69,6 +69,8 @@ public:
     void refreshInstalled();
     void setSort(SortKey key, Qt::SortOrder order);
     int rowOfDisplayName(const QString& displayName) const;
+    // 换语言后默认选哪个：已安装的里实测最准的；一个都没装才取表里第一个（推荐项，需要下载）
+    QString preferredDisplayName() const;
 
 private:
     QString downloadRepoOf(const ModelInfo& m) const;

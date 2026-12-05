@@ -11,7 +11,8 @@
 #include "utils/Logger.h"
 
 SpeechSegmenter::SpeechSegmenter(const AppConfig& config, int sampleRate, QObject* parent)
-    : QObject(parent), m_config(config), m_sampleRate(sampleRate)
+    : QObject(parent), m_config(config), m_sampleRate(sampleRate),
+      m_history(static_cast<int64_t>(kHistoryMs) * sampleRate / 1000)
 {}
 
 void SpeechSegmenter::reloadDetector()
@@ -32,8 +33,6 @@ void SpeechSegmenter::reloadDetector()
     vadConfig.silero_vad.threshold = static_cast<float>(m_config.audio.voiceThreshold) / 1000;
     vadConfig.silero_vad.min_silence_duration = static_cast<float>(m_config.audio.silenceTimeoutMs) / 1000;
     vadConfig.silero_vad.min_speech_duration = static_cast<float>(m_config.audio.minRecordMs) / 1000;
-    // 比我们自己的分段上限多留 5 秒：强制切段由 cutIfTooLong 负责，
-    // 不能让 VAD 先到顶、按它自己的规则硬切
     const int segmentLimitMs = m_config.audio.maxSegmentMs;
     vadConfig.silero_vad.max_speech_duration = static_cast<float>(segmentLimitMs) / 1000 + 5.0f;
     vadConfig.sample_rate = m_config.audio.sampleRate;
@@ -60,6 +59,7 @@ void SpeechSegmenter::reloadDetector()
     m_ready.store(true);
     m_speechSamples = 0;
     m_leftover.clear();
+    clearPadding();
     LOG_DEBUG(QString("VAD Model update successful (threshold=%1, silence=%2ms, sampleRate=%3)")
                   .arg(vadConfig.silero_vad.threshold).arg(m_config.audio.silenceTimeoutMs).arg(m_config.audio.sampleRate));
 }
@@ -89,6 +89,7 @@ void SpeechSegmenter::feedDetector(const QByteArray& chunk)
     for (int i = 0; i < count; ++i) {
         floatSamples[i] = samples[i] / 32768.0f;
     }
+    m_history.append(floatSamples.data(), count);
     m_vad->AcceptWaveform(floatSamples.data(), count);
 }
 
@@ -96,6 +97,7 @@ void SpeechSegmenter::reportSpeakingChange()
 {
     const bool speaking = m_vad->IsDetected();
     if (speaking && !m_isSpeaking) {
+        m_preRoll = PreRoll::capture(m_history, static_cast<int64_t>(kPreRollLookbackMs) * m_sampleRate / 1000);
         emit speechStarted();
     } else if (!speaking && m_isSpeaking) {
         emit speechEnded();
@@ -107,7 +109,7 @@ void SpeechSegmenter::reportSpeakingChange()
 void SpeechSegmenter::emitFinishedSentences()
 {
     while (!m_vad->IsEmpty()) {
-        emitSentence(takeWithLeftover(m_vad->Front().samples));
+        emitSentence(padFinished(m_vad->Front(), !m_leftover.empty()));
         m_vad->Pop();
     }
 }
@@ -254,7 +256,7 @@ QList<QByteArray> SpeechSegmenter::finishSession()
     // Flush 把正在检测的语音（含还没等够的断句静音）作为一段交出来
     m_vad->Flush();
     while (!m_vad->IsEmpty()) {
-        out.append(toPcm16(takeWithLeftover(m_vad->Front().samples)));
+        out.append(toPcm16(padFinished(m_vad->Front(), !m_leftover.empty())));
         m_vad->Pop();
     }
     if (!m_leftover.empty()) {
@@ -274,6 +276,7 @@ void SpeechSegmenter::resetState()
 {
     m_vad->Reset();
     m_leftover.clear();
+    clearPadding();
     m_speechSamples = 0;
     m_samplesSinceCut = 0;
     if (m_isSpeaking) {
@@ -299,6 +302,24 @@ QByteArray SpeechSegmenter::toPcm16(const std::vector<float>& samples) const
     }
     return QByteArray(reinterpret_cast<const char*>(pcm16.data()),
         static_cast<int>(pcm16.size() * sizeof(int16_t)));
+}
+
+std::vector<float> SpeechSegmenter::padFinished(const sherpa_onnx::cxx::SpeechSegment& segment, bool carried)
+{
+    const PadWindow window{ static_cast<int64_t>(kPrePadMs) * m_sampleRate / 1000,
+                            static_cast<int64_t>(kPostPadMs) * m_sampleRate / 1000, m_paddedEnd };
+    PaddedSegment padded = padSegment(m_preRoll, m_history, segment.start, segment.samples, window, carried);
+    m_paddedEnd = padded.end;
+    m_preRoll = PreRoll();
+    if (carried) return takeWithLeftover(segment.samples);
+    return std::move(padded.samples);
+}
+
+void SpeechSegmenter::clearPadding()
+{
+    m_history.clear();
+    m_preRoll = PreRoll();
+    m_paddedEnd = 0;
 }
 
 void SpeechSegmenter::emitSentence(const std::vector<float>& samples, int64_t carrySamples)

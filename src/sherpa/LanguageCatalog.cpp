@@ -2,6 +2,7 @@
 
 #include <QCoreApplication>
 #include <QList>
+#include <QTranslator>
 
 namespace {
 struct Info {
@@ -130,6 +131,23 @@ QString LanguageCatalog::keyOfCode(const QString& code)
         if (code == QLatin1String(info.code)) return QString::fromUtf8(info.key);
     }
     return {};
+}
+
+QStringList LanguageCatalog::allKeys()
+{
+    QStringList out;
+    for (const Info& i : kLanguages) out << QString::fromUtf8(i.key);
+    return out;
+}
+
+QString LanguageCatalog::chineseName(const QString& key)
+{
+    // 直接读内嵌的 zh_CN.qm，不依赖 qApp 当前装了哪个翻译；加载不到（如单元测试没链进资源）就返回空
+    static QTranslator zh;
+    static const bool loaded = zh.load(QStringLiteral(":/i18n/zh_CN.qm"));
+    if (!loaded) return {};
+    const QByteArray utf8 = key.toUtf8();
+    return zh.translate("LanguageCatalog", utf8.constData());
 }
 
 QString LanguageCatalog::plainName(const QString& key)

@@ -8,6 +8,7 @@
 
 #include "cxx-api.h"
 #include "config/AppConfig.h"
+#include "SegmentPadding.h"
 
 // @brief 连续模式的断句器：把源源不断的麦克风音频切成一句一句，交给识别。
 // 断句：静音达到「断句静音时长」时由 VAD 判句末；一直说不停则累计到 20 秒上限时，在最近 10 秒最长停顿处强切，
@@ -49,10 +50,16 @@ private:
     std::vector<float> takeWithLeftover(const std::vector<float>& segment);
     QByteArray toPcm16(const std::vector<float>& samples) const;
     void emitSentence(const std::vector<float>& samples, int64_t carrySamples = 0);
+    void clearPadding();
+    std::vector<float> padFinished(const sherpa_onnx::cxx::SpeechSegment& segment, bool carried);
     void resetState();
 
     static constexpr int kCutSearchMs = 10000;
     static constexpr int kPauseSilenceMs = 150;   // 找切点时，多长的静音算一次停顿
+    static constexpr int kPrePadMs = 300;
+    static constexpr int kPostPadMs = 200;
+    static constexpr int kPreRollLookbackMs = 1300;
+    static constexpr int kHistoryMs = 3000;
 
     const AppConfig& m_config;
     int m_sampleRate;
@@ -65,4 +72,7 @@ private:
     int64_t m_speechSamples = 0;
     int64_t m_samplesSinceCut = 0;
     std::vector<float> m_leftover;    // 切段残留：上次切点之后的音频，拼到下一句开头
+    PcmHistory m_history;
+    PreRoll m_preRoll;
+    int64_t m_paddedEnd = 0;
 };
