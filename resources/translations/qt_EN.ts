@@ -44,6 +44,11 @@
         <translation>Local offline translation uses the Bergamot models from Firefox Translations (Mozilla, MPL-2.0, https://github.com/mozilla/firefox-translations-models).</translation>
     </message>
     <message>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="174"/>
+        <source>尼泊尔语识别使用 Indic-Transcribe 模型（Indic Open Model License）。Built with Indic-Transcribe from Bodhan AI / AI4Bharat。</source>
+        <translation>Nepali recognition uses the Indic-Transcribe model (Indic Open Model License). Built with Indic-Transcribe from Bodhan AI / AI4Bharat.</translation>
+    </message>
+    <message>
         <location filename="../../src/ui/pages/AboutPage.cpp" line="184"/>
         <source>开源组件与许可</source>
         <translation>Open-source components</translation>

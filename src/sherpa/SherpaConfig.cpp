@@ -834,6 +834,16 @@ const std::vector<std::pair<QString, ModelDescriptor>>& GeorgianModels() {
                 .decoderFile = "decoder.onnx",
                 .joinerFile = "joiner.onnx"
             }}},
+        // 上面 NVIDIA 官方模型的社区微调版（lukab/ka-fastconformer，CC-BY-4.0），导出成 fp32 ONNX；
+        // 同一 FLEURS 集 WER 16.4% 对 18.2%，速度相同；int8 量化会掉到 19.0%，所以只提供 fp32
+        {"Sporer/sherpa-onnx-stt_ka_fastconformer_hybrid_large_pc_lukab",
+            {ModelArch::NemoTransducer, TransducerFiles{
+                .modelSubfolder = "",
+                .tokensSubfolder = "",
+                .encoderFile = "encoder.onnx",
+                .decoderFile = "decoder.onnx",
+                .joinerFile = "joiner.onnx"
+            }}},
         kOmnilingual300M,
         kWhisperBase,
     };
@@ -1022,15 +1032,20 @@ const std::vector<std::pair<QString, ModelDescriptor>>& IndonesianModels() {
     return table;
 }
 
-// 尼泊尔语：同一个 IndicConformer 600M 的尼泊尔语烘焙版，FLEURS 实测 WER 23.8%，Omnilingual 1B 为 33.3%。
-// 同样需要 sherpa-onnx 1.13.5 及以上
+// 尼泊尔语：首选 Indic-Transcribe Canary（FLEURS 实测 WER 20.3%，约 1.5 GB，RTF 约 1.1，4 线程）；
+// 其次 IndicConformer 600M 的尼泊尔语烘焙版（WER 23.9%，RTF 0.42）。
+// Omnilingual（WER 31.5%+）和 Whisper（WER 约 100%，基本不可用）不再提供。
+// 同样需要 sherpa-onnx 1.13.5 及以上。
+// Canary 的 src/tgt 保持默认 "en"：sherpa C++ 只认 en/es/de/fr，tokens 里已把 <|en|> 对应成尼泊尔语
 const std::vector<std::pair<QString, ModelDescriptor>>& NepaliModels() {
     static const std::vector<std::pair<QString, ModelDescriptor>> table = {
+        {"Sporer/sherpa-onnx-indic-canary-ne-int8",
+            {ModelArch::Canary, CanaryFiles{.encoderDataFile = "encoder.int8.onnx.data"}, "Indic Canary (Nepali)"}},
         {"Sporer/sherpa-onnx-indic-conformer-600m-ctc-ne-int8",
             {ModelArch::NemoCtc, SingleFileModelFiles{.modelFile = "model.int8.onnx"}, "IndicConformer CTC (Nepali)"}},
-        kOmnilingual1B,
-        kOmnilingual300M,
-        kWhisperBase,
+        // 多语言版逐语种导出的仓库，体积最小、速度最快（WER 25.1%，RTF 0.24），低配机器的降级选择
+        {"parismitaglobalsolutions/indicconformer-sherpa-onnx",
+            {ModelArch::NemoCtc, SingleFileModelFiles{.modelFile = "ne/model.int8.onnx"}, "IndicConformer multilingual (Nepali)"}},
     };
     return table;
 }
@@ -2079,6 +2094,7 @@ ModelInstallManifest ModelRegistry::BuildManifest(const QString& repoId)
     case ModelArch::Canary: {                
         auto files = safeGet(CanaryFiles{});
         addFile("", files.encoderFile);
+        if (!files.encoderDataFile.isEmpty()) addFile("", files.encoderDataFile);
         addFile("", files.decoderFile);
         addFile("", files.tokensFile);
         break;

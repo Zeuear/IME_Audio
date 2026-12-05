@@ -171,6 +171,8 @@ void AboutPage::retranslateUi()
         tr("语音识别基于 sherpa-onnx（k2-fsa，Apache-2.0）。"
            "英、法、德、西语实时字幕使用 Kroko ASR 社区模型（Banafo，https://kroko.ai，CC-BY-SA 许可）。"),
         tr("本地离线翻译使用 Firefox Translations 的 Bergamot 模型（Mozilla，MPL-2.0，https://github.com/mozilla/firefox-translations-models）。"),
+        tr("尼泊尔语识别使用 Indic-Transcribe 模型（Indic Open Model License）。"
+           "Built with Indic-Transcribe from Bodhan AI / AI4Bharat。"),
     };
     static const QRegularExpression url(QStringLiteral("(https?://[A-Za-z0-9./_-]+)"));
     QString html;

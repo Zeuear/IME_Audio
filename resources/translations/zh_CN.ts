@@ -44,6 +44,11 @@
         <translation>本地离线翻译使用 Firefox Translations 的 Bergamot 模型（Mozilla，MPL-2.0，https://github.com/mozilla/firefox-translations-models）。</translation>
     </message>
     <message>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="174"/>
+        <source>尼泊尔语识别使用 Indic-Transcribe 模型（Indic Open Model License）。Built with Indic-Transcribe from Bodhan AI / AI4Bharat。</source>
+        <translation>尼泊尔语识别使用 Indic-Transcribe 模型（Indic Open Model License）。Built with Indic-Transcribe from Bodhan AI / AI4Bharat。</translation>
+    </message>
+    <message>
         <location filename="../../src/ui/pages/AboutPage.cpp" line="184"/>
         <source>开源组件与许可</source>
         <translation>开源组件与许可</translation>

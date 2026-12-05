@@ -1022,6 +1022,14 @@
     "cer": 0.035,
     "wer": 0.1847,
     "n": 98
+   },
+   "Sporer/sherpa-onnx-stt_ka_fastconformer_hybrid_large_pc_lukab": {
+    "score": 83.6,
+    "rtf": 0.079,
+    "metric": "wer",
+    "cer": 0.041,
+    "wer": 0.164,
+    "n": 98
    }
   },
   "Armenian": {
@@ -6023,6 +6031,14 @@
    }
   },
   "Nepali": {
+   "Sporer/sherpa-onnx-indic-canary-ne-int8": {
+    "score": 79.7,
+    "rtf": 1.14,
+    "metric": "wer",
+    "cer": 0.0596,
+    "wer": 0.2028,
+    "n": 93
+   },
    "Sporer/sherpa-onnx-indic-conformer-600m-ctc-ne-int8": {
     "score": 76.2,
     "rtf": 0.329,
@@ -6031,28 +6047,12 @@
     "wer": 0.2376,
     "n": 93
    },
-   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
-    "score": 66.7,
-    "rtf": 0.802,
+   "parismitaglobalsolutions/indicconformer-sherpa-onnx": {
+    "score": 74.9,
+    "rtf": 0.179,
     "metric": "wer",
-    "cer": 0.0793,
-    "wer": 0.3325,
-    "n": 93
-   },
-   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
-    "score": 54.2,
-    "rtf": 0.307,
-    "metric": "wer",
-    "cer": 0.1127,
-    "wer": 0.4575,
-    "n": 93
-   },
-   "csukuangfj/sherpa-onnx-whisper-base": {
-    "score": 0.0,
-    "rtf": 0.281,
-    "metric": "wer",
-    "cer": 1.0356,
-    "wer": 1.1969,
+    "cer": 0.0691,
+    "wer": 0.2506,
     "n": 93
    }
   },

@@ -129,6 +129,7 @@ struct Qwen3AsrFiles {
 
 struct CanaryFiles {
     QString encoderFile = "encoder.int8.onnx";
+    QString encoderDataFile;   // 外部权重，非空才下载；须与 .onnx 同目录
     QString decoderFile = "decoder.int8.onnx";
     QString tokensFile = "tokens.txt";
     QString srcLang = "en";  

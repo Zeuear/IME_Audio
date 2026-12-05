@@ -45,7 +45,7 @@ LANGS: dict[str, Lang] = {
                                         "sense-voice", "sense-voice-2024", "nemo-fc-20k", "fire-red-asr",
                                         "funasr-sense-voice", "funasr-nano"] + _OM + ["whisper-base"]),
     # ka/hy/tl：sherpa 没有其它专用模型，补测多语言模型作为替换候选
-    "Georgian":   Lang("ka_ge", "wer", ["nemo-ka", "whisper-base", "whisper-small", "omnilingual-300m", "omnilingual-1b"]),
+    "Georgian":   Lang("ka_ge", "wer", ["nemo-ka", "nemo-ka-lukab", "whisper-base", "whisper-small", "omnilingual-300m", "omnilingual-1b"]),
     "Armenian":   Lang("hy_am", "wer", ["nemo-hy", "whisper-base", "whisper-small", "omnilingual-300m", "omnilingual-1b"]),
     "Arabic":     Lang("ar_eg", "wer", ["nemo-ar", "whisper-base"] + _FU + _OM),
     "Cantonese":  Lang("yue_hant_hk", "cer", ["wenet-yue", "mdcc-zipformer", "sense-voice", "sense-voice-2024"] + _FU + _OM),
@@ -123,7 +123,7 @@ LANGS: dict[str, Lang] = {
     "Mongolian":  Lang("mn_mn", "wer", _WO, new=True),
     "Marathi":    Lang("mr_in", "wer", _WO, new=True),
     "Burmese":    Lang("my_mm", "cer", _WO, new=True),
-    "Nepali":     Lang("ne_np", "wer", ["indic600-ne"] + _WO, new=True),
+    "Nepali":     Lang("ne_np", "wer", ["indic-canary-ne", "indic-multi-ne", "indic600-ne"], new=True),
     "Norwegian":  Lang("nb_no", "wer", _WO, new=True),
     "Occitan":    Lang("oc_fr", "wer", _WO, new=True),
     "Punjabi":    Lang("pa_in", "wer", _WO, new=True),
@@ -197,7 +197,7 @@ _ALT = {
     "Croatian": ["canary-1b-v2"], "Hungarian": ["canary-1b-v2"], "Slovenian": ["canary-1b-v2"],
     # 现有只有单个专用模型的印度语种：补多语言 IndicConformer
     "Bengali": ["indic-multi-bn"], "Gujarati": ["indic-multi-gu"], "Kannada": ["indic-multi-kn"],
-    "Nepali": ["indic-multi-ne"], "Punjabi": ["indic-multi-pa"], "Sanskrit": ["indic-multi-sa"],
+    "Nepali": ["indic-multi-ne", "omnilingual-v2-1b"], "Punjabi": ["indic-multi-pa"], "Sanskrit": ["indic-multi-sa"],
 }
 for _name, _keys in _ALT.items():
     LANGS[_name].models.extend(k for k in _keys if k not in LANGS[_name].models)
@@ -304,6 +304,8 @@ MODELS: dict[str, Model] = {
     "whisper-base": Model("csukuangfj/sherpa-onnx-whisper-base", "whisper", _w("base"), 2, "Whisper base"),
     # 软件里 ka/hy/tl 用的是默认 int8 文件名，但仓库只有 fp32，这里按仓库实际文件测
     "nemo-ka": Model("LukeJacob2023/sherpa-onnx-stt_ka_fastconformer_hybrid_large_pc", "transducer", _TR_FP32, 4, "NeMo FastConformer ka"),
+    # 社区微调（lukab/ka-fastconformer，.nemo）经 export_nemo_transducer.py 导出；本地目录，不在 HF 上，仅测试用
+    "nemo-ka-lukab": Model("Sporer/sherpa-onnx-stt_ka_fastconformer_hybrid_large_pc_lukab", "transducer", _TR_FP32, 4, "NeMo FastConformer ka (lukab 微调)"),
     "nemo-hy": Model("LukeJacob2023/sherpa-onnx-fastconformer-hybrid-arm-as", "transducer", _TR_FP32, 4, "NeMo FastConformer hy"),
     "nemo-tl": Model("LukeJacob2023/sherpa-onnx-stt_tl_fastconformer_hybrid_large", "transducer", _TR_FP32, 4, "NeMo FastConformer tl"),
     "nemo-ar": Model("LukeJacob2023/sherpa-onnx-stt_ar_fastconformer_hybrid_large_pc", "transducer", _TR_FP32, 4, "NeMo FastConformer ar"),
@@ -357,6 +359,11 @@ MODELS: dict[str, Model] = {
     "kb-whisper-small-sv": Model("Sporer/sherpa-onnx-kb-whisper-small-int8", "whisper", _w_plain(), 2, "KB-Whisper small sv"),
     "nemo-fc-hr": Model("Sporer/sherpa-onnx-stt-hr-fastconformer-hybrid-large-pc-int8", "transducer", _TR_INT8, 4, "NeMo FastConformer hr"),
     "indic600-ne": Model("Sporer/sherpa-onnx-indic-conformer-600m-ctc-ne-int8", "nemo_ctc", _CTC_INT8, 4, "IndicConformer 600M CTC ne"),
+    # Indic-Transcribe Canary：src/tgt 传 "en"，tokens 里 <|en|> 已对应尼泊尔语（sherpa C++ 只认 en/es/de/fr）
+    "indic-canary-ne": Model("Sporer/sherpa-onnx-indic-canary-ne-int8", "nemo_canary",
+                             {"encoder": "encoder.int8.onnx", "encoder_data": "encoder.int8.onnx.data",
+                              "decoder": "decoder.int8.onnx", "tokens": "tokens.txt"},
+                             4, "Indic Canary ne", kw={"src": "en", "tgt": "en"}),
     "nemo-ctc-bn": Model("Sporer/sherpa-onnx-nemo-fastconformer-ctc-bn-int8", "nemo_ctc", _CTC_INT8, 2, "NeMo FastConformer CTC bn"),
     "shenava-rizeh-fa": Model("mah92/sherpa-onnx-nemo-ctc-fa-shenava-rizeh-v1.0-non-streaming-int8-2026-06-26", "nemo_ctc",
                               _CTC_INT8, 2, "Shenava Rizeh fa (32M)", in_app=False),
@@ -566,6 +573,9 @@ def create_recognizer(key: str, models_root, language: str = ""):
     if m.arch == "cohere":
         return R.from_cohere_transcribe(encoder=f["encoder"], decoder=f["decoder"], tokens=f["tokens"],
                                         language=COHERE_LANGS[language], num_threads=t), False
+    if m.arch == "nemo_canary":
+        return R.from_nemo_canary(encoder=f["encoder"], decoder=f["decoder"], tokens=f["tokens"],
+                                  src_lang=m.kw["src"], tgt_lang=m.kw["tgt"], num_threads=t), False
     if m.arch == "canary":
         # sherpa C++ 的 Canary 只认 en/es/de/fr 四个语种名（其它语种名会把提示词拼错，输出夹杂 <|hr|> 等控制符并反复循环）；
         # 但语种 token 是按 tokens.txt 里的字符串查的，把目标语种和 <|es|> 的 id 对调，再传 es 即可转写任意语种
