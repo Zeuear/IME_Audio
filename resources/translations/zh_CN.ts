@@ -2272,8 +2272,8 @@
     </message>
     <message>
         <location filename="../../src/app/MainWin.ui" line="446"/>
-        <source>Show the recognized text in the floating window while you speak (needs a streaming model for the selected language; it is downloaded together with the language model). The caption language follows the language on the Local Recognition page.</source>
-        <translation>说话时在悬浮窗中显示识别中的文字（需要所选语言的流式模型，会随语言模型一起下载）。字幕语言跟随本地识别页的语言设置。</translation>
+        <source>Show the recognized text in the floating window while you speak. Languages with a streaming model show it as you speak (the model is downloaded together with the language model); other languages show the result after each sentence. Turn it off to keep only the status capsule. The caption language follows the language on the Local Recognition page.</source>
+        <translation>说话时在悬浮窗中显示识别的文字。有流式模型的语言边说边显示（模型会随语言模型一起下载），其它语言在每句说完后显示结果。关闭后悬浮窗只保留状态胶囊。字幕语言跟随本地识别页的语言设置。</translation>
     </message>
     <message>
         <location filename="../../src/app/MainWin.ui" line="468"/>

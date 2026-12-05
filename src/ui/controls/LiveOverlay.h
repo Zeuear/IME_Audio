@@ -108,7 +108,7 @@ private:
     bool m_atTop = false;
     qreal m_topInset = 30.0;
     QRectF m_cardAbs;   // 卡片当前的精确矩形（屏幕坐标，不取整）
-    QRectF m_winCard;   // 动画中窗口要装下的卡片范围，只扩不缩；落定或位置变了就清空
+    QRectF m_winCard;   // 窗口要装下的卡片范围，显示期间只扩不缩；隐藏或位置变了就清空
     QPointF m_placement{ 0.5, 1.0 };
     qreal m_level = 0.0;
     QVector<float> m_levels;

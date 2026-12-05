@@ -2272,8 +2272,8 @@
     </message>
     <message>
         <location filename="../../src/app/MainWin.ui" line="446"/>
-        <source>Show the recognized text in the floating window while you speak (needs a streaming model for the selected language; it is downloaded together with the language model). The caption language follows the language on the Local Recognition page.</source>
-        <translation>Show the recognized text in the floating window while you speak (needs a streaming model for the selected language; it is downloaded together with the language model). The caption language follows the language on the Local Recognition page.</translation>
+        <source>Show the recognized text in the floating window while you speak. Languages with a streaming model show it as you speak (the model is downloaded together with the language model); other languages show the result after each sentence. Turn it off to keep only the status capsule. The caption language follows the language on the Local Recognition page.</source>
+        <translation>Show the recognized text in the floating window while you speak. Languages with a streaming model show it as you speak (the model is downloaded together with the language model); other languages show the result after each sentence. Turn it off to keep only the status capsule. The caption language follows the language on the Local Recognition page.</translation>
     </message>
     <message>
         <location filename="../../src/app/MainWin.ui" line="468"/>

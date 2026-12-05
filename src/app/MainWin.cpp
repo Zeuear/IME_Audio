@@ -689,9 +689,13 @@ void MainWin::setupUiConnections(){
         return m_dictionaries->translationGlossary(LanguageCatalog::codeOf(currentLanguageKey()), languageCodeForStored(stored));
     });
     m_transcriptionService->setHotwordHintProvider([this]() { return m_captionModel->pendingText(); });
-    connect(m_workflow, &WorkflowManager::utteranceAccepted, m_captionModel, [this](quint64 id) { m_captionModel->onUtteranceReady(id); });
-    connect(m_workflow, &WorkflowManager::utteranceFinished, m_captionModel,
-            [this](const QString& text, quint64 id) { m_captionModel->onTranscribed(id, text); });
+    // 勾选框管着悬浮条上的所有文字：关掉后只剩状态胶囊，正式结果也不再往悬浮条上放（它已经注入到前台窗口了）
+    connect(m_workflow, &WorkflowManager::utteranceAccepted, m_captionModel, [this](quint64 id) {
+        if (ConfigManager::instance().config().liveCaptionEnabled.load()) m_captionModel->onUtteranceReady(id);
+    });
+    connect(m_workflow, &WorkflowManager::utteranceFinished, m_captionModel, [this](const QString& text, quint64 id) {
+        if (ConfigManager::instance().config().liveCaptionEnabled.load()) m_captionModel->onTranscribed(id, text);
+    });
     connect(m_sherpaInstaller, &SherpaInstaller::streamingModelReady, this, &MainWin::syncLiveCaption);
     connect(m_sherpaManager, &SherpaManager::idleUnloaded, this, [this]() {
         m_recorderService->setAudioTapEnabled(false);

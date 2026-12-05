@@ -443,7 +443,7 @@
                       </sizepolicy>
                      </property>
                      <property name="toolTip">
-                      <string>Show the recognized text in the floating window while you speak (needs a streaming model for the selected language; it is downloaded together with the language model). The caption language follows the language on the Local Recognition page.</string>
+                      <string>Show the recognized text in the floating window while you speak. Languages with a streaming model show it as you speak (the model is downloaded together with the language model); other languages show the result after each sentence. Turn it off to keep only the status capsule. The caption language follows the language on the Local Recognition page.</string>
                      </property>
                      <property name="text">
                       <string/>

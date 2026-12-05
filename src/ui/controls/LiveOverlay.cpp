@@ -167,7 +167,7 @@ QScreen *LiveOverlay::targetScreen() const
 }
 
 // 窗口和卡片分开算：卡片的精确位置（屏幕坐标、不取整）存在 m_cardAbs，每帧都变；
-// 窗口只在需要装下更大的卡片时才动，而且左右边对齐到 8 的倍数。
+// 窗口只在需要装下更大的卡片时才动，而且左右边对齐到 8 的倍数；显示期间只扩不缩。
 // 以前每帧把窗口 move 到「卡片中心 - 宽度/2」取整的位置，再靠卡片在窗口里补 1px 的差：
 // move 立刻生效而重绘晚一拍，每次取整翻转都有一帧整个卡片错开 1px，字一个一个加时就是轻微抖动
 void LiveOverlay::positionOnScreen()
@@ -178,15 +178,14 @@ void LiveOverlay::positionOnScreen()
     const QRectF cur = CaptionPlacement::cardRectF(avail, QSizeF(m_cardW, m_cardH), m_placement);
     m_cardAbs = cur;
 
-    // 动画中窗口只扩不缩，装得下「当前」和「目标」两个卡片；落定后一次性收到目标大小
+    // 窗口只扩不缩，装得下「当前」「目标」和显示期间出现过的最大卡片。
+    // 以前落定时一次性收回到目标大小：缩回胶囊的最后一刻整扇窗口突然变小，原生窗口改尺寸和重绘不同步，
+    // 会有一帧错位，看上去就是缩小时抖一下。窗口外的区域本来就是透明的，输入又由 setMask 限制在卡片上，
+    // 留着大窗口没有副作用；隐藏时再清空，下次显示按实际大小重算
     QRectF need = CaptionPlacement::cardRectF(avail, QSizeF(m_targetW, m_targetH), m_placement);
-    if (isSettled()) {
-        m_winCard = QRectF();
-    } else {
-        need = need.united(cur);
-        if (!m_winCard.isNull()) need = need.united(m_winCard);
-        m_winCard = need;
-    }
+    need = need.united(cur);
+    if (!m_winCard.isNull()) need = need.united(m_winCard);
+    m_winCard = need;
 
     m_topInset = kEdgeInset;
 #ifdef Q_OS_MACOS
@@ -285,6 +284,7 @@ void LiveOverlay::hideEvent(QHideEvent *event)
 {
     QWidget::hideEvent(event);
     m_animTimer->stop();
+    m_winCard = QRectF();
     m_hover = false;
     m_dragging = false;
     m_hoverBtn = Btn::None;

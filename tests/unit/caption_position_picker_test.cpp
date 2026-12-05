@@ -13,6 +13,7 @@
 #include "ui/controls/CaptionPreview.h"
 #include "ui/controls/LiveOverlay.h"
 #include "ui/format/CaptionPlacement.h"
+#include "ui/models/LiveCaptionModel.h"
 
 // 字幕位置：比例坐标的几何（纯函数）、设置页里可拖动的缩略屏幕、以及悬浮窗按比例坐标真正落位。
 
@@ -463,6 +464,37 @@ TEST(LiveOverlayPlacement, CardFollowsThePlacementWithinTheScreen) {
         EXPECT_NEAR(real.y(), expected.y(), 3) << p.x() << "," << p.y();
         EXPECT_EQ(o.atTop(), CaptionPlacement::atTop(p));
     }
+    o.hideOverlay();
+}
+
+// 字幕缩回胶囊时窗口不能跟着变小：落定那一刻整扇窗口突然收缩，原生窗口改尺寸和重绘不同步，会错位抖一帧
+TEST(LiveOverlayPlacement, WindowDoesNotShrinkWhileVisibleWhenTheCaptionGoesAway) {
+    LiveOverlay o;
+    LiveCaptionModel model;
+    o.setCaptionModel(&model);
+    o.showOnScreen();
+    pumpUntil([&] { return o.isVisible() && o.isSettled(); }, 2000);
+
+    model.setSpeaking(true);
+    model.setPartial(model.epoch(), QStringLiteral("this is a fairly long caption sentence that makes the card grow wide enough to matter"));
+    ASSERT_TRUE(o.hasCaption());
+    pumpUntil([&] { return o.isSettled(); }, 3000);
+    const QRect grown = o.geometry();
+
+    model.clear();
+    ASSERT_FALSE(o.hasCaption());
+    QRect smallest = grown;
+    pumpUntil([&] {
+        smallest = smallest.intersected(o.geometry());
+        return o.isSettled();
+    }, 3000);
+    EXPECT_EQ(o.geometry(), grown);
+    EXPECT_EQ(smallest, grown);
+
+    o.hideOverlay();
+    o.showOnScreen();
+    pumpUntil([&] { return o.isSettled(); }, 2000);
+    EXPECT_LT(o.geometry().width(), grown.width());   // 隐藏再显示后按实际大小重算
     o.hideOverlay();
 }
 
