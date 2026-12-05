@@ -1347,21 +1347,6 @@
     </message>
 </context>
 <context>
-    <name>HoldTimeSlider</name>
-    <message>
-        <location filename="../../src/ui/controls/HoldTimeSlider.cpp" line="77"/>
-        <location filename="../../src/ui/controls/HoldTimeSlider.cpp" line="84"/>
-        <location filename="../../src/ui/controls/HoldTimeSlider.cpp" line="105"/>
-        <source>%1 ms</source>
-        <translation>%1 毫秒</translation>
-    </message>
-    <message>
-        <location filename="../../src/ui/controls/HoldTimeSlider.cpp" line="106"/>
-        <source>%1 s</source>
-        <translation>%1 秒</translation>
-    </message>
-</context>
-<context>
     <name>LanguageCatalog</name>
     <message>
         <location filename="../../src/sherpa/LanguageCatalog.cpp" line="13"/>
@@ -2048,6 +2033,11 @@
         <location filename="../../src/app/MainWin.ui" line="750"/>
         <source>Hold Time</source>
         <translation>长按时间</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/MainWinSettings.cpp" line="120"/>
+        <source> ms</source>
+        <translation> 毫秒</translation>
     </message>
     <message>
         <location filename="../../src/app/MainWin.ui" line="1434"/>

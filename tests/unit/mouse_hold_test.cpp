@@ -7,7 +7,6 @@
 #include "config/ConfigManager.h"
 #include "services/MouseHoldGesture.h"
 #include "ui/controls/HoldRecordingBadge.h"
-#include "ui/controls/HoldTimeSlider.h"
 
 namespace {
 constexpr int kLeft = MouseHoldGesture::kButtonLeft;
@@ -133,19 +132,6 @@ TEST(MouseHoldConfig, OutOfRangeValuesAreClamped) {
     m.load();
     EXPECT_EQ(m.config().mouseHold.holdMs, kMouseHoldMinMs);
     ConfigManager::setConfigFilePath(oldPath);
-}
-
-TEST(HoldTimeSlider, SnapsClampsAndHighlightsPreset) {
-    HoldTimeSlider w;
-    int last = -1;
-    QObject::connect(&w, &HoldTimeSlider::valueChanged, &w, [&](int ms) { last = ms; });
-    w.setValue(1000);
-    EXPECT_EQ(w.value(), 1000);
-    EXPECT_EQ(last, 1000);
-    w.setValue(99999);
-    EXPECT_EQ(w.value(), kMouseHoldMaxMs);
-    w.setValue(1);
-    EXPECT_EQ(w.value(), kMouseHoldMinMs);
 }
 
 TEST(HoldRecordingBadge, TimerTextFormatsMinutesAndSeconds) {

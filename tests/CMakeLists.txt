@@ -281,8 +281,6 @@ set(TEST_DEPS
     # 鼠标长按听写：手势识别（纯逻辑，不含钩子）、长按时间滑块、录音浮标（Q_OBJECT，.h 交给 AUTOMOC）
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/MouseHoldGesture.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/MouseHoldGesture.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/HoldTimeSlider.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/HoldTimeSlider.h
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/HoldRecordingBadge.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/HoldRecordingBadge.h
 )

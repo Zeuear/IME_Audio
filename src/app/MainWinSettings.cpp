@@ -10,7 +10,6 @@
 #include "ui/pages/FileTranscribeWidget.h"
 #include "ui/controls/ControlBar.h"
 #include "ui/controls/ExpandPanel.h"
-#include "ui/controls/HoldTimeSlider.h"
 
 namespace {
 using Apply = SettingsBinder::Apply;
@@ -114,7 +113,12 @@ void MainWin::registerSettings()
         [](const AppConfig& c) { return c.mouseHold.enabled; },
         [](AppConfig& c, bool v) { c.mouseHold.enabled = v; },
         Opt{ Apply::Instant, kMouseHold });
-    connect(ui->mouse_hold_time, &HoldTimeSlider::valueChanged, this, [this](int ms) {
+    // 范围与步长由常量决定，不写在 .ui 里，避免与配置读取时的 clamp 范围各记一份
+    ui->mouse_hold_time->setRange(kMouseHoldMinMs, kMouseHoldMaxMs);
+    ui->mouse_hold_time->setSingleStep(100);
+    ui->mouse_hold_time->setSuffix(tr(" ms"));
+    ui->mouse_hold_time->setKeyboardTracking(false);   // 输入完成（回车/失焦）才生效，避免敲到一半的中间值被写进配置
+    connect(ui->mouse_hold_time, &QSpinBox::valueChanged, this, [this](int ms) {
         if (m_loadingSettings) return;
         AppConfig& cfg = ConfigManager::instance().config();
         if (cfg.mouseHold.holdMs == ms) return;

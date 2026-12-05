@@ -36,7 +36,6 @@
 #include "ui/controls/DocsSetupDialog.h"
 #include "ui/controls/CaptionPreview.h"
 #include "ui/controls/HoldRecordingBadge.h"
-#include "ui/controls/HoldTimeSlider.h"
 #include "services/MouseHook.h"
 #include "services/MouseHoldGesture.h"
 #include "ui/format/CaptionPlacement.h"

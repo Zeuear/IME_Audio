@@ -615,12 +615,6 @@ QFrame[card="true"] StatusIndicator,
 QFrame[card="true"] ShortcutEdit {
     background-color: transparent;
 }
-/* 长按时间滑块是复合控件（滑块+读数+档位），整块和内部滑块、读数都要透明，否则卡片上露出方块 */
-QFrame[card="true"] HoldTimeSlider,
-QFrame[card="true"] HoldTimeSlider QSlider,
-QFrame[card="true"] HoldTimeSlider QLabel {
-    background-color: transparent;
-}
 
 /* 卡片里的自绘输入类控件、输出位置分段按钮：底色与 QLineEdit / QSpinBox 一致 */
 QFrame[card="true"] ShortcutEdit,
