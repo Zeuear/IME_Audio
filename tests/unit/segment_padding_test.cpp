@@ -126,6 +126,18 @@ TEST(SegmentPadding, PreRollStartingAfterSegmentStartIsIgnored)
     EXPECT_EQ(out.samples, seg);
 }
 
+TEST(SegmentPadding, StalePreRollEndingBeforeSegmentStartIsIgnored)
+{
+    PcmHistory h = filled(5000, 3000);
+    const PcmHistory early = filled(5000, 1000);
+    const PreRoll stale = PreRoll::capture(early, 1000);
+    const std::vector<float> seg = ramp(2000, 2400);
+
+    const PaddedSegment out = padSegment(stale, h, 2000, seg, { 300, 0, 0 });
+
+    EXPECT_EQ(out.samples, seg);
+}
+
 TEST(SegmentPadding, CarriedSegmentIsNeverPadded)
 {
     const PcmHistory h = filled(5000, 2000);

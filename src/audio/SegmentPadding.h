@@ -6,7 +6,7 @@
 
 class PcmHistory {
 public:
-    explicit PcmHistory(int64_t capacity = 0) : m_capacity(capacity) {}
+    explicit PcmHistory(int64_t capacity) : m_capacity(capacity) {}
 
     void append(const float* data, int64_t count)
     {
@@ -74,7 +74,8 @@ inline PaddedSegment padSegment(const PreRoll& pre, const PcmHistory& history, i
     if (carried) return { segment, segEnd };
 
     PaddedSegment out;
-    if (pre.valid && pre.begin <= start) {
+    const int64_t preEnd = pre.begin + static_cast<int64_t>(pre.samples.size());
+    if (pre.valid && pre.begin <= start && start <= preEnd) {
         const int64_t from = std::max({ start - window.preSamples, window.notBefore, pre.begin });
         if (from < start) {
             const auto first = pre.samples.begin() + (from - pre.begin);
