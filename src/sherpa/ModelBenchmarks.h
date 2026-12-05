@@ -18,7 +18,7 @@ public:
         bool hasScenarios() const { return longScore >= 0 && shortScore >= 0 && noisyScore >= 0; }
     };
 
-    static constexpr double kMinUsableRating = 3.5;
+    static constexpr double kMinUsableRating = 3;
 
     static const QJsonObject& languages();
     static QJsonObject parseLanguages(const QByteArray& json);
