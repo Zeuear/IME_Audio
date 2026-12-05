@@ -1,10 +1,13 @@
 #include "AboutPage.h"
 #include "app/version.h"
 #include "services/UpdateManager.h"
+#include "sherpa/ModelLicenses.h"
+#include "sherpa/SherpaConfig.h"
 #include "ui/models/UpdateStatusModel.h"
 #include <QApplication>
 #include <QEvent>
 #include <QFile>
+#include <QMap>
 #include <QFont>
 #include <QFrame>
 #include <QHBoxLayout>
@@ -18,6 +21,7 @@
 #include <QTextBrowser>
 #include <QTextEdit>
 #include <QVBoxLayout>
+#include <algorithm>
 
 AboutPage::AboutPage(QWidget* parent)
     : QWidget(parent), m_status(std::make_unique<UpdateStatusModel>())
@@ -37,6 +41,73 @@ QString AboutPage::loadChangelog() const
     QFile file(":/CHANGELOG.md");
     if (file.open(QIODevice::ReadOnly | QIODevice::Text)) return QString::fromUtf8(file.readAll());
     return tr("暂无更新说明。");
+}
+
+QString AboutPage::buildLicenseHtml() const
+{
+    using Commercial = ModelLicenses::Commercial;
+    struct Row { QString name; QString repoId; ModelLicenses::Entry entry; };
+    QList<Row> groups[3];   // 按 Commercial 枚举值：Yes / No / Unverified
+
+    // 同一模型会出现在多个语言分组里，按仓库 ID 去重；实时字幕的流式伴随模型不在语言表里，要单独并入。
+    // GPU 变体与 CPU 行是同一份权重的不同精度，只列 CPU 行
+    // GetModelsByLanguage 返回的是显示名，不是仓库 ID，这里要用 ModelEntry 的 repoPath
+    QMap<QString, QString> models;   // repoId -> displayName，同一模型在多个语言里只记一次
+    for (const QString& language : ModelRegistry::GetLanguages()) {
+        for (const ModelEntry& entry : ModelRegistry::GetModelEntriesByLanguage(language)) {
+            if (!ModelRegistry::IsGpuVariant(entry.repoPath)) models.insert(entry.repoPath, entry.displayName);
+        }
+        const QString streaming = ModelRegistry::StreamingModelFor(language);
+        if (const ModelDescriptor* desc = ModelRegistry::Find(streaming); desc && !models.contains(streaming))
+            models.insert(streaming, desc->displayName);
+    }
+    for (auto it = models.cbegin(); it != models.cend(); ++it) {
+        const ModelLicenses::Entry e = ModelLicenses::find(it.key());
+        groups[static_cast<int>(e.commercial)].append({ it.value(), it.key(), e });
+    }
+
+    auto attribution = [this](const QString& kind) {
+        if (kind == QLatin1String("notice")) return tr("Keep the copyright and license notice");
+        if (kind == QLatin1String("credit")) return tr("Credit the original authors and state the license");
+        if (kind == QLatin1String("indic"))
+            return tr("Show \"Built with Indic-Transcribe from Bodhan AI / AI4Bharat\"; derivatives keep the same license; hosting for third parties needs written approval");
+        if (kind == QLatin1String("nvidia")) return tr("Ship the license text that comes with the model repository");
+        if (kind == QLatin1String("restricted")) return tr("No open license; do not redistribute or use commercially without the owner's permission");
+        if (kind == QLatin1String("sharealike")) return tr("Credit the authors; derivatives must use the same license (CC-BY-SA)");
+        if (kind == QLatin1String("funasr")) return tr("Credit the source and authors and keep the model name (FunASR Model License)");
+        return QString();
+    };
+
+    const struct { Commercial kind; QString title; } sections[] = {
+        { Commercial::Yes, tr("Commercial use allowed") },
+        { Commercial::No, tr("Non-commercial use only") },
+        { Commercial::Unverified, tr("Not verified") },
+    };
+
+    QString html = QStringLiteral("<p>") + tr("Licenses are taken from each model repository's own declaration; this is not legal advice. "
+                                              "Models not listed in the license table are shown as not verified, never as allowed.").toHtmlEscaped()
+                   + QStringLiteral("</p>");
+    for (const auto& s : sections) {
+        QList<Row> rows = groups[static_cast<int>(s.kind)];
+        std::sort(rows.begin(), rows.end(), [](const Row& a, const Row& b) { return a.name.localeAwareCompare(b.name) < 0; });
+        html += QStringLiteral("<h3>%1 (%2)</h3>").arg(s.title.toHtmlEscaped()).arg(rows.size());
+        if (rows.isEmpty()) {
+            html += QStringLiteral("<p>-</p>");
+            continue;
+        }
+        html += QStringLiteral("<table cellspacing=\"0\" cellpadding=\"4\" width=\"100%\">");
+        for (const Row& r : rows) {
+            html += QStringLiteral("<tr><td>%1<br><small>%2</small></td>").arg(r.name.toHtmlEscaped(), r.repoId.toHtmlEscaped());
+            if (s.kind == Commercial::Unverified) {
+                html += QStringLiteral("<td></td><td></td></tr>");
+            } else {
+                html += QStringLiteral("<td>%1</td><td>%2</td></tr>")
+                            .arg(r.entry.license.toHtmlEscaped(), attribution(r.entry.attribution).toHtmlEscaped());
+            }
+        }
+        html += QStringLiteral("</table>");
+    }
+    return html;
 }
 
 void AboutPage::setupUi()
@@ -98,10 +169,13 @@ void AboutPage::setupUi()
     m_tabs = new QTabWidget(this);
     m_creditsText = new QTextBrowser(this);
     m_creditsText->setOpenExternalLinks(true);
+    m_licensesText = new QTextBrowser(this);
+    m_licensesText->setOpenExternalLinks(true);
     m_changelogText = new QTextEdit(this);
     m_changelogText->setReadOnly(true);
     m_changelogText->setMarkdown(loadChangelog());
     m_tabs->addTab(m_creditsText, QString());
+    m_tabs->addTab(m_licensesText, QString());
     m_tabs->addTab(m_changelogText, QString());
     layout->addWidget(m_tabs, 1);
 
@@ -183,6 +257,8 @@ void AboutPage::retranslateUi()
     }
     m_creditsText->document()->setDefaultStyleSheet(QStringLiteral("a { color: %1; }").arg(palette().color(QPalette::Link).name()));
     m_creditsText->setHtml(html);
+    m_licensesText->setHtml(buildLicenseHtml());
     m_tabs->setTabText(0, tr("开源组件与许可"));
-    m_tabs->setTabText(1, tr("更新说明"));
+    m_tabs->setTabText(1, tr("Model Licenses"));
+    m_tabs->setTabText(2, tr("更新说明"));
 }

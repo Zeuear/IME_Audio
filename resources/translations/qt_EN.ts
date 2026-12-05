@@ -4,6 +4,66 @@
 <context>
     <name>AboutPage</name>
     <message>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <source>No open license; do not redistribute or use commercially without the owner's permission</source>
+        <translation>No open license; do not redistribute or use commercially without the owner's permission</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <source>Credit the authors; derivatives must use the same license (CC-BY-SA)</source>
+        <translation>Credit the authors; derivatives must use the same license (CC-BY-SA)</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <source>Credit the source and authors and keep the model name (FunASR Model License)</source>
+        <translation>Credit the source and authors and keep the model name (FunASR Model License)</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <source>Model Licenses</source>
+        <translation>Model Licenses</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <source>Commercial use allowed</source>
+        <translation>Commercial use allowed</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <source>Non-commercial use only</source>
+        <translation>Non-commercial use only</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <source>Not verified</source>
+        <translation>Not verified</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <source>Keep the copyright and license notice</source>
+        <translation>Keep the copyright and license notice</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <source>Credit the original authors and state the license</source>
+        <translation>Credit the original authors and state the license</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <source>Show &quot;Built with Indic-Transcribe from Bodhan AI / AI4Bharat&quot;; derivatives keep the same license; hosting for third parties needs written approval</source>
+        <translation>Show &quot;Built with Indic-Transcribe from Bodhan AI / AI4Bharat&quot;; derivatives keep the same license; hosting for third parties needs written approval</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <source>Ship the license text that comes with the model repository</source>
+        <translation>Ship the license text that comes with the model repository</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <source>Licenses are taken from each model repository's own declaration; this is not legal advice. Models not listed in the license table are shown as not verified, never as allowed.</source>
+        <translation>Licenses are taken from each model repository's own declaration; this is not legal advice. Models not listed in the license table are shown as not verified, never as allowed.</translation>
+    </message>
+    <message>
         <location filename="../../src/ui/pages/AboutPage.cpp" line="39"/>
         <source>暂无更新说明。</source>
         <translation>No update notes available.</translation>

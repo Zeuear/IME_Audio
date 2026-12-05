@@ -4,6 +4,66 @@
 <context>
     <name>AboutPage</name>
     <message>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <source>No open license; do not redistribute or use commercially without the owner's permission</source>
+        <translation>没有开源许可；未经权利人许可不得再分发或商用</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <source>Credit the authors; derivatives must use the same license (CC-BY-SA)</source>
+        <translation>署名原作者；衍生物须采用相同许可（CC-BY-SA）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <source>Credit the source and authors and keep the model name (FunASR Model License)</source>
+        <translation>标明来源与作者，并保留模型名称（FunASR 模型协议）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <source>Model Licenses</source>
+        <translation>模型许可</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <source>Commercial use allowed</source>
+        <translation>可商用</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <source>Non-commercial use only</source>
+        <translation>仅限非商用</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <source>Not verified</source>
+        <translation>未核实</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <source>Keep the copyright and license notice</source>
+        <translation>保留版权与许可声明</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <source>Credit the original authors and state the license</source>
+        <translation>署名原作者并注明许可</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <source>Show &quot;Built with Indic-Transcribe from Bodhan AI / AI4Bharat&quot;; derivatives keep the same license; hosting for third parties needs written approval</source>
+        <translation>页面须注明“Built with Indic-Transcribe from Bodhan AI / AI4Bharat”；衍生物沿用同一许可；向第三方托管需书面批准</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <source>Ship the license text that comes with the model repository</source>
+        <translation>随附模型仓库中的许可全文</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <source>Licenses are taken from each model repository's own declaration; this is not legal advice. Models not listed in the license table are shown as not verified, never as allowed.</source>
+        <translation>许可信息取自各模型仓库自身的声明，不构成法律意见。许可表中未登记的模型一律显示为未核实，不会被当作允许使用。</translation>
+    </message>
+    <message>
         <location filename="../../src/ui/pages/AboutPage.cpp" line="39"/>
         <source>暂无更新说明。</source>
         <translation>暂无更新说明。</translation>

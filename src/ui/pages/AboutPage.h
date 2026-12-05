@@ -30,6 +30,7 @@ private:
     void retranslateUi();
     void refresh();
     QString loadChangelog() const;
+    QString buildLicenseHtml() const;
 
     UpdateManager* m_updates = nullptr;
     std::unique_ptr<UpdateStatusModel> m_status;
@@ -45,5 +46,6 @@ private:
     QTabWidget* m_tabs = nullptr;
     QLabel* m_descriptionLabel = nullptr;
     QTextBrowser* m_creditsText = nullptr;
+    QTextBrowser* m_licensesText = nullptr;
     QTextEdit* m_changelogText = nullptr;
 };

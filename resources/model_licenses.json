@@ -1,0 +1,407 @@
+{
+  "_doc": "模型许可登记表。键为模型仓库 ID；commercial 取 yes / no，缺失或其它取值一律按「未核实」显示；attribution 为署名要求类别（notice / credit / sharealike / funasr / indic / nvidia），文字在 AboutPage 里翻译；source 只记核实依据，界面不显示。新增模型必须在此登记，没有登记的显示为未核实。",
+  "models": {
+    "LukeJacob2023/sherpa-onnx-fastconformer-hybrid-arm-as": {
+      "license": "CC-BY-4.0",
+      "commercial": "yes",
+      "attribution": "credit",
+      "source": "Hugging Face 仓库元数据"
+    },
+    "LukeJacob2023/sherpa-onnx-stt_ar_fastconformer_hybrid_large_pc": {
+      "license": "CC-BY-4.0",
+      "commercial": "yes",
+      "attribution": "credit",
+      "source": "Hugging Face 仓库元数据"
+    },
+    "LukeJacob2023/sherpa-onnx-stt_ka_fastconformer_hybrid_large_pc": {
+      "license": "CC-BY-4.0",
+      "commercial": "yes",
+      "attribution": "credit",
+      "source": "上游 nvidia/stt_ka_fastconformer_hybrid_large_pc 模型卡"
+    },
+    "LukeJacob2023/sherpa-onnx-stt_tl_fastconformer_hybrid_large": {
+      "license": "CC-BY-4.0",
+      "commercial": "yes",
+      "attribution": "credit",
+      "source": "Hugging Face 仓库元数据"
+    },
+    "Sporer/sherpa-onnx-indic-canary-ne-int8": {
+      "license": "Indic Open Model License v1.0",
+      "commercial": "yes",
+      "attribution": "indic",
+      "source": "仓库 LICENSE 全文"
+    },
+    "Sporer/sherpa-onnx-indic-conformer-600m-ctc-hi-int8": {
+      "license": "MIT",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "Hugging Face 仓库元数据"
+    },
+    "Sporer/sherpa-onnx-indic-conformer-600m-ctc-ne-int8": {
+      "license": "MIT",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "Hugging Face 仓库元数据"
+    },
+    "Sporer/sherpa-onnx-kb-whisper-small-int8": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "Hugging Face 仓库元数据"
+    },
+    "Sporer/sherpa-onnx-nemo-fastconformer-ctc-bn-int8": {
+      "license": "CC-BY-4.0",
+      "commercial": "yes",
+      "attribution": "credit",
+      "source": "Hugging Face 仓库元数据"
+    },
+    "Sporer/sherpa-onnx-parakeet-rnnt-110m-da-dk-int8": {
+      "license": "NVIDIA Open Model License",
+      "commercial": "yes",
+      "attribution": "nvidia",
+      "source": "仓库 LICENSE 全文"
+    },
+    "Sporer/sherpa-onnx-parakeet-tdt-0.6b-lt-v4-int8": {
+      "license": "CC-BY-4.0",
+      "commercial": "yes",
+      "attribution": "credit",
+      "source": "Hugging Face 仓库元数据"
+    },
+    "Sporer/sherpa-onnx-stt-hr-fastconformer-hybrid-large-pc-int8": {
+      "license": "CC-BY-4.0",
+      "commercial": "yes",
+      "attribution": "credit",
+      "source": "Hugging Face 仓库元数据"
+    },
+    "Sporer/sherpa-onnx-stt_ka_fastconformer_hybrid_large_pc_lukab": {
+      "license": "CC-BY-4.0",
+      "commercial": "yes",
+      "attribution": "credit",
+      "source": "Hugging Face 仓库元数据"
+    },
+    "alphacep/vosk-model-ru": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "Hugging Face 仓库元数据"
+    },
+    "csukuangfj/sherpa-onnx-dolphin-base-ctc-multi-lang-int8-2025-04-02": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "Hugging Face 仓库元数据"
+    },
+    "csukuangfj/sherpa-onnx-dolphin-small-ctc-multi-lang-int8-2025-04-02": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "Hugging Face 仓库元数据"
+    },
+    "csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "ModelScope 模型页 License 字段（zengshuishui/FunASR-nano-onnx）"
+    },
+    "csukuangfj/sherpa-onnx-moonshine-base-en-int8": {
+      "license": "MIT",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "上游 moonshine 仓库 LICENSE：英文 Base 模型为 MIT（非英文旧版才是非商用社区许可）"
+    },
+    "csukuangfj/sherpa-onnx-nemo-ctc-giga-am-russian-2024-10-24": {
+      "license": "GigaAM Attribution-NonCommercial Public License",
+      "commercial": "no",
+      "attribution": "credit",
+      "source": "仓库附带的 GigaAM License_NC.pdf 全文（题名即 Attribution-NonCommercial）"
+    },
+    "csukuangfj/sherpa-onnx-nemo-ctc-giga-am-v2-russian-2025-04-19": {
+      "license": "MIT",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "仓库 LICENSE（GigaAM 项目，MIT）"
+    },
+    "csukuangfj/sherpa-onnx-nemo-ctc-giga-am-v3-russian-2025-12-16": {
+      "license": "MIT",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "仓库 LICENSE（GigaAM 项目，MIT）"
+    },
+    "csukuangfj/sherpa-onnx-nemo-fast-conformer-ctc-es-1424-int8": {
+      "license": "CC-BY-4.0",
+      "commercial": "yes",
+      "attribution": "credit",
+      "source": "按名称推断：1424 小时训练数据只出现在 nvidia/stt_es_fastconformer_hybrid_large_pc（cc-by-4.0）的模型卡；NC 版是 3400 小时。转换仓库本身未写明来源"
+    },
+    "csukuangfj/sherpa-onnx-nemo-fast-conformer-transducer-be-de-en-es-fr-hr-it-pl-ru-uk-20k": {
+      "license": "NVIDIA NGC 使用条款（仅限自用）",
+      "commercial": "no",
+      "attribution": "restricted",
+      "source": "上游 NGC 目录页：许可「受 NGC TERMS OF USE 约束」，指向 NVIDIA Technology Access Terms of Use（读了全文）：授权为 limited, revocable, for your use only，禁止修改、转让、分发（§4、§5e/h），没有给出模型商用或再分发的授权。不是开源许可，按保守处理"
+    },
+    "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
+      "license": "CC-BY-4.0",
+      "commercial": "yes",
+      "attribution": "credit",
+      "source": "Hugging Face 仓库元数据"
+    },
+    "csukuangfj/sherpa-onnx-nemo-stt_de_fastconformer_hybrid_large_pc-int8": {
+      "license": "CC-BY-4.0",
+      "commercial": "yes",
+      "attribution": "credit",
+      "source": "上游 nvidia/stt_de_fastconformer_hybrid_large_pc 模型卡"
+    },
+    "csukuangfj/sherpa-onnx-nemo-stt_pt_fastconformer_hybrid_large_pc-int8": {
+      "license": "CC-BY-NC-4.0",
+      "commercial": "no",
+      "attribution": "credit",
+      "source": "上游 nvidia/stt_pt_fastconformer_hybrid_large_pc 模型卡（cc-by-nc-4.0）"
+    },
+    "csukuangfj/sherpa-onnx-nemo-transducer-giga-am-russian-2024-10-24": {
+      "license": "GigaAM Attribution-NonCommercial Public License",
+      "commercial": "no",
+      "attribution": "credit",
+      "source": "仓库附带的 GigaAM License_NC.pdf 全文（题名即 Attribution-NonCommercial）"
+    },
+    "csukuangfj/sherpa-onnx-nemo-transducer-giga-am-v2-russian-2025-04-19": {
+      "license": "MIT",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "仓库 LICENSE（GigaAM 项目，MIT）"
+    },
+    "csukuangfj/sherpa-onnx-nemo-transducer-giga-am-v3-russian-2025-12-16": {
+      "license": "MIT",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "仓库 LICENSE（GigaAM 项目，MIT）"
+    },
+    "csukuangfj/sherpa-onnx-nemo-transducer-punct-giga-am-v3-russian-2025-12-16": {
+      "license": "MIT",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "仓库 LICENSE（GigaAM 项目，MIT）"
+    },
+    "csukuangfj/sherpa-onnx-nemo-transducer-stt_de_fastconformer_hybrid_large_pc-int8": {
+      "license": "CC-BY-4.0",
+      "commercial": "yes",
+      "attribution": "credit",
+      "source": "Hugging Face 仓库元数据"
+    },
+    "csukuangfj/sherpa-onnx-nemo-transducer-stt_pt_fastconformer_hybrid_large_pc-int8": {
+      "license": "CC-BY-NC-4.0",
+      "commercial": "no",
+      "attribution": "credit",
+      "source": "上游 nvidia/stt_pt_fastconformer_hybrid_large_pc 模型卡（cc-by-nc-4.0）"
+    },
+    "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "仓库 LICENSE 全文（Meta）"
+    },
+    "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "仓库 LICENSE 全文（Meta）"
+    },
+    "csukuangfj/sherpa-onnx-paraformer-en-2024-03-09": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "ModelScope 模型页 License 字段（iic/speech_paraformer_asr-en-16k-vocab4199-pytorch）"
+    },
+    "csukuangfj/sherpa-onnx-paraformer-zh-2024-03-09": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "ModelScope 模型页 License 字段（iic/speech_paraformer-large_asr_nat-zh-cn-16k-common-vocab8358-tensorflow1）"
+    },
+    "csukuangfj/sherpa-onnx-sense-voice-funasr-nano-int8-2025-12-17": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "上游 FunAudioLLM/Fun-ASR-Nano-2512 模型卡"
+    },
+    "csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17": {
+      "license": "FunASR Model License 1.1",
+      "commercial": "yes",
+      "attribution": "funasr",
+      "source": "仓库 LICENSE 指向 FunASR；协议全文见 modelscope/FunASR MODEL_LICENSE，只要求署名并保留模型名"
+    },
+    "csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "funasr",
+      "source": "上游 ASLP-lab/WSYue-ASR 模型卡；该模型由 SenseVoice 微调，FunASR 模型协议的署名要求同样适用"
+    },
+    "csukuangfj/sherpa-onnx-streaming-paraformer-bilingual-zh-en": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "Hugging Face 仓库元数据"
+    },
+    "csukuangfj/sherpa-onnx-streaming-paraformer-trilingual-zh-cantonese-en": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "ModelScope 模型页 License 字段（dengcunqin/speech_paraformer-large_asr_nat-zh-cantonese-en-16k-vocab8501-online）"
+    },
+    "csukuangfj/sherpa-onnx-streaming-zipformer-ar_en_id_ja_ru_th_vi_zh-2025-02-10": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "上游 stdo/PengChengStarling 模型卡"
+    },
+    "csukuangfj/sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "Hugging Face 仓库元数据"
+    },
+    "csukuangfj/sherpa-onnx-streaming-zipformer-de-kroko-2025-08-06": {
+      "license": "CC-BY-SA（Kroko 社区模型）",
+      "commercial": "yes",
+      "attribution": "sharealike",
+      "source": "Banafo/Kroko-ASR 模型卡：社区模型为 CC-BY-SA（仓库 LICENSE 文件为空，未读到全文）"
+    },
+    "csukuangfj/sherpa-onnx-streaming-zipformer-en-2023-06-26": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "Hugging Face 仓库元数据"
+    },
+    "csukuangfj/sherpa-onnx-streaming-zipformer-en-kroko-2025-08-06": {
+      "license": "CC-BY-SA（Kroko 社区模型）",
+      "commercial": "yes",
+      "attribution": "sharealike",
+      "source": "Banafo/Kroko-ASR 模型卡：社区模型为 CC-BY-SA（仓库 LICENSE 文件为空，未读到全文）"
+    },
+    "csukuangfj/sherpa-onnx-streaming-zipformer-es-kroko-2025-08-06": {
+      "license": "CC-BY-SA（Kroko 社区模型）",
+      "commercial": "yes",
+      "attribution": "sharealike",
+      "source": "Banafo/Kroko-ASR 模型卡：社区模型为 CC-BY-SA（仓库 LICENSE 文件为空，未读到全文）"
+    },
+    "csukuangfj/sherpa-onnx-streaming-zipformer-fr-kroko-2025-08-06": {
+      "license": "CC-BY-SA（Kroko 社区模型）",
+      "commercial": "yes",
+      "attribution": "sharealike",
+      "source": "Banafo/Kroko-ASR 模型卡：社区模型为 CC-BY-SA（仓库 LICENSE 文件为空，未读到全文）"
+    },
+    "csukuangfj/sherpa-onnx-streaming-zipformer-small-ru-vosk-int8-2025-08-16": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "上游 alphacep/vosk-model-small-streaming-ru 模型卡"
+    },
+    "csukuangfj/sherpa-onnx-wenetspeech-yue-u2pp-conformer-ctc-zh-en-cantonese-int8-2025-09-10": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "上游 ASLP-lab/WSYue-ASR 模型卡"
+    },
+    "csukuangfj/sherpa-onnx-whisper-base": {
+      "license": "MIT",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "openai/whisper 仓库 LICENSE（代码与权重均为 MIT）"
+    },
+    "csukuangfj/sherpa-onnx-whisper-base.en": {
+      "license": "MIT",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "openai/whisper 仓库 LICENSE（代码与权重均为 MIT）"
+    },
+    "csukuangfj/sherpa-onnx-whisper-small.en": {
+      "license": "MIT",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "openai/whisper 仓库 LICENSE（代码与权重均为 MIT）"
+    },
+    "csukuangfj/sherpa-onnx-whisper-tiny.en": {
+      "license": "MIT",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "openai/whisper 仓库 LICENSE（代码与权重均为 MIT）"
+    },
+    "csukuangfj/sherpa-onnx-zipformer-ctc-zh-int8-2025-07-03": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "Hugging Face 仓库元数据"
+    },
+    "csukuangfj/sherpa-onnx-zipformer-vi-int8-2025-04-20": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "上游 zzasdf/viet_iter3_pseudo_label 模型卡"
+    },
+    "csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "上游 CohereLabs/cohere-transcribe-03-2026 模型卡"
+    },
+    "csukuangfj2/sherpa-onnx-streaming-zipformer-bn-vosk-2026-02-09": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "上游 alphacep/vosk-model-small-streaming-bn 模型卡"
+    },
+    "daxpatel235/sherpa-onnx-indicconformer-hi-ctc-int8": {
+      "license": "MIT",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "Hugging Face 仓库元数据"
+    },
+    "k2-fsa/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "上游 Qwen/Qwen3-ASR-0.6B 模型卡（转换仓库需登录，读不到）"
+    },
+    "k2-fsa/sherpa-onnx-streaming-zipformer-korean-2024-06-16": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "Hugging Face 仓库元数据"
+    },
+    "parismitaglobalsolutions/indicconformer-sherpa-onnx": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "Hugging Face 仓库元数据"
+    },
+    "reazon-research/reazonspeech-k2-v2": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "Hugging Face 仓库元数据"
+    },
+    "shaojieli/sherpa-onnx-streaming-zipformer-fr-2023-04-14": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "Hugging Face 仓库元数据"
+    },
+    "yfyeung/icefall-asr-gigaspeech2-th-zipformer-2024-06-20": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "Hugging Face 仓库元数据"
+    },
+    "zrjin/icefall-asr-mdcc-zipformer-2024-03-11": {
+      "license": "无许可声明；训练数据 MDCC 禁止商用",
+      "commercial": "no",
+      "attribution": "restricted",
+      "source": "模型卡无许可。训练语料 MDCC 的 MDCC_LICENSE.pdf（读了全文）：Research only，any commercial use of the data is forbidden；禁止未经书面批准转发。该条款约束数据，对权重的效力没有定论，按保守处理"
+    },
+    "zrjin/icefall-asr-zipformer-multi-zh-en-2023-11-22": {
+      "license": "无许可声明；训练数据 AISHELL-2 仅限非商用",
+      "commercial": "no",
+      "attribution": "restricted",
+      "source": "模型卡无许可。icefall 配方写明训练集为 LibriSpeech、AISHELL-2、TAL-CSASR；AISHELL-2 官方论文与 kaldi README：iOS 数据 free for non-commercial research，商用需另行授权。TAL-CSASR 条款没读到。该条款约束数据，对权重的效力没有定论，按保守处理"
+    }
+  }
+}
