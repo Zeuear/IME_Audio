@@ -49,6 +49,57 @@ TEST(MouseHoldGesture, HoldPastThresholdStartsThenReleaseEnds) {
     EXPECT_FALSE(g.isHolding());
 }
 
+// 按住左键拖选文字、拖动窗口也是"按住超过阈值"：光标离开按下位置就是拖动，不是长按录音
+TEST(MouseHoldGesture, DraggingWhileHeldDoesNotStartRecording) {
+    MouseHoldGesture g;
+    Probe p(g);
+    QPoint cursor(100, 100);
+    g.setCursorProvider([&] { return cursor; });
+    g.configure(kLeft, 50);
+    g.setEnabled(true);
+    g.onButtonPressed(kLeft);
+    cursor = QPoint(260, 108);   // 拖出去一段
+    pumpUntil([&] { return false; }, 200, 0);
+    g.onButtonReleased(kLeft);
+    EXPECT_EQ(p.started, 0);
+    EXPECT_EQ(p.ended, 0);
+}
+
+// 手按着不动时光标也会有几像素的抖动，不能因此判成拖动
+TEST(MouseHoldGesture, SmallJitterStillCountsAsAHold) {
+    MouseHoldGesture g;
+    Probe p(g);
+    QPoint cursor(100, 100);
+    g.setCursorProvider([&] { return cursor; });
+    g.configure(kLeft, 50);
+    g.setEnabled(true);
+    g.onButtonPressed(kLeft);
+    cursor = QPoint(103, 101);
+    ASSERT_TRUE(pumpUntil([&] { return p.started == 1; }, 1000, 0));
+    g.onButtonReleased(kLeft);
+    EXPECT_EQ(p.ended, 1);
+}
+
+// 上一次是拖动，不能影响下一次：松开后重新按住不动照常触发
+TEST(MouseHoldGesture, AfterADragTheNextStationaryHoldStillWorks) {
+    MouseHoldGesture g;
+    Probe p(g);
+    QPoint cursor(100, 100);
+    g.setCursorProvider([&] { return cursor; });
+    g.configure(kLeft, 50);
+    g.setEnabled(true);
+    g.onButtonPressed(kLeft);
+    cursor = QPoint(300, 300);
+    pumpUntil([&] { return false; }, 150, 0);
+    g.onButtonReleased(kLeft);
+    ASSERT_EQ(p.started, 0);
+
+    g.onButtonPressed(kLeft);   // 光标停在 (300,300) 不动
+    ASSERT_TRUE(pumpUntil([&] { return p.started == 1; }, 1000, 0));
+    g.onButtonReleased(kLeft);
+    EXPECT_EQ(p.ended, 1);
+}
+
 TEST(MouseHoldGesture, OtherButtonsAreIgnored) {
     MouseHoldGesture g;
     Probe p(g);

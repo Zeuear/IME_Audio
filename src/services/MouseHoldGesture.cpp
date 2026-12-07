@@ -1,13 +1,18 @@
 #include "MouseHoldGesture.h"
 
+#include <QCursor>
+
 MouseHoldGesture::MouseHoldGesture(QObject* parent)
     : QObject(parent)
+    , m_cursorPos([] { return QCursor::pos(); })
 {
     m_timer.setSingleShot(true);
     // 精确计时：默认的粗粒度定时器在 Windows 上会有十几毫秒误差，300ms 档位下肉眼可见
     m_timer.setTimerType(Qt::PreciseTimer);
     connect(&m_timer, &QTimer::timeout, this, [this]() {
         if (!m_down || !m_enabled) return;
+        const QPoint moved = m_cursorPos() - m_pressPos;
+        if (moved.x() * moved.x() + moved.y() * moved.y() > kMoveTolerancePx * kMoveTolerancePx) return;
         m_holding = true;
         emit holdStarted();
     });
@@ -28,10 +33,16 @@ void MouseHoldGesture::configure(int button, int holdMs)
     cancel();
 }
 
+void MouseHoldGesture::setCursorProvider(std::function<QPoint()> provider)
+{
+    m_cursorPos = std::move(provider);
+}
+
 void MouseHoldGesture::onButtonPressed(int button)
 {
     if (!m_enabled || button != m_button || m_down) return;
     m_down = true;
+    m_pressPos = m_cursorPos();
     m_timer.start(m_holdMs);
 }
 
