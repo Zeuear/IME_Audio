@@ -104,17 +104,19 @@ private slots:
     void onUpdateDownloaded(const QString& filePath);
     void onLoadConfig();
     void onHotkeyPressed();
-    // 鼠标长按听写：钩子 → 手势识别 → 开始/停止听写，见 MouseHoldGesture
+    // 鼠标长按听写
     void onMouseHoldStarted();
     void onMouseHoldEnded();
-    // 「输出」卡片：按钮亮灭、状态文字跟随 Google 文档的绑定状态
+    // 「输出」卡片
     void refreshDocsOutputUi();
     void openDocsSetup();
     void onStateChanged(WorkflowState newState);
     void onLocalModelActivated();
+    void onModelUninstallRequested(const QString& repoId);
+    bool isRecognitionBusy() const;
+    void releaseRecognizersFor(const QStringList& repoIds);
     void onComputeModeChanged(bool toGpu);
     void ensureGpuVariant(const QString& repoId);
-    // 首次加载模型：useGpu 为真时等 GPU 检测结束再加载（最多 kGpuDetectionWaitMs），只加载一次
     void requestPreload();
     void settleGpuDetection(const char* reason);
     void onGpuDetectionFinished(bool ready);

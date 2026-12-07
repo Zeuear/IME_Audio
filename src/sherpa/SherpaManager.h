@@ -37,6 +37,7 @@ public:
     void resumeIdleTimer();
 
     bool isModelLoaded() const;
+    QString loadedRepoId() const;
     bool isBusy() const;       
     int  pendingCount() const;   
 
@@ -111,7 +112,7 @@ public:
     void uninstallAll();
     void installModel(const QString& repoId);
     void cancelInstall(const QString& repoId);
-    void uninstallModel(const QString& repoId);
+    bool uninstallModel(const QString& repoId);
     void ensurePunctModel(const QString& repoId);
     void ensureStreamingModel(const QString& language);
 

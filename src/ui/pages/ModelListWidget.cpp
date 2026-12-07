@@ -6,12 +6,16 @@
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPainterPath>
+#include <QTimer>
+#include <QVariantAnimation>
 #include <QResizeEvent>
 #include <QVBoxLayout>
 #include <functional>
 
 namespace {
 constexpr int kCardRadius = 8;
+constexpr int kSlideDurationMs = 150;
+constexpr int kHoverDelayMs = 100;
 
 QColor headerColor(const QPalette& pal)
 {
@@ -137,16 +141,33 @@ void ModelListWidget::setupUi()
     m_model = new ModelInfoModel(this);
     m_list = new QListView(this);
     m_list->setModel(m_model);
-    m_list->setItemDelegate(new ModelInfoDelegate(m_list));
+    m_delegate = new ModelInfoDelegate(m_list);
+    m_list->setItemDelegate(m_delegate);
     m_list->setSelectionMode(QAbstractItemView::SingleSelection);
     m_list->setEditTriggers(QAbstractItemView::NoEditTriggers);
     m_list->setMouseTracking(true);
     m_list->setUniformItemSizes(true);
-    // 行数不多，整表展开，由外层页面滚动，避免嵌套滚动条
     m_list->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     m_list->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     m_list->setFrameShape(QFrame::NoFrame);
+    m_list->viewport()->setMouseTracking(true);
     m_list->viewport()->installEventFilter(this);
+
+    m_slideAnim = new QVariantAnimation(this);
+    m_slideAnim->setStartValue(0.0);
+    m_slideAnim->setEndValue(1.0);
+    m_slideAnim->setDuration(kSlideDurationMs);
+    m_slideAnim->setEasingCurve(QEasingCurve::OutCubic);
+    connect(m_slideAnim, &QVariantAnimation::valueChanged, this, &ModelListWidget::onSlideValueChanged);
+    connect(m_slideAnim, &QVariantAnimation::finished, this, [this] {
+        // 收回动画结束才真正放掉这一行；滑出动画结束时保持停在最右
+        if (m_slideAnim->direction() == QAbstractAnimation::Backward) resetSlide();
+    });
+
+    m_hoverTimer = new QTimer(this);
+    m_hoverTimer->setSingleShot(true);
+    m_hoverTimer->setInterval(kHoverDelayMs);
+    connect(m_hoverTimer, &QTimer::timeout, this, &ModelListWidget::beginSlideOut);
 
     auto* header = new HeaderBar(this);
     header->onSortClicked = [this](ModelInfoModel::SortKey key) { onHeaderSortClicked(key); };
@@ -200,6 +221,7 @@ void ModelListWidget::applySort()
 
 void ModelListWidget::setLanguage(const QString& language)
 {
+    resetSlide();
     m_model->setLanguage(language);
     const QString recommended = m_model->preferredDisplayName();
     m_sortKey = kDefaultSortKey;
@@ -231,6 +253,8 @@ QString ModelListWidget::currentModel() const
 
 void ModelListWidget::refreshInstalled()
 {
+    // 卸载后这一行不再是"已安装"，按钮要立刻收掉，不等鼠标移开
+    resetSlide();
     m_model->refreshInstalled();
 }
 
@@ -242,26 +266,126 @@ void ModelListWidget::setDownloadTracker(ModelDownloadTracker* tracker)
 
 bool ModelListWidget::eventFilter(QObject* watched, QEvent* event)
 {
-    if (watched == m_list->viewport() && m_tracker
-        && (event->type() == QEvent::MouseButtonPress || event->type() == QEvent::MouseButtonRelease)) {
+    if (watched != m_list->viewport()) return QWidget::eventFilter(watched, event);
+
+    switch (event->type()) {
+    case QEvent::MouseMove:
+        onViewportMouseMoved(static_cast<QMouseEvent*>(event)->position().toPoint());
+        break;
+    case QEvent::Leave:
+        onViewportMouseMoved(QPoint(-1, -1));
+        break;
+    case QEvent::MouseButtonPress:
+    case QEvent::MouseButtonRelease: {
+        if (!m_tracker) break;
         auto* me = static_cast<QMouseEvent*>(event);
         const QModelIndex index = m_list->indexAt(me->position().toPoint());
-        if (me->button() == Qt::LeftButton && index.isValid()) {
-            const auto state = static_cast<ModelDownloadTracker::State>(index.data(ModelInfoModel::DownloadStateRole).toInt());
-            const auto action = ModelInfoDelegate::actionAt(m_list->visualRect(index), me->position().toPoint(), state);
-            if (action != ModelInfoDelegate::Action::None) {
-                // 按下和松开都拦住：不然会顺带把这一行选成当前模型
-                if (event->type() == QEvent::MouseButtonRelease) {
-                    // GPU 版在下载时，取消/重试针对的是 GPU 版自己的仓库
-                    const QString repoId = index.data(ModelInfoModel::DownloadRepoIdRole).toString();
-                    if (action == ModelInfoDelegate::Action::Cancel) emit cancelRequested(repoId);
-                    else emit retryRequested(repoId);
-                }
-                return true;
+        if (me->button() != Qt::LeftButton || !index.isValid()) break;
+        const auto state = static_cast<ModelDownloadTracker::State>(index.data(ModelInfoModel::DownloadStateRole).toInt());
+        // 按钮没滑到头之前不算按钮：此时那一格还露着标签，点下去只是选中这一行
+        const bool uninstallable = index.data(ModelInfoModel::InstalledRole).toBool() && isSlideFullyOut(index);
+        const auto action = ModelInfoDelegate::actionAt(m_list->visualRect(index), me->position().toPoint(), state, uninstallable);
+        if (action == ModelInfoDelegate::Action::None) break;
+        // 按下和松开都拦住：不然会顺带把这一行选成当前模型
+        if (event->type() == QEvent::MouseButtonRelease) {
+            if (action == ModelInfoDelegate::Action::Uninstall) {
+                emit uninstallRequested(index.data(ModelInfoModel::RepoIdRole).toString());
+            } else {
+                // GPU 版在下载时，取消/重试针对的是 GPU 版自己的仓库
+                const QString repoId = index.data(ModelInfoModel::DownloadRepoIdRole).toString();
+                if (action == ModelInfoDelegate::Action::Cancel) emit cancelRequested(repoId);
+                else emit retryRequested(repoId);
             }
         }
+        return true;
+    }
+    default:
+        break;
     }
     return QWidget::eventFilter(watched, event);
+}
+
+void ModelListWidget::onViewportMouseMoved(const QPoint& pos)
+{
+    QModelIndex target = m_list->indexAt(pos);
+    if (target.isValid()) {
+        const auto state = static_cast<ModelDownloadTracker::State>(target.data(ModelInfoModel::DownloadStateRole).toInt());
+        if (state != ModelDownloadTracker::State::None || !target.data(ModelInfoModel::InstalledRole).toBool())
+            target = QModelIndex();
+    }
+
+    if (QModelIndex(m_hoverRow) != target) {
+        m_hoverTimer->stop();
+        if (!target.isValid()) {
+            m_hoverRow = QPersistentModelIndex();
+            beginSlideBack();
+        } else if (QModelIndex(m_slideRow) == target) {
+            m_hoverRow = target;
+            if (m_slideAnim->direction() == QAbstractAnimation::Backward) beginSlideOut();
+        } else {
+            resetSlide();
+            m_hoverRow = target;
+            m_hoverTimer->start();
+        }
+    }
+
+    bool hot = false;
+    if (m_slideRow.isValid() && isSlideFullyOut(m_slideRow)) {
+        hot = ModelInfoDelegate::actionRect(m_list->visualRect(m_slideRow)).contains(pos);
+    }
+    if (hot != m_buttonHot) {
+        m_buttonHot = hot;
+        m_list->viewport()->setCursor(hot ? Qt::PointingHandCursor : Qt::ArrowCursor);
+        applySlideToDelegate(m_slideAnim->currentValue().toReal());
+    }
+}
+
+void ModelListWidget::beginSlideOut()
+{
+    if (!m_hoverRow.isValid()) return;
+    m_slideRow = m_hoverRow;
+    m_slideAnim->setDirection(QAbstractAnimation::Forward);
+    if (m_slideAnim->state() != QAbstractAnimation::Running) m_slideAnim->start();
+}
+
+void ModelListWidget::beginSlideBack()
+{
+    if (!m_slideRow.isValid()) return;
+    m_slideAnim->setDirection(QAbstractAnimation::Backward);
+    if (m_slideAnim->state() != QAbstractAnimation::Running) m_slideAnim->start();
+}
+
+void ModelListWidget::resetSlide()
+{
+    m_hoverTimer->stop();
+    m_slideAnim->stop();
+    m_slideAnim->setDirection(QAbstractAnimation::Forward);
+    const QModelIndex old = m_slideRow;
+    m_slideRow = QPersistentModelIndex();
+    m_hoverRow = QPersistentModelIndex();
+    if (m_buttonHot) {
+        m_buttonHot = false;
+        m_list->viewport()->setCursor(Qt::ArrowCursor);
+    }
+    m_delegate->setSlide(QPersistentModelIndex(), 0.0, false);
+    if (old.isValid()) m_list->update(old);
+}
+
+bool ModelListWidget::isSlideFullyOut(const QModelIndex& index) const
+{
+    return QModelIndex(m_slideRow) == index && m_slideAnim->currentValue().toReal() >= 1.0;
+}
+
+void ModelListWidget::onSlideValueChanged(const QVariant& value)
+{
+    applySlideToDelegate(value.toReal());
+}
+
+void ModelListWidget::applySlideToDelegate(qreal progress)
+{
+    if (!m_slideRow.isValid()) return;
+    m_delegate->setSlide(m_slideRow, progress, m_buttonHot);
+    m_list->update(QModelIndex(m_slideRow));
 }
 
 void ModelListWidget::fitHeight()

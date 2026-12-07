@@ -95,6 +95,7 @@ set(TEST_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/download_cancel_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/model_download_tracker_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/model_row_action_test.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/unit/model_row_uninstall_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/media_link_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/gpu_variant_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/gpu_runtime_test.cpp

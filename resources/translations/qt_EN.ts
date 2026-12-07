@@ -2996,6 +2996,11 @@
 <context>
     <name>ModelInfoDelegate</name>
     <message>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="240"/>
+        <source>Uninstall</source>
+        <translation>Uninstall</translation>
+    </message>
+    <message>
         <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="134"/>
         <source>Starting download...</source>
         <translation>Starting download...</translation>

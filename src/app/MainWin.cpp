@@ -338,9 +338,18 @@ void MainWin::setupUiConnections(){
     }
 
     connect(ui->uninstall_sherpa_btn, &QPushButton::clicked, this, [this]() {
+        if (isRecognitionBusy()) {
+            notify(NotifyLevel::Error, QStringLiteral("识别中，暂不能卸载"), QStringLiteral("请等录音或转录结束后再卸载模型"));
+            return;
+        }
         if (QMessageBox::question(this, tr("Uninstall All"),
                                   tr("Delete every downloaded recognition model? They will have to be downloaded again."),
                                   QMessageBox::Yes | QMessageBox::No, QMessageBox::No) != QMessageBox::Yes) return;
+        if (isRecognitionBusy()) {
+            notify(NotifyLevel::Error, QStringLiteral("识别中，暂不能卸载"), QStringLiteral("请等录音或转录结束后再卸载模型"));
+            return;
+        }
+        releaseRecognizersFor({});
         m_sherpaInstaller->uninstallAll();
         ui->model_list_widget->refreshInstalled();
     });
@@ -361,6 +370,7 @@ void MainWin::setupUiConnections(){
     connect(m_sherpaInstaller, &SherpaInstaller::extractProgress, m_downloadTracker, &ModelDownloadTracker::onExtractProgress);
     connect(m_sherpaInstaller, &SherpaInstaller::installGroupFinished, m_downloadTracker, &ModelDownloadTracker::onGroupFinished);
     connect(m_sherpaInstaller, &SherpaInstaller::installCancelled, m_downloadTracker, &ModelDownloadTracker::markCancelled);
+    connect(ui->model_list_widget, &ModelListWidget::uninstallRequested, this, &MainWin::onModelUninstallRequested);
     connect(ui->model_list_widget, &ModelListWidget::cancelRequested, m_sherpaInstaller, &SherpaInstaller::cancelInstall);
     connect(ui->model_list_widget, &ModelListWidget::retryRequested, m_sherpaInstaller, &SherpaInstaller::installModel);
 
@@ -982,6 +992,66 @@ void MainWin::onLocalModelActivated()
 	LOG_DEBUG(QString("Download %1...").arg(repoId));
 	m_sherpaInstaller->installModel(repoId);
 	if (config.sherpa.useGpu) ensureGpuVariant(repoId);
+}
+
+bool MainWin::isRecognitionBusy() const
+{
+    const WorkflowState s = m_workflow->state();
+    const bool dictating = s != WorkflowState::Idle && s != WorkflowState::Error;
+    return dictating || m_fileWidget->isBusy() || m_sherpaManager->isBusy() || m_sherpaManager->pendingCount() > 0;
+}
+
+void MainWin::releaseRecognizersFor(const QStringList& repoIds)
+{
+    const auto affects = [&repoIds](const QString& loaded) {
+        return !loaded.isEmpty() && (repoIds.isEmpty() || repoIds.contains(loaded));
+    };
+    if (affects(m_sherpaManager->loadedRepoId())) {
+        m_sherpaManager->unloadModel();
+    }
+    if (affects(m_captionEngine->loadedRepoId())) {
+        // 字幕引擎在自己的线程里；阻塞等它放掉文件再删，否则删除会因占用失败
+        QMetaObject::invokeMethod(m_captionEngine, &StreamingEngine::unloadModel, Qt::BlockingQueuedConnection);
+        m_recorderService->setAudioTapEnabled(false);
+        m_captionModel->clear();
+    }
+}
+
+void MainWin::onModelUninstallRequested(const QString& repoId)
+{
+    if (isRecognitionBusy()) {
+        notify(NotifyLevel::Error, QStringLiteral("识别中，暂不能卸载"), QStringLiteral("请等录音或转录结束后再卸载模型"));
+        return;
+    }
+
+    QStringList repos{repoId};
+    if (const ModelDescriptor* desc = ModelRegistry::Find(repoId); desc && !desc->gpuRepoId.isEmpty()) {
+        repos << desc->gpuRepoId;
+    }
+    for (const QString& r : std::as_const(repos)) {
+        if (m_sherpaInstaller->isInstalling(r)) {
+            notify(NotifyLevel::Error, QStringLiteral("模型正在下载"), QStringLiteral("请先取消下载，再卸载该模型"));
+            return;
+        }
+    }
+
+    releaseRecognizersFor(repos);
+    bool ok = true;
+    for (const QString& r : std::as_const(repos)) {
+        ok = m_sherpaInstaller->uninstallModel(r) && ok;
+    }
+    ui->model_list_widget->refreshInstalled();
+    syncLiveCaption();   // 字幕模型若被一并删了，要把字幕引擎和覆盖层复位
+
+    if (!ok) {
+        notify(NotifyLevel::Error, QStringLiteral("模型卸载失败"), QStringLiteral("部分文件可能被占用，请关闭占用它的程序后重试"));
+        return;
+    }
+    const AppConfig& cfg = ConfigManager::instance().config();
+    if (ModelRegistry::FindByDisplayName(cfg.sherpa.languageModel, cfg.sherpa.localModelRepoId) == repoId) {
+        // 选中项保持不变，下次听写会因模型缺失而无法识别，所以明确提示一次
+        notify(NotifyLevel::Warning, QStringLiteral("当前所选模型已卸载"), QStringLiteral("请重新下载，或换一个已安装的模型"));
+    }
 }
 
 // useGpu 且 GPU 检测未结束时先不加载，等检测结果再加载，避免先按 CPU 加载又按 CUDA 重载

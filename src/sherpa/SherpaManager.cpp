@@ -53,6 +53,12 @@ bool SherpaManager::isModelLoaded() const
     return m_isLoaded;
 }
 
+QString SherpaManager::loadedRepoId() const
+{
+    QMutexLocker locker(&m_recognizerMutex);
+    return m_isLoaded ? m_currentRepoId : QString();
+}
+
 bool SherpaManager::isBusy() const
 {
     return m_busyFlag;
@@ -603,17 +609,17 @@ void SherpaInstaller::uninstallAll()
     }
 }
 
-void SherpaInstaller::uninstallModel(const QString& repoId)
+bool SherpaInstaller::uninstallModel(const QString& repoId)
 {
     QString sherpaModelRoot = ModelConfigFactory::getSherpaModel();
     QString repoName = repoId.split("/").last();
     QDir dir(sherpaModelRoot + "/" + repoName);
-    if (dir.exists() && dir.removeRecursively()) {
-        LOG_INFO("Unload succeeded");
+    if (!dir.exists() || dir.removeRecursively()) {
+        LOG_INFO(QString("Uninstall succeeded: %1").arg(repoId));
+        return true;
     }
-    else {
-        LOG_ERROR("Unload failed");
-    }
+    LOG_ERROR(QString("Uninstall failed: %1 (files may be in use)").arg(repoId));
+    return false;
 }
 
 void SherpaInstaller::onGroupFileProgress(const QString& groupId, const QString&, const QString& filename,

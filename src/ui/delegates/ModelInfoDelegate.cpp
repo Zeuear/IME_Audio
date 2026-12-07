@@ -1,7 +1,10 @@
 #include "ModelInfoDelegate.h"
 #include "ui/models/ModelInfoModel.h"
 #include "sherpa/GpuVariant.h"
+#include "ui/controls/ThemedIcon.h"
 #include <QAbstractItemView>
+#include <QHash>
+#include <QIcon>
 #include <QHelpEvent>
 #include <QPainter>
 #include <QToolTip>
@@ -17,6 +20,7 @@ constexpr int kCompactBelow = 560;
 constexpr int kCompactMetricWidth = 80;
 constexpr int kCompactFeatureWidth = 88;
 constexpr int kBarCount = 5;
+constexpr int kTrashIconSize = 18;
 const QColor kSuccessColor(46, 160, 67);
 const QColor kFailColor(220, 53, 69);
 }
@@ -44,16 +48,41 @@ QRect ModelInfoDelegate::actionRect(const QRect& row)
 }
 
 ModelInfoDelegate::Action ModelInfoDelegate::actionAt(const QRect& row, const QPoint& pos,
-                                                      ModelDownloadTracker::State state)
+                                                      ModelDownloadTracker::State state, bool installed)
 {
     if (!actionRect(row).contains(pos)) return Action::None;
     switch (state) {
     case ModelDownloadTracker::State::Downloading: return Action::Cancel;
     case ModelDownloadTracker::State::Failed:      return Action::Retry;
-    case ModelDownloadTracker::State::Extracting:
-    case ModelDownloadTracker::State::None:        break;
+    case ModelDownloadTracker::State::Extracting:  break;
+    case ModelDownloadTracker::State::None:        return installed ? Action::Uninstall : Action::None;
     }
     return Action::None;
+}
+
+int ModelInfoDelegate::slideOffset(int featuresWidth, qreal progress)
+{
+    return qRound(featuresWidth * qBound<qreal>(0.0, progress, 1.0));
+}
+
+QColor ModelInfoDelegate::uninstallIconColor(const QPalette& pal, bool hovered)
+{
+    if (hovered) return kFailColor;
+    QColor c = pal.color(QPalette::Text);
+    c.setAlpha(150);
+    return c;
+}
+
+void ModelInfoDelegate::setSlide(const QPersistentModelIndex& row, qreal progress, bool buttonHovered)
+{
+    m_slideRow = row;
+    m_slideProgress = progress;
+    m_buttonHovered = buttonHovered;
+}
+
+qreal ModelInfoDelegate::slideProgressOf(const QModelIndex& index) const
+{
+    return (m_slideRow.isValid() && QModelIndex(m_slideRow) == index) ? m_slideProgress : 0.0;
 }
 
 void ModelInfoDelegate::drawBars(QPainter* p, const QRect& area, int level, const QPalette& pal)
@@ -223,6 +252,12 @@ void ModelInfoDelegate::paint(QPainter* p, const QStyleOptionViewItem& opt, cons
         dots << pal.color(QPalette::Mid);
     }
     p->setFont(subFont);
+    const bool installed = index.data(ModelInfoModel::InstalledRole).toBool();
+    const int slide = installed ? slideOffset(c.features.width(), slideProgressOf(index)) : 0;
+
+    p->save();
+    p->setClipRect(c.features);   // 必须先于 translate：裁剪区按设置当下的坐标系计算
+    p->translate(-slide, 0);
     // 项多时行高收紧，保证在 58px 的行内放得下
     const int lineH = features.size() > 3 ? 14 : (features.size() > 2 ? 16 : 18);
     int y = c.features.center().y() - features.size() * lineH / 2;
@@ -233,6 +268,32 @@ void ModelInfoDelegate::paint(QPainter* p, const QStyleOptionViewItem& opt, cons
         p->setPen(pal.color(QPalette::Text));
         p->drawText(QRect(c.features.left() + 12, y, c.features.width() - 12, lineH),
                     Qt::AlignLeft | Qt::AlignVCenter, features[i]);
+    }
+    p->restore();
+
+    if (slide > 0) {
+        // 按钮从列的右边界外滑入：滑到头时正好占满整列，和点击判定的 actionRect 一致
+        p->save();
+        p->setClipRect(c.features);
+        const QRect button = actionRect(opt.rect).translated(c.features.width() - slide, 0);
+        const bool hot = m_buttonHovered && slide == c.features.width();
+        const QColor iconColor = uninstallIconColor(pal, hot);
+        if (hot) {
+            QColor bg = kFailColor;
+            bg.setAlpha(30);
+            p->setPen(Qt::NoPen);
+            p->setBrush(bg);
+            p->drawRoundedRect(button, 6, 6);
+        }
+        // 图标按颜色缓存：每次 paint 都重新渲染 SVG 会拖慢悬停时的重绘
+        static QHash<QRgb, QIcon> cache;
+        QIcon& icon = cache[iconColor.rgba()];
+        if (icon.isNull()) icon = themedIcon(QStringLiteral("snippet_trash"), iconColor, kTrashIconSize);
+        const QPixmap pm = icon.pixmap(kTrashIconSize, kTrashIconSize);
+        const QSizeF logical = pm.deviceIndependentSize();
+        p->drawPixmap(QPointF(button.center().x() - logical.width() / 2.0 + 0.5,
+                              button.center().y() - logical.height() / 2.0 + 0.5), pm);
+        p->restore();
     }
 
     p->restore();
@@ -271,6 +332,9 @@ bool ModelInfoDelegate::helpEvent(QHelpEvent* e, QAbstractItemView* view, const 
                           .arg(metric, QString::number(100 - score, 'f', 1), speed);
             }
         }
+    } else if (index.data(ModelInfoModel::InstalledRole).toBool() && slideProgressOf(index) >= 1.0
+               && actionRect(opt.rect).contains(e->pos())) {
+        tip = tr("Uninstall");
     } else if (c.features.contains(e->pos())
                && index.data(ModelInfoModel::GpuStateRole).toInt() == static_cast<int>(GpuVariant::GpuState::NotInstalled)) {
         const double gb = index.data(ModelInfoModel::GpuSizeMbRole).toInt() / 1000.0;

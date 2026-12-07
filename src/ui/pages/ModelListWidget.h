@@ -1,18 +1,19 @@
 #pragma once
 #include "ui/models/ModelInfoModel.h"
+#include <QPersistentModelIndex>
 #include <QWidget>
 
+class ModelInfoDelegate;
 class QListView;
+class QTimer;
+class QVariantAnimation;
 
-// @brief
-// 本地识别页的模型列表：显示所选语言下各模型的准确度、速度与特性，点击即选中该模型。
 class ModelListWidget : public QWidget {
     Q_OBJECT
 public:
     explicit ModelListWidget(QWidget* parent = nullptr);
 
     void setLanguage(const QString& language);
-    // GPU 模式只改每行的 GPU 提示，列表内容不变
     void setGpuMode(bool gpuMode);
     bool setCurrentModel(const QString& displayName);
     QString currentModel() const;
@@ -20,11 +21,10 @@ public:
     void setDownloadTracker(ModelDownloadTracker* tracker);
 
 signals:
-    // 仅用户点击时发出；程序同步选中不会触发
     void modelActivated(const QString& displayName);
-    // 点了行里的"取消"或"重试"；不会同时选中该行
     void cancelRequested(const QString& repoId);
     void retryRequested(const QString& repoId);
+    void uninstallRequested(const QString& repoId);
 
 protected:
     void changeEvent(QEvent* event) override;
@@ -39,11 +39,26 @@ private:
     void onHeaderSortClicked(ModelInfoModel::SortKey key);
     void applySort();
 
+    void onViewportMouseMoved(const QPoint& pos);
+    void onSlideValueChanged(const QVariant& value);
+    void beginSlideOut();
+    void beginSlideBack();
+    void resetSlide();
+    bool isSlideFullyOut(const QModelIndex& index) const;
+    void applySlideToDelegate(qreal progress);
+
     ModelInfoModel* m_model = nullptr;
+    ModelInfoDelegate* m_delegate = nullptr;
+    QVariantAnimation* m_slideAnim = nullptr;
+    QTimer* m_hoverTimer = nullptr;
+    QPersistentModelIndex m_hoverRow;  
+    QPersistentModelIndex m_slideRow;   
+    bool m_buttonHot = false;
     ModelDownloadTracker* m_tracker = nullptr;
     QWidget* m_header = nullptr;
     QListView* m_list = nullptr;
-    // 默认按准确度从高到低；没有实测分数的模型排在最后
+
+    // 默认按准确度从高到低
     static constexpr ModelInfoModel::SortKey kDefaultSortKey = ModelInfoModel::SortKey::Accuracy;
     ModelInfoModel::SortKey m_sortKey = kDefaultSortKey;
     Qt::SortOrder m_sortOrder = Qt::DescendingOrder;
