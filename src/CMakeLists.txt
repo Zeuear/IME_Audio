@@ -116,6 +116,7 @@ imeaudio_copy_sherpa_runtime(${TARGET_NAME})
 imeaudio_deploy_translate_worker(${TARGET_NAME})
 imeaudio_deploy_vad_model(${TARGET_NAME})
 imeaudio_deploy_qt(${TARGET_NAME})
+imeaudio_configure_install(${TARGET_NAME})
 
 
 set_target_properties(${TARGET_NAME} PROPERTIES

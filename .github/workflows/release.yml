@@ -97,11 +97,12 @@ jobs:
       - name: Deploy & Package (Windows)
         if: matrix.platform == 'windows'
         run: |
-          windeployqt --release --compiler-runtime app/Release/ImeAudio.exe
+          # 白名单式暂存目录（见 cmake/Package.cmake）：内部已跑 windeployqt，安装包和绿色版共用
+          cmake --install build --config Release --prefix stage/ImeAudio
           iscc installer.iss
           mv dist/Installer/ImeAudio_Setup.exe ./ImeAudio_Windows_x64.exe
 
-      # 绿色版：与安装包同一份 app/Release，解压即用。
+      # 绿色版：与安装包同一份暂存目录，解压即用。
       # 配置、日志、模型都存在 exe 所在目录（AppPaths::dataDir），所以不需要额外改动；
       # 压成带一层 ImeAudio/ 目录的 zip，避免解压时文件散落在当前文件夹
       - name: Package portable zip (Windows)
@@ -109,9 +110,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path portable | Out-Null
-          Copy-Item -Recurse -Force app/Release portable/ImeAudio
-          # 构建目录里还有测试程序与运行期产生的文件，不属于发行内容
-          Remove-Item -Force -ErrorAction SilentlyContinue portable/ImeAudio/imeaudio_tests.exe, portable/ImeAudio/ImeAudio.lock, portable/ImeAudio/*.ini, portable/ImeAudio/*.log
+          Copy-Item -Recurse -Force stage/ImeAudio portable/ImeAudio
           Compress-Archive -Path portable/ImeAudio -DestinationPath ImeAudio_Windows_x64_portable.zip -CompressionLevel Optimal
 
 

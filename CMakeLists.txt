@@ -90,6 +90,7 @@ enable_testing()
 # src
 include(Platform)
 include(DeployQt)
+include(Package)
 include(LibArchive)
 include(UioHook)
 add_subdirectory(src)
