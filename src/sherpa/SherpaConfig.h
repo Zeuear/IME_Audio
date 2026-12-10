@@ -142,6 +142,7 @@ struct CohereTranscribeFiles {
     QString encoderFile = "encoder.int8.onnx";
     QString encoderDataFile = "encoder.int8.onnx.data";   // encoder 的外部权重（约 2.7 GB），须与 .onnx 同目录
     QString decoderFile = "decoder.int8.onnx";
+    QString decoderDataFile;   // decoder 的外部权重（Nano 版约 104 MB），非空才下载；2B 的 decoder 是单文件
     QString tokensFile = "tokens.txt";
     bool usePunct = true;
     bool useItn = true;

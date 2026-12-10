@@ -510,6 +510,16 @@ const std::pair<QString, ModelDescriptor> kOmnilingual300M =
 // 约 2.9 GB，CPU 上偏慢，更适合文件转录；必须指定语种，没有自动识别
 const std::pair<QString, ModelDescriptor> kCohereTranscribe =
     {"csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01", {ModelArch::CohereTranscribe}};
+// Cohere Transcribe 2.0 Nano（450M，int8，约 520 MB）：自行转成 sherpa 的 encoder/decoder 双图布局并托管。
+// 只放进实测在 sherpa 1.13.x 下不低于 2B 的 9 个语种；中日会因字节回退 token 被逐个 ITN 清空而丢字，
+// 希/波/阿被 sherpa 写死的每秒 6 token 上限截断，这五种语言升级 sherpa 前不要加。同样必须指定语种
+const std::pair<QString, ModelDescriptor> kCohereNano =
+    {"Sporer/sherpa-onnx-cohere-transcribe-2.0-nano-int8",
+        {ModelArch::CohereTranscribe,
+            CohereTranscribeFiles{
+                .encoderFile = "encoder.onnx", .encoderDataFile = "encoder.onnx.data",
+                .decoderFile = "decoder.onnx", .decoderDataFile = "decoder.onnx.data"},
+            "Cohere Transcribe 2 Nano (多语言)"}};
 const std::pair<QString, ModelDescriptor> kOmnilingual1B =
     {"csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12",
         {ModelArch::OmnilingualAsr, SingleFileModelFiles{.modelFile = "model.int8.onnx"}, "Omnilingual (多语言) (base)"}};
@@ -580,6 +590,7 @@ const std::vector<std::pair<QString, ModelDescriptor>>& EnglishModels() {
         kOmnilingual300M,
         kWhisperBase,
         kCohereTranscribe,
+        kCohereNano,
     };
     return table;
 }
@@ -726,6 +737,7 @@ const std::vector<std::pair<QString, ModelDescriptor>>& KoreanModels() {
         kOmnilingual1B,
         kOmnilingual300M,
         kCohereTranscribe,
+        kCohereNano,
     };
     return table;
 }
@@ -769,6 +781,7 @@ const std::vector<std::pair<QString, ModelDescriptor>>& VietnameseModels() {
         kOmnilingual1B,
         kOmnilingual300M,
         kCohereTranscribe,
+        kCohereNano,
     };
     return table;
 }
@@ -819,6 +832,7 @@ const std::vector<std::pair<QString, ModelDescriptor>>& GermanModels() {
         kOmnilingual1B,
         kOmnilingual300M,
         kCohereTranscribe,
+        kCohereNano,
     };
     return table;
 }
@@ -908,6 +922,7 @@ const std::vector<std::pair<QString, ModelDescriptor>>& FrenchModels() {
         kOmnilingual1B,
         kOmnilingual300M,
         kCohereTranscribe,
+        kCohereNano,
     };
     return table;
 }
@@ -924,6 +939,7 @@ const std::vector<std::pair<QString, ModelDescriptor>>& SpanishModels() {
         kOmnilingual1B,
         kOmnilingual300M,
         kCohereTranscribe,
+        kCohereNano,
     };
     return table;
 }
@@ -943,6 +959,7 @@ const std::vector<std::pair<QString, ModelDescriptor>>& PortugueseBrazilianModel
         kOmnilingual1B,
         kOmnilingual300M,
         kCohereTranscribe,
+        kCohereNano,
     };
     return table;
 }
@@ -957,6 +974,7 @@ const std::vector<std::pair<QString, ModelDescriptor>>& ItalianModels() {
         kOmnilingual1B,
         kOmnilingual300M,
         kCohereTranscribe,
+        kCohereNano,
     };
     return table;
 }
@@ -997,6 +1015,7 @@ const std::vector<std::pair<QString, ModelDescriptor>>& DutchModels() {
         kOmnilingual1B,
         kOmnilingual300M,
         kCohereTranscribe,
+        kCohereNano,
     };
     return table;
 }
@@ -2088,6 +2107,7 @@ ModelInstallManifest ModelRegistry::BuildManifest(const QString& repoId)
         addFile("", files.encoderFile);
         addFile("", files.encoderDataFile);
         addFile("", files.decoderFile);
+        if (!files.decoderDataFile.isEmpty()) addFile("", files.decoderDataFile);
         break;
     }
 

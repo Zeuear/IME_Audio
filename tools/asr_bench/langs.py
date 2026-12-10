@@ -168,6 +168,8 @@ for _name in ("Chinese", "Cantonese"):
 for _name in ("English", "French", "German", "Italian", "Spanish", "Portuguese", "Greek", "Dutch", "Polish",
               "Chinese", "Japanese", "Korean", "Vietnamese", "Arabic"):
     LANGS[_name].models.append("cohere-transcribe")
+for _name in ("English", "French", "German", "Italian", "Spanish", "Portuguese", "Dutch", "Korean", "Vietnamese"):
+    LANGS[_name].models.extend(["cohere-nano", "cohere-nano-int8"])
 LANGS["English"].models.append("moonshine-v2-en")
 
 # 备选模型：只有一两个可用模型的语种，补测能跑该语种的其它模型（结果用于决定是否加进软件）
@@ -384,6 +386,17 @@ MODELS: dict[str, Model] = {
                                {"encoder": "encoder.int8.onnx", "encoder_data": "encoder.int8.onnx.data",
                                 "decoder": "decoder.int8.onnx", "tokens": "tokens.txt"},
                                4, "Cohere Transcribe 2B"),
+    # Cohere Transcribe 2.0 Nano（450M，约 0.5 GB）：自行转成 sherpa 双图布局并托管；encoder/decoder 的外部权重都要与 .onnx 同目录。
+    # 只进 sherpa 1.13.x 下实测不低于 2B 的 9 个语种（中日丢字、希波阿被 6 token/秒截断，见 SherpaConfig.cpp kCohereNano）。
+    # int4 版（melser 的 W4A8）在软件里已被 int8 版取代，只留作对照：同样 9 个语种 ORT 直跑 int8 平均低 0.14pp（95% CI 0.04~0.26），体积只大 35 MB
+    "cohere-nano": Model("Sporer/sherpa-onnx-cohere-transcribe-2.0-nano-int4", "cohere",
+                         {"encoder": "encoder.onnx", "encoder_data": "encoder.onnx.data",
+                          "decoder": "decoder.onnx", "decoder_data": "decoder.onnx.data", "tokens": "tokens.txt"},
+                         4, "Cohere Transcribe 2 Nano (int4)", in_app=False),
+    "cohere-nano-int8": Model("Sporer/sherpa-onnx-cohere-transcribe-2.0-nano-int8", "cohere",
+                              {"encoder": "encoder.onnx", "encoder_data": "encoder.onnx.data",
+                               "decoder": "decoder.onnx", "decoder_data": "decoder.onnx.data", "tokens": "tokens.txt"},
+                              4, "Cohere Transcribe 2 Nano"),
     # Moonshine v2：sherpa-onnx 对超过约 9.5 秒的音频直接返回空结果（en/uk 实测一致），
     # 9 秒以内的英文 WER 9.6% 也不如现有 Moonshine v1（8.8%），不进软件，只留作对照
     "moonshine-v2-en": Model("csukuangfj2/sherpa-onnx-moonshine-base-en-quantized-2026-02-27", "moonshine_v2",

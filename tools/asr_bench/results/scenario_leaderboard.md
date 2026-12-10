@@ -41,17 +41,33 @@
 - Omnilingual 1B：long: cmn_hans_cn 87/60, cv_zh 78/60；noisy10: cmn_hans_cn 84/30, cv_zh 69/60；short: cv_zh 75/30
 - Cohere Transcribe 2B：long: cmn_hans_cn 68/60, cv_zh 73/60；noisy10: cmn_hans_cn 71/30, cv_zh 67/60；short: cv_zh 73/30
 
+## Dutch（WER）
+
+| 模型 | 综合分 | 长句 | 短句 | 噪声 | 噪声10 | 噪声20 | 混说 | 空% | 跳语种% | 英文保留 | RTF | 备注 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Cohere Transcribe 2 Nano | **-** | 92.3 (90–95) | - | 90.9 (89–93) | 89.3 | 92.5 | - | 1.5 | 0.0 | - | 0.102 | 场景不全 |
+| Cohere Transcribe 2 Nano (int4) | **-** | 92.0 (90–94) | - | 90.7 (88–93) | 89.5 | 91.9 | - | 1.5 | 0.0 | - | 0.15 | 场景不全 |
+
+各场景的语料明细（分 / 句数）：
+
+- Cohere Transcribe 2 Nano：long: nl_nl 92/60；noisy10: nl_nl 89/30
+- Cohere Transcribe 2 Nano (int4)：long: nl_nl 92/60；noisy10: nl_nl 90/30
+
 ## English（WER）
 
 | 模型 | 综合分 | 长句 | 短句 | 噪声 | 噪声10 | 噪声20 | 混说 | 空% | 跳语种% | 英文保留 | RTF | 备注 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| Cohere Transcribe 2B | **92.3** | 95.2 (94–97) | 90.9 (84–96) | 90.7 (88–93) | 88.7 | 92.7 | - | 0.0 | 0.0 | - | 0.312 |  |
+| Cohere Transcribe 2 Nano | **93.6** | 94.8 (93–96) | 93.4 (89–97) | 92.5 (91–94) | 91.6 | 93.5 | - | 1.0 | 0.0 | - | 0.073 |  |
+| Cohere Transcribe 2 Nano (int4) | **93.3** | 95.4 (94–97) | 92.3 (87–96) | 92.3 (90–94) | 91.3 | 93.4 | - | 1.1 | 0.0 | - | 0.282 | ≈最佳 |
+| Cohere Transcribe 2B | **92.3** | 95.2 (94–97) | 90.9 (84–96) | 90.7 (88–93) | 88.7 | 92.7 | - | 0.0 | 0.0 | - | 0.312 | ≈最佳 |
 | Whisper small.en | **87.0** | 89.9 (87–93) | 86.6 (81–92) | 84.6 (82–87) | 79.0 | 90.2 | - | 0.0 | 0.0 | - | 0.578 |  |
 | Paraformer en | **82.0** | 87.9 (85–90) | 80.3 (74–87) | 77.8 (75–80) | 72.7 | 82.9 | - | 0.2 | 0.0 | - | 0.029 |  |
 | Omnilingual 1B | **77.9** | 86.1 (83–89) | 78.1 (71–85) | 69.5 (65–73) | 62.8 | 76.2 | - | 11.0 | 30.0 | - | 0.342 | ⚠不稳定 ⚠短板 |
 
 各场景的语料明细（分 / 句数）：
 
+- Cohere Transcribe 2 Nano：long: en_us 96/60, cv_en 94/60；noisy10: en_us 94/30, cv_en 89/60；short: cv_en 93/60
+- Cohere Transcribe 2 Nano (int4)：long: en_us 96/60, cv_en 95/60；noisy10: en_us 94/30, cv_en 88/60；short: cv_en 92/60
 - Cohere Transcribe 2B：long: en_us 95/60, cv_en 95/60；noisy10: en_us 94/30, cv_en 84/60；short: cv_en 91/60
 - Whisper small.en：long: en_us 95/60, cv_en 85/60；noisy10: en_us 85/30, cv_en 73/60；short: cv_en 87/60
 - Paraformer en：long: en_us 90/60, cv_en 86/60；noisy10: en_us 76/30, cv_en 69/60；short: cv_en 80/60
@@ -61,7 +77,9 @@
 
 | 模型 | 综合分 | 长句 | 短句 | 噪声 | 噪声10 | 噪声20 | 混说 | 空% | 跳语种% | 英文保留 | RTF | 备注 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| Cohere Transcribe 2B | **93.2** | 95.6 (95–96) | 92.9 (88–97) | 91.2 (89–93) | 87.0 | 95.3 | - | 0.0 | 0.0 | - | 0.225 |  |
+| Cohere Transcribe 2 Nano (int4) | **93.4** | 94.5 (93–96) | 94.8 (92–97) | 90.8 (89–93) | 88.4 | 93.2 | - | 0.6 | 0.0 | - | 0.326 |  |
+| Cohere Transcribe 2 Nano | **93.3** | 94.5 (93–96) | 94.2 (91–97) | 91.1 (89–93) | 88.9 | 93.3 | - | 0.6 | 0.0 | - | 0.059 | ≈最佳 |
+| Cohere Transcribe 2B | **93.2** | 95.6 (95–96) | 92.9 (88–97) | 91.2 (89–93) | 87.0 | 95.3 | - | 0.0 | 0.0 | - | 0.225 | ≈最佳 |
 | NeMo FastConformer 10-lang | **87.6** | 92.3 (90–94) | 90.6 (86–95) | 79.9 (76–83) | 72.3 | 87.5 | - | 1.5 | 6.2 | - | 0.035 | ⚠不稳定 |
 | Omnilingual 1B | **86.5** | 90.0 (88–92) | 89.6 (86–93) | 79.9 (76–83) | 74.8 | 85.1 | - | 5.4 | 25.0 | - | 0.549 | ⚠不稳定 |
 | Parakeet TDT 0.6B v3 | **85.9** | 93.4 (92–95) | 88.6 (82–94) | 75.8 (71–80) | 66.9 | 84.6 | - | 3.1 | 0.0 | - | 0.105 | ⚠不稳定 |
@@ -70,6 +88,8 @@
 
 各场景的语料明细（分 / 句数）：
 
+- Cohere Transcribe 2 Nano (int4)：long: fr_fr 93/60, cv_fr 96/60；noisy10: fr_fr 85/30, cv_fr 92/60；short: cv_fr 95/60
+- Cohere Transcribe 2 Nano：long: fr_fr 93/60, cv_fr 96/60；noisy10: fr_fr 86/30, cv_fr 92/60；short: cv_fr 94/60
 - Cohere Transcribe 2B：long: fr_fr 93/60, cv_fr 98/60；noisy10: fr_fr 82/30, cv_fr 92/60；short: cv_fr 93/60
 - NeMo FastConformer 10-lang：long: fr_fr 91/60, cv_fr 94/60；noisy10: fr_fr 66/30, cv_fr 79/60；short: cv_fr 91/60
 - Omnilingual 1B：long: fr_fr 90/60, cv_fr 90/60；noisy10: fr_fr 73/30, cv_fr 77/60；short: cv_fr 90/60
@@ -81,7 +101,9 @@
 
 | 模型 | 综合分 | 长句 | 短句 | 噪声 | 噪声10 | 噪声20 | 混说 | 空% | 跳语种% | 英文保留 | RTF | 备注 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| Cohere Transcribe 2B | **93.1** | 94.9 (93–96) | 93.5 (89–97) | 91.0 (89–93) | 87.8 | 94.3 | - | 0.0 | 0.0 | - | 0.311 |  |
+| Cohere Transcribe 2 Nano | **93.6** | 95.9 (94–97) | 93.8 (90–97) | 91.0 (89–93) | 87.7 | 94.2 | - | 0.2 | 0.0 | - | 0.111 |  |
+| Cohere Transcribe 2 Nano (int4) | **93.2** | 95.9 (94–97) | 92.8 (89–96) | 91.0 (88–93) | 87.2 | 94.8 | - | 0.2 | 0.0 | - | 0.31 | ≈最佳 |
+| Cohere Transcribe 2B | **93.1** | 94.9 (93–96) | 93.5 (89–97) | 91.0 (89–93) | 87.8 | 94.3 | - | 0.0 | 0.0 | - | 0.311 | ≈最佳 |
 | NeMo FastConformer RNNT de | **88.1** | 94.2 (92–96) | 86.3 (79–92) | 83.7 (81–86) | 76.7 | 90.6 | - | 1.1 | 0.0 | - | 0.038 |  |
 | NeMo FastConformer CTC de | **86.4** | 91.5 (89–94) | 87.3 (80–93) | 80.4 (77–84) | 71.8 | 89.1 | - | 1.0 | 0.0 | - | 0.023 |  |
 | NeMo FastConformer 10-lang | **84.0** | 92.0 (90–94) | 83.1 (75–90) | 77.0 (73–80) | 68.1 | 85.9 | - | 1.0 | 15.0 | - | 0.023 | ⚠不稳定 |
@@ -92,6 +114,8 @@
 
 各场景的语料明细（分 / 句数）：
 
+- Cohere Transcribe 2 Nano：long: de_de 96/60, cv_de 96/60；noisy10: de_de 89/30, cv_de 86/60；short: cv_de 94/60
+- Cohere Transcribe 2 Nano (int4)：long: de_de 96/60, cv_de 96/60；noisy10: de_de 89/30, cv_de 85/60；short: cv_de 93/60
 - Cohere Transcribe 2B：long: de_de 95/60, cv_de 95/60；noisy10: de_de 90/30, cv_de 86/60；short: cv_de 94/60
 - NeMo FastConformer RNNT de：long: de_de 95/60, cv_de 93/60；noisy10: de_de 76/30, cv_de 78/60；short: cv_de 86/60
 - NeMo FastConformer CTC de：long: de_de 93/60, cv_de 90/60；noisy10: de_de 70/30, cv_de 73/60；short: cv_de 87/60
@@ -121,7 +145,9 @@
 
 | 模型 | 综合分 | 长句 | 短句 | 噪声 | 噪声10 | 噪声20 | 混说 | 空% | 跳语种% | 英文保留 | RTF | 备注 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| Cohere Transcribe 2B | **94.8** | 97.3 (96–98) | 94.1 (89–98) | 93.0 (91–95) | 91.5 | 94.5 | - | 0.0 | 1.2 | - | 0.221 |  |
+| Cohere Transcribe 2 Nano | **95.9** | 97.4 (96–98) | 96.0 (93–99) | 94.3 (92–96) | 93.2 | 95.4 | - | 1.0 | 0.0 | - | 0.107 |  |
+| Cohere Transcribe 2 Nano (int4) | **95.7** | 97.4 (96–98) | 95.6 (92–98) | 94.2 (92–96) | 93.2 | 95.3 | - | 0.8 | 0.0 | - | 0.306 | ≈最佳 |
+| Cohere Transcribe 2B | **94.8** | 97.3 (96–98) | 94.1 (89–98) | 93.0 (91–95) | 91.5 | 94.5 | - | 0.0 | 1.2 | - | 0.221 | ≈最佳 |
 | NeMo FastConformer 10-lang | **89.4** | 93.6 (92–95) | 89.4 (85–94) | 85.1 (82–88) | 81.1 | 89.1 | - | 6.9 | 5.6 | - | 0.042 | ⚠不稳定 |
 | Parakeet TDT 0.6B v3 | **89.0** | 95.2 (94–96) | 87.5 (77–96) | 84.2 (80–88) | 79.1 | 89.3 | - | 8.5 | 0.0 | - | 0.116 | ⚠不稳定 |
 | Omnilingual 1B | **88.4** | 93.0 (91–95) | 88.3 (82–94) | 83.8 (80–87) | 78.6 | 89.0 | - | 3.3 | 25.0 | - | 0.543 | ⚠不稳定 |
@@ -131,6 +157,8 @@
 
 各场景的语料明细（分 / 句数）：
 
+- Cohere Transcribe 2 Nano：long: it_it 98/60, cv_it 97/60；noisy10: it_it 98/30, cv_it 89/60；short: cv_it 96/60
+- Cohere Transcribe 2 Nano (int4)：long: it_it 98/60, cv_it 97/60；noisy10: it_it 97/30, cv_it 89/60；short: cv_it 96/60
 - Cohere Transcribe 2B：long: it_it 97/60, cv_it 98/60；noisy10: it_it 94/30, cv_it 89/60；short: cv_it 94/60
 - NeMo FastConformer 10-lang：long: it_it 93/60, cv_it 94/60；noisy10: it_it 89/30, cv_it 73/60；short: cv_it 89/60
 - Parakeet TDT 0.6B v3：long: it_it 95/60, cv_it 95/60；noisy10: it_it 92/30, cv_it 66/60；short: cv_it 88/60
@@ -157,11 +185,15 @@
 
 | 模型 | 综合分 | 长句 | 短句 | 噪声 | 噪声10 | 噪声20 | 混说 | 空% | 跳语种% | 英文保留 | RTF | 备注 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| Cohere Transcribe 2B | **88.7** | 91.9 (90–94) | 87.6 (83–92) | 86.5 (84–89) | 83.0 | 90.1 | 81.9 | 0.0 | 2.2 | 0.20 | 0.255 |  |
+| Cohere Transcribe 2 Nano | **90.7** | 94.0 (93–95) | 87.6 (84–91) | 90.6 (89–92) | 88.4 | 92.7 | 85.6 | 0.2 | 1.2 | 0.20 | 0.095 |  |
+| Cohere Transcribe 2 Nano (int4) | **90.4** | 94.0 (93–95) | 87.0 (83–91) | 90.3 (89–92) | 88.1 | 92.5 | 85.6 | 0.2 | 1.2 | 0.20 | 0.139 | ≈最佳 |
+| Cohere Transcribe 2B | **88.7** | 91.9 (90–94) | 87.6 (83–92) | 86.5 (84–89) | 83.0 | 90.1 | 81.9 | 0.0 | 2.2 | 0.20 | 0.255 | ≈最佳 |
 | Omnilingual 1B | **84.3** | 88.7 (87–90) | 83.0 (79–87) | 81.3 (79–83) | 76.6 | 86.1 | 81.5 | 0.8 | 31.2 | 0.15 | 0.348 | ⚠不稳定 |
 
 各场景的语料明细（分 / 句数）：
 
+- Cohere Transcribe 2 Nano：long: ko_kr 97/60, cv_ko 91/60；noisy10: ko_kr 95/30, cv_ko 81/60；short: cv_ko 88/60
+- Cohere Transcribe 2 Nano (int4)：long: ko_kr 97/60, cv_ko 91/60；noisy10: ko_kr 95/30, cv_ko 81/60；short: cv_ko 87/60
 - Cohere Transcribe 2B：long: ko_kr 94/60, cv_ko 90/60；noisy10: ko_kr 92/30, cv_ko 74/60；short: cv_ko 88/60
 - Omnilingual 1B：long: ko_kr 92/60, cv_ko 85/60；noisy10: ko_kr 90/30, cv_ko 64/60；short: cv_ko 83/60
 
@@ -181,9 +213,11 @@
 
 | 模型 | 综合分 | 长句 | 短句 | 噪声 | 噪声10 | 噪声20 | 混说 | 空% | 跳语种% | 英文保留 | RTF | 备注 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| Cohere Transcribe 2B | **93.6** | 97.0 (96–98) | 90.0 (82–96) | 93.8 (92–96) | 91.5 | 96.0 | - | 0.0 | 0.0 | - | 0.262 |  |
+| Cohere Transcribe 2 Nano | **94.6** | 97.7 (97–98) | 91.5 (86–96) | 94.6 (92–96) | 92.9 | 96.2 | - | 0.0 | 0.0 | - | 0.095 |  |
+| Cohere Transcribe 2 Nano (int4) | **94.2** | 97.4 (96–98) | 90.4 (84–96) | 94.7 (93–96) | 93.2 | 96.2 | - | 0.0 | 0.0 | - | 0.082 | ≈最佳 |
+| Cohere Transcribe 2B | **93.6** | 97.0 (96–98) | 90.0 (82–96) | 93.8 (92–96) | 91.5 | 96.0 | - | 0.0 | 0.0 | - | 0.262 | ≈最佳 |
 | NeMo FastConformer RNNT pt | **91.5** | 94.8 (94–96) | 89.7 (84–95) | 89.9 (88–92) | 87.6 | 92.2 | - | 0.2 | 0.0 | - | 0.043 | ≈最佳 |
-| NeMo FastConformer CTC pt | **90.0** | 94.3 (93–96) | 87.5 (81–93) | 88.3 (86–91) | 85.1 | 91.6 | - | 0.6 | 0.0 | - | 0.039 | ≈最佳 |
+| NeMo FastConformer CTC pt | **90.0** | 94.3 (93–96) | 87.5 (81–93) | 88.3 (86–91) | 85.1 | 91.6 | - | 0.6 | 0.0 | - | 0.039 |  |
 | Parakeet TDT 0.6B v3 | **87.8** | 94.4 (93–96) | 84.3 (76–91) | 84.6 (81–88) | 81.2 | 88.0 | - | 2.7 | 0.0 | - | 0.118 |  |
 | Omnilingual 1B | **85.3** | 92.7 (90–94) | 82.6 (74–90) | 80.5 (77–83) | 75.2 | 85.8 | - | 5.4 | 38.8 | - | 0.424 | ⚠不稳定 |
 | Omnilingual 300M | **72.8** | 84.5 (82–87) | 66.5 (57–76) | 67.5 (64–71) | 61.0 | 73.9 | - | 2.9 | 50.0 | - | 0.172 | ⚠不稳定 ⚠短板 |
@@ -191,6 +225,8 @@
 
 各场景的语料明细（分 / 句数）：
 
+- Cohere Transcribe 2 Nano：long: pt_br 97/60, cv_pt 99/60；noisy10: pt_br 93/30, cv_pt 92/60；short: cv_pt 92/60
+- Cohere Transcribe 2 Nano (int4)：long: pt_br 97/60, cv_pt 98/60；noisy10: pt_br 94/30, cv_pt 92/60；short: cv_pt 90/60
 - Cohere Transcribe 2B：long: pt_br 95/60, cv_pt 99/60；noisy10: pt_br 92/30, cv_pt 91/60；short: cv_pt 90/60
 - NeMo FastConformer RNNT pt：long: pt_br 93/60, cv_pt 97/60；noisy10: pt_br 89/30, cv_pt 86/60；short: cv_pt 90/60
 - NeMo FastConformer CTC pt：long: pt_br 93/60, cv_pt 96/60；noisy10: pt_br 88/30, cv_pt 82/60；short: cv_pt 88/60
@@ -234,6 +270,8 @@
 | 模型 | 综合分 | 长句 | 短句 | 噪声 | 噪声10 | 噪声20 | 混说 | 空% | 跳语种% | 英文保留 | RTF | 备注 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | Cohere Transcribe 2B | **93.4** | 96.2 (94–98) | 92.1 (87–96) | 91.8 (90–94) | 89.6 | 94.0 | - | 0.0 | 0.0 | - | 0.183 |  |
+| Cohere Transcribe 2 Nano (int4) | **92.2** | 95.9 (94–97) | 89.6 (85–94) | 91.2 (89–93) | 90.2 | 92.3 | - | 0.4 | 0.0 | - | 0.081 | ≈最佳 |
+| Cohere Transcribe 2 Nano | **92.1** | 95.9 (94–97) | 88.8 (84–94) | 91.5 (90–93) | 90.5 | 92.5 | - | 0.4 | 0.0 | - | 0.093 | ≈最佳 |
 | NeMo FastConformer CTC es | **89.2** | 91.8 (90–94) | 88.8 (83–94) | 86.9 (84–89) | 84.9 | 88.9 | - | 0.2 | 0.0 | - | 0.022 |  |
 | Parakeet TDT 0.6B v3 | **84.9** | 92.0 (88–95) | 78.8 (70–87) | 83.8 (80–87) | 81.1 | 86.5 | - | 5.6 | 0.0 | - | 0.076 | ⚠不稳定 |
 | NeMo FastConformer 10-lang | **82.2** | 91.3 (88–94) | 75.5 (65–86) | 79.7 (76–83) | 75.0 | 84.3 | - | 2.1 | 13.3 | - | 0.023 | ⚠不稳定 |
@@ -244,10 +282,24 @@
 各场景的语料明细（分 / 句数）：
 
 - Cohere Transcribe 2B：long: es_419 97/60, cv_es 96/60；noisy10: es_419 96/30, cv_es 84/60；short: cv_es 92/60
+- Cohere Transcribe 2 Nano (int4)：long: es_419 98/60, cv_es 94/60；noisy10: es_419 97/30, cv_es 84/60；short: cv_es 90/60
+- Cohere Transcribe 2 Nano：long: es_419 98/60, cv_es 94/60；noisy10: es_419 97/30, cv_es 84/60；short: cv_es 89/60
 - NeMo FastConformer CTC es：long: es_419 93/60, cv_es 90/60；noisy10: es_419 90/30, cv_es 80/60；short: cv_es 89/60
 - Parakeet TDT 0.6B v3：long: es_419 97/60, cv_es 87/60；noisy10: es_419 93/30, cv_es 69/60；short: cv_es 79/60
 - NeMo FastConformer 10-lang：long: es_419 95/60, cv_es 88/60；noisy10: es_419 90/30, cv_es 60/60；short: cv_es 76/60
 - Omnilingual 1B：long: es_419 95/60, cv_es 85/60；noisy10: es_419 90/30, cv_es 64/60；short: cv_es 74/60
 - Omnilingual 300M：long: es_419 90/60, cv_es 80/60；noisy10: es_419 81/30, cv_es 42/60；short: cv_es 63/60
 - Whisper base：long: es_419 89/60, cv_es 66/60；noisy10: es_419 72/30, cv_es 36/60；short: cv_es 44/60
+
+## Vietnamese（WER）
+
+| 模型 | 综合分 | 长句 | 短句 | 噪声 | 噪声10 | 噪声20 | 混说 | 空% | 跳语种% | 英文保留 | RTF | 备注 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Cohere Transcribe 2 Nano | **-** | 93.6 (92–95) | - | 93.4 (92–95) | 93.2 | 93.6 | - | 2.0 | 0.0 | - | 0.087 | 场景不全 |
+| Cohere Transcribe 2 Nano (int4) | **-** | 93.1 (91–95) | - | 93.4 (92–95) | 92.9 | 93.9 | - | 2.0 | 0.0 | - | 0.154 | 场景不全 |
+
+各场景的语料明细（分 / 句数）：
+
+- Cohere Transcribe 2 Nano：long: vi_vn 94/60；noisy10: vi_vn 93/30
+- Cohere Transcribe 2 Nano (int4)：long: vi_vn 93/60；noisy10: vi_vn 93/30
 

@@ -343,6 +343,12 @@
       "attribution": "notice",
       "source": "上游 CohereLabs/cohere-transcribe-03-2026 模型卡"
     },
+    "Sporer/sherpa-onnx-cohere-transcribe-2.0-nano-int8": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "上游 CohereLabs/cohere-transcribe-2.0-nano 模型卡；ONNX 导出与 int8 量化 investguy，Apache-2.0"
+    },
     "csukuangfj2/sherpa-onnx-streaming-zipformer-bn-vosk-2026-02-09": {
       "license": "Apache-2.0",
       "commercial": "yes",
