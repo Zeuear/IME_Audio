@@ -170,11 +170,11 @@ TEST_F(DictationPipelineTest, InjectDisabledStillOffersResultToFilter) {
 TEST_F(DictationPipelineTest, InjectToggleMidSessionKeepsEveryResult) {
     wf->start();
     wf->setInjectEnabled(false);
-    hear("a", "first");
+    hear("a", "first one");
     wf->setInjectEnabled(true);
-    hear("b", "second");
-    EXPECT_EQ(injected, (QStringList{ "first.", "second." }));
-    EXPECT_EQ(results, (QStringList{ "first.", "second." }));
+    hear("b", "second one");
+    EXPECT_EQ(injected, (QStringList{ "first one.", "second one." }));
+    EXPECT_EQ(results, (QStringList{ "first one.", "second one." }));
 }
 
 TEST_F(DictationPipelineTest, PolishedTextIsPostProcessedAfterwards) {
@@ -196,10 +196,10 @@ TEST_F(DictationPipelineTest, PolishFailureFallsBackToRecognizedText) {
 
 TEST_F(DictationPipelineTest, OutputKeepsSpeakingOrder) {
     wf->start();
-    hear("a", "first");
-    hear("b", "second");
-    hear("c", "third");
-    EXPECT_EQ(injected, (QStringList{ "first.", "second.", "third." }));
+    hear("a", "first one");
+    hear("b", "second one");
+    hear("c", "third one");
+    EXPECT_EQ(injected, (QStringList{ "first one.", "second one.", "third one." }));
 }
 
 TEST_F(DictationPipelineTest, RecognitionFailureReportsErrorAndNextUtteranceStillWorks) {

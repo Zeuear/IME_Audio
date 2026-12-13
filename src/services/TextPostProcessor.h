@@ -18,7 +18,10 @@ public:
 
     bool endsWithSentencePunctuation(const QString& text) const;
     static QString removeChineseFillers(const QString& text);
+    static QString stripLeadingPunctuation(const QString& text);
     QString pickSuffix(const QString& text, const QString& language) const;
+    static bool isShortUtterance(const QString& text, const QString& language);
+    static constexpr int kShortCjkChars = 4;
 
 private:
     QString m_replaceRules;

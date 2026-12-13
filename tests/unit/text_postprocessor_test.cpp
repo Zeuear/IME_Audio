@@ -146,8 +146,8 @@ TEST_F(TextPostProcessorTest, ChineseDictationRemovesFillerWords) {
     EXPECT_EQ(proc.postProcess("嗯，今天天气很好。"), "今天天气很好。");
     EXPECT_EQ(proc.postProcess("今天，嗯，天气很好。"), "今天，天气很好。");
     EXPECT_EQ(proc.postProcess("呃呃我觉得可以。"), "我觉得可以。");
-    EXPECT_EQ(proc.postProcess("好的嗯。"), "好的。");
-    EXPECT_EQ(proc.postProcess("啊，我知道了。"), "我知道了。");
+    EXPECT_EQ(proc.postProcess("好的嗯。"), "好的");
+    EXPECT_EQ(proc.postProcess("啊，我知道了。"), "我知道了");
     EXPECT_EQ(proc.postProcess("好的，啊。"), "好的，");
 }
 
@@ -165,8 +165,88 @@ TEST_F(TextPostProcessorTest, FillerRemovalOnlyForChinese) {
     EXPECT_EQ(proc.postProcess("嗯、今日は天気がいい。"), "嗯、今日は天気がいい。");
 }
 
+// Qwen3-ASR 首音节被削时会把首字吐成标点，不能原样打进前台窗口
+TEST_F(TextPostProcessorTest, LeadingPunctuationFromTheRecognizerIsDropped) {
+    TextPostProcessor proc;
+    proc.setLanguage("zh");
+    EXPECT_EQ(proc.postProcess("，今天天气很好。"), "今天天气很好。");
+    EXPECT_EQ(proc.postProcess("。。 我觉得可以"), "我觉得可以。");
+    EXPECT_EQ(proc.postProcess("、好的。"), "好的");
+    proc.setLanguage("en");
+    EXPECT_EQ(proc.postProcess(", so we went home."), "so we went home.");
+    EXPECT_EQ(proc.postProcess("... and then"), "and then.");
+}
+
+TEST_F(TextPostProcessorTest, LeadingPunctuationIsDroppedInFileModeToo) {
+    TextPostProcessor file;
+    file.setAutoPunctuation(false);
+    file.setLanguage("ja");
+    EXPECT_EQ(file.postProcess("、今日は天気がいい。"), "今日は天気がいい。");
+}
+
+TEST_F(TextPostProcessorTest, LegitimateLeadingMarksAreKept) {
+    TextPostProcessor proc;
+    proc.setLanguage("es");
+    EXPECT_EQ(proc.postProcess("¿Qué hora es?"), "¿Qué hora es?");
+    proc.setLanguage("en");
+    EXPECT_EQ(proc.postProcess("\"Hello,\" he said."), "\"Hello,\" he said.");
+    EXPECT_EQ(proc.postProcess(".5 liters of water."), ".5 liters of water.");
+}
+
+// 阿拉伯语/印地语等的字母和句首合法字符不受影响，它们自己的标点也照剥
+TEST_F(TextPostProcessorTest, NonCjkScriptsKeepTheirLettersAndLoseOnlyLeadingMarks) {
+    TextPostProcessor proc;
+    proc.setLanguage("ar");
+    EXPECT_EQ(proc.postProcess(QString::fromUtf8("مرحبا بالعالم.")), QString::fromUtf8("مرحبا بالعالم."));
+    EXPECT_EQ(proc.postProcess(QString::fromUtf8("، مرحبا بالعالم.")), QString::fromUtf8("مرحبا بالعالم."));
+    EXPECT_EQ(proc.postProcess(QString::fromUtf8("؟ كيف حالك؟")), QString::fromUtf8("كيف حالك؟"));
+    proc.setLanguage("hi");
+    EXPECT_EQ(proc.postProcess(QString::fromUtf8("। नमस्ते दुनिया।")), QString::fromUtf8("नमस्ते दुनिया।"));
+    proc.setLanguage("ru");
+    EXPECT_EQ(proc.postProcess(QString::fromUtf8("— Привет, мир.")), QString::fromUtf8("— Привет, мир."));
+}
+
+TEST_F(TextPostProcessorTest, PunctuationOnlyResultBecomesEmpty) {
+    TextPostProcessor proc;
+    proc.setLanguage("zh");
+    EXPECT_TRUE(proc.postProcess("。").isEmpty());
+    EXPECT_TRUE(proc.postProcess("，。").isEmpty());
+}
+
 TEST_F(TextPostProcessorTest, PureFillerBecomesEmpty) {
     TextPostProcessor proc;
     proc.setLanguage("zh");
     EXPECT_TRUE(proc.postProcess("嗯。").isEmpty());
+}
+
+// 引号里的「嗯」「啊」是台词，删了会留下“。”（Utterance #8 实录）
+TEST_F(TextPostProcessorTest, FillersInsideQuotesAreDialogueAndKept) {
+    TextPostProcessor proc;
+    proc.setLanguage("zh");
+    EXPECT_EQ(proc.postProcess("蔡永龙抹挲着下巴，沉声说道：“嗯。”王平点了点头。"),
+              "蔡永龙抹挲着下巴，沉声说道：“嗯。”王平点了点头。");
+    EXPECT_EQ(proc.postProcess("王平很是随意地说道：“啊，一般扑街作者才会嘴硬。”"),
+              "王平很是随意地说道：“啊，一般扑街作者才会嘴硬。”");
+    EXPECT_EQ(proc.postProcess("嗯，他说：“嗯，好的。”然后，嗯，走了。"),
+              "他说：“嗯，好的。”然后，走了。");
+    EXPECT_EQ(proc.postProcess("他开口道：“嗯，"), "他开口道：“嗯，");
+}
+
+// --- 短语不补/剥默认句号 ---
+TEST_F(TextPostProcessorTest, ShortChinesePhraseGetsNoFullStop) {
+    TextPostProcessor proc;
+    EXPECT_EQ(proc.addAutoPunctuation("好的", "zh"), "好的");
+    EXPECT_EQ(proc.addAutoPunctuation("好的。", "zh"), "好的");
+    EXPECT_EQ(proc.addAutoPunctuation("没问题", "zh"), "没问题");
+    EXPECT_EQ(proc.addAutoPunctuation("你好吗", "zh"), "你好吗？");
+    EXPECT_EQ(proc.addAutoPunctuation("好啊", "zh"), "好啊！");
+    EXPECT_EQ(proc.addAutoPunctuation("我知道了", "zh"), "我知道了");
+    EXPECT_EQ(proc.addAutoPunctuation("我知道了吧", "zh"), "我知道了吧。");
+}
+
+TEST_F(TextPostProcessorTest, SingleEnglishWordGetsNoPeriod) {
+    TextPostProcessor proc;
+    EXPECT_EQ(proc.addAutoPunctuation("Okay", "en"), "Okay");
+    EXPECT_EQ(proc.addAutoPunctuation("Okay.", "en"), "Okay");
+    EXPECT_EQ(proc.addAutoPunctuation("Hello world", "en"), "Hello world.");
 }
