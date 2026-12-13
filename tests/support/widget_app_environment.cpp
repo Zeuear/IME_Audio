@@ -9,12 +9,12 @@ class WidgetAppEnvironment : public ::testing::Environment {
 public:
     void SetUp() override {
         if (!qApp) {
-#ifdef Q_OS_LINUX
-            // 无显示器的环境（如 CI）没有 xcb 可连，改用离屏平台，否则每个用例启动即失败
-            if (qEnvironmentVariableIsEmpty("DISPLAY") && qEnvironmentVariableIsEmpty("WAYLAND_DISPLAY")) {
+            // 默认离屏平台：控件 show() 不会在真桌面弹窗、QCursor::setPos 不会动真鼠标，
+            // 也不依赖显示器（CI）。要在真桌面上验证焦点/置顶等行为，设 IMEAUDIO_TEST_NATIVE=1
+            if (qEnvironmentVariableIntValue("IMEAUDIO_TEST_NATIVE") == 0
+                && qEnvironmentVariableIsEmpty("QT_QPA_PLATFORM")) {
                 qputenv("QT_QPA_PLATFORM", "offscreen");
             }
-#endif
             static int argc = 0;
             static char* argv[] = { nullptr };
             new QApplication(argc, argv);

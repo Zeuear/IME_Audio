@@ -35,6 +35,7 @@
 #include "ui/models/LiveCaptionModel.h"
 #include "ui/controls/HoverMenuButton.h"
 #include "ui/pages/LiveTranscriptWidget.h"
+#include "../support/native_desktop.h"
 
 // 界面 / 配置回归：不连真机，用合成鼠标事件和临时 ini 验证本轮改动的行为。
 // QApplication 由 support/widget_app_environment.cpp 提供。
@@ -548,6 +549,7 @@ TEST(HoverMenuButtonTest, ClickingTheButtonHidesThePopup) {
 }
 
 TEST(LiveTranscriptLayout, ToolbarHasMarginsAndPillStaysBetweenTheSideGroups) {
+    if (!nativeDesktopTests()) GTEST_SKIP() << "像素布局依赖真实平台字体度量，仅 IMEAUDIO_TEST_NATIVE=1 时运行";
     for (int width : { 900, 820 }) {
         LiveFixture f;
         f.live.resize(width, 520);
@@ -894,6 +896,7 @@ TEST(SettingsWindowLayout, TabBarStaysOutsideScrollAreas) {
 }
 
 TEST(LiveTranscriptLayout, LanguagePillSitsOnTheColumnDivider) {
+    if (!nativeDesktopTests()) GTEST_SKIP() << "像素布局依赖真实平台字体度量，仅 IMEAUDIO_TEST_NATIVE=1 时运行";
     LiveFixture f;
     auto* pill = f.live.findChild<QFrame*>("lang_pill");
     ASSERT_NE(pill, nullptr);

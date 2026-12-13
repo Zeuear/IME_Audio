@@ -20,6 +20,7 @@
 
 #include "config/ConfigManager.h"
 #include "ui/controls/ShortcutEdit.h"
+#include "../support/native_desktop.h"
 
 // 录制式快捷键输入框：用合成的鼠标/按键事件验证交互。
 // 用 F22/F23 + 三个修饰键做测试组合，几乎不会和真实软件的全局热键冲突。
@@ -213,6 +214,7 @@ TEST(ShortcutEdit, RecordingReleasesTheOldComboAndRegistersTheNewOne) {
 #ifndef Q_OS_WIN
     GTEST_SKIP() << "real key injection is Windows-only";
 #else
+    if (!nativeDesktopTests()) GTEST_SKIP() << "SendInput 会真按全局键，仅 IMEAUDIO_TEST_NATIVE=1 时运行";
     Harness h;
     int activated = 0;
     QObject::connect(&h.edit, &ShortcutEdit::hotkeyActivated, &h.edit, [&]() { ++activated; });
@@ -246,6 +248,7 @@ TEST(ShortcutEdit, EscapeWhileRecordingRestoresTheOldHotkey) {
 #ifndef Q_OS_WIN
     GTEST_SKIP() << "real key injection is Windows-only";
 #else
+    if (!nativeDesktopTests()) GTEST_SKIP() << "SendInput 会真按全局键，仅 IMEAUDIO_TEST_NATIVE=1 时运行";
     Harness h;
     int activated = 0;
     QObject::connect(&h.edit, &ShortcutEdit::hotkeyActivated, &h.edit, [&]() { ++activated; });
