@@ -73,6 +73,8 @@
 - **mode** — "all" 表示所有场合使用；"replace" 表示在 postProcess 中直接替换；
   "ai" 表示传给 LLM 作为字典；"hotword" 表示传给 ASR 热词。一个 TermItem 可以
   同时属于多个 mode。
+- **术语同音纠错** — 识别结果里读音与某个术语相同或相近、写法却不同的片段，换成该术语的正确写法。
+  ≠ Replace Rules：后者只匹配用户事先写明的错误写法。≠ HotwordSelector：后者在识别前挑热词，不改文字。
 - **applyReplaceRules** — 静态方法：解析 `wrong=>correct;...` 字符串，按 wrong
   长度降序排序，占位符法一次性替换，避免二次替换。
 - **HotwordSelector** — 按读音从词典里挑出和一句话最相关的热词（services/hotword/）。输入是实时字幕对这句的流式文字，
