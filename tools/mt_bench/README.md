@@ -51,3 +51,17 @@ export MT_BENCH_DATA=/d/mt_bench                                  # 见下方"Do
 - Bergamot 在 Windows 上没有预编译包，集成要自己编译 bergamot-translator，**这是最大的未知**。
 - 许可：Bergamot 引擎 MPL-2.0，Firefox 翻译模型 MPL-2.0（Mozilla 官方自述），均可与 AGPL-3.0 并存；
   NLLB-200 是 CC-BY-NC，不能用。训练语料的许可 Mozilla 没有声明。
+
+## 流水线评测（eval_pipeline.py）
+
+评"文件转录里怎么切、怎么送给翻译模型"，不是评模型。同一批文本、同一个 Ollama 模型，只换策略：
+B0 现状（字幕段独立翻译、无标点）/ S1 补标点后按整句翻译 / S2 草稿+定稿 / O 上限（真标点真分句）。
+指标：BLEU、chrF、首次看到的译文质量、调用次数与占用秒数、首次出译文与定稿的延迟（按实测耗时仿真单 worker 串行队列，`--asr-sec` 控制识别速度）。
+
+```bash
+../asr_bench/.venv/Scripts/python.exe eval_pipeline.py --model hf.co/IndexTeam/Index-Translate-9B-GGUF:Q4_K_M --tag idx9B --pair en-zh-Hans --blocks 30 --asr-sec 1.0
+```
+
+- 输入是模拟的：FLORES 去标点后按 VAD 习惯随机切段，停顿信号带噪声；不是真实音频，改流水线后仍需用真实音频复核。
+- 标点用 app 自带的 ct-transformer 模型（`app/Release/sherpa/punct-zh-en/model.onnx`，需先在 app 里下载）。
+- 译文缓存在 `results/pipeline_cache_<tag>.json`；改了 prompt 要删缓存。
