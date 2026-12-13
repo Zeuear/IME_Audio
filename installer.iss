@@ -1,6 +1,6 @@
 [Setup]
-AppName=ImeAudio (语音输入助手)
-AppVersion=1.0.1
+AppName=ImeAudio
+AppVersion=2.0.5
 DefaultDirName={userpf}\IME Audio
 DefaultGroupName=IME Audio
 OutputDir=dist\Installer
