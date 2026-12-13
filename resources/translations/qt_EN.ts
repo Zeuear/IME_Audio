@@ -2755,6 +2755,10 @@
         <translation>Leave empty to use the default (http://localhost:11434)</translation>
     </message>
     <message>
+        <source>Leave empty to use the default (https://generativelanguage.googleapis.com/v1beta/models/)</source>
+        <translation>Leave empty to use the default (https://generativelanguage.googleapis.com/v1beta/models/)</translation>
+    </message>
+    <message>
         <location filename="../../src/app/MainWin.cpp" line="1713"/>
         <source>Recognition</source>
         <translation>Recognition</translation>

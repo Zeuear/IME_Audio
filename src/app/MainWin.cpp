@@ -1746,6 +1746,7 @@ void MainWin::updateAiEngineUi() {
     setVisible({ ui->label_13, ui->api_key_edit }, !local && !ollama);
     ui->api_url_edit->setPlaceholderText(ollama ? tr("Leave empty to use the default (http://localhost:11434)")
                                          : openWebUi ? tr("Open WebUI address, e.g. https://127.0.0.1:8081")
+                                         : engine == AiEngine::Gemini ? tr("Leave empty to use the default (https://generativelanguage.googleapis.com/v1beta/models/)")
                                                      : QString());
     ui->allow_self_signed_checkbox->setVisible(openWebUi);
     setEnabled({ ui->ai_model_comb, ui->label_14 }, caps.canFetchModels);
