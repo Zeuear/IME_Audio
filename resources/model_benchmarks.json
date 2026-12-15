@@ -6869,6 +6869,32 @@
     "wer": 0.9694,
     "n": 99
    }
+  },
+  "Haitian Creole": {
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12": {
+    "score": 78.0,
+    "rtf": 0.589,
+    "metric": "wer",
+    "cer": 0.0535,
+    "wer": 0.2196,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12": {
+    "score": 70.7,
+    "rtf": 0.2,
+    "metric": "wer",
+    "cer": 0.0541,
+    "wer": 0.2926,
+    "n": 93
+   },
+   "csukuangfj/sherpa-onnx-whisper-base": {
+    "score": 0.0,
+    "rtf": 0.179,
+    "metric": "wer",
+    "cer": 0.7072,
+    "wer": 1.275,
+    "n": 93
+   }
   }
  },
  "datasets": {
@@ -6881,7 +6907,8 @@
   "Yiddish": "Common Voice 17（全部约 50 句）",
   "Basque": "Common Voice 17",
   "Albanian": "Common Voice 17",
-  "Sinhala": "OpenSLR 52 test"
+  "Sinhala": "OpenSLR 52 test",
+  "Haitian Creole": "CMU Haitian Creole test"
  },
  "scenario_method": {
   "version": 1,

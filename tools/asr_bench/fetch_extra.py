@@ -37,6 +37,7 @@ class Source:
     split: str = "test"
     text: str = ""     # rows / wds：文本字段名
     label: str = ""    # 写进报告的数据集名称
+    max_words: int = 0  # rows：只取不超过这么多词的句子（凑短句场景），逐页扫全集
 
 
 # 目录名 -> 来源；目录名同时是 langs.py 里 Lang.fleurs 的取值
@@ -73,6 +74,15 @@ SOURCES: dict[str, Source] = {
     "shrutilipi_sa": Source("rows", "surajp/shrutilipi_sanskrit", "default", "train", "transcriptions",
                             "Shrutilipi Sanskrit (CC BY 4.0)"),
     "afrivoice_mg": Source("wds", "Professor/malagasy-speech-data", text="text", label="AfriVoice Malagasy (CC BY 4.0)"),
+    # 2010 年 CMU 朗读语料，句子多出自圣经；许可允许无限制使用和再分发
+    "cmu_ht": Source("rows", "phatjmo/cmu_haitian", "default", "test", "transcription",
+                     "CMU Haitian Creole test"),
+    # 同一测试集里的短句（≤6 词，全集约 50 句），供场景基准的短句场景
+    "cmu_ht_short": Source("rows", "phatjmo/cmu_haitian", "default", "test", "transcription",
+                           "CMU Haitian Creole test（短句）", max_words=6),
+    # 与 CMU 无关的口语录音（MIT），只有 train 30 句
+    "zilora_ht": Source("rows", "ZiloraSystems/zilora-haitian-creole-speech", "default", "train", "transcription",
+                        "Zilora Haitian Creole (MIT)"),
 }
 
 
@@ -132,14 +142,16 @@ def _fetch_rows(out: Path, src: Source, n: int) -> list[tuple[str, str]]:
     total = json.loads(_get(q(0, 1)))["num_rows_total"]
     # 分 15 段、每段取连续若干行：既覆盖不同说话人，请求数也少（逐行请求会被限流）
     chunks, per = 15, -(-(n + n // 4) // 15)
+    if src.max_words:
+        chunks, per = -(-total // 100), 100
     got = []
     for c in range(chunks):
-        off0 = c * total // chunks
+        off0 = c * total // chunks if not src.max_words else c * 100
         for item in json.loads(_get(q(off0, per)))["rows"]:
             row, off = item["row"], item["row_idx"]
             text = (row.get(src.text) or "").strip()
             audio = row["audio"][0]["src"] if isinstance(row["audio"], list) else row["audio"]["src"]
-            if not text:
+            if not text or (src.max_words and len(text.split()) > src.max_words):
                 continue
             name = f"{off:06d}.wav"
             if _save_wav(out, name, _get(audio)) <= MAX_SEC:

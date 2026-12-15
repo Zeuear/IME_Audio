@@ -10,13 +10,16 @@
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Nepali | IndicConformer multi ne † | **74.9** | 6.9% | 25.1% | 0.179 | 2.1s | 0 | 93 | 27 |
 | Nepali | Omnilingual 1B v2 † | **68.6** | 7.8% | 31.4% | 1.714 | 8.0s | 0 | 93 | 27 |
+| Haitian Creole | Omnilingual 1B | **78.0** | 5.3% | 22.0% | 0.589 | 5.8s | 0 | 93 | 7 |
+| Haitian Creole | Omnilingual 1B v2 † | **77.5** | 5.9% | 22.5% | 0.775 | 3.4s | 0 | 93 | 7 |
+| Haitian Creole | Omnilingual 300M | **70.7** | 5.4% | 29.3% | 0.200 | 1.5s | 0 | 93 | 7 |
+| Haitian Creole | Whisper base | **0.0** | 70.7% | 127.5% | 0.179 | 0.8s | 0 | 93 | 7 |
 
 † 软件中尚未提供（新语种候选，或如 FireRed 在 SherpaConfig.cpp 中被注释），仅作参考。
 
 ## 未测试
 
 - **Hawaiian**：FLEURS 无此语种公开测试集，暂无稳定可下载的开源测试集
-- **Haitian Creole**：FLEURS 无此语种公开测试集，暂无稳定可下载的开源测试集
 - **Latin**：FLEURS 无此语种公开测试集，暂无稳定可下载的开源测试集
 
 ## 各组合错误最多的样例

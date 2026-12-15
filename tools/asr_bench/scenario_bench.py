@@ -47,6 +47,8 @@ CORPORA = {
     "Portuguese": ["pt_br", "cv_pt"],
     "Russian": ["ru_ru", "cv_ru"],
     "Nepali": ["ne_np", "cv_ne"],
+    # CMU 测试集长句几乎没有短句，短句另取；Zilora 为与 CMU 无关的口语录音
+    "Haitian Creole": ["cmu_ht", "cmu_ht_short", "zilora_ht"],
 }
 # 中英混说场景只对"句中常夹英文单词"的语种有意义
 MIXED_LANGS = {"Chinese", "Cantonese", "Japanese", "Korean"}

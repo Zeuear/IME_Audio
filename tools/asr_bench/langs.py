@@ -155,9 +155,9 @@ LANGS: dict[str, Lang] = {
     "Sinhala":    Lang("slr52_si", "wer", _WO, new=True, dataset="OpenSLR 52 test"),
     "Sundanese":  Lang("slr36_su", "wer", _WO, new=True, dataset="OpenSLR 36 test"),
     "Norwegian Nynorsk": Lang("cv_nn", "wer", ["whisper-base"], new=True, dataset="Common Voice 17"),
-    # 找不到可下载的开放测试集（Common Voice 海地克里奥尔语只有 5 句）
+    "Haitian Creole": Lang("cmu_ht", "wer", _WO, new=True, dataset="CMU Haitian Creole test"),
+    # 找不到可下载的开放测试集
     "Hawaiian":   Lang(None, "wer", _WO, _NOSET, new=True),
-    "Haitian Creole": Lang(None, "wer", _WO, _NOSET, new=True),
     "Latin":      Lang(None, "wer", _WO, _NOSET, new=True),
 }
 
@@ -190,7 +190,7 @@ _ALT = {
     "Mongolian": ["dolphin-small", "omnilingual-v2-1b"],
     "Amharic": ["omnilingual-v2-1b"], "Luxembourgish": ["omnilingual-v2-1b"], "Maori": ["omnilingual-v2-1b"],
     "Occitan": ["omnilingual-v2-1b"], "Somali": ["omnilingual-v2-1b"], "Yoruba": ["omnilingual-v2-1b"],
-    "Irish": ["omnilingual-v2-1b"],
+    "Irish": ["omnilingual-v2-1b"], "Haitian Creole": ["omnilingual-v2-1b", "whisper-small-ht", "whisper-small-ht-mk", "whisper-medium-ht"],
     # HF 上 sherpa 格式的菲律宾语专用模型只有现用的 NeMo FastConformer，补测通用大模型
     "Tagalog": ["omnilingual-v2-1b", "whisper-turbo"],
     # 格鲁吉亚/亚美尼亚：sherpa 格式只有 NeMo 专用模型和 Omnilingual，补测 v2
@@ -359,6 +359,15 @@ MODELS: dict[str, Model] = {
     "parakeet-rnnt-da": Model("Sporer/sherpa-onnx-parakeet-rnnt-110m-da-dk-int8", "transducer", _TR_INT8, 4, "Parakeet RNNT 110M da"),
     "parakeet-tdt-lt": Model("Sporer/sherpa-onnx-parakeet-tdt-0.6b-lt-v4-int8", "transducer", _TR_INT8, 4, "Parakeet TDT 0.6B lt"),
     "kb-whisper-small-sv": Model("Sporer/sherpa-onnx-kb-whisper-small-int8", "whisper", _w_plain(), 2, "KB-Whisper small sv"),
+    # 海地克里奥尔语微调 Whisper，经 export_hf_whisper.py 从 HF 导出；本地目录，未上传
+    "whisper-small-ht": Model("Sporer/sherpa-onnx-whisper-small-haitian-int8", "whisper", _w_plain(), 2,
+                              "Whisper small ht (ZeeshanGeoPk)", in_app=False, kw={"language": "ht"}),
+    # CC BY-NC-SA，不能放进软件，只作对照
+    "whisper-small-ht-mk": Model("Sporer/sherpa-onnx-whisper-small-haitian-misterkissi-int8", "whisper", _w_plain(), 2,
+                                 "Whisper small ht (misterkissi)", in_app=False, kw={"language": "ht"}),
+    # 用 CMU 训练集训练，CMU 测试分偏高，只作对照
+    "whisper-medium-ht": Model("Sporer/sherpa-onnx-whisper-medium-haitian-phatjmo-int8", "whisper", _w_plain(), 2,
+                               "Whisper medium ht (phatjmo)", in_app=False, kw={"language": "ht"}),
     "nemo-fc-hr": Model("Sporer/sherpa-onnx-stt-hr-fastconformer-hybrid-large-pc-int8", "transducer", _TR_INT8, 4, "NeMo FastConformer hr"),
     "indic600-ne": Model("Sporer/sherpa-onnx-indic-conformer-600m-ctc-ne-int8", "nemo_ctc", _CTC_INT8, 4, "IndicConformer 600M CTC ne"),
     # Indic-Transcribe Canary：src/tgt 传 "en"，tokens 里 <|en|> 已对应尼泊尔语（sherpa C++ 只认 en/es/de/fr）
@@ -570,9 +579,10 @@ def create_recognizer(key: str, models_root, language: str = ""):
         return so.OnlineRecognizer.from_t_one_ctc(tokens=f["tokens"], model=f["model"], num_threads=t), True
     if m.arch == "whisper":
         # C++ 的 OfflineWhisperModelConfig.language 默认空串（自动识别语言），
-        # Python 包装默认 "en"，这里必须显式传空串才与软件一致
-        return R.from_whisper(encoder=f["encoder"], decoder=f["decoder"], tokens=f["tokens"], language="",
-                              num_threads=t), False
+        # Python 包装默认 "en"，这里必须显式传空串才与软件一致。
+        # 单语种微调模型在 kw 里固定语言：软件按当前语言传代码，选中该语种时就是它
+        return R.from_whisper(encoder=f["encoder"], decoder=f["decoder"], tokens=f["tokens"],
+                              language=m.kw.get("language", ""), num_threads=t), False
     if m.arch == "moonshine":
         return R.from_moonshine(preprocessor=f["preprocessor"], encoder=f["encoder"],
                                 uncached_decoder=f["uncached_decoder"], cached_decoder=f["cached_decoder"],
