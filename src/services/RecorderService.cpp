@@ -174,7 +174,8 @@ bool AudioRecorderService::openMicrophone()
     format.setSampleFormat(m_config.audio.bitsPerSample == 8 ? QAudioFormat::UInt8 : QAudioFormat::Int16);
 
     const QAudioDevice device = findDevice(QMediaDevices::audioInputs(),
-        QMediaDevices::defaultAudioInput(), m_config.audio.deviceName);
+        QMediaDevices::defaultAudioInput(),
+        m_deviceOverride.isEmpty() ? m_config.audio.deviceName : m_deviceOverride);
 
     LOG_DEBUG(QString("Recorder | input device: %1 (id=%2, null=%3), configured name='%4'")
                   .arg(device.description(), QString::fromUtf8(device.id())).arg(device.isNull()).arg(m_config.audio.deviceName));

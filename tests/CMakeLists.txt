@@ -71,6 +71,9 @@ set(TEST_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/single_instance_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/live_caption_model_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/hotword_selector_test.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/unit/tts_test.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/unit/virtual_cable_test.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/unit/homophone_matcher_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/ordered_results_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/settings_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/hotkey_persistence_test.cpp
@@ -79,6 +82,7 @@ set(TEST_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/snippet_store_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/google_sheets_parse_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/dictation_pipeline_test.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/unit/utterance_joiner_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/audio_normalizer_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/segment_padding_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/transcript_line_model_test.cpp
@@ -144,7 +148,11 @@ set(TEST_DEPS
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/BatchImportDialog.h
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/hotword/PinyinTable.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/hotword/HotwordSelector.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/hotword/HomophoneMatcher.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/TextPostProcessor.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/tts/PcmConvert.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/tts/TtsVoices.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/call/VirtualCable.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/audio/AudioNormalizer.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/utils/ExtractTool.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/utils/AppPaths.cpp
@@ -194,6 +202,7 @@ set(TEST_DEPS
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/utils/ProcessManager.h
     # 平台解耦的系统音频端点控制器（纯 C++，Win 下用 Core Audio COM）
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/WorkflowManager.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/UtteranceJoiner.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/utils/Logger.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/interfaces/workflow_interfaces.h
     # 神经标点：SherpaPunctuator 封装 + SherpaConfig 的 shouldUseNeuralPunct 判定

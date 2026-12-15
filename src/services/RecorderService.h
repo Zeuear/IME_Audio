@@ -24,6 +24,9 @@ public:
     ~AudioRecorderService() override;
 
     bool startListening() override;
+
+    // 系统默认麦克风被通话场景换成虚拟声卡时，仍录指定的真实麦克风；空串取消
+    void setDeviceOverride(const QString& name) { m_deviceOverride = name; }
     void stopListening() override;
     void pause() override;
     void resume() override;
@@ -54,6 +57,7 @@ private slots:
     void onCarryOver(int carryMs) { m_carryMs = carryMs; }
 
 private:
+    QString m_deviceOverride;
     bool ensureMicrophonePermission();
     bool ensureSegmenterReady();
     bool openMicrophone();

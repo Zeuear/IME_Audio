@@ -2996,6 +2996,26 @@
         <source>Delete every downloaded recognition model? They will have to be downloaded again.</source>
         <translation>Delete every downloaded recognition model? They will have to be downloaded again.</translation>
     </message>
+    <message>
+        <source>Output Device</source>
+        <translation>Output Device</translation>
+    </message>
+    <message>
+        <source>Call Scene</source>
+        <translation>Call Scene</translation>
+    </message>
+    <message>
+        <source>Daily</source>
+        <translation>Daily</translation>
+    </message>
+    <message>
+        <source>Translation only</source>
+        <translation>Translation only</translation>
+    </message>
+    <message>
+        <source>Voice + translation</source>
+        <translation>Voice + translation</translation>
+    </message>
 </context>
 <context>
     <name>ModelInfoDelegate</name>
@@ -4447,6 +4467,89 @@ May output empty or wrong-language text</translation>
         <location filename="../../src/services/media/YtDlpManager.cpp" line="254"/>
         <source>Downloading media component... %1%</source>
         <translation>Downloading media component... %1%</translation>
+    </message>
+</context>
+<context>
+    <name>VoiceOutputCard</name>
+    <message>
+        <source>Extracting...</source>
+        <translation>Extracting...</translation>
+    </message>
+    <message>
+        <source>Downloading %1%</source>
+        <translation>Downloading %1%</translation>
+    </message>
+    <message>
+        <source>No voice is available for the target language</source>
+        <translation>No voice is available for the target language</translation>
+    </message>
+    <message>
+        <source>This voice is not downloaded yet</source>
+        <translation>This voice is not downloaded yet</translation>
+    </message>
+    <message>
+        <source>System default</source>
+        <translation>System default</translation>
+    </message>
+    <message>
+        <source>Voice output</source>
+        <translation>Voice output</translation>
+    </message>
+    <message>
+        <source>Speech engine</source>
+        <translation>Speech engine</translation>
+    </message>
+    <message>
+        <source>Local (offline)</source>
+        <translation>Local (offline)</translation>
+    </message>
+    <message>
+        <source>Voice language</source>
+        <translation>Voice language</translation>
+    </message>
+    <message>
+        <source>Follow target language</source>
+        <translation>Follow target language</translation>
+    </message>
+    <message>
+        <source>Voice</source>
+        <translation>Voice</translation>
+    </message>
+    <message>
+        <source>Speaker number</source>
+        <translation>Speaker number</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>Speed</translation>
+    </message>
+    <message>
+        <source>Output device</source>
+        <translation>Output device</translation>
+    </message>
+    <message>
+        <source>To let the other side of a call hear it, use the call scene buttons under Output Device in basic settings.</source>
+        <translation>To let the other side of a call hear it, use the call scene buttons under Output Device in basic settings.</translation>
+    </message>
+    <message>
+        <source>Read translated dictation aloud. Requires translation to be on. With speakers, the microphone may pick the speech up again.</source>
+        <translation>Read translated dictation aloud. Requires translation to be on. With speakers, the microphone may pick the speech up again.</translation>
+    </message>
+    <message>
+        <source>Type text to try the voice</source>
+        <translation>Type text to try the voice</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Download</translation>
+    </message>
+    <message>
+        <source>Try</source>
+        <translation>Try</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Stop</translation>
     </message>
 </context>
 </TS>

@@ -25,6 +25,7 @@
 #include "config/AppConfig.h"
 #include "services/WorkflowManager.h"
 #include "services/RecorderService.h"
+#include "services/call/CallSceneController.h"
 #include "services/TranscriptionService.h"
 #include "services/TextPolishService.h"
 #include "services/TranslationService.h"
@@ -132,7 +133,8 @@ void MainWin::alignSettingsCards()
 
     alignColumns({ ui->device_card_layout, ui->recording_card_layout,
                    ui->live_caption_card_layout, ui->shortcut_card_layout, ui->mouse_hold_card_layout }, { 0 });
-    alignColumns({ ui->ai_service_card_layout, ui->polish_card_layout, ui->translate_card_layout }, { 0, 2 });
+    alignColumns({ ui->ai_service_card_layout, ui->polish_card_layout, ui->translate_card_layout,
+                     ui->voice_card->grid() }, { 0, 2 });
 }
 
 void MainWin::initialize() {
@@ -546,6 +548,14 @@ void MainWin::setupUiConnections(){
                 m_liveShownText = finalText;
                 m_liveShownValid = true;
             });
+    ui->voice_card->setServices(m_networkManager, ui->output_equ_comb);
+    setupCallSceneUi();
+    connect(m_workflow, &WorkflowManager::utteranceTranslated, this,
+            [this](quint64, const QString& source, const QString& finalText) {
+                ui->voice_card->speakTranslation(source, finalText);
+            });
+    connect(ui->voice_card, &VoiceOutputCard::errorOccurred, this,
+            [this](const QString& title, const QString& cause) { notify(NotifyLevel::Error, title, cause); });
     connect(m_workflow, &WorkflowManager::transcriptionResultReady,
             m_transcriptWidget, [this](const QString& text) {
                 const bool alreadyShown = m_liveShownValid && m_liveShownText == text;
@@ -1647,6 +1657,7 @@ void MainWin::updateTranslationUi() {
     if (!m_translationInstaller) return;
     const bool local = selectedAiEngine() == AiEngine::Local;
     const bool transOn = ui->translate_enabled_checkbox->isChecked();
+    ui->voice_card->setTargetLanguage(languageCodeForStored(ui->translate_language_comb->currentData().toString()));
 
     const QString from = resolveSourceCode(ui->translate_source_comb->currentData().toString(), recognitionLanguageCode());
     const TranslationRoute route = currentTranslationRoute();
@@ -2362,6 +2373,62 @@ void MainWin::onQuitApplication()
     qApp->exit(0);
 }
 
+
+void MainWin::setupCallSceneUi()
+{
+    m_callScene = new CallSceneController(this);
+    connect(m_callScene, &CallSceneController::errorOccurred, this,
+            [this](const QString& title, const QString& cause) { notify(NotifyLevel::Error, title, cause); });
+    connect(m_callScene, &CallSceneController::sceneChanged, this, &MainWin::applyCallScene);
+    connect(ui->scene_daily_btn, &QPushButton::clicked, this, [this]() { switchCallScene(CallScene::Daily); });
+    connect(ui->scene_translation_btn, &QPushButton::clicked, this,
+            [this]() { switchCallScene(CallScene::TranslationOnly); });
+    connect(ui->scene_voice_btn, &QPushButton::clicked, this,
+            [this]() { switchCallScene(CallScene::VoiceAndTranslation); });
+    if (!CallSceneController::supported()) {
+        ui->scene_translation_btn->setEnabled(false);
+        ui->scene_voice_btn->setEnabled(false);
+    }
+}
+
+void MainWin::switchCallScene(CallScene scene)
+{
+    if (scene != CallScene::Daily && !ui->voice_card->isVoiceReady()) {
+        notify(NotifyLevel::Error, QStringLiteral("无法切换通话场景"),
+               QStringLiteral("请先在“AI 增强”页的“语音输出”里下载目标语言的音色"));
+        applyCallScene(m_callScene->scene());
+        return;
+    }
+    const bool fromDaily = m_callScene->scene() == CallScene::Daily;
+    if (fromDaily && scene != CallScene::Daily) {
+        m_translateBeforeCall = ui->translate_enabled_checkbox->isChecked();
+        m_continuousBeforeCall = ui->autiomatic_monitoring_checkbox->isChecked();
+    }
+    m_callScene->setScene(scene, ui->recording_equ_comb->currentText());
+}
+
+void MainWin::applyCallScene(CallScene scene)
+{
+    const bool inCall = scene != CallScene::Daily;
+    ui->scene_daily_btn->setChecked(!inCall);
+    ui->scene_translation_btn->setChecked(scene == CallScene::TranslationOnly);
+    ui->scene_voice_btn->setChecked(scene == CallScene::VoiceAndTranslation);
+
+    const bool wasInCall = !ui->output_equ_comb->isEnabled();
+    ui->output_equ_comb->setEnabled(!inCall);
+    m_recorderService->setDeviceOverride(m_callScene->microphone());
+    ui->voice_card->setCallDevice(m_callScene->playbackDevice());
+
+    // 通话时文字不能打进前台窗口（多半是聊天框）
+    m_workflow->setInjectEnabled(!inCall && m_transcriptWidget->injectToForeground());
+    if (inCall) {
+        ui->translate_enabled_checkbox->setChecked(true);
+        ui->autiomatic_monitoring_checkbox->setChecked(true);
+    } else if (wasInCall) {
+        ui->translate_enabled_checkbox->setChecked(m_translateBeforeCall);
+        ui->autiomatic_monitoring_checkbox->setChecked(m_continuousBeforeCall);
+    }
+}
 
 void MainWin::setupLanguageCombo()
 {

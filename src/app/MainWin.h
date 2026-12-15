@@ -22,6 +22,8 @@ class UpdateManager;
 class OllamaClient;
 class ConfigManager;
 class AudioRecorderService;
+class CallSceneController;
+enum class CallScene;
 class TranscriptionService; 
 class WorkflowManager;
 class TermsLibraryManager;
@@ -222,6 +224,13 @@ private:
     DictionaryProfiles* m_dictionaries = nullptr;
     UpdateManager* m_updateManager = nullptr;
     AudioRecorderService *m_recorderService = nullptr;
+    CallSceneController* m_callScene = nullptr;
+    // 进通话场景前的开关状态，回到日常时还原
+    bool m_translateBeforeCall = false;
+    bool m_continuousBeforeCall = false;
+    void setupCallSceneUi();
+    void switchCallScene(CallScene scene);
+    void applyCallScene(CallScene scene);
     TranscriptionService *m_transcriptionService = nullptr;
 
     WorkflowManager *m_workflow = nullptr;

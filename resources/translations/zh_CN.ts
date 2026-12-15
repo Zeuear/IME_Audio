@@ -2996,6 +2996,26 @@
         <source>Delete every downloaded recognition model? They will have to be downloaded again.</source>
         <translation>删除所有已下载的识别模型吗？之后需要重新下载。</translation>
     </message>
+    <message>
+        <source>Output Device</source>
+        <translation>输出设备</translation>
+    </message>
+    <message>
+        <source>Call Scene</source>
+        <translation>通话场景</translation>
+    </message>
+    <message>
+        <source>Daily</source>
+        <translation>日常</translation>
+    </message>
+    <message>
+        <source>Translation only</source>
+        <translation>只发译文</translation>
+    </message>
+    <message>
+        <source>Voice + translation</source>
+        <translation>原声 + 译文</translation>
+    </message>
 </context>
 <context>
     <name>ModelInfoDelegate</name>
@@ -4447,6 +4467,89 @@ May output empty or wrong-language text</source>
         <location filename="../../src/services/media/YtDlpManager.cpp" line="254"/>
         <source>Downloading media component... %1%</source>
         <translation>正在下载媒体组件… %1%</translation>
+    </message>
+</context>
+<context>
+    <name>VoiceOutputCard</name>
+    <message>
+        <source>Extracting...</source>
+        <translation>正在解压...</translation>
+    </message>
+    <message>
+        <source>Downloading %1%</source>
+        <translation>下载中 %1%</translation>
+    </message>
+    <message>
+        <source>No voice is available for the target language</source>
+        <translation>目标语言暂无可用音色</translation>
+    </message>
+    <message>
+        <source>This voice is not downloaded yet</source>
+        <translation>该音色尚未下载</translation>
+    </message>
+    <message>
+        <source>System default</source>
+        <translation>系统默认</translation>
+    </message>
+    <message>
+        <source>Voice output</source>
+        <translation>语音输出</translation>
+    </message>
+    <message>
+        <source>Speech engine</source>
+        <translation>合成引擎</translation>
+    </message>
+    <message>
+        <source>Local (offline)</source>
+        <translation>本地（离线）</translation>
+    </message>
+    <message>
+        <source>Voice language</source>
+        <translation>音色语言</translation>
+    </message>
+    <message>
+        <source>Follow target language</source>
+        <translation>跟随目标语言</translation>
+    </message>
+    <message>
+        <source>Voice</source>
+        <translation>音色</translation>
+    </message>
+    <message>
+        <source>Speaker number</source>
+        <translation>说话人编号</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>语速</translation>
+    </message>
+    <message>
+        <source>Output device</source>
+        <translation>输出设备</translation>
+    </message>
+    <message>
+        <source>To let the other side of a call hear it, use the call scene buttons under Output Device in basic settings.</source>
+        <translation>要让通话对方听到，请使用基础设置里“输出设备”下方的通话场景按钮。</translation>
+    </message>
+    <message>
+        <source>Read translated dictation aloud. Requires translation to be on. With speakers, the microphone may pick the speech up again.</source>
+        <translation>朗读听写译文，需开启翻译。用扬声器外放时，麦克风可能把朗读声再录进去。</translation>
+    </message>
+    <message>
+        <source>Type text to try the voice</source>
+        <translation>输入文字试听音色</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>下载</translation>
+    </message>
+    <message>
+        <source>Try</source>
+        <translation>试听</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>停止</translation>
     </message>
 </context>
 </TS>

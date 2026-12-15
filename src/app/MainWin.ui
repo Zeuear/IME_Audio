@@ -172,51 +172,121 @@
                      </property>
                     </widget>
                    </item>
+                   <item row="2" column="0">
+                    <widget class="QLabel" name="output_equ_label">
+                     <property name="text">
+                      <string>Output Device</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="2" column="1" colspan="4">
+                    <widget class="QComboBox" name="output_equ_comb">
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                    </widget>
+                   </item>
                    <item row="3" column="0">
+                    <widget class="QLabel" name="call_scene_label">
+                     <property name="text">
+                      <string>Call Scene</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="3" column="1" colspan="4">
+                    <layout class="QHBoxLayout" name="call_scene_layout">
+       <item>
+        <widget class="QPushButton" name="scene_daily_btn">
+         <property name="text">
+          <string>Daily</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+          <property name="checked">
+           <bool>true</bool>
+          </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="scene_translation_btn">
+         <property name="text">
+          <string>Translation only</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="scene_voice_btn">
+         <property name="text">
+          <string>Voice + translation</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+                    </layout>
+                   </item>
+                   <item row="4" column="0">
                     <widget class="QLabel" name="grop_key_label">
                      <property name="text">
                       <string>Grop Key</string>
                      </property>
                     </widget>
                    </item>
-                   <item row="3" column="1" colspan="3">
+                   <item row="4" column="1" colspan="3">
                     <widget class="SecretLineEdit" name="grop_key_edit"/>
                    </item>
-                   <item row="3" column="4">
+                   <item row="4" column="4">
                     <widget class="QPushButton" name="grop_key_test_btn">
                      <property name="text">
                       <string>Test Key</string>
                      </property>
                     </widget>
                    </item>
-                   <item row="4" column="0">
+                   <item row="5" column="0">
                     <widget class="QLabel" name="gladia_key_label">
                      <property name="text">
                       <string>Gladia Key</string>
                      </property>
                     </widget>
                    </item>
-                   <item row="4" column="1" colspan="3">
+                   <item row="5" column="1" colspan="3">
                     <widget class="SecretLineEdit" name="gladia_key_edit"/>
                    </item>
-                   <item row="4" column="4">
+                   <item row="5" column="4">
                     <widget class="QPushButton" name="gladia_key_test_btn">
                      <property name="text">
                       <string>Test Key</string>
                      </property>
                     </widget>
                    </item>
-                   <item row="5" column="0">
+                   <item row="6" column="0">
                     <widget class="QLabel" name="gemini_key_label">
                      <property name="text">
                       <string>Gemini Key</string>
                      </property>
                     </widget>
                    </item>
-                   <item row="5" column="1" colspan="3">
+                   <item row="6" column="1" colspan="3">
                     <widget class="SecretLineEdit" name="gemini_key_edit"/>
                    </item>
-                   <item row="5" column="4">
+                   <item row="6" column="4">
                     <widget class="QPushButton" name="gemini_key_test_btn">
                      <property name="text">
                       <string>Test Key</string>
@@ -1319,6 +1389,13 @@
                  </widget>
                 </item>
                 <item>
+                 <widget class="VoiceOutputCard" name="voice_card">
+                  <property name="card" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+                <item>
                  <widget class="QLabel" name="pipeline_hint_label">
                   <property name="wordWrap">
                    <bool>true</bool>
@@ -1563,6 +1640,11 @@
  </widget>
  <layoutdefault spacing="6" margin="11"/>
  <customwidgets>
+  <customwidget>
+   <class>VoiceOutputCard</class>
+   <extends>QFrame</extends>
+   <header>ui/controls/VoiceOutputCard.h</header>
+  </customwidget>
   <customwidget>
    <class>FirewallCard</class>
    <extends>QFrame</extends>

@@ -1,0 +1,109 @@
+#include "SherpaTtsEngine.h"
+#include "c-api.h"
+#include "utils/Logger.h"
+
+#include <QDir>
+#include <QElapsedTimer>
+
+SherpaTtsEngine::SherpaTtsEngine(QObject* parent) : QObject(parent)
+{
+    m_pool.setMaxThreadCount(1);
+}
+
+SherpaTtsEngine::~SherpaTtsEngine()
+{
+    cancel();
+    m_pool.waitForDone();
+    unload();
+}
+
+void SherpaTtsEngine::synthesize(const Request& request)
+{
+    const quint64 generation = m_generation.load();
+    m_pool.start([this, request, generation]() { run(request, generation); });
+}
+
+void SherpaTtsEngine::cancel()
+{
+    ++m_generation;
+}
+
+void SherpaTtsEngine::unload()
+{
+    if (m_tts) SherpaOnnxDestroyOfflineTts(m_tts);
+    m_tts = nullptr;
+    m_loadedDir.clear();
+}
+
+bool SherpaTtsEngine::load(const QString& modelDir)
+{
+    if (m_tts && m_loadedDir == modelDir) return true;
+    unload();
+
+    const QDir dir(modelDir);
+    const QStringList models = dir.entryList({ "*.onnx" }, QDir::Files);
+    // 缺文件时 sherpa 会直接结束进程，必须自己先查
+    if (models.isEmpty() || !dir.exists("tokens.txt")) return false;
+
+    const QByteArray model = dir.filePath(models.first()).toUtf8();
+    const QByteArray tokens = dir.filePath("tokens.txt").toUtf8();
+    const QByteArray dataDir = dir.exists("espeak-ng-data") ? dir.filePath("espeak-ng-data").toUtf8() : QByteArray();
+    const QByteArray lexicon = dir.exists("lexicon.txt") ? dir.filePath("lexicon.txt").toUtf8() : QByteArray();
+
+    SherpaOnnxOfflineTtsConfig config{};
+    config.model.vits.model = model.constData();
+    config.model.vits.tokens = tokens.constData();
+    config.model.vits.data_dir = dataDir.constData();
+    config.model.vits.lexicon = lexicon.constData();
+    config.model.vits.noise_scale = 0.667f;
+    config.model.vits.noise_scale_w = 0.8f;
+    config.model.vits.length_scale = 1.0f;
+    config.model.num_threads = 2;
+    config.model.provider = "cpu";
+    config.max_num_sentences = 1;
+
+    m_tts = SherpaOnnxCreateOfflineTts(&config);
+    if (!m_tts) return false;
+    m_loadedDir = modelDir;
+    return true;
+}
+
+void SherpaTtsEngine::run(const Request& request, quint64 generation)
+{
+    if (generation != m_generation.load()) return;
+
+    if (!load(request.modelDir)) {
+        LOG_ERROR(QString("TTS model load failed: %1").arg(request.modelDir));
+        emit failed(QStringLiteral("语音模型加载失败，请删除后重新下载（部分平台的运行库不含语音合成）"));
+        return;
+    }
+
+    const int speakers = SherpaOnnxOfflineTtsNumSpeakers(m_tts);
+    const int speaker = request.speaker < speakers ? request.speaker : 0;
+
+    QElapsedTimer timer;
+    timer.start();
+    SherpaOnnxGenerationConfig generation_config{};
+    generation_config.sid = speaker;
+    generation_config.speed = request.speed;
+    generation_config.silence_scale = 0.2f;
+    const SherpaOnnxGeneratedAudio* audio = SherpaOnnxOfflineTtsGenerateWithConfig(
+        m_tts, request.text.toUtf8().constData(), &generation_config, nullptr, nullptr);
+
+    std::vector<float> samples;
+    int sampleRate = 0;
+    if (audio && audio->samples && audio->n > 0) {
+        samples.assign(audio->samples, audio->samples + audio->n);
+        sampleRate = audio->sample_rate;
+    }
+    if (audio) SherpaOnnxDestroyOfflineTtsGeneratedAudio(audio);
+
+    if (generation != m_generation.load()) return;
+    if (samples.empty()) {
+        LOG_WARN("TTS produced no audio");
+        emit failed(QStringLiteral("合成结果为空，请检查文字语言与音色是否一致"));
+        return;
+    }
+    LOG_INFO(QString("TTS synthesized %1 chars in %2 ms").arg(request.text.size()).arg(timer.elapsed()));
+    emit synthesized(samples, sampleRate, speakers);
+}
