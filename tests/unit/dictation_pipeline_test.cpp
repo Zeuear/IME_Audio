@@ -70,6 +70,7 @@ public:
     }
 
     QHash<QByteArray, QString> m_asr;
+    void setLanguage(const QString& lang) { m_post.setLanguage(lang); }
 
 private:
     void finish(const QString& raw, const QString& text) {
@@ -173,7 +174,7 @@ TEST_F(DictationPipelineTest, InjectToggleMidSessionKeepsEveryResult) {
     hear("a", "first one");
     wf->setInjectEnabled(true);
     hear("b", "second one");
-    EXPECT_EQ(injected, (QStringList{ "first one.", "second one." }));
+    EXPECT_EQ(injected, (QStringList{ "first one.", " second one." }));
     EXPECT_EQ(results, (QStringList{ "first one.", "second one." }));
 }
 
@@ -199,7 +200,28 @@ TEST_F(DictationPipelineTest, OutputKeepsSpeakingOrder) {
     hear("a", "first one");
     hear("b", "second one");
     hear("c", "third one");
-    EXPECT_EQ(injected, (QStringList{ "first one.", "second one.", "third one." }));
+    EXPECT_EQ(injected, (QStringList{ "first one.", " second one.", " third one." }));
+}
+
+// VAD 在句中停顿处切段：段尾句号扣下，下一句来时补逗号；停止录音时补回最后的句号。历史仍按句保留原结果
+TEST_F(DictationPipelineTest, ChineseUtterancesJoinWithCommaAndEndWithPeriodOnStop) {
+    asr->setLanguage("zh");
+    wf->start();
+    hear("a", QStringLiteral("便如潮水般。"));
+    hear("b", QStringLiteral("涌入我们的视野。"));
+    wf->stop();
+    EXPECT_EQ(injected, (QStringList{ QStringLiteral("便如潮水般"), QStringLiteral("，涌入我们的视野"), QStringLiteral("。") }));
+    EXPECT_EQ(results, (QStringList{ QStringLiteral("便如潮水般。"), QStringLiteral("涌入我们的视野。") }));
+}
+
+TEST_F(DictationPipelineTest, NewSessionDoesNotContinuePreviousSentence) {
+    asr->setLanguage("zh");
+    wf->start();
+    hear("a", QStringLiteral("第一次说的话。"));
+    wf->stop();
+    wf->start();
+    hear("b", QStringLiteral("第二次说的话。"));
+    EXPECT_EQ(injected, (QStringList{ QStringLiteral("第一次说的话"), QStringLiteral("。"), QStringLiteral("第二次说的话") }));
 }
 
 TEST_F(DictationPipelineTest, RecognitionFailureReportsErrorAndNextUtteranceStillWorks) {

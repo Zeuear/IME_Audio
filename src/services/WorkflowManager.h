@@ -1,12 +1,14 @@
 #ifndef WORKFLOWMANAGER_H
 #define WORKFLOWMANAGER_H
 
+#include <QElapsedTimer>
 #include <QObject>
 #include <QString>
 #include <QQueue>
 #include <functional>
 #include "config/AppConfig.h"
 #include "interfaces/workflow_interfaces.h"
+#include "UtteranceJoiner.h"
 
 enum class WorkflowState {
     Idle,
@@ -96,6 +98,16 @@ private:
     // 转录结果按提交顺序回来，出队即得到对应句子的 id
     QQueue<quint64> m_utteranceIds;
     quint64 m_nextUtteranceId = 0;
+
+    // 输出前按句间停顿接句；停顿与 m_utteranceIds 同序出入队
+    void injectJoined(const QString& text, int gapMs);
+    void finishJoin();
+    UtteranceJoiner m_joiner;
+    QQueue<int> m_utteranceGaps;
+    QElapsedTimer m_clock;
+    qint64 m_lastVoiceStopMs = -1;
+    int m_gapBeforeSpeechMs = -1;
+    bool m_speechStarted = false;   // 上一句交出后又检测到说话；否则是强制切段的后半句
     bool m_stopRequested = false;
     bool m_discarding = false;
 

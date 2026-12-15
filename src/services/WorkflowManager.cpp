@@ -48,7 +48,9 @@ void dumpUtterance(quint64 id, const QByteArray& pcm, int sampleRate, int channe
 
 }
 
-WorkflowManager::WorkflowManager(const AppConfig &config, QObject *parent) : QObject(parent), m_config(config) {}
+WorkflowManager::WorkflowManager(const AppConfig &config, QObject *parent) : QObject(parent), m_config(config) {
+    m_clock.start();
+}
 
 void WorkflowManager::initialize(IRecorder *recorder,
                                 ITranscription *transcription,
@@ -64,7 +66,13 @@ void WorkflowManager::initialize(IRecorder *recorder,
     connect(m_transcription, &ITranscription::transcriptionFinished, this, &WorkflowManager::onUtteranceTranscribed);
     connect(m_transcription, &ITranscription::transcriptionPending, this, &WorkflowManager::utterancePending);
     connect(m_transcription, &ITranscription::transcriptionTranslated, this, &WorkflowManager::utteranceTranslated);
-    connect(this, &WorkflowManager::transcriptionResultReady, this, &WorkflowManager::onInjectText);
+    // VAD 要静音满「断句静音时长」才报说话结束，实际停顿要把这段加回去
+    connect(m_recorder, &IRecorder::voiceStarted, this, [this]() {
+        m_gapBeforeSpeechMs = m_lastVoiceStopMs < 0
+            ? -1 : int(m_clock.elapsed() - m_lastVoiceStopMs) + m_config.audio.silenceTimeoutMs;
+        m_speechStarted = true;
+    });
+    connect(m_recorder, &IRecorder::voiceStopped, this, [this]() { m_lastVoiceStopMs = m_clock.elapsed(); });
 }
 
 void WorkflowManager::start() { startRecording(); }
@@ -104,6 +112,11 @@ void WorkflowManager::startRecording() {
     if (m_currentState != WorkflowState::Idle) return;
     LOG_DEBUG("Start Recording");
     m_stopRequested = false;
+    m_joiner.reset();
+    m_utteranceGaps.clear();
+    m_lastVoiceStopMs = -1;
+    m_gapBeforeSpeechMs = -1;
+    m_speechStarted = false;
     transitionTo(WorkflowState::Loading, WorkflowEvent::StartRequested);
     m_sherpaManager->pauseIdleTimer();
 
@@ -138,6 +151,7 @@ void WorkflowManager::abortRecording(WorkflowEvent evt) {
     m_sherpaManager->resumeIdleTimer();
     m_pending = 0;
     m_utteranceIds.clear();
+    m_utteranceGaps.clear();
     transitionTo(WorkflowState::Idle, WorkflowEvent::ErrorHandled);
 }
 
@@ -167,6 +181,7 @@ void WorkflowManager::stopRecording() {
     m_sherpaManager->resumeIdleTimer();
 
     if (m_pending == 0) {
+        if (!m_discarding) finishJoin();
         transitionTo(WorkflowState::Idle, WorkflowEvent::AllTranscribed);
     }
 }
@@ -185,6 +200,8 @@ void WorkflowManager::onUtteranceReady(const QByteArray& pcmData, int sampleRate
     m_pending++;
     const quint64 id = ++m_nextUtteranceId;
     m_utteranceIds.enqueue(id);
+    m_utteranceGaps.enqueue(m_speechStarted ? m_gapBeforeSpeechMs : 0);
+    m_speechStarted = false;
     emit utteranceAccepted(id);
     if (dumpUtterancesEnabled()) dumpUtterance(id, pcmData, sampleRate, m_config.audio.channels, m_config.audio.bitsPerSample);
     transitionTo(WorkflowState::Transcribing, WorkflowEvent::UtteranceCaptured);
@@ -194,6 +211,7 @@ void WorkflowManager::onUtteranceReady(const QByteArray& pcmData, int sampleRate
 void WorkflowManager::onUtteranceTranscribed(bool success, const QString& rawText, const QString& finalText, const QString& errorMsg) {
     if (m_pending > 0) m_pending--;
     const quint64 id = m_utteranceIds.isEmpty() ? 0 : m_utteranceIds.dequeue();
+    const int gapMs = m_utteranceGaps.isEmpty() ? 0 : m_utteranceGaps.dequeue();
     emit utteranceFinished(success ? finalText : QString(), id);
     if (dumpUtterancesEnabled())
         LOG_DEBUG(QString("Utterance #%1 raw=\"%2\" final=\"%3\"").arg(id).arg(rawText, finalText));
@@ -201,6 +219,8 @@ void WorkflowManager::onUtteranceTranscribed(bool success, const QString& rawTex
     if (success) {
         if (!finalText.isEmpty()) {
             LOG_DEBUG(QString("Transcription success (%1 chars)").arg(finalText.size()));
+            // 只有输出端接句；历史、实时转录页仍按句显示原结果
+            injectJoined(finalText, gapMs);
             emit transcriptionResultReady(finalText);
             transitionTo(WorkflowState::Processing, WorkflowEvent::UtteranceTranscribed);
         }
@@ -215,11 +235,21 @@ void WorkflowManager::onUtteranceTranscribed(bool success, const QString& rawTex
     }
 
     if (m_pending == 0) {
+        if (m_stopRequested) finishJoin();
         auto state = m_currentState == WorkflowState::Stopping ? WorkflowState::Recording : WorkflowState::Idle;
         transitionTo(state, WorkflowEvent::AllTranscribed);
     }else if (m_currentState != WorkflowState::Stopping) {
         transitionTo(WorkflowState::Processing, WorkflowEvent::UtteranceTranscribed);
     }
+}
+
+void WorkflowManager::injectJoined(const QString& text, int gapMs) {
+    onInjectText(m_joiner.join(text, gapMs));
+}
+
+void WorkflowManager::finishJoin() {
+    const QString tail = m_joiner.finish();
+    if (!tail.isEmpty()) onInjectText(tail);
 }
 
 void WorkflowManager::onInjectText(const QString& text) {
