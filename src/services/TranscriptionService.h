@@ -7,6 +7,7 @@
 #include "TextPostProcessor.h"
 #include "interfaces/workflow_interfaces.h"
 #include "hotword/HotwordSelector.h"
+#include "hotword/HomophoneMatcher.h"
 #include "textpolish/AiJobTracker.h"
 #include "utils/OrderedResults.h"
 #include <QQueue>
@@ -37,7 +38,12 @@ public:
 
     // 词典里的热词：识别前用实时字幕已识别出的这句话，按读音挑出相关的几个交给识别器（见 HotwordSelector）。
     // provider 返回这一句的流式文字；字幕没开时返回空，这一句就沿用加载时的全局热词
-    void setHotwordEntries(const QList<HotwordSelector::Entry>& entries) { m_hotwordSelector.setEntries(entries); }
+    void setHotwordEntries(const QList<HotwordSelector::Entry>& entries) {
+        m_hotwordSelector.setEntries(entries);
+        QStringList terms;
+        for (const auto& e : entries) terms << e.text;
+        m_homophones.setTerms(terms);
+    }
     void setGlossaryProvider(std::function<QList<QPair<QString, QString>>(const QString&)> provider) { m_glossaryProvider = std::move(provider); }
     void setHotwordHintProvider(std::function<QString()> provider) { m_hotwordHint = std::move(provider); }
 
@@ -119,6 +125,7 @@ private:
     OrderedResults<SherpaJob> m_sherpaPrep;
     QThreadPool m_prepPool;
     HotwordSelector m_hotwordSelector;
+    HomophoneMatcher m_homophones;
     std::function<QString()> m_hotwordHint;
     std::function<QList<QPair<QString, QString>>(const QString&)> m_glossaryProvider;
 

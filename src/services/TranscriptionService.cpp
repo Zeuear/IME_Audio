@@ -422,6 +422,12 @@ void TranscriptionService::finish(const Ticket& t, bool success, const QString& 
 
     // 翻译必须发生在 postProcess 之后、进入有序放行之前
     const QString processed = postProcess(rawText, t.fileMode);
+    // 先只记日志、不改文字：看热词之后还漏掉多少同音错词，再决定要不要做弹窗
+    if (!t.fileMode) {
+        for (const auto& m : m_homophones.find(processed))
+            LOG_INFO(QString("Homophone candidate: \"%1\" -> \"%2\" exact=%3")
+                         .arg(processed.mid(m.pos, m.length), m.term).arg(m.exact));
+    }
     const auto stage = decideTranslationStage(t.fileMode, m_config.polish.usesLocalTranslation(),
                                               m_config.polish.translateSourceLang,
                                               m_config.polish.activeTargetLang(),
