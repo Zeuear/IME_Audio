@@ -4485,8 +4485,8 @@ May output empty or wrong-language text</translation>
         <translation>Downloading %1%</translation>
     </message>
     <message>
-        <source>No voice is available for the target language</source>
-        <translation>No voice is available for the target language</translation>
+        <source>No voice is available for this language</source>
+        <translation>No voice is available for this language</translation>
     </message>
     <message>
         <source>This voice is not downloaded yet</source>

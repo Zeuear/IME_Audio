@@ -4485,8 +4485,8 @@ May output empty or wrong-language text</source>
         <translation>下载中 %1%</translation>
     </message>
     <message>
-        <source>No voice is available for the target language</source>
-        <translation>目标语言暂无可用音色</translation>
+        <source>No voice is available for this language</source>
+        <translation>该语言没有可用的音色</translation>
     </message>
     <message>
         <source>This voice is not downloaded yet</source>

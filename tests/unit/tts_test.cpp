@@ -23,6 +23,8 @@ TEST(TtsVoices, IdsAreUniqueAndLanguagesNamed)
         ids.insert(v.id);
         EXPECT_NE(TtsVoices::languageName(v.language), v.language) << v.language.toStdString();
         EXPECT_TRUE(TtsVoices::downloadUrl(v).endsWith(v.id + ".tar.bz2"));
+        if (v.language != QLatin1String("en"))
+            EXPECT_NE(TtsVoices::sampleText(v.language), TtsVoices::sampleText("en")) << v.language.toStdString();
     }
     EXPECT_FALSE(ids.isEmpty());
 }

@@ -11,6 +11,7 @@ struct TtsVoice {
 
 namespace TtsVoices {
 const QList<TtsVoice>& all();
-QString languageName(const QString& code);   // 用该语言自己的写法，不随界面语言翻译
+QString languageName(const QString& code); 
 QString downloadUrl(const TtsVoice& voice);
+QString sampleText(const QString& code);  
 }

@@ -16,11 +16,9 @@
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QMediaDevices>
-#include <QLineEdit>
 #include <QPushButton>
 #include <QSettings>
 #include <QSignalBlocker>
-#include <QSpinBox>
 
 VoiceOutputCard::VoiceOutputCard(QWidget* parent) : QFrame(parent)
 {
@@ -44,42 +42,28 @@ void VoiceOutputCard::setupUi()
     m_autoCheck = new AnimatedCheckBox(this);
 
     m_engineLabel = new QLabel(this);
-    m_languageLabel = new QLabel(this);
     m_voiceLabel = new QLabel(this);
-    m_speakerLabel = new QLabel(this);
     m_speedLabel = new QLabel(this);
 
     m_engineCombo = new QComboBox(this);
     m_engineCombo->addItem(QString());
-    m_language = new QComboBox(this);
-    m_language->setObjectName(QStringLiteral("tts_language_combo"));
-    m_language->addItem(QString(), QStringLiteral("auto"));
-    for (const TtsVoice& v : TtsVoices::all()) {
-        if (m_language->findData(v.language) < 0)
-            m_language->addItem(TtsVoices::languageName(v.language), v.language);
-    }
     m_voice = new QComboBox(this);
     m_voice->setObjectName(QStringLiteral("tts_voice_combo"));
     m_downloadBtn = new QPushButton(this);
+    m_previewBtn = new QPushButton(this);
     auto* voiceRow = new QHBoxLayout;
     voiceRow->addWidget(m_voice, 1);
     voiceRow->addWidget(m_downloadBtn);
+    voiceRow->addWidget(m_previewBtn);
 
-    m_speaker = new QSpinBox(this);
     m_speed = new QDoubleSpinBox(this);
     m_speed->setRange(0.5, 2.0);
     m_speed->setSingleStep(0.1);
     m_speed->setValue(1.0);
-    m_text = new QLineEdit(this);
-    m_speakBtn = new QPushButton(this);
-    m_stopBtn = new QPushButton(this);
-    auto* tryRow = new QHBoxLayout;
-    tryRow->addWidget(m_text, 1);
-    tryRow->addWidget(m_speakBtn);
-    tryRow->addWidget(m_stopBtn);
 
     m_hintLabel = new QLabel(this);
     m_hintLabel->setWordWrap(true);
+    m_hintLabel->setStyleSheet(QStringLiteral("color: gray; font-size: 8pt;"));
     m_statusLabel = new QLabel(this);
     m_statusLabel->setWordWrap(true);
 
@@ -87,17 +71,12 @@ void VoiceOutputCard::setupUi()
     m_grid->addWidget(m_autoCheck, 0, 1, Qt::AlignLeft | Qt::AlignVCenter);
     m_grid->addWidget(m_engineLabel, 1, 0);
     m_grid->addWidget(m_engineCombo, 1, 1);
-    m_grid->addWidget(m_languageLabel, 1, 2);
-    m_grid->addWidget(m_language, 1, 3);
+    m_grid->addWidget(m_speedLabel, 1, 2);
+    m_grid->addWidget(m_speed, 1, 3);
     m_grid->addWidget(m_voiceLabel, 2, 0);
-    m_grid->addLayout(voiceRow, 2, 1);
-    m_grid->addWidget(m_speakerLabel, 2, 2);
-    m_grid->addWidget(m_speaker, 2, 3);
-    m_grid->addWidget(m_speedLabel, 3, 0);
-    m_grid->addWidget(m_speed, 3, 1);
-    m_grid->addLayout(tryRow, 4, 0, 1, 4);
-    m_grid->addWidget(m_hintLabel, 5, 0, 1, 4);
-    m_grid->addWidget(m_statusLabel, 6, 0, 1, 4);
+    m_grid->addLayout(voiceRow, 2, 1, 1, 3);
+    m_grid->addWidget(m_hintLabel, 3, 0, 1, 4);
+    m_grid->addWidget(m_statusLabel, 4, 0, 1, 4);
 
     fillVoices();
     retranslateUi();
@@ -122,15 +101,10 @@ void VoiceOutputCard::setServices(QNetworkAccessManager* networkManager, QComboB
                 if (!ok) emit errorOccurred(QStringLiteral("音色下载失败"), cause);
             });
 
-    connect(m_language, &QComboBox::currentIndexChanged, this, [this]() {
-        fillVoices();
-        saveSettings();
-    });
     connect(m_voice, &QComboBox::currentIndexChanged, this, [this]() {
         updateVoiceState();
         saveSettings();
     });
-    connect(m_speaker, &QSpinBox::valueChanged, this, [this]() { saveSettings(); });
     connect(m_speed, &QDoubleSpinBox::valueChanged, this, [this]() { saveSettings(); });
     connect(m_device, &QComboBox::activated, this, [this]() { saveSettings(); });
     connect(m_autoCheck, &QCheckBox::toggled, this, [this](bool on) {
@@ -143,8 +117,14 @@ void VoiceOutputCard::setServices(QNetworkAccessManager* networkManager, QComboB
         m_installer->install(TtsVoices::all().at(index));
         updateVoiceState();
     });
-    connect(m_speakBtn, &QPushButton::clicked, this, [this]() { speak(m_text->text()); });
-    connect(m_stopBtn, &QPushButton::clicked, this, &VoiceOutputCard::stop);
+    connect(m_previewBtn, &QPushButton::clicked, this, [this]() {
+        if (m_previewing) {
+            stop();
+            return;
+        }
+        setPreviewing(true);
+        speak(TtsVoices::sampleText(m_voiceLanguage));
+    });
 
     auto* devices = new QMediaDevices(this);
     connect(devices, &QMediaDevices::audioOutputsChanged, this, &VoiceOutputCard::refreshDevices);
@@ -155,8 +135,6 @@ void VoiceOutputCard::loadSettings()
     QSettings s(ConfigManager::configFilePath(), QSettings::IniFormat);
     s.beginGroup("tts");
     m_loading = true;
-    const int language = m_language->findData(s.value("language", "auto"));
-    m_language->setCurrentIndex(qMax(0, language));
     fillVoices();
     const int voice = m_voice->findData(s.value("voice"));
     m_voice->setCurrentIndex(qMax(0, voice));
@@ -170,7 +148,6 @@ void VoiceOutputCard::loadSettings()
         m_device->setCurrentIndex(m_device->findData(device));
     }
     updateVoiceState();
-    m_speaker->setValue(s.value("speaker", 0).toInt());
     m_loading = false;
 }
 
@@ -179,27 +156,18 @@ void VoiceOutputCard::saveSettings() const
     if (m_loading) return;
     QSettings s(ConfigManager::configFilePath(), QSettings::IniFormat);
     s.beginGroup("tts");
-    s.setValue("language", m_language->currentData());
     s.setValue("voice", m_voice->currentData());
-    s.setValue("speaker", m_speaker->value());
     s.setValue("speed", m_speed->value());
     s.setValue("outputDevice", m_device->currentData());
     s.setValue("speakTranslations", m_autoCheck->isChecked());
 }
 
-QString VoiceOutputCard::voiceLanguage() const
-{
-    const QString chosen = m_language->currentData().toString();
-    return chosen == QStringLiteral("auto") ? m_targetLanguage : chosen;
-}
-
-void VoiceOutputCard::setTargetLanguage(const QString& code)
+void VoiceOutputCard::setVoiceLanguage(const QString& code)
 {
     // zh-Hans / zh-Hant 共用中文音色
     const QString language = code.section(QLatin1Char('-'), 0, 0);
-    if (language == m_targetLanguage) return;
-    m_targetLanguage = language;
-    if (m_language->currentData().toString() != QStringLiteral("auto")) return;
+    if (language == m_voiceLanguage) return;
+    m_voiceLanguage = language;
     stop();
     const bool loading = m_loading;
     m_loading = true;   // 跟随目标语言换音色不算用户选择，不覆盖已保存的音色
@@ -212,7 +180,7 @@ void VoiceOutputCard::setTargetLanguage(const QString& code)
 
 void VoiceOutputCard::fillVoices()
 {
-    const QString language = voiceLanguage();
+    const QString& language = m_voiceLanguage;
     {
         const QSignalBlocker blocker(m_voice);
         m_voice->clear();
@@ -239,13 +207,11 @@ void VoiceOutputCard::updateVoiceState()
     const bool busy = m_installer && m_installer->isBusy();
     m_downloadBtn->setVisible(!installed);
     m_downloadBtn->setEnabled(!busy);
-    m_speakBtn->setEnabled(installed);
-    // 说话人数要加载模型后才知道，先放开到一个够用的上限，合成后收紧
-    m_speaker->setMaximum(999);
+    m_previewBtn->setVisible(installed);
     const bool hasVoice = m_voice->count() > 0;
     if (!hasVoice) m_downloadBtn->setVisible(false);
     if (busy) return;
-    if (!hasVoice) m_statusLabel->setText(tr("No voice is available for the target language"));
+    if (!hasVoice) m_statusLabel->setText(tr("No voice is available for this language"));
     else m_statusLabel->setText(installed ? QString() : tr("This voice is not downloaded yet"));
 }
 
@@ -290,8 +256,7 @@ void VoiceOutputCard::speak(const QString& text)
         fail(QStringLiteral("所选音色尚未下载，请在“AI 增强”页的“语音输出”里下载"));
         return;
     }
-    m_engine->synthesize({ TtsVoiceInstaller::voiceDir(id), text.trimmed(),
-                           m_speaker->value(), float(m_speed->value()) });
+    m_engine->synthesize({ TtsVoiceInstaller::voiceDir(id), text.trimmed(), 0, float(m_speed->value()) });
 }
 
 void VoiceOutputCard::stop()
@@ -299,11 +264,17 @@ void VoiceOutputCard::stop()
     if (m_engine) m_engine->cancel();
     m_playQueue.clear();
     releaseSink();
+    setPreviewing(false);
 }
 
-void VoiceOutputCard::onSynthesized(const std::vector<float>& samples, int sampleRate, int speakerCount)
+void VoiceOutputCard::setPreviewing(bool on)
 {
-    m_speaker->setMaximum(qMax(0, speakerCount - 1));
+    m_previewing = on;
+    m_previewBtn->setText(on ? tr("Stop") : tr("Try"));
+}
+
+void VoiceOutputCard::onSynthesized(const std::vector<float>& samples, int sampleRate, int)
+{
     m_playQueue.append({ samples, sampleRate });
     if (!m_sink) playNext();
 }
@@ -311,7 +282,10 @@ void VoiceOutputCard::onSynthesized(const std::vector<float>& samples, int sampl
 void VoiceOutputCard::playNext()
 {
     releaseSink();
-    if (m_playQueue.isEmpty()) return;
+    if (m_playQueue.isEmpty()) {
+        setPreviewing(false);
+        return;
+    }
 
     const QString wanted = m_callDevice.isEmpty() ? m_device->currentData().toString() : m_callDevice;
     QAudioDevice device;
@@ -366,6 +340,7 @@ void VoiceOutputCard::fail(const QString& cause)
     LOG_WARN("Voice output failed, playback queue cleared");
     m_playQueue.clear();
     releaseSink();
+    setPreviewing(false);
     emit errorOccurred(QStringLiteral("语音输出失败"), cause);
 }
 
@@ -380,18 +355,14 @@ void VoiceOutputCard::retranslateUi()
     m_titleLabel->setText(tr("Voice output"));
     m_engineLabel->setText(tr("Speech engine"));
     m_engineCombo->setItemText(0, tr("Local (offline)"));
-    m_languageLabel->setText(tr("Voice language"));
-    m_language->setItemText(0, tr("Follow target language"));
     m_voiceLabel->setText(tr("Voice"));
-    m_speakerLabel->setText(tr("Speaker number"));
     m_speedLabel->setText(tr("Speed"));
     m_hintLabel->setText(tr("To let the other side of a call hear it, use the call scene buttons "
                             "under Output Device in basic settings."));
     m_autoCheck->setToolTip(tr("Read translated dictation aloud. Requires translation to be on. "
                                "With speakers, the microphone may pick the speech up again."));
-    m_text->setPlaceholderText(tr("Type text to try the voice"));
     m_downloadBtn->setText(tr("Download"));
-    m_speakBtn->setText(tr("Try"));
-    m_stopBtn->setText(tr("Stop"));
+    m_previewBtn->setText(m_previewing ? tr("Stop") : tr("Try"));
     if (m_device && m_device->count() > 0) m_device->setItemText(0, tr("System default"));
+    if (m_installer && !m_installer->isBusy()) updateVoiceState();
 }

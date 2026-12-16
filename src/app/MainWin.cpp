@@ -463,6 +463,7 @@ void MainWin::setupUiConnections(){
         }
         updateAiEngineUi();
         refreshTranscriptLanguages();
+        updateVoiceLanguage();
     });
     connect(ui->translate_source_comb, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this]() {
         if (!m_loadingSettings) updateTranslationUi();
@@ -1653,11 +1654,18 @@ TranslationRoute MainWin::currentTranslationRoute() const {
     return planRoute(from, to, m_translationInstaller->knownPairs());
 }
 
+// 朗读的是译文时用目标语言的音色，否则读的是听写原文，用识别语言
+void MainWin::updateVoiceLanguage() {
+    ui->voice_card->setVoiceLanguage(ui->translate_enabled_checkbox->isChecked()
+        ? languageCodeForStored(ui->translate_language_comb->currentData().toString())
+        : recognitionLanguageCode());
+}
+
 void MainWin::updateTranslationUi() {
     if (!m_translationInstaller) return;
     const bool local = selectedAiEngine() == AiEngine::Local;
     const bool transOn = ui->translate_enabled_checkbox->isChecked();
-    ui->voice_card->setTargetLanguage(languageCodeForStored(ui->translate_language_comb->currentData().toString()));
+    updateVoiceLanguage();
 
     const QString from = resolveSourceCode(ui->translate_source_comb->currentData().toString(), recognitionLanguageCode());
     const TranslationRoute route = currentTranslationRoute();

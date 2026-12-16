@@ -49,6 +49,10 @@ bool SherpaTtsEngine::load(const QString& modelDir)
     const QByteArray tokens = dir.filePath("tokens.txt").toUtf8();
     const QByteArray dataDir = dir.exists("espeak-ng-data") ? dir.filePath("espeak-ng-data").toUtf8() : QByteArray();
     const QByteArray lexicon = dir.exists("lexicon.txt") ? dir.filePath("lexicon.txt").toUtf8() : QByteArray();
+    // 中文音色带数字、日期等读法规则，不传会把数字跳过
+    QStringList fsts;
+    for (const QString& f : dir.entryList({ "*.fst" }, QDir::Files)) fsts << dir.filePath(f);
+    const QByteArray ruleFsts = fsts.join(QLatin1Char(',')).toUtf8();
 
     SherpaOnnxOfflineTtsConfig config{};
     config.model.vits.model = model.constData();
@@ -61,6 +65,7 @@ bool SherpaTtsEngine::load(const QString& modelDir)
     config.model.num_threads = 2;
     config.model.provider = "cpu";
     config.max_num_sentences = 1;
+    config.rule_fsts = ruleFsts.constData();
 
     m_tts = SherpaOnnxCreateOfflineTts(&config);
     if (!m_tts) return false;

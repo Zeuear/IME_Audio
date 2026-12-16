@@ -160,6 +160,7 @@ private:
     // 润色模型下拉：listed=false 表示没拉到列表（如服务没开），此时保留已保存的模型
     void rebuildPolishModelCombo(const QStringList& installed, bool listed);
     void updateTranslationUi();
+    void updateVoiceLanguage();
     TranslationRoute currentTranslationRoute() const;
     QString recognitionLanguageCode() const;
     void refreshTranscriptLanguages();
