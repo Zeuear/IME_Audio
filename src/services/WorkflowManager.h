@@ -5,7 +5,9 @@
 #include <QObject>
 #include <QString>
 #include <QQueue>
+#include <QTimer>
 #include <functional>
+#include <optional>
 #include "config/AppConfig.h"
 #include "interfaces/workflow_interfaces.h"
 #include "UtteranceJoiner.h"
@@ -54,6 +56,12 @@ public:
     void setInjectFilter(std::function<bool(const QString&)> filter) { m_injectFilter = std::move(filter); }
     void setInjectEnabled(bool enabled) { m_injectEnabled = enabled; }
     bool injectEnabled() const { return m_injectEnabled; }
+
+    // 断句判断：返回文字说完的概率（0..1，< 0 表示不可用）；未设置（模型缺失）就不扣段
+    void setCompletionScorer(std::function<float(const QString&)> scorer) { m_completionScorer = std::move(scorer); }
+    static constexpr float kHoldBelow = 0.3f;
+    static constexpr int kMergeMaxGapMs = 3000;
+    static constexpr int kMergeMaxMs = 30000;
 
 signals:
     void stateChanged(WorkflowState newState);
@@ -108,6 +116,27 @@ private:
     qint64 m_lastVoiceStopMs = -1;
     int m_gapBeforeSpeechMs = -1;
     bool m_speechStarted = false;   // 上一句交出后又检测到说话；否则是强制切段的后半句
+
+    // 没说完的段扣下：下一段及时到来就拼音频重识别，否则原样放行。只扣一次，合并结果不再扣
+    struct Audio {
+        QByteArray pcm;
+        int sampleRate = 0;
+        bool merged = false;
+        QString heldText;   // 合并识别失败时退回扣下的原文
+    };
+    struct Held {
+        QString text;
+        Audio audio;
+        int gapMs = 0;
+    };
+    bool tryHold(const QString& rawText, const QString& finalText, const Audio& audio, int gapMs);
+    void releaseHeld();
+    void deliver(const QString& finalText, int gapMs);
+    std::function<float(const QString&)> m_completionScorer;
+    QQueue<Audio> m_utteranceAudio;
+    std::optional<Held> m_held;
+    QTimer m_holdTimer;
+
     bool m_stopRequested = false;
     bool m_discarding = false;
 

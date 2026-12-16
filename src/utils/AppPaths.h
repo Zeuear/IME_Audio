@@ -28,6 +28,8 @@ QString separatedDir();
 QString sherpaRoot();
 QString sherpaModelsDir();
 QString translationModelsDir();
+// 断句分类器（model.onnx + vocab.tsv）
+QString eouModelDir();
 QString vadModelFile();
 
 }

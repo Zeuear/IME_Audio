@@ -83,6 +83,7 @@ set(TEST_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/google_sheets_parse_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/dictation_pipeline_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/utterance_joiner_test.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/unit/eou_tokenizer_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/audio_normalizer_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/segment_padding_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/unit/transcript_line_model_test.cpp
@@ -149,6 +150,7 @@ set(TEST_DEPS
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/hotword/PinyinTable.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/hotword/HotwordSelector.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/hotword/HomophoneMatcher.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/eou/EouTokenizer.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/TextPostProcessor.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/tts/PcmConvert.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/tts/TtsVoices.cpp
@@ -305,7 +307,17 @@ foreach(_mod InputInjector Elevation Permissions Firewall ForegroundWindow)
         "${_test_platform_root}/${IMEAUDIO_PLATFORM_DIR}/${_mod}_${IMEAUDIO_PLATFORM_DIR}.${IMEAUDIO_PLATFORM_EXT}")
 endforeach()
 
+# 断句分类器的概率对照只在 Windows 编：运行时动态加载 onnxruntime.dll，不需要链接
+if(WIN32)
+    list(APPEND TEST_DEPS
+        ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/eou/EouClassifier.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../src/audio/separation/OrtRuntime.cpp)
+endif()
+
 add_executable(imeaudio_tests ${TEST_SOURCES} ${TEST_DEPS})
+if(WIN32)
+    target_link_libraries(imeaudio_tests onnxruntime_headers)
+endif()
 
 # 与主程序共用同一份预编译头（Qt 公共头）：测试把 src/ 里一大批源文件又编了一遍，
 # 每个 cpp 重复解析 Qt 头是最大的开销。IMEAUDIO_USE_PCH 在 src/CMakeLists.txt 里定义，这里沿用开关。

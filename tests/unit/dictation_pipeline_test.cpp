@@ -11,6 +11,7 @@
 #include "services/interfaces/workflow_interfaces.h"
 #include "services/textpolish/TextPolishProvider.h"
 #include "utils/EnhancementFallback.h"
+#include "../support/pump_until.h"
 
 // 主链路集成测试：录音(utteranceReady) → 转录 → 术语替换/标点 → 润色 → WorkflowManager 输出。
 // 录音与 ASR 用假实现（脱离 WASAPI / sherpa），后处理、润色服务、回退决策、状态机都是真实代码，
@@ -30,6 +31,7 @@ public:
     // pcm 内容即"说的话"的标识，假 ASR 据此查表
     void speak(const QByteArray& pcm) { emit utteranceReady(pcm, 16000); }
     void fail(const QString& title, const QString& cause) { emit errorOccurred(title, cause); }
+    void voiceStop() { emit voiceStopped(); }
 
     bool listening = false;
 };
@@ -245,6 +247,80 @@ TEST_F(DictationPipelineTest, RecorderErrorIsForwardedToUser) {
     wf->start();
     rec->fail(QStringLiteral("VAD 模型缺失"), QStringLiteral("请先下载"));
     EXPECT_EQ(errors, QStringList{ "VAD 模型缺失" });
+}
+
+// 断句判断：以 "and" 结尾算没说完
+class MergeIncompleteTest : public DictationPipelineTest {
+protected:
+    void SetUp() override {
+        DictationPipelineTest::SetUp();
+        wf->setCompletionScorer([](const QString& t) { return t.endsWith("and") ? 0.1f : 0.9f; });
+    }
+};
+
+TEST_F(MergeIncompleteTest, IncompleteUtteranceIsMergedWithNextAudio) {
+    wf->start();
+    hear("a", "we went out and");
+    EXPECT_TRUE(injected.isEmpty());
+    EXPECT_TRUE(results.isEmpty());
+    asr->m_asr.insert("ab", "we went out and had dinner");
+    hear("b", "had dinner");
+    EXPECT_EQ(injected, QStringList{ "we went out and had dinner." });
+    EXPECT_EQ(results, QStringList{ "we went out and had dinner." });
+}
+
+TEST_F(MergeIncompleteTest, MergedResultIsNotHeldAgain) {
+    wf->start();
+    hear("a", "first and");
+    asr->m_asr.insert("ab", "first and second and");
+    hear("b", "second and");
+    EXPECT_EQ(injected, QStringList{ "first and second and." });
+}
+
+TEST_F(MergeIncompleteTest, StopReleasesHeldText) {
+    wf->start();
+    hear("a", "we went out and");
+    wf->stop();
+    EXPECT_EQ(injected, QStringList{ "we went out and." });
+    EXPECT_EQ(wf->state(), WorkflowState::Idle);
+}
+
+TEST_F(MergeIncompleteTest, MergedRecognitionFailureFallsBackToHeldText) {
+    wf->start();
+    hear("a", "we went out and");
+    hear("b", "had dinner");   // 假 ASR 没有 "ab" → 合并识别失败
+    EXPECT_EQ(injected, QStringList{ "we went out and." });
+    EXPECT_EQ(errors.size(), 1);
+}
+
+TEST_F(MergeIncompleteTest, HeldTextIsReleasedWhenNobodySpeaks) {
+    config.audio.silenceTimeoutMs = 2900;   // 合并等待只剩约 100 ms
+    wf->start();
+    rec->voiceStop();
+    hear("a", "we went out and");
+    EXPECT_TRUE(injected.isEmpty());
+    EXPECT_TRUE(pumpUntil([this] { return !injected.isEmpty(); }, 2000, 0));
+    EXPECT_EQ(injected, QStringList{ "we went out and." });
+}
+
+TEST_F(MergeIncompleteTest, CompleteUtteranceIsNotHeld) {
+    wf->start();
+    hear("a", "we had dinner");
+    EXPECT_EQ(injected, QStringList{ "we had dinner." });
+}
+
+TEST_F(MergeIncompleteTest, NothingIsHeldWhileTranslating) {
+    config.polish.translateEnabled = true;
+    wf->start();
+    hear("a", "translating and");
+    EXPECT_EQ(injected, QStringList{ "translating and." });
+}
+
+// 模型缺失时不设置判断函数，听写与以前一样
+TEST_F(DictationPipelineTest, NothingIsHeldWithoutScorer) {
+    wf->start();
+    hear("a", "we went out and");
+    EXPECT_EQ(injected, QStringList{ "we went out and." });
 }
 
 TEST_F(DictationPipelineTest, UtteranceAfterStopIsNotTranscribed) {

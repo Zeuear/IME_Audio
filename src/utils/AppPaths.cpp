@@ -103,6 +103,11 @@ QString translationModelsDir()
     return dir;
 }
 
+QString eouModelDir()
+{
+    return QDir(dataDir()).absoluteFilePath("eou");
+}
+
 QString vadModelFile()
 {
     const QString bundled = QDir(resourceDir()).absoluteFilePath("sherpa/vad/silero_vad_v6.onnx");
