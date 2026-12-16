@@ -916,7 +916,11 @@ void MainWin::changeEvent(QEvent* event)
         retranslateDynamicItems();
         setDictationIndicator(m_indicatorRecording);  
         refreshLanguageComboTexts();
-        alignSettingsCards();
+        // 流程提示等按状态拼的文字要重拼；自建控件各自收到语言变化后才换文字，等它们都换完再按新文字算列宽
+        QTimer::singleShot(0, this, [this]() {
+            updateAiEngineUi();
+            alignSettingsCards();
+        });
     }
     else if (event->type() == QEvent::PaletteChange || event->type() == QEvent::ApplicationPaletteChange) {
         refreshFormSwitchIcon();
