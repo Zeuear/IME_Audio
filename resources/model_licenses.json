@@ -408,6 +408,24 @@
       "commercial": "no",
       "attribution": "restricted",
       "source": "模型卡无许可。icefall 配方写明训练集为 LibriSpeech、AISHELL-2、TAL-CSASR；AISHELL-2 官方论文与 kaldi README：iOS 数据 free for non-commercial research，商用需另行授权。TAL-CSASR 条款没读到。该条款约束数据，对权重的效力没有定论，按保守处理"
+    },
+    "Sporer/sherpa-onnx-whisper-small-haitian-int8": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "上游 ZeeshanGeoPk/haitian-speech-to-text 模型卡（apache-2.0）；ONNX 导出与 int8 量化为本项目转换。CMU Haitian Creole 语料许可允许无限制使用和再分发"
+    },
+    "Sporer/sherpa-onnx-whisper-small-haitian-misterkissi-int8": {
+      "license": "CC-BY-NC-SA-4.0",
+      "commercial": "no",
+      "attribution": "sharealike",
+      "source": "上游 misterkissi/whisper-small-haitian-creole 模型卡（cc-by-nc-sa-4.0），基于 openai/whisper-small；ONNX 导出与 int8 量化为本项目转换，衍生品沿用同一许可"
+    },
+    "Sporer/sherpa-onnx-whisper-medium-haitian-phatjmo-int8": {
+      "license": "Apache-2.0",
+      "commercial": "yes",
+      "attribution": "notice",
+      "source": "上游 phatjmo/whisper-medium-hat 模型卡（apache-2.0），基于 openai/whisper-medium，训练集 phatjmo/cmu_haitian；ONNX 导出与 int8 量化为本项目转换。CMU Haitian Creole 语料许可允许无限制使用和再分发"
     }
   }
 }

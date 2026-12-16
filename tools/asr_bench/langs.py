@@ -359,15 +359,14 @@ MODELS: dict[str, Model] = {
     "parakeet-rnnt-da": Model("Sporer/sherpa-onnx-parakeet-rnnt-110m-da-dk-int8", "transducer", _TR_INT8, 4, "Parakeet RNNT 110M da"),
     "parakeet-tdt-lt": Model("Sporer/sherpa-onnx-parakeet-tdt-0.6b-lt-v4-int8", "transducer", _TR_INT8, 4, "Parakeet TDT 0.6B lt"),
     "kb-whisper-small-sv": Model("Sporer/sherpa-onnx-kb-whisper-small-int8", "whisper", _w_plain(), 2, "KB-Whisper small sv"),
-    # 海地克里奥尔语微调 Whisper，经 export_hf_whisper.py 从 HF 导出；本地目录，未上传
+    # 海地克里奥尔语微调 Whisper，经 export_hf_whisper.py 从 HF 导出；三个都用 CMU 语料训练，CMU 测试分偏高
     "whisper-small-ht": Model("Sporer/sherpa-onnx-whisper-small-haitian-int8", "whisper", _w_plain(), 2,
-                              "Whisper small ht (ZeeshanGeoPk)", in_app=False, kw={"language": "ht"}),
-    # CC BY-NC-SA，不能放进软件，只作对照
+                              "Whisper small ht (ZeeshanGeoPk)", kw={"language": "ht"}),
+    # CC BY-NC-SA，非商用
     "whisper-small-ht-mk": Model("Sporer/sherpa-onnx-whisper-small-haitian-misterkissi-int8", "whisper", _w_plain(), 2,
-                                 "Whisper small ht (misterkissi)", in_app=False, kw={"language": "ht"}),
-    # 用 CMU 训练集训练，CMU 测试分偏高，只作对照
+                                 "Whisper small ht (misterkissi)", kw={"language": "ht"}),
     "whisper-medium-ht": Model("Sporer/sherpa-onnx-whisper-medium-haitian-phatjmo-int8", "whisper", _w_plain(), 2,
-                               "Whisper medium ht (phatjmo)", in_app=False, kw={"language": "ht"}),
+                               "Whisper medium ht (phatjmo)", kw={"language": "ht"}),
     "nemo-fc-hr": Model("Sporer/sherpa-onnx-stt-hr-fastconformer-hybrid-large-pc-int8", "transducer", _TR_INT8, 4, "NeMo FastConformer hr"),
     "indic600-ne": Model("Sporer/sherpa-onnx-indic-conformer-600m-ctc-ne-int8", "nemo_ctc", _CTC_INT8, 4, "IndicConformer 600M CTC ne"),
     # Indic-Transcribe Canary：src/tgt 传 "en"，tokens 里 <|en|> 已对应尼泊尔语（sherpa C++ 只认 en/es/de/fr）

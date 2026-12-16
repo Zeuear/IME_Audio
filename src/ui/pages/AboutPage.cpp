@@ -247,6 +247,11 @@ void AboutPage::retranslateUi()
         tr("本地离线翻译使用 Firefox Translations 的 Bergamot 模型（Mozilla，MPL-2.0，https://github.com/mozilla/firefox-translations-models）。"),
         tr("尼泊尔语识别使用 Indic-Transcribe 模型（Indic Open Model License）。"
            "Built with Indic-Transcribe from Bodhan AI / AI4Bharat。"),
+        tr("海地克里奥尔语识别提供三个社区微调的 Whisper 模型，由本软件转换为 sherpa-onnx 格式："
+           "misterkissi/whisper-small-haitian-creole（CC-BY-NC-SA-4.0，仅限非商用）、"
+           "phatjmo/whisper-medium-hat 和 ZeeshanGeoPk/haitian-speech-to-text（Apache-2.0）。"
+           "三者都用 CMU 海地克里奥尔语语料训练，与评测集同源，准确度评分偏高；"
+           "在与之无关的口语录音上，Omnilingual 1B 更准。"),
     };
     static const QRegularExpression url(QStringLiteral("(https?://[A-Za-z0-9./_-]+)"));
     QString html;

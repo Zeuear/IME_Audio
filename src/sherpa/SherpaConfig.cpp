@@ -447,6 +447,16 @@ const std::pair<QString, ModelDescriptor> kParakeetLithuanian =
 const std::pair<QString, ModelDescriptor> kKbWhisperSmallSwedish =
     {"Sporer/sherpa-onnx-kb-whisper-small-int8",
         {ModelArch::Whisper, WhisperFiles{.name = ""}, "KB-Whisper small (瑞典语)"}};
+// 海地克里奥尔语社区微调 Whisper，均用 CMU 语料训练，经 tools/asr_bench/export_hf_whisper.py 转换
+const std::pair<QString, ModelDescriptor> kWhisperSmallHaitianMk =
+    {"Sporer/sherpa-onnx-whisper-small-haitian-misterkissi-int8",
+        {ModelArch::Whisper, WhisperFiles{.name = ""}, "Whisper small 海地语 (misterkissi)"}};
+const std::pair<QString, ModelDescriptor> kWhisperMediumHaitian =
+    {"Sporer/sherpa-onnx-whisper-medium-haitian-phatjmo-int8",
+        {ModelArch::Whisper, WhisperFiles{.name = ""}, "Whisper medium 海地语 (phatjmo)"}};
+const std::pair<QString, ModelDescriptor> kWhisperSmallHaitian =
+    {"Sporer/sherpa-onnx-whisper-small-haitian-int8",
+        {ModelArch::Whisper, WhisperFiles{.name = ""}, "Whisper small 海地语 (ZeeshanGeoPk)"}};
 const std::pair<QString, ModelDescriptor> kFastConformerCroatian =
     {"Sporer/sherpa-onnx-stt-hr-fastconformer-hybrid-large-pc-int8",
         {ModelArch::NemoTransducer, "NeMo FastConformer (克罗地亚语)"}};
@@ -1152,6 +1162,15 @@ const std::vector<std::pair<QString, ModelDescriptor>>& SwedishModels() {
     return table;
 }
 
+const std::vector<std::pair<QString, ModelDescriptor>>& HaitianCreoleModels() {
+    static const std::vector<std::pair<QString, ModelDescriptor>> table = [] {
+        auto t = WhisperOmniModels();
+        t.insert(t.begin(), {kWhisperSmallHaitianMk, kWhisperMediumHaitian, kWhisperSmallHaitian});
+        return t;
+    }();
+    return table;
+}
+
 // 希腊语：欧洲多语言模型 + Cohere（Cohere 不支持共用该表的其它语种）
 const std::vector<std::pair<QString, ModelDescriptor>>& GreekModels() {
     static const std::vector<std::pair<QString, ModelDescriptor>> table = [] {
@@ -1267,7 +1286,7 @@ const QVector<ModelRegistry::LanguageTableEntry>& LanguageTables() {
         {"Hausa",                  &WhisperOmniModels},
         {"Hawaiian",               &WhisperOmniModels},
         {"Croatian",               &CroatianModels},
-        {"Haitian Creole",         &WhisperOmniModels},
+        {"Haitian Creole",         &HaitianCreoleModels},
         {"Hungarian",              &EuropeanMultiModels},
         {"Icelandic",              &WhisperOmniModels},
         {"Javanese",               &WhisperOmniModels},
