@@ -65,12 +65,28 @@
       <item>
        <widget class="QTabWidget" name="tabWidget">
         <property name="currentIndex">
-         <number>1</number>
+         <number>0</number>
         </property>
-        <widget class="QWidget" name="basic_settings">
+        <widget class="QWidget" name="settings_tab">
          <attribute name="title">
-          <string>Basic Settings</string>
+          <string>Settings</string>
          </attribute>
+         <layout class="QVBoxLayout" name="settings_tab_layout">
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <item>
+           <widget class="QStackedWidget" name="settings_stack">
+        <widget class="QWidget" name="basic_settings">
          <layout class="QVBoxLayout" name="basic_settings_page_layout">
           <property name="leftMargin">
            <number>0</number>
@@ -878,9 +894,6 @@
          </layout>
         </widget>
         <widget class="QWidget" name="local_recognition">
-         <attribute name="title">
-          <string>Local Recognition</string>
-         </attribute>
          <layout class="QVBoxLayout" name="local_recognition_page_layout">
           <property name="leftMargin">
            <number>0</number>
@@ -1048,9 +1061,6 @@
          </layout>
         </widget>
         <widget class="QWidget" name="ai_anhancement">
-         <attribute name="title">
-          <string>AI Enhancement</string>
-         </attribute>
          <layout class="QVBoxLayout" name="ai_anhancement_page_layout">
           <property name="leftMargin">
            <number>0</number>
@@ -1446,9 +1456,6 @@
          </layout>
         </widget>
         <widget class="QWidget" name="snippets">
-         <attribute name="title">
-          <string>Command Settings</string>
-         </attribute>
          <layout class="QVBoxLayout" name="verticalLayout_snippets">
           <item>
            <widget class="SnippetWidget" name="snippet_widget" native="true"/>
@@ -1456,9 +1463,6 @@
          </layout>
         </widget>
         <widget class="QWidget" name="appearance">
-         <attribute name="title">
-          <string>Software Settings</string>
-         </attribute>
          <layout class="QVBoxLayout" name="appearance_page_layout">
           <property name="leftMargin">
            <number>0</number>
@@ -1594,6 +1598,10 @@
               </item>
              </layout>
             </widget>
+           </widget>
+          </item>
+         </layout>
+        </widget>
            </widget>
           </item>
          </layout>

@@ -230,6 +230,14 @@ private:
     bool m_translateBeforeCall = false;
     bool m_continuousBeforeCall = false;
     void setupCallSceneUi();
+    // 顶层"设置"标签点开是菜单，选中项切换 settings_stack；标签文字带上当前页名
+    QList<QPair<QWidget*, QString>> settingsPages() const;
+    void setupSettingsMenu();
+    void showSettingsPage(QWidget* page);
+    void refreshSettingsTabText();
+    bool m_pagesShownOnce = false;
+    // 断句分类器启动时后台加载，好了才交给工作流；缺模型只记日志，听写照常
+    void loadEouClassifier();
     void switchCallScene(CallScene scene);
     void applyCallScene(CallScene scene);
     TranscriptionService *m_transcriptionService = nullptr;

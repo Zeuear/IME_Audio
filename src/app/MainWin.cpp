@@ -26,6 +26,9 @@
 #include "services/WorkflowManager.h"
 #include "services/RecorderService.h"
 #include "services/call/CallSceneController.h"
+#include "services/eou/EouClassifier.h"
+#include <QFutureWatcher>
+#include <QtConcurrent/QtConcurrentRun>
 #include "services/TranscriptionService.h"
 #include "services/TextPolishService.h"
 #include "services/TranslationService.h"
@@ -551,6 +554,7 @@ void MainWin::setupUiConnections(){
             });
     ui->voice_card->setServices(m_networkManager, ui->output_equ_comb);
     setupCallSceneUi();
+    loadEouClassifier();
     connect(m_workflow, &WorkflowManager::utteranceTranslated, this,
             [this](quint64, const QString& source, const QString& finalText) {
                 ui->voice_card->speakTranslation(source, finalText);
@@ -762,9 +766,13 @@ void MainWin::setupUiConnections(){
         refreshOpenWebUiModels();
     });
     connect(ui->api_key_edit, &QLineEdit::editingFinished, this, [this]() { refreshOpenWebUiModels(); });
-    connect(ui->tabWidget, &QTabWidget::currentChanged, this, [this](int) {
-        if (ui->tabWidget->currentWidget() == ui->ai_anhancement) refreshStaleModelList();
-    });
+    const auto onPageShown = [this]() {
+        if (ui->tabWidget->currentWidget() == ui->settings_tab && ui->settings_stack->currentWidget() == ui->ai_anhancement)
+            refreshStaleModelList();
+    };
+    connect(ui->tabWidget, &QTabWidget::currentChanged, this, onPageShown);
+    connect(ui->settings_stack, &QStackedWidget::currentChanged, this, onPageShown);
+    setupSettingsMenu();
     connect(ui->allow_self_signed_checkbox, &QCheckBox::toggled, this, [this]() { refreshOpenWebUiModels(); });
     connect(ui->translate_model_comb, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](int index) {
         if (m_loadingSettings || index < 0) return;
@@ -1461,9 +1469,9 @@ void MainWin::retranslateDynamicItems() {
     }
     if (m_pagesInSettings) {
         ui->tabWidget->setTabText(ui->tabWidget->indexOf(m_transcriptWidget), tr("Live Transcript"));
-        ui->tabWidget->setTabText(ui->tabWidget->indexOf(m_termWidget), tr("Dictionary"));
         ui->tabWidget->setTabText(ui->tabWidget->indexOf(m_fileWidget), tr("File Transcription"));
     }
+    refreshSettingsTabText();
     fillCombo(ui->identification_backend_comb, kBackendItems);
     fillCombo(ui->ai_engine_comb, kAiEngineItems);
     fillCombo(ui->ai_style_comb, kStyleItems);
@@ -2298,17 +2306,71 @@ void MainWin::movePagesTo(bool settingsWindow)
     if (settingsWindow) {
         m_panel->showPage(PanelState::Page::None);
         m_panel->releaseSharedPages();
-        const int at = ui->tabWidget->indexOf(ui->appearance);
-        ui->tabWidget->insertTab(at, m_transcriptWidget, tr("Live Transcript"));
-        ui->tabWidget->insertTab(at + 1, m_termWidget, tr("Dictionary"));
-        ui->tabWidget->insertTab(at + 2, m_fileWidget, tr("File Transcription"));
+        // 顶层：实时转录、文件转录、设置、关于；词典归在设置菜单里，排在指令设置之后
+        const bool first = !m_pagesShownOnce;
+        ui->tabWidget->insertTab(0, m_transcriptWidget, tr("Live Transcript"));
+        ui->tabWidget->insertTab(1, m_fileWidget, tr("File Transcription"));
+        ui->settings_stack->insertWidget(ui->settings_stack->indexOf(ui->snippets) + 1, m_termWidget);
+        if (first) ui->tabWidget->setCurrentWidget(m_transcriptWidget);
+        m_pagesShownOnce = true;
     } else {
         ui->tabWidget->removeTab(ui->tabWidget->indexOf(m_transcriptWidget));
-        ui->tabWidget->removeTab(ui->tabWidget->indexOf(m_termWidget));
         ui->tabWidget->removeTab(ui->tabWidget->indexOf(m_fileWidget));
+        ui->settings_stack->removeWidget(m_termWidget);
         m_panel->takeBackSharedPages(m_transcriptWidget, m_termWidget, m_fileWidget);
     }
     m_pagesInSettings = settingsWindow;
+}
+
+QList<QPair<QWidget*, QString>> MainWin::settingsPages() const
+{
+    QList<QPair<QWidget*, QString>> pages = {
+        { ui->basic_settings, tr("Basic Settings") },
+        { ui->local_recognition, tr("Local Recognition") },
+        { ui->ai_anhancement, tr("AI Enhancement") },
+        { ui->snippets, tr("Command Settings") },
+    };
+    // 词典借给横条面板时不在主窗口
+    if (m_pagesInSettings) pages.append({ m_termWidget, tr("Dictionary") });
+    pages.append({ ui->appearance, tr("Software Settings") });
+    return pages;
+}
+
+void MainWin::setupSettingsMenu()
+{
+    connect(ui->tabWidget, &QTabWidget::tabBarClicked, this, [this](int index) {
+        if (ui->tabWidget->widget(index) != ui->settings_tab) return;
+        // 等标签切过去再弹，菜单贴在标签下沿
+        QTimer::singleShot(0, this, [this]() {
+            QMenu menu(this);
+            for (const auto& [page, title] : settingsPages()) {
+                QAction* action = menu.addAction(title);
+                action->setCheckable(true);
+                action->setChecked(ui->settings_stack->currentWidget() == page);
+                connect(action, &QAction::triggered, this, [this, page = page]() { showSettingsPage(page); });
+            }
+            QTabBar* bar = ui->tabWidget->tabBar();
+            const QRect tab = bar->tabRect(ui->tabWidget->indexOf(ui->settings_tab));
+            menu.exec(bar->mapToGlobal(tab.bottomLeft()));
+        });
+    });
+    connect(ui->settings_stack, &QStackedWidget::currentChanged, this, &MainWin::refreshSettingsTabText);
+    refreshSettingsTabText();
+}
+
+void MainWin::showSettingsPage(QWidget* page)
+{
+    ui->settings_stack->setCurrentWidget(page);
+    ui->tabWidget->setCurrentWidget(ui->settings_tab);
+}
+
+void MainWin::refreshSettingsTabText()
+{
+    QString text = tr("Settings");
+    for (const auto& [page, title] : settingsPages()) {
+        if (page == ui->settings_stack->currentWidget()) text += QStringLiteral(" · ") + title;
+    }
+    ui->tabWidget->setTabText(ui->tabWidget->indexOf(ui->settings_tab), text + QStringLiteral(" ▾"));
 }
 
 void MainWin::refreshFormSwitchIcon()
@@ -2385,6 +2447,26 @@ void MainWin::onQuitApplication()
     qApp->exit(0);
 }
 
+
+void MainWin::loadEouClassifier()
+{
+    const QString dir = AppPaths::eouModelDir();
+    if (!QFile::exists(QDir(dir).absoluteFilePath("model.onnx"))) {
+        LOG_WARN(QString("EOU model missing, unfinished sentences will not be merged: %1").arg(dir));
+        return;
+    }
+    auto* watcher = new QFutureWatcher<std::shared_ptr<EouClassifier>>(this);
+    connect(watcher, &QFutureWatcherBase::finished, this, [this, watcher]() {
+        const std::shared_ptr<EouClassifier> classifier = watcher->result();
+        watcher->deleteLater();
+        if (!classifier) return;
+        m_workflow->setCompletionScorer([classifier](const QString& text) { return classifier->completeProbability(text); });
+    });
+    watcher->setFuture(QtConcurrent::run([dir]() -> std::shared_ptr<EouClassifier> {
+        auto classifier = std::make_shared<EouClassifier>();
+        return classifier->load(dir) ? classifier : nullptr;
+    }));
+}
 
 void MainWin::setupCallSceneUi()
 {

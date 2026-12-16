@@ -4,122 +4,122 @@
 <context>
     <name>AboutPage</name>
     <message>
-        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
-        <source>No open license; do not redistribute or use commercially without the owner's permission</source>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="75"/>
+        <source>No open license; do not redistribute or use commercially without the owner&apos;s permission</source>
         <translation>没有开源许可；未经权利人许可不得再分发或商用</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="76"/>
         <source>Credit the authors; derivatives must use the same license (CC-BY-SA)</source>
         <translation>署名原作者；衍生物须采用相同许可（CC-BY-SA）</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="77"/>
         <source>Credit the source and authors and keep the model name (FunASR Model License)</source>
         <translation>标明来源与作者，并保留模型名称（FunASR 模型协议）</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="267"/>
         <source>Model Licenses</source>
         <translation>模型许可</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="82"/>
         <source>Commercial use allowed</source>
         <translation>可商用</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="83"/>
         <source>Non-commercial use only</source>
         <translation>仅限非商用</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="84"/>
         <source>Not verified</source>
         <translation>未核实</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="70"/>
         <source>Keep the copyright and license notice</source>
         <translation>保留版权与许可声明</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="71"/>
         <source>Credit the original authors and state the license</source>
         <translation>署名原作者并注明许可</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="73"/>
         <source>Show &quot;Built with Indic-Transcribe from Bodhan AI / AI4Bharat&quot;; derivatives keep the same license; hosting for third parties needs written approval</source>
         <translation>页面须注明“Built with Indic-Transcribe from Bodhan AI / AI4Bharat”；衍生物沿用同一许可；向第三方托管需书面批准</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="74"/>
         <source>Ship the license text that comes with the model repository</source>
         <translation>随附模型仓库中的许可全文</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/AboutPage.cpp" line="45"/>
-        <source>Licenses are taken from each model repository's own declaration; this is not legal advice. Models not listed in the license table are shown as not verified, never as allowed.</source>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="87"/>
+        <source>Licenses are taken from each model repository&apos;s own declaration; this is not legal advice. Models not listed in the license table are shown as not verified, never as allowed.</source>
         <translation>许可信息取自各模型仓库自身的声明，不构成法律意见。许可表中未登记的模型一律显示为未核实，不会被当作允许使用。</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/AboutPage.cpp" line="39"/>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="43"/>
         <source>暂无更新说明。</source>
         <translation>暂无更新说明。</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/AboutPage.cpp" line="158"/>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="232"/>
         <source>Version %1</source>
         <translation>版本 %1</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/AboutPage.cpp" line="159"/>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="233"/>
         <source>Check for Updates</source>
         <translation>检查更新</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/AboutPage.cpp" line="160"/>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="234"/>
         <source>Download and Install</source>
         <translation>下载并安装</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/AboutPage.cpp" line="161"/>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="235"/>
         <source>About Qt</source>
         <translation>关于 Qt</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/AboutPage.cpp" line="166"/>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="240"/>
         <source>ImeAudio 是一款专注于输入法语音辅助的桌面工具，支持音频采集、语音转换与快捷键控制，帮助你更高效地完成日常输入操作。</source>
         <translation>ImeAudio 是一款专注于输入法语音辅助的桌面工具，支持音频采集、语音转换与快捷键控制，帮助你更高效地完成日常输入操作。</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/AboutPage.cpp" line="171"/>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="245"/>
         <source>语音识别基于 sherpa-onnx（k2-fsa，Apache-2.0）。英、法、德、西语实时字幕使用 Kroko ASR 社区模型（Banafo，https://kroko.ai，CC-BY-SA 许可）。</source>
         <translation>语音识别基于 sherpa-onnx（k2-fsa，Apache-2.0）。英、法、德、西语实时字幕使用 Kroko ASR 社区模型（Banafo，https://kroko.ai，CC-BY-SA 许可）。</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/AboutPage.cpp" line="173"/>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="247"/>
         <source>本地离线翻译使用 Firefox Translations 的 Bergamot 模型（Mozilla，MPL-2.0，https://github.com/mozilla/firefox-translations-models）。</source>
         <translation>本地离线翻译使用 Firefox Translations 的 Bergamot 模型（Mozilla，MPL-2.0，https://github.com/mozilla/firefox-translations-models）。</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/AboutPage.cpp" line="174"/>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="248"/>
         <source>尼泊尔语识别使用 Indic-Transcribe 模型（Indic Open Model License）。Built with Indic-Transcribe from Bodhan AI / AI4Bharat。</source>
         <translation>尼泊尔语识别使用 Indic-Transcribe 模型（Indic Open Model License）。Built with Indic-Transcribe from Bodhan AI / AI4Bharat。</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/AboutPage.cpp" line="251"/>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="250"/>
         <source>海地克里奥尔语识别提供三个社区微调的 Whisper 模型，由本软件转换为 sherpa-onnx 格式：misterkissi/whisper-small-haitian-creole（CC-BY-NC-SA-4.0，仅限非商用）、phatjmo/whisper-medium-hat 和 ZeeshanGeoPk/haitian-speech-to-text（Apache-2.0）。三者都用 CMU 海地克里奥尔语语料训练，与评测集同源，准确度评分偏高；在与之无关的口语录音上，Omnilingual 1B 更准。</source>
         <translation>海地克里奥尔语识别提供三个社区微调的 Whisper 模型，由本软件转换为 sherpa-onnx 格式：misterkissi/whisper-small-haitian-creole（CC-BY-NC-SA-4.0，仅限非商用）、phatjmo/whisper-medium-hat 和 ZeeshanGeoPk/haitian-speech-to-text（Apache-2.0）。三者都用 CMU 海地克里奥尔语语料训练，与评测集同源，准确度评分偏高；在与之无关的口语录音上，Omnilingual 1B 更准。</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/AboutPage.cpp" line="184"/>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="266"/>
         <source>开源组件与许可</source>
         <translation>开源组件与许可</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/AboutPage.cpp" line="185"/>
+        <location filename="../../src/ui/pages/AboutPage.cpp" line="268"/>
         <source>更新说明</source>
         <translation>更新说明</translation>
     </message>
@@ -129,7 +129,7 @@
     <message>
         <location filename="../../src/services/RecorderService.cpp" line="146"/>
         <location filename="../../src/services/RecorderService.cpp" line="154"/>
-        <location filename="../../src/services/RecorderService.cpp" line="214"/>
+        <location filename="../../src/services/RecorderService.cpp" line="215"/>
         <source>录音启动失败</source>
         <translation>录音启动失败</translation>
     </message>
@@ -144,17 +144,17 @@
         <translation>麦克风权限已被拒绝，请在「系统设置 → 隐私与安全性 → 麦克风」中允许本应用后重试</translation>
     </message>
     <message>
-        <location filename="../../src/services/RecorderService.cpp" line="202"/>
+        <location filename="../../src/services/RecorderService.cpp" line="203"/>
         <source>录音中断</source>
         <translation>录音中断</translation>
     </message>
     <message>
-        <location filename="../../src/services/RecorderService.cpp" line="202"/>
+        <location filename="../../src/services/RecorderService.cpp" line="203"/>
         <source>麦克风已断开或不可用，请检查设备后重新开始</source>
         <translation>麦克风已断开或不可用，请检查设备后重新开始</translation>
     </message>
     <message>
-        <location filename="../../src/services/RecorderService.cpp" line="214"/>
+        <location filename="../../src/services/RecorderService.cpp" line="215"/>
         <source>无法打开麦克风，请检查设备是否已连接或被其他程序独占</source>
         <translation>无法打开麦克风，请检查设备是否已连接或被其他程序独占</translation>
     </message>
@@ -428,12 +428,12 @@
 <context>
     <name>DictionaryLanguages</name>
     <message>
-        <location filename="../../src/services/dictionary/DictionaryLanguages.cpp" line="66"/>
+        <location filename="../../src/services/dictionary/DictionaryLanguages.cpp" line="77"/>
         <source>%1 ↔ %2</source>
         <translation>%1 ↔ %2</translation>
     </message>
     <message>
-        <location filename="../../src/services/dictionary/DictionaryLanguages.cpp" line="68"/>
+        <location filename="../../src/services/dictionary/DictionaryLanguages.cpp" line="79"/>
         <source>Any language</source>
         <translation>不限语言</translation>
     </message>
@@ -1354,517 +1354,517 @@
 <context>
     <name>LanguageCatalog</name>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="13"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="14"/>
         <source>Chinese</source>
         <translation>中文</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="14"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="15"/>
         <source>English</source>
         <translation>英语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="15"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="16"/>
         <source>Cantonese</source>
         <translation>粤语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="16"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="17"/>
         <source>Japanese</source>
         <translation>日语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="17"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="18"/>
         <source>Korean</source>
         <translation>韩语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="18"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="19"/>
         <source>French</source>
         <translation>法语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="19"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="20"/>
         <source>German</source>
         <translation>德语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="20"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="21"/>
         <source>Spanish</source>
         <translation>西班牙语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="21"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="22"/>
         <source>Portuguese</source>
         <translation>葡萄牙语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="22"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="23"/>
         <source>Russian</source>
         <translation>俄语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="23"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="24"/>
         <source>Italian</source>
         <translation>意大利语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="24"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="25"/>
         <source>Arabic</source>
         <translation>阿拉伯语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="25"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="26"/>
         <source>Hindi</source>
         <translation>印地语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="26"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="27"/>
         <source>Thai</source>
         <translation>泰语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="27"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="28"/>
         <source>Vietnamese</source>
         <translation>越南语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="28"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="29"/>
         <source>Indonesian</source>
         <translation>印度尼西亚语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="29"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="30"/>
         <source>Turkish</source>
         <translation>土耳其语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="30"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="31"/>
         <source>Polish</source>
         <translation>波兰语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="31"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="32"/>
         <source>Dutch</source>
         <translation>荷兰语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="32"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="33"/>
         <source>Ukrainian</source>
         <translation>乌克兰语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="33"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="34"/>
         <source>Hebrew</source>
         <translation>希伯来语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="34"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="35"/>
         <source>Georgian</source>
         <translation>格鲁吉亚语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="35"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="36"/>
         <source>Armenian</source>
         <translation>亚美尼亚语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="36"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="37"/>
         <source>Tibetan</source>
         <translation>藏语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="37"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="38"/>
         <source>Tagalog</source>
         <translation>菲律宾语（他加禄语）</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="38"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="39"/>
         <source>Afrikaans</source>
         <translation>南非荷兰语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="39"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="40"/>
         <source>Amharic</source>
         <translation>阿姆哈拉语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="40"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="41"/>
         <source>Assamese</source>
         <translation>阿萨姆语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="41"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="42"/>
         <source>Azerbaijani</source>
         <translation>阿塞拜疆语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="42"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="43"/>
         <source>Bashkir</source>
         <translation>巴什基尔语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="43"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="44"/>
         <source>Belarusian</source>
         <translation>白俄罗斯语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="44"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="45"/>
         <source>Bulgarian</source>
         <translation>保加利亚语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="45"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="46"/>
         <source>Bengali</source>
         <translation>孟加拉语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="46"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="47"/>
         <source>Breton</source>
         <translation>布列塔尼语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="47"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="48"/>
         <source>Bosnian</source>
         <translation>波斯尼亚语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="48"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="49"/>
         <source>Catalan</source>
         <translation>加泰罗尼亚语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="49"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="50"/>
         <source>Czech</source>
         <translation>捷克语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="50"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="51"/>
         <source>Welsh</source>
         <translation>威尔士语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="51"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="52"/>
         <source>Danish</source>
         <translation>丹麦语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="52"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="53"/>
         <source>Greek</source>
         <translation>希腊语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="53"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="54"/>
         <source>Estonian</source>
         <translation>爱沙尼亚语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="54"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="55"/>
         <source>Basque</source>
         <translation>巴斯克语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="55"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="56"/>
         <source>Persian</source>
         <translation>波斯语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="56"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="57"/>
         <source>Finnish</source>
         <translation>芬兰语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="57"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="58"/>
         <source>Faroese</source>
         <translation>法罗语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="58"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="59"/>
         <source>Galician</source>
         <translation>加利西亚语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="59"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="60"/>
         <source>Gujarati</source>
         <translation>古吉拉特语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="60"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="61"/>
         <source>Hausa</source>
         <translation>豪萨语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="61"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="62"/>
         <source>Hawaiian</source>
         <translation>夏威夷语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="62"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="63"/>
         <source>Croatian</source>
         <translation>克罗地亚语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="63"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="64"/>
         <source>Haitian Creole</source>
         <translation>海地克里奥尔语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="64"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="65"/>
         <source>Hungarian</source>
         <translation>匈牙利语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="65"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="66"/>
         <source>Icelandic</source>
         <translation>冰岛语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="66"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="67"/>
         <source>Javanese</source>
         <translation>爪哇语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="67"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="68"/>
         <source>Kazakh</source>
         <translation>哈萨克语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="68"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="69"/>
         <source>Khmer</source>
         <translation>高棉语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="69"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="70"/>
         <source>Kannada</source>
         <translation>卡纳达语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="70"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="71"/>
         <source>Latin</source>
         <translation>拉丁语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="71"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="72"/>
         <source>Luxembourgish</source>
         <translation>卢森堡语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="72"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="73"/>
         <source>Lingala</source>
         <translation>林加拉语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="73"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="74"/>
         <source>Lao</source>
         <translation>老挝语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="74"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="75"/>
         <source>Lithuanian</source>
         <translation>立陶宛语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="75"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="76"/>
         <source>Latvian</source>
         <translation>拉脱维亚语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="76"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="77"/>
         <source>Malagasy</source>
         <translation>马达加斯加语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="77"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="78"/>
         <source>Maori</source>
         <translation>毛利语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="78"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="79"/>
         <source>Macedonian</source>
         <translation>马其顿语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="79"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="80"/>
         <source>Malayalam</source>
         <translation>马拉雅拉姆语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="80"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="81"/>
         <source>Mongolian</source>
         <translation>蒙古语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="81"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="82"/>
         <source>Marathi</source>
         <translation>马拉地语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="82"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="83"/>
         <source>Malay</source>
         <translation>马来语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="83"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="84"/>
         <source>Maltese</source>
         <translation>马耳他语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="84"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="85"/>
         <source>Burmese</source>
         <translation>缅甸语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="85"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="86"/>
         <source>Nepali</source>
         <translation>尼泊尔语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="86"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="87"/>
         <source>Norwegian Nynorsk</source>
         <translation>新挪威语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="87"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="88"/>
         <source>Norwegian</source>
         <translation>挪威语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="88"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="89"/>
         <source>Norwegian Bokmål</source>
         <translation>书面挪威语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="89"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="90"/>
         <source>Uyghur</source>
         <translation>维吾尔语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="90"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="91"/>
         <source>Occitan</source>
         <translation>奥克语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="91"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="92"/>
         <source>Punjabi</source>
         <translation>旁遮普语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="92"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="93"/>
         <source>Pashto</source>
         <translation>普什图语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="93"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="94"/>
         <source>Romanian</source>
         <translation>罗马尼亚语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="94"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="95"/>
         <source>Sanskrit</source>
         <translation>梵语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="95"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="96"/>
         <source>Sindhi</source>
         <translation>信德语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="96"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="97"/>
         <source>Sinhala</source>
         <translation>僧伽罗语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="97"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="98"/>
         <source>Slovak</source>
         <translation>斯洛伐克语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="98"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="99"/>
         <source>Slovenian</source>
         <translation>斯洛文尼亚语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="99"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="100"/>
         <source>Shona</source>
         <translation>绍纳语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="100"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="101"/>
         <source>Somali</source>
         <translation>索马里语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="101"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="102"/>
         <source>Albanian</source>
         <translation>阿尔巴尼亚语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="102"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="103"/>
         <source>Serbian</source>
         <translation>塞尔维亚语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="103"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="104"/>
         <source>Sundanese</source>
         <translation>巽他语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="104"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="105"/>
         <source>Swedish</source>
         <translation>瑞典语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="105"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="106"/>
         <source>Swahili</source>
         <translation>斯瓦希里语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="106"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="107"/>
         <source>Tamil</source>
         <translation>泰米尔语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="107"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="108"/>
         <source>Telugu</source>
         <translation>泰卢固语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="108"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="109"/>
         <source>Tajik</source>
         <translation>塔吉克语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="109"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="110"/>
         <source>Turkmen</source>
         <translation>土库曼语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="110"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="111"/>
         <source>Tatar</source>
         <translation>鞑靼语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="111"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="112"/>
         <source>Urdu</source>
         <translation>乌尔都语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="112"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="113"/>
         <source>Uzbek</source>
         <translation>乌兹别克语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="113"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="114"/>
         <source>Yiddish</source>
         <translation>意第绪语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="114"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="115"/>
         <source>Yoruba</source>
         <translation>约鲁巴语</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="115"/>
+        <location filename="../../src/sherpa/LanguageCatalog.cpp" line="116"/>
         <source>Irish</source>
         <translation>爱尔兰语</translation>
     </message>
@@ -2035,159 +2035,159 @@
 <context>
     <name>MainWin</name>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="750"/>
+        <location filename="../../src/app/MainWin.ui" line="855"/>
         <source>Hold Time</source>
         <translation>长按时间</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWinSettings.cpp" line="120"/>
+        <location filename="../../src/app/MainWinSettings.cpp" line="119"/>
         <source> ms</source>
         <translation> 毫秒</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1434"/>
+        <location filename="../../src/app/MainWin.ui" line="1541"/>
         <source>Theme</source>
         <translation>主题</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="72"/>
+        <location filename="../../src/app/MainWin.cpp" line="2328"/>
         <source>Basic Settings</source>
         <translation type="unfinished">基础设置</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="377"/>
+        <location filename="../../src/app/MainWin.ui" line="482"/>
         <source>Longest Recording(ms)</source>
         <translation type="unfinished">最长录音(ms)</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="351"/>
+        <location filename="../../src/app/MainWin.ui" line="456"/>
         <source>Shortest Recording(ms)</source>
         <translation type="unfinished">最短录音(ms)</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="299"/>
+        <location filename="../../src/app/MainWin.ui" line="404"/>
         <source>Volume Threshold</source>
         <translation type="unfinished">音量阈值</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="256"/>
+        <location filename="../../src/app/MainWin.ui" line="361"/>
         <source>Automatic Monitoring</source>
         <translation type="unfinished">自动监听</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="269"/>
+        <location filename="../../src/app/MainWin.ui" line="374"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;continues automatically after identification&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished">识别后自动继续</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="158"/>
+        <location filename="../../src/app/MainWin.ui" line="174"/>
         <source>Recording Equipment</source>
         <translation type="unfinished">录音设备</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="325"/>
+        <location filename="../../src/app/MainWin.ui" line="430"/>
         <source>Mute Duration(ms)</source>
         <translation type="unfinished">静音时长(ms)</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="384"/>
+        <location filename="../../src/app/MainWin.ui" line="489"/>
         <source>Auto monitoring only: a sentence longer than this is cut and recognized in pieces</source>
         <translation>仅自动监听时生效：单句超过这个时长会被切开分段识别</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="623"/>
+        <location filename="../../src/app/MainWin.ui" line="728"/>
         <source>Type the result into the window you are working in. Lit = on</source>
         <translation>把结果打进你正在使用的窗口。亮起 = 开启</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="651"/>
-        <location filename="../../src/app/MainWin.cpp" line="1358"/>
+        <location filename="../../src/app/MainWin.ui" line="756"/>
+        <location filename="../../src/app/MainWin.cpp" line="1456"/>
         <source>Write the result into a Google Docs tab in Chrome. Lit = on</source>
         <translation>把结果写进 Chrome 里的 Google 文档。亮起 = 开启</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="657"/>
+        <location filename="../../src/app/MainWin.ui" line="762"/>
         <source>Google Docs</source>
         <translation>Google 文档</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="602"/>
+        <location filename="../../src/app/MainWin.cpp" line="626"/>
         <source>Install Google Docs Extension...</source>
         <translation>安装 Google 文档插件...</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="786"/>
+        <location filename="../../src/app/MainWin.cpp" line="2329"/>
         <source>Local Recognition</source>
         <translation type="unfinished">本地识别</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="860"/>
+        <location filename="../../src/app/MainWin.ui" line="969"/>
         <source>Open Path</source>
         <translation type="unfinished">打开路径</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="178"/>
+        <location filename="../../src/app/MainWin.ui" line="283"/>
         <source>Grop Key</source>
         <translation type="unfinished">Grop Key</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="195"/>
+        <location filename="../../src/app/MainWin.ui" line="300"/>
         <source>Gladia Key</source>
         <translation type="unfinished">Gladia Key</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="956"/>
+        <location filename="../../src/app/MainWin.cpp" line="2330"/>
         <source>AI Enhancement</source>
         <translation type="unfinished">AI 增强</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1089"/>
+        <location filename="../../src/app/MainWin.ui" line="1195"/>
         <source>Check Connection</source>
         <translation type="unfinished">测试连接</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1035"/>
+        <location filename="../../src/app/MainWin.ui" line="1141"/>
         <source>Model</source>
         <translation type="unfinished">模型</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1169"/>
+        <location filename="../../src/app/MainWin.ui" line="1275"/>
         <source>Custom Commands</source>
         <translation type="unfinished">自定义指令</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="138"/>
+        <location filename="../../src/app/MainWin.ui" line="154"/>
         <source>Identification Backend</source>
         <translation type="unfinished">识别后端</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1069"/>
+        <location filename="../../src/app/MainWin.ui" line="1175"/>
         <source>API Key</source>
         <translation type="unfinished">API Key</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1367"/>
+        <location filename="../../src/app/MainWin.cpp" line="1465"/>
         <source>Allow local self-signed certificate</source>
         <translation>允许本机自签名证书</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1096"/>
+        <location filename="../../src/app/MainWin.ui" line="1202"/>
         <source>Only applies to localhost and loopback addresses</source>
         <translation>仅对 localhost 和回环地址生效</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1130"/>
-        <location filename="../../src/app/MainWin.cpp" line="1714"/>
+        <location filename="../../src/app/MainWin.ui" line="1236"/>
+        <location filename="../../src/app/MainWin.cpp" line="1821"/>
         <source>Polishing</source>
         <translation>润色</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1149"/>
+        <location filename="../../src/app/MainWin.ui" line="1255"/>
         <source>Style</source>
         <translation type="unfinished">风格</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1159"/>
+        <location filename="../../src/app/MainWin.ui" line="1265"/>
         <source>AI vocabulary</source>
         <translation type="unfinished">AI 词库</translation>
     </message>
@@ -2197,132 +2197,138 @@
         <translation type="unfinished">Ime音频</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="188"/>
-        <location filename="../../src/app/MainWin.ui" line="205"/>
-        <location filename="../../src/app/MainWin.ui" line="222"/>
+        <location filename="../../src/app/MainWin.ui" line="293"/>
+        <location filename="../../src/app/MainWin.ui" line="310"/>
+        <location filename="../../src/app/MainWin.ui" line="327"/>
         <source>Test Key</source>
         <translation>测试</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="282"/>
+        <location filename="../../src/app/MainWin.ui" line="387"/>
         <source>CPU Thread Number</source>
         <translation type="unfinished">CPU线程</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="433"/>
+        <location filename="../../src/app/MainWin.ui" line="538"/>
         <source>Live Captions</source>
         <translation>实时字幕</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="733"/>
+        <location filename="../../src/app/MainWin.ui" line="838"/>
         <source>Mouse Hold</source>
         <translation>鼠标长按</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1079"/>
+        <location filename="../../src/app/MainWin.ui" line="1185"/>
         <source>API Url</source>
         <translation type="unfinished">API Url</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1025"/>
+        <location filename="../../src/app/MainWin.ui" line="1131"/>
         <source>AI Engine</source>
         <translation type="unfinished">AI 引擎</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1206"/>
-        <location filename="../../src/app/MainWin.cpp" line="1715"/>
+        <location filename="../../src/app/MainWin.ui" line="1312"/>
+        <location filename="../../src/app/MainWin.cpp" line="1822"/>
         <source>Translation</source>
         <translation>翻译</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1235"/>
+        <location filename="../../src/app/MainWin.ui" line="1341"/>
         <source>Source language</source>
         <translation>源语言</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1225"/>
+        <location filename="../../src/app/MainWin.ui" line="1331"/>
         <source>Target language</source>
         <translation>目标语言</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1255"/>
+        <location filename="../../src/app/MainWin.ui" line="1361"/>
         <source>Download</source>
         <translation type="unfinished">下载</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="845"/>
+        <location filename="../../src/app/MainWin.ui" line="954"/>
         <source>Language Model</source>
         <translation type="unfinished">语言模型</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="212"/>
+        <location filename="../../src/app/MainWin.ui" line="317"/>
         <source>Gemini Key</source>
         <translation type="unfinished">Gemini Key</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="867"/>
-        <location filename="../../src/app/MainWin.cpp" line="342"/>
+        <location filename="../../src/app/MainWin.ui" line="976"/>
+        <location filename="../../src/app/MainWin.cpp" line="350"/>
         <source>Uninstall All</source>
         <translation type="unfinished">卸载全部</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="446"/>
+        <location filename="../../src/app/MainWin.ui" line="551"/>
         <source>Show the recognized text in the floating window while you speak. Languages with a streaming model show it as you speak (the model is downloaded together with the language model); other languages show the result after each sentence. Turn it off to keep only the status capsule. The caption language follows the language on the Local Recognition page.</source>
         <translation>说话时在悬浮窗中显示识别的文字。有流式模型的语言边说边显示（模型会随语言模型一起下载），其它语言在每句说完后显示结果。关闭后悬浮窗只保留状态胶囊。字幕语言跟随本地识别页的语言设置。</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="468"/>
+        <location filename="../../src/app/MainWin.ui" line="72"/>
+        <location filename="../../src/app/MainWin.cpp" line="2369"/>
+        <source>Settings</source>
+        <translation>设置</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/MainWin.ui" line="573"/>
         <source>Caption Font Size</source>
         <translation>字幕字号</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="497"/>
+        <location filename="../../src/app/MainWin.ui" line="602"/>
         <source>Caption Position</source>
         <translation>字幕位置</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="534"/>
+        <location filename="../../src/app/MainWin.ui" line="639"/>
         <source>Record Status</source>
         <translation>录音状态</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="549"/>
-        <location filename="../../src/app/MainWin.cpp" line="1897"/>
+        <location filename="../../src/app/MainWin.ui" line="654"/>
+        <location filename="../../src/app/MainWin.cpp" line="2004"/>
         <source>Idle</source>
         <translation>空闲</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="571"/>
+        <location filename="../../src/app/MainWin.ui" line="676"/>
         <source>Output Location</source>
         <translation>输出位置</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="626"/>
+        <location filename="../../src/app/MainWin.ui" line="731"/>
         <source>Foreground</source>
         <translation>前台窗口</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="740"/>
+        <location filename="../../src/app/MainWin.ui" line="845"/>
         <source>Hold the left mouse button to start recording and release it to stop. Off by default.</source>
         <translation>按住鼠标左键开始录音，松开即停止。默认关闭。</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1347"/>
+        <location filename="../../src/app/MainWin.cpp" line="2331"/>
         <source>Command Settings</source>
         <translation>指令设置</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1357"/>
+        <location filename="../../src/app/MainWin.cpp" line="2335"/>
         <source>Software Settings</source>
         <translation>软件设置</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1819"/>
+        <location filename="../../src/app/MainWin.cpp" line="1926"/>
         <source>Light</source>
         <translation>亮色</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1821"/>
+        <location filename="../../src/app/MainWin.cpp" line="1928"/>
         <source>Dark</source>
         <translation>暗色</translation>
     </message>
@@ -2332,220 +2338,220 @@
         <translation>英文</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1820"/>
+        <location filename="../../src/app/MainWin.cpp" line="1927"/>
         <source>Gray</source>
         <translation>灰色</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="673"/>
+        <location filename="../../src/app/MainWin.ui" line="778"/>
         <source>Shortcut Key</source>
         <translation type="unfinished">快捷键</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1294"/>
+        <location filename="../../src/app/MainWin.ui" line="1400"/>
         <source>Translation model</source>
         <translation>翻译模型</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1424"/>
+        <location filename="../../src/app/MainWin.ui" line="1531"/>
         <source>Interface Language</source>
         <translation>界面语言</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1482"/>
+        <location filename="../../src/app/MainWin.ui" line="1589"/>
         <source>Logs</source>
         <translation>日志</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.ui" line="1500"/>
+        <location filename="../../src/app/MainWin.ui" line="1611"/>
         <source>About</source>
         <translation type="unfinished">关于</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="973"/>
+        <location filename="../../src/app/MainWin.cpp" line="1011"/>
         <source>该模型正在安装....</source>
         <translation>该模型正在安装....</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="369"/>
+        <location filename="../../src/app/MainWin.cpp" line="383"/>
         <source>开始下载模型...</source>
         <translation>开始下载模型...</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="335"/>
+        <location filename="../../src/app/MainWin.cpp" line="339"/>
         <source>Key 可用</source>
         <translation>Key 可用</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="336"/>
+        <location filename="../../src/app/MainWin.cpp" line="340"/>
         <source>Key 测试失败</source>
         <translation>Key 测试失败</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="379"/>
+        <location filename="../../src/app/MainWin.cpp" line="393"/>
         <source>模型下载完成</source>
         <translation>模型下载完成</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="382"/>
+        <location filename="../../src/app/MainWin.cpp" line="396"/>
         <source>模型下载失败</source>
         <translation>模型下载失败</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="381"/>
+        <location filename="../../src/app/MainWin.cpp" line="395"/>
         <source>模型解压失败</source>
         <translation>模型解压失败</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="222"/>
-        <location filename="../../src/app/MainWin.cpp" line="1369"/>
+        <location filename="../../src/app/MainWin.cpp" line="226"/>
+        <location filename="../../src/app/MainWin.cpp" line="1467"/>
         <source>Compact mode</source>
         <translation>简洁模式</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="223"/>
-        <location filename="../../src/app/MainWin.cpp" line="1370"/>
+        <location filename="../../src/app/MainWin.cpp" line="227"/>
+        <location filename="../../src/app/MainWin.cpp" line="1468"/>
         <source>Switch to the compact toolbar</source>
         <translation>切换到简洁模式</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="382"/>
+        <location filename="../../src/app/MainWin.cpp" line="396"/>
         <source>请检查网络后重试</source>
         <translation>请检查网络后重试</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="390"/>
+        <location filename="../../src/app/MainWin.cpp" line="404"/>
         <source>VAD 模型下载失败</source>
         <translation>VAD 模型下载失败</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="390"/>
+        <location filename="../../src/app/MainWin.cpp" line="404"/>
         <source>请检查网络后重试，或前往 &quot;下载列表&quot; 查看进度</source>
         <translation>请检查网络后重试，或前往 &quot;下载列表&quot; 查看进度</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="641"/>
+        <location filename="../../src/app/MainWin.cpp" line="665"/>
         <source>润色失败，已使用原文</source>
         <translation>润色失败，已使用原文</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="645"/>
+        <location filename="../../src/app/MainWin.cpp" line="669"/>
         <source>翻译模型安装失败</source>
         <translation>翻译模型安装失败</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="650"/>
+        <location filename="../../src/app/MainWin.cpp" line="674"/>
         <source>翻译失败，已使用原文</source>
         <translation>翻译失败，已使用原文</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="682"/>
+        <location filename="../../src/app/MainWin.cpp" line="706"/>
         <source>实时字幕不可用</source>
         <translation>实时字幕不可用</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="682"/>
+        <location filename="../../src/app/MainWin.cpp" line="706"/>
         <source>流式识别模型加载或解码失败，听写不受影响</source>
         <translation>流式识别模型加载或解码失败，听写不受影响</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="705"/>
+        <location filename="../../src/app/MainWin.cpp" line="733"/>
         <source>模型加载成功</source>
         <translation>模型加载成功</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="756"/>
-        <location filename="../../src/app/MainWin.cpp" line="763"/>
+        <location filename="../../src/app/MainWin.cpp" line="788"/>
+        <location filename="../../src/app/MainWin.cpp" line="795"/>
         <source>成功</source>
         <translation>成功</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="757"/>
+        <location filename="../../src/app/MainWin.cpp" line="789"/>
         <source>冲突</source>
         <translation>冲突</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1205"/>
+        <location filename="../../src/app/MainWin.cpp" line="1303"/>
         <source>Not downloaded yet</source>
         <translation>未下载</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1235"/>
+        <location filename="../../src/app/MainWin.cpp" line="1333"/>
         <source>Not in the server&apos;s model list right now</source>
         <translation>当前不在服务端模型列表中</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1685"/>
+        <location filename="../../src/app/MainWin.cpp" line="1792"/>
         <source>Model name</source>
         <translation>模型名称</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1254"/>
+        <location filename="../../src/app/MainWin.cpp" line="1352"/>
         <source>%1 (translation model)</source>
         <translation>%1（翻译模型）</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1289"/>
+        <location filename="../../src/app/MainWin.cpp" line="1387"/>
         <source>Local (Sherpa)</source>
         <translation>本地识别(Sherpa)</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1290"/>
+        <location filename="../../src/app/MainWin.cpp" line="1388"/>
         <source>Gemini voice input</source>
         <translation>Gemini 语音直输</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1291"/>
+        <location filename="../../src/app/MainWin.cpp" line="1389"/>
         <source>Groq voice input</source>
         <translation>Groq 语音直输</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1292"/>
+        <location filename="../../src/app/MainWin.cpp" line="1390"/>
         <source>Gladia voice input</source>
         <translation>Gladia 语音直输</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1296"/>
+        <location filename="../../src/app/MainWin.cpp" line="1394"/>
         <source>Google Gemini API</source>
         <translation>Google Gemini API</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1297"/>
+        <location filename="../../src/app/MainWin.cpp" line="1395"/>
         <source>Local / custom (OpenAI compatible)</source>
         <translation>本地/自订 (OpenAI 兼容)</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1298"/>
+        <location filename="../../src/app/MainWin.cpp" line="1396"/>
         <source>Ollama (local)</source>
         <translation>Ollama (本地)</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1299"/>
+        <location filename="../../src/app/MainWin.cpp" line="1397"/>
         <source>Local model (offline translation)</source>
         <translation>本地模型（离线翻译）</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1304"/>
+        <location filename="../../src/app/MainWin.cpp" line="1402"/>
         <source>Smart default</source>
         <translation>智慧预设</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1305"/>
+        <location filename="../../src/app/MainWin.cpp" line="1403"/>
         <source>Business formal</source>
         <translation>商务正式</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1306"/>
+        <location filename="../../src/app/MainWin.cpp" line="1404"/>
         <source>Casual spoken</source>
         <translation>日常口语</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1307"/>
+        <location filename="../../src/app/MainWin.cpp" line="1405"/>
         <source>Concise</source>
         <translation>简洁扼要</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1308"/>
+        <location filename="../../src/app/MainWin.cpp" line="1406"/>
         <source>Custom prompt</source>
         <translation>自订 Prompt</translation>
     </message>
@@ -2735,289 +2741,294 @@
         <translation>乌尔都语</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1389"/>
-        <location filename="../../src/app/MainWin.cpp" line="1397"/>
+        <location filename="../../src/app/MainWin.cpp" line="1487"/>
+        <location filename="../../src/app/MainWin.cpp" line="1495"/>
         <location filename="../../src/translation/LanguageRouting.cpp" line="82"/>
         <source>Traditional Chinese</source>
         <translation>繁体中文</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1388"/>
-        <location filename="../../src/app/MainWin.cpp" line="1396"/>
+        <location filename="../../src/app/MainWin.cpp" line="1486"/>
+        <location filename="../../src/app/MainWin.cpp" line="1494"/>
         <location filename="../../src/translation/LanguageRouting.cpp" line="83"/>
         <source>Simplified Chinese</source>
         <translation>简体中文</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1373"/>
-        <location filename="../../src/app/MainWin.cpp" line="2203"/>
+        <location filename="../../src/app/MainWin.cpp" line="1471"/>
+        <location filename="../../src/app/MainWin.cpp" line="2311"/>
         <source>Live Transcript</source>
         <translation>实时转录</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1672"/>
+        <location filename="../../src/app/MainWin.cpp" line="1778"/>
         <source>Leave empty to use the default (http://localhost:11434)</source>
         <translation>留空则使用默认地址（http://localhost:11434）</translation>
     </message>
     <message>
+        <location filename="../../src/app/MainWin.cpp" line="1780"/>
         <source>Leave empty to use the default (https://generativelanguage.googleapis.com/v1beta/models/)</source>
         <translation>留空则使用默认地址（https://generativelanguage.googleapis.com/v1beta/models/）</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1713"/>
+        <location filename="../../src/app/MainWin.cpp" line="1820"/>
         <source>Recognition</source>
         <translation>声音识别</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="380"/>
+        <location filename="../../src/app/MainWin.cpp" line="394"/>
         <source>已取消下载</source>
         <translation>已取消下载</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1048"/>
+        <location filename="../../src/app/MainWin.cpp" line="1146"/>
         <source>当前模型不支持 GPU</source>
         <translation>当前模型不支持 GPU</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1048"/>
+        <location filename="../../src/app/MainWin.cpp" line="1146"/>
         <source>继续使用 CPU 运行</source>
         <translation>继续使用 CPU 运行</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1059"/>
+        <location filename="../../src/app/MainWin.cpp" line="1157"/>
         <source>正在下载 GPU 版</source>
         <translation>正在下载 GPU 版</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1060"/>
+        <location filename="../../src/app/MainWin.cpp" line="1158"/>
         <source>约 %1 GB，下载期间继续使用 CPU，完成后自动切换</source>
         <translation>约 %1 GB，下载期间继续使用 CPU，完成后自动切换</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1300"/>
+        <location filename="../../src/app/MainWin.cpp" line="1398"/>
         <source>Open WebUI (translation only)</source>
         <translation>Open WebUI（仅翻译）</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="602"/>
+        <location filename="../../src/app/MainWin.cpp" line="626"/>
         <source>Google Docs Setup...</source>
         <translation>Google 文档设置...</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1350"/>
+        <location filename="../../src/app/MainWin.cpp" line="1448"/>
         <source>Writing to Google Docs; typing into the foreground window is paused</source>
         <translation>正在写入 Google 文档；前台窗口输入已暂停</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1351"/>
+        <location filename="../../src/app/MainWin.cpp" line="1449"/>
         <source>Writing to &quot;%1&quot;; typing into the foreground window is paused</source>
         <translation>正在写入「%1」；前台窗口输入已暂停</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1353"/>
+        <location filename="../../src/app/MainWin.cpp" line="1451"/>
         <source>Disconnected: results are held until you bind a document again</source>
         <translation>连接已断开：结果先暂存，重新绑定文档后补写</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1355"/>
+        <location filename="../../src/app/MainWin.cpp" line="1453"/>
         <source>Extension connected. Click Google Docs to use the current Chrome tab</source>
         <translation>插件已连接。点击「Google 文档」即可使用当前 Chrome 标签页</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1360"/>
+        <location filename="../../src/app/MainWin.cpp" line="1458"/>
         <source>Right-click for extension setup</source>
         <translation>右键设置扩展</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1360"/>
+        <location filename="../../src/app/MainWin.cpp" line="1458"/>
         <source>Right-click to install the Chrome extension</source>
         <translation>右键安装 Chrome 扩展</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1374"/>
-        <location filename="../../src/app/MainWin.cpp" line="2204"/>
+        <location filename="../../src/app/MainWin.cpp" line="2334"/>
         <source>Dictionary</source>
         <translation>词典</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1375"/>
-        <location filename="../../src/app/MainWin.cpp" line="2205"/>
+        <location filename="../../src/app/MainWin.cpp" line="1472"/>
+        <location filename="../../src/app/MainWin.cpp" line="2312"/>
         <source>File Transcription</source>
         <translation>文件转录</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1446"/>
+        <location filename="../../src/app/MainWin.cpp" line="1544"/>
         <source>Quality not evaluated</source>
         <translation>质量未评测</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1469"/>
+        <location filename="../../src/app/MainWin.cpp" line="1567"/>
         <source>Auto</source>
         <translation>自动</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1583"/>
+        <location filename="../../src/app/MainWin.cpp" line="1689"/>
         <source>Source and target are the same language</source>
         <translation>源语言和目标语言相同</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1586"/>
+        <location filename="../../src/app/MainWin.cpp" line="1692"/>
         <source>Cannot detect the source language; choose one manually</source>
         <translation>无法确定源语言，请手动选择</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1587"/>
+        <location filename="../../src/app/MainWin.cpp" line="1693"/>
         <source>This language pair is not supported</source>
         <translation>不支持该语言方向</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1590"/>
+        <location filename="../../src/app/MainWin.cpp" line="1696"/>
         <source>Model ready</source>
         <translation>模型已就绪</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1596"/>
-        <location filename="../../src/app/MainWin.cpp" line="1596"/>
+        <location filename="../../src/app/MainWin.cpp" line="1702"/>
+        <location filename="../../src/app/MainWin.cpp" line="1702"/>
         <source>Downloading model...</source>
         <translation>正在下载模型...</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1600"/>
+        <location filename="../../src/app/MainWin.cpp" line="1706"/>
         <source>Model download required: %1 MB</source>
         <translation>需要下载模型：%1 MB</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1658"/>
+        <location filename="../../src/app/MainWin.cpp" line="1764"/>
         <source>Not available in this version yet</source>
         <translation>当前版本暂未提供</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1673"/>
+        <location filename="../../src/app/MainWin.cpp" line="1779"/>
         <source>Open WebUI address, e.g. https://127.0.0.1:8081</source>
         <translation>Open WebUI 地址，例如 https://127.0.0.1:8081</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1716"/>
+        <location filename="../../src/app/MainWin.cpp" line="1823"/>
         <source>Output</source>
         <translation>输出</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1723"/>
+        <location filename="../../src/app/MainWin.cpp" line="1830"/>
         <source>Not available with the local translation engine</source>
         <translation>本地翻译引擎下不可用</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1724"/>
+        <location filename="../../src/app/MainWin.cpp" line="1831"/>
         <source>Not available with the Open WebUI engine</source>
         <translation>Open WebUI 引擎不支持润色</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1816"/>
+        <location filename="../../src/app/MainWin.cpp" line="1923"/>
         <source>Follow system</source>
         <translation>跟随系统</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1897"/>
+        <location filename="../../src/app/MainWin.cpp" line="2004"/>
         <source>Recording</source>
         <translation>录音中</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1913"/>
+        <location filename="../../src/app/MainWin.cpp" line="2020"/>
         <source>本地模型未安装</source>
         <translation>本地模型未安装</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1913"/>
+        <location filename="../../src/app/MainWin.cpp" line="2020"/>
         <source>请先在&quot;本地识别&quot;页下载当前语言的模型</source>
         <translation>请先在&quot;本地识别&quot;页下载当前语言的模型</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1919"/>
+        <location filename="../../src/app/MainWin.cpp" line="2026"/>
         <source>模型正在下载</source>
         <translation>模型正在下载</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="1919"/>
+        <location filename="../../src/app/MainWin.cpp" line="2026"/>
         <source>下载完成后即可开始听写</source>
         <translation>下载完成后即可开始听写</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="2083"/>
+        <location filename="../../src/app/MainWin.cpp" line="2190"/>
         <source>Update Available</source>
         <translation type="unfinished">更新可用</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="2084"/>
+        <location filename="../../src/app/MainWin.cpp" line="2191"/>
         <source>A new version (%1) is available!</source>
         <translation type="unfinished">新版本（%1）已发布！</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="2085"/>
+        <location filename="../../src/app/MainWin.cpp" line="2192"/>
         <source>Would you like to download and install it now?</source>
         <translation type="unfinished">您现在想下载并安装吗？</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="2093"/>
+        <location filename="../../src/app/MainWin.cpp" line="2200"/>
         <source>Do not remind me again</source>
         <translation type="unfinished">不要再提醒我了</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="2111"/>
+        <location filename="../../src/app/MainWin.cpp" line="2218"/>
         <source>Restart Required</source>
         <translation type="unfinished">需要重启</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="2112"/>
+        <location filename="../../src/app/MainWin.cpp" line="2219"/>
         <source>Update downloaded successfully. The application will now close and restart to apply the update. Continue?</source>
         <translation type="unfinished">更新已成功下载。应用程序即将关闭并重新启动以应用更新。是否继续？</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="2121"/>
+        <location filename="../../src/app/MainWin.cpp" line="2228"/>
         <source>更新失败</source>
         <translation type="unfinished">更新失败</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="2159"/>
+        <location filename="../../src/app/MainWin.cpp" line="2266"/>
         <source>隐藏</source>
         <translation>隐藏</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="2159"/>
+        <location filename="../../src/app/MainWin.cpp" line="2266"/>
         <source>显示</source>
         <translation>显示</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="2161"/>
+        <location filename="../../src/app/MainWin.cpp" line="2268"/>
         <source>Show dictation window</source>
         <translation>显示语音识别窗口</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="2166"/>
+        <location filename="../../src/app/MainWin.cpp" line="2273"/>
         <source>退出</source>
         <translation>退出</translation>
     </message>
     <message>
-        <location filename="../../src/app/MainWin.cpp" line="343"/>
+        <location filename="../../src/app/MainWin.cpp" line="351"/>
         <source>Delete every downloaded recognition model? They will have to be downloaded again.</source>
         <translation>删除所有已下载的识别模型吗？之后需要重新下载。</translation>
     </message>
     <message>
+        <location filename="../../src/app/MainWin.ui" line="194"/>
         <source>Output Device</source>
         <translation>输出设备</translation>
     </message>
     <message>
+        <location filename="../../src/app/MainWin.ui" line="211"/>
         <source>Call Scene</source>
         <translation>通话场景</translation>
     </message>
     <message>
+        <location filename="../../src/app/MainWin.ui" line="226"/>
         <source>Daily</source>
         <translation>日常</translation>
     </message>
     <message>
+        <location filename="../../src/app/MainWin.ui" line="245"/>
         <source>Translation only</source>
         <translation>只发译文</translation>
     </message>
     <message>
+        <location filename="../../src/app/MainWin.ui" line="261"/>
         <source>Voice + translation</source>
         <translation>原声 + 译文</translation>
     </message>
@@ -3025,83 +3036,83 @@
 <context>
     <name>ModelInfoDelegate</name>
     <message>
-        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="240"/>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="337"/>
         <source>Uninstall</source>
         <translation>卸载</translation>
     </message>
     <message>
-        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="134"/>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="163"/>
         <source>Starting download...</source>
         <translation>正在开始下载...</translation>
     </message>
     <message>
-        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="138"/>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="167"/>
         <source>Extracting... %1%</source>
         <translation>正在解压... %1%</translation>
     </message>
     <message>
-        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="142"/>
-        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="249"/>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="171"/>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="310"/>
         <source>Download failed: %1</source>
         <translation>下载失败：%1</translation>
     </message>
     <message>
-        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="176"/>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="205"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="179"/>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="208"/>
         <source>Retry</source>
         <translation>重试</translation>
     </message>
     <message>
-        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="202"/>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="231"/>
         <source>Installed</source>
         <translation>已安装</translation>
     </message>
     <message>
-        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="206"/>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="235"/>
         <source>Punctuation</source>
         <translation>自带标点</translation>
     </message>
     <message>
-        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="211"/>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="240"/>
         <source>GPU ready</source>
         <translation>GPU 已就绪</translation>
     </message>
     <message>
-        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="214"/>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="243"/>
         <source>GPU not downloaded</source>
         <translation>GPU 版未下载</translation>
     </message>
     <message>
-        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="217"/>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="246"/>
         <source>No GPU support</source>
         <translation>不支持 GPU</translation>
     </message>
     <message>
-        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="222"/>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="251"/>
         <source>Auto language</source>
         <translation>自动识别语种</translation>
     </message>
     <message>
-        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="252"/>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="313"/>
         <source>Not benchmarked for this language yet</source>
         <translation>该语言暂无测试数据</translation>
     </message>
     <message>
-        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="259"/>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="320"/>
         <source>%1 s to transcribe 10 s of speech (CPU)</source>
         <translation>10 秒语音约需 %1 秒识别（CPU）</translation>
     </message>
     <message>
-        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="270"/>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="331"/>
         <source>%1 error rate %2% · %3</source>
         <translation>%1 错误率 %2% · %3</translation>
     </message>
     <message>
-        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="262"/>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="323"/>
         <source>Overall %1 (%2 accuracy)
 Long sentences %3 · Short phrases %4 · Noisy %5
 %6</source>
@@ -3110,21 +3121,21 @@ Long sentences %3 · Short phrases %4 · Noisy %5
 %6</translation>
     </message>
     <message>
-        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="267"/>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="328"/>
         <source>
 Weak in at least one scenario</source>
         <translation>
 至少有一个场景表现很差</translation>
     </message>
     <message>
-        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="268"/>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="329"/>
         <source>
 May output empty or wrong-language text</source>
         <translation>
 可能输出空白或错误语种的文字</translation>
     </message>
     <message>
-        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="277"/>
+        <location filename="../../src/ui/delegates/ModelInfoDelegate.cpp" line="341"/>
         <source>The GPU version (about %1 GB) is downloaded automatically when GPU mode is switched on</source>
         <translation>开启 GPU 模式时会自动下载 GPU 版（约 %1 GB）</translation>
     </message>
@@ -3132,22 +3143,22 @@ May output empty or wrong-language text</source>
 <context>
     <name>ModelListWidget</name>
     <message>
-        <location filename="../../src/ui/pages/ModelListWidget.cpp" line="106"/>
+        <location filename="../../src/ui/pages/ModelListWidget.cpp" line="110"/>
         <source>MODEL</source>
         <translation>模型</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/ModelListWidget.cpp" line="107"/>
+        <location filename="../../src/ui/pages/ModelListWidget.cpp" line="111"/>
         <source>ACCURACY</source>
         <translation>准确度</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/ModelListWidget.cpp" line="108"/>
+        <location filename="../../src/ui/pages/ModelListWidget.cpp" line="112"/>
         <source>SPEED</source>
         <translation>速度</translation>
     </message>
     <message>
-        <location filename="../../src/ui/pages/ModelListWidget.cpp" line="114"/>
+        <location filename="../../src/ui/pages/ModelListWidget.cpp" line="118"/>
         <source>FEATURES</source>
         <translation>特性</translation>
     </message>
@@ -3300,59 +3311,59 @@ May output empty or wrong-language text</source>
 <context>
     <name>SherpaInstaller</name>
     <message>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="561"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="567"/>
         <source>%1 is exist.</source>
         <translation type="unfinished">%1 存在。</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="562"/>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="699"/>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="715"/>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="716"/>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="752"/>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="753"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="568"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="705"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="721"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="722"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="758"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="759"/>
         <source>Download Complete</source>
         <translation type="unfinished">下载完全</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="641"/>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="659"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="647"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="665"/>
         <source>VAD model ready</source>
         <translation>VAD 模型已就绪</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="650"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="656"/>
         <source>VAD Voice Activity Model</source>
         <translation>VAD 语音活动检测模型</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="659"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="665"/>
         <source>VAD model download failed</source>
         <translation>VAD 模型下载失败</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="671"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="677"/>
         <source>Neural punctuation model download failed</source>
         <translation>神经网络标点模型下载失败</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="685"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="691"/>
         <source>Neural punctuation model ready</source>
         <translation>神经网络标点模型已就绪</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="685"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="691"/>
         <source>Neural punctuation decompression failed</source>
         <translation>神经网络标点模型解压失败</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="695"/>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="708"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="701"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="714"/>
         <source>Download Error</source>
         <translation type="unfinished">下载失败</translation>
     </message>
     <message>
-        <location filename="../../src/sherpa/SherpaManager.cpp" line="748"/>
+        <location filename="../../src/sherpa/SherpaManager.cpp" line="754"/>
         <source>Extract Error</source>
         <translation type="unfinished">解压失败</translation>
     </message>
@@ -3960,18 +3971,18 @@ May output empty or wrong-language text</source>
 <context>
     <name>SpeechSegmenter</name>
     <message>
-        <location filename="../../src/audio/SpeechSegmenter.cpp" line="26"/>
-        <location filename="../../src/audio/SpeechSegmenter.cpp" line="55"/>
+        <location filename="../../src/audio/SpeechSegmenter.cpp" line="27"/>
+        <location filename="../../src/audio/SpeechSegmenter.cpp" line="54"/>
         <source>录音启动失败</source>
         <translation>录音启动失败</translation>
     </message>
     <message>
-        <location filename="../../src/audio/SpeechSegmenter.cpp" line="26"/>
+        <location filename="../../src/audio/SpeechSegmenter.cpp" line="27"/>
         <source>VAD 模型缺失，正在自动下载，请稍候重试</source>
         <translation>VAD 模型缺失，正在自动下载，请稍候重试</translation>
     </message>
     <message>
-        <location filename="../../src/audio/SpeechSegmenter.cpp" line="55"/>
+        <location filename="../../src/audio/SpeechSegmenter.cpp" line="54"/>
         <source>VAD 模型加载失败，详见日志</source>
         <translation>VAD 模型加载失败，详见日志</translation>
     </message>
@@ -4443,19 +4454,125 @@ May output empty or wrong-language text</source>
     </message>
 </context>
 <context>
+    <name>VoiceOutputCard</name>
+    <message>
+        <location filename="../../src/ui/controls/VoiceOutputCard.cpp" line="198"/>
+        <source>Male</source>
+        <translation>男声</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/VoiceOutputCard.cpp" line="199"/>
+        <source>Female</source>
+        <translation>女声</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/VoiceOutputCard.cpp" line="200"/>
+        <source>Multiple speakers</source>
+        <translation>多说话人</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/VoiceOutputCard.cpp" line="204"/>
+        <source>High quality</source>
+        <translation>高音质</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/VoiceOutputCard.cpp" line="205"/>
+        <source>Basic quality</source>
+        <translation>基础音质</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/VoiceOutputCard.cpp" line="96"/>
+        <source>Extracting...</source>
+        <translation>正在解压...</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/VoiceOutputCard.cpp" line="96"/>
+        <source>Downloading %1%</source>
+        <translation>下载中 %1%</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/VoiceOutputCard.cpp" line="229"/>
+        <source>No voice is available for this language</source>
+        <translation>该语言没有可用的音色</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/VoiceOutputCard.cpp" line="230"/>
+        <source>This voice is not downloaded yet</source>
+        <translation>该音色尚未下载</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/VoiceOutputCard.cpp" line="238"/>
+        <location filename="../../src/ui/controls/VoiceOutputCard.cpp" line="381"/>
+        <source>System default</source>
+        <translation>系统默认</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/VoiceOutputCard.cpp" line="370"/>
+        <source>Voice output</source>
+        <translation>语音输出</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/VoiceOutputCard.cpp" line="371"/>
+        <source>Speech engine</source>
+        <translation>合成引擎</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/VoiceOutputCard.cpp" line="372"/>
+        <source>Local (offline)</source>
+        <translation>本地（离线）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/VoiceOutputCard.cpp" line="373"/>
+        <source>Voice</source>
+        <translation>音色</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/VoiceOutputCard.cpp" line="374"/>
+        <source>Speed</source>
+        <translation>语速</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/VoiceOutputCard.cpp" line="375"/>
+        <source>To let the other side of a call hear it, use the call scene buttons under Output Device in basic settings.</source>
+        <translation>要让通话对方听到，请使用基础设置里“输出设备”下方的通话场景按钮。</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/VoiceOutputCard.cpp" line="377"/>
+        <source>Read translated dictation aloud. Requires translation to be on. With speakers, the microphone may pick the speech up again.</source>
+        <translation>朗读听写译文，需开启翻译。用扬声器外放时，麦克风可能把朗读声再录进去。</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/VoiceOutputCard.cpp" line="379"/>
+        <source>Download</source>
+        <translation>下载</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/VoiceOutputCard.cpp" line="288"/>
+        <location filename="../../src/ui/controls/VoiceOutputCard.cpp" line="380"/>
+        <source>Try</source>
+        <translation>试听</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/controls/VoiceOutputCard.cpp" line="288"/>
+        <location filename="../../src/ui/controls/VoiceOutputCard.cpp" line="380"/>
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+</context>
+<context>
     <name>WorkflowManager</name>
     <message>
-        <location filename="../../src/services/WorkflowManager.cpp" line="212"/>
+        <location filename="../../src/services/WorkflowManager.cpp" line="268"/>
         <source>语音识别失败</source>
         <translation>语音识别失败</translation>
     </message>
     <message>
-        <location filename="../../src/services/WorkflowManager.cpp" line="248"/>
+        <location filename="../../src/services/WorkflowManager.cpp" line="351"/>
         <source>文本注入失败</source>
         <translation>文本注入失败</translation>
     </message>
     <message>
-        <location filename="../../src/services/WorkflowManager.cpp" line="249"/>
+        <location filename="../../src/services/WorkflowManager.cpp" line="352"/>
         <source>请在「系统设置 → 隐私与安全性 → 辅助功能」中允许本应用；转录文本已留在剪贴板，可直接 ⌘V 粘贴</source>
         <translation>请在「系统设置 → 隐私与安全性 → 辅助功能」中允许本应用；转录文本已留在剪贴板，可直接 ⌘V 粘贴</translation>
     </message>
@@ -4472,89 +4589,6 @@ May output empty or wrong-language text</source>
         <location filename="../../src/services/media/YtDlpManager.cpp" line="254"/>
         <source>Downloading media component... %1%</source>
         <translation>正在下载媒体组件… %1%</translation>
-    </message>
-</context>
-<context>
-    <name>VoiceOutputCard</name>
-    <message>
-        <source>Extracting...</source>
-        <translation>正在解压...</translation>
-    </message>
-    <message>
-        <source>Downloading %1%</source>
-        <translation>下载中 %1%</translation>
-    </message>
-    <message>
-        <source>No voice is available for this language</source>
-        <translation>该语言没有可用的音色</translation>
-    </message>
-    <message>
-        <source>This voice is not downloaded yet</source>
-        <translation>该音色尚未下载</translation>
-    </message>
-    <message>
-        <source>System default</source>
-        <translation>系统默认</translation>
-    </message>
-    <message>
-        <source>Voice output</source>
-        <translation>语音输出</translation>
-    </message>
-    <message>
-        <source>Speech engine</source>
-        <translation>合成引擎</translation>
-    </message>
-    <message>
-        <source>Local (offline)</source>
-        <translation>本地（离线）</translation>
-    </message>
-    <message>
-        <source>Voice language</source>
-        <translation>音色语言</translation>
-    </message>
-    <message>
-        <source>Follow target language</source>
-        <translation>跟随目标语言</translation>
-    </message>
-    <message>
-        <source>Voice</source>
-        <translation>音色</translation>
-    </message>
-    <message>
-        <source>Speaker number</source>
-        <translation>说话人编号</translation>
-    </message>
-    <message>
-        <source>Speed</source>
-        <translation>语速</translation>
-    </message>
-    <message>
-        <source>Output device</source>
-        <translation>输出设备</translation>
-    </message>
-    <message>
-        <source>To let the other side of a call hear it, use the call scene buttons under Output Device in basic settings.</source>
-        <translation>要让通话对方听到，请使用基础设置里“输出设备”下方的通话场景按钮。</translation>
-    </message>
-    <message>
-        <source>Read translated dictation aloud. Requires translation to be on. With speakers, the microphone may pick the speech up again.</source>
-        <translation>朗读听写译文，需开启翻译。用扬声器外放时，麦克风可能把朗读声再录进去。</translation>
-    </message>
-    <message>
-        <source>Type text to try the voice</source>
-        <translation>输入文字试听音色</translation>
-    </message>
-    <message>
-        <source>Download</source>
-        <translation>下载</translation>
-    </message>
-    <message>
-        <source>Try</source>
-        <translation>试听</translation>
-    </message>
-    <message>
-        <source>Stop</source>
-        <translation>停止</translation>
     </message>
 </context>
 </TS>
