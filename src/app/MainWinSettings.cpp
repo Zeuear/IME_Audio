@@ -3,6 +3,8 @@
 
 #include <QTimer>
 #include "config/ConfigManager.h"
+#include "services/eou/EouModelManager.h"
+#include "sherpa/LanguageCatalog.h"
 #include "sherpa/SherpaManager.h"
 #include "utils/Logger.h"
 #include "ui/controls/SettingsBinder.h"
@@ -137,6 +139,7 @@ void MainWin::registerSettings()
         c.sherpa.localModelRepoId = ui->model_list_widget->currentModel();
         applyDictionaryRules(true);
         applySettings(kCaption);
+        if (m_eouModels) m_eouModels->ensure(LanguageCatalog::codeOf(currentLanguageKey()));
     });
     connect(ui->gpu_backend_widget, &GpuBackendWidget::computeModeChanged, this, [this](GpuBackendWidget::ComputeMode mode) {
         const bool toGpu = mode == GpuBackendWidget::ComputeMode::CUDA;

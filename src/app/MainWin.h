@@ -19,6 +19,7 @@
 
 
 class UpdateManager;
+class EouModelManager;
 class OllamaClient;
 class ConfigManager;
 class AudioRecorderService;
@@ -236,8 +237,10 @@ private:
     void showSettingsPage(QWidget* page);
     void refreshSettingsTabText();
     bool m_pagesShownOnce = false;
-    // 断句分类器启动时后台加载，好了才交给工作流；缺模型只记日志，听写照常
+    // 断句模型按识别语言按需下载，好了后台加载再交给工作流；缺模型时听写照常
     void loadEouClassifier();
+    EouModelManager* m_eouModels = nullptr;
+    bool m_eouLoading = false;
     void switchCallScene(CallScene scene);
     void applyCallScene(CallScene scene);
     TranscriptionService *m_transcriptionService = nullptr;

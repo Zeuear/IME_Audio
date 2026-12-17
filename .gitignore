@@ -58,3 +58,7 @@ third_party/sherpa-onnx/.sherpa_onnx_version_*
 
 # CMake 自动下载的本地翻译 worker
 third_party/translate_worker/
+
+# 断句模型的训练数据、模型与实验脚本，只留本地（含私有听写记录）
+tools/csc_bench/data/
+__pycache__/

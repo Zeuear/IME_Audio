@@ -28,6 +28,7 @@
 #include "services/call/CallSceneController.h"
 #include "services/eou/EouClassifier.h"
 #include <QFutureWatcher>
+#include "services/eou/EouModelManager.h"
 #include <QtConcurrent/QtConcurrentRun>
 #include "services/TranscriptionService.h"
 #include "services/TextPolishService.h"
@@ -554,7 +555,9 @@ void MainWin::setupUiConnections(){
             });
     ui->voice_card->setServices(m_networkManager, ui->output_equ_comb);
     setupCallSceneUi();
-    loadEouClassifier();
+    m_eouModels = new EouModelManager(m_networkManager, this);
+    connect(m_eouModels, &EouModelManager::ready, this, &MainWin::loadEouClassifier);
+    m_eouModels->ensure(LanguageCatalog::codeOf(currentLanguageKey()));
     connect(m_workflow, &WorkflowManager::utteranceTranslated, this,
             [this](quint64, const QString& source, const QString& finalText) {
                 ui->voice_card->speakTranslation(source, finalText);
@@ -2451,16 +2454,21 @@ void MainWin::onQuitApplication()
 void MainWin::loadEouClassifier()
 {
     const QString dir = AppPaths::eouModelDir();
-    if (!QFile::exists(QDir(dir).absoluteFilePath("model.onnx"))) {
-        LOG_WARN(QString("EOU model missing, unfinished sentences will not be merged: %1").arg(dir));
-        return;
-    }
+    if (m_eouLoading || !EouModelManager::isReady()) return;
+    m_eouLoading = true;
     auto* watcher = new QFutureWatcher<std::shared_ptr<EouClassifier>>(this);
     connect(watcher, &QFutureWatcherBase::finished, this, [this, watcher]() {
         const std::shared_ptr<EouClassifier> classifier = watcher->result();
         watcher->deleteLater();
-        if (!classifier) return;
-        m_workflow->setCompletionScorer([classifier](const QString& text) { return classifier->completeProbability(text); });
+        if (!classifier) {
+            m_eouLoading = false;
+            return;
+        }
+        // 模型只训练过部分语言，其它语言不打分（-1 即不扣下）
+        m_workflow->setCompletionScorer([classifier](const QString& text) {
+            const QString code = LanguageCatalog::codeOf(ConfigManager::instance().config().sherpa.languageModel);
+            return EouModelManager::supports(code) ? classifier->completeProbability(text) : -1.f;
+        });
     });
     watcher->setFuture(QtConcurrent::run([dir]() -> std::shared_ptr<EouClassifier> {
         auto classifier = std::make_shared<EouClassifier>();
