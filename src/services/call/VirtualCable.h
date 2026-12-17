@@ -12,3 +12,14 @@ struct VirtualCable {
 // 两种都装了时用 CABLE：它没有自己的混音，不会和麦克风转发重复
 VirtualCable findVirtualCable(const QStringList& outputs, const QStringList& inputs);
 bool isVirtualCableDevice(const QString& name);
+
+enum class AudioPreset { Normal, Cable, Voicemeeter };
+
+// 系统默认的播放与录音设备；找不到对应设备的一项为空
+struct AudioPresetDevices {
+    QString output;
+    QString input;
+};
+
+AudioPresetDevices resolveAudioPreset(AudioPreset preset, const QStringList& outputs,
+                                      const QStringList& inputs, const QString& preferredMic);

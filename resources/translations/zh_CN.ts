@@ -2035,6 +2035,10 @@
 <context>
     <name>MainWin</name>
     <message>
+        <source>Audio Preset</source>
+        <translation>声音预设</translation>
+    </message>
+    <message>
         <location filename="../../src/app/MainWin.ui" line="855"/>
         <source>Hold Time</source>
         <translation>长按时间</translation>
@@ -4533,8 +4537,8 @@ May output empty or wrong-language text</source>
     </message>
     <message>
         <location filename="../../src/ui/controls/VoiceOutputCard.cpp" line="375"/>
-        <source>To let the other side of a call hear it, use the call scene buttons under Output Device in basic settings.</source>
-        <translation>要让通话对方听到，请使用基础设置里“输出设备”下方的通话场景按钮。</translation>
+        <source>To let the other side of a call hear it, choose Headphones + CABLE under Audio Preset in basic settings.</source>
+        <translation>要让通话对方听到，请在基础设置的“声音预设”里选“耳机 + CABLE”。</translation>
     </message>
     <message>
         <location filename="../../src/ui/controls/VoiceOutputCard.cpp" line="377"/>
@@ -4589,6 +4593,61 @@ May output empty or wrong-language text</source>
         <location filename="../../src/services/media/YtDlpManager.cpp" line="254"/>
         <source>Downloading media component... %1%</source>
         <translation>正在下载媒体组件… %1%</translation>
+    </message>
+</context>
+<context>
+    <name>AudioPresetWidget</name>
+    <message>
+        <source>For: calls in your own voice, music, videos.
+The other side hears your microphone.</source>
+        <translation>适合：用自己的声音通话、听歌、看视频。
+对方听到你的麦克风。</translation>
+    </message>
+    <message>
+        <source>For: calls with translation.
+The other side hears only the translation read aloud, not your voice. Translation turns on. Needs VB-CABLE and a downloaded voice.</source>
+        <translation>适合：要翻译的通话。
+对方只听到朗读出来的译文，听不到你的原声。会自动打开翻译。需要 VB-CABLE，并先下载音色。</translation>
+    </message>
+    <message>
+        <source>For: stereo mixing.
+Sound goes through Voicemeeter, which must be running.</source>
+        <translation>适合：常用立体声、要混音。
+声音经过 Voicemeeter，它要一直开着。</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>普通</translation>
+    </message>
+    <message>
+        <source>Calls in your own voice, music, videos</source>
+        <translation>用自己的声音通话、听歌、看视频</translation>
+    </message>
+    <message>
+        <source>Headphones + CABLE</source>
+        <translation>耳机 + CABLE</translation>
+    </message>
+    <message>
+        <source>The other side should hear only what this app sends</source>
+        <translation>只想让对方听到本软件送出的声音（译文）</translation>
+    </message>
+    <message>
+        <source>Voicemeeter</source>
+        <translation>Voicemeeter</translation>
+    </message>
+    <message>
+        <source>Stereo mixing. Voicemeeter must be running</source>
+        <translation>常用立体声、要混音。Voicemeeter 要开着</translation>
+    </message>
+    <message>
+        <source>Output: %1
+Input: %2</source>
+        <translation>输出：%1
+输入：%2</translation>
+    </message>
+    <message>
+        <source>Device not found</source>
+        <translation>未找到设备</translation>
     </message>
 </context>
 </TS>

@@ -15,6 +15,7 @@ class QNetworkAccessManager;
 class QPushButton;
 class SherpaTtsEngine;
 class TtsVoiceInstaller;
+struct TtsVoice;
 
 // @brief
 // AI 增强页的"语音输出"卡片：按语言选音色，把听写译文或试听示例句读到指定的播放设备。
@@ -48,6 +49,7 @@ private:
     void refreshDevices();
     void updateVoiceState();
     int currentVoiceIndex() const;
+    QString voiceLabel(const TtsVoice& voice) const;
 
     void speak(const QString& text);
     void stop();

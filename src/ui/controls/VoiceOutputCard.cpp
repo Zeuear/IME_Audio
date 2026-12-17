@@ -185,10 +185,25 @@ void VoiceOutputCard::fillVoices()
         const QSignalBlocker blocker(m_voice);
         m_voice->clear();
         for (const TtsVoice& v : TtsVoices::all()) {
-            if (v.language == language) m_voice->addItem(v.name, v.id);
+            if (v.language == language) m_voice->addItem(voiceLabel(v), v.id);
         }
     }
     updateVoiceState();
+}
+
+QString VoiceOutputCard::voiceLabel(const TtsVoice& voice) const
+{
+    QStringList tags{ voice.name };
+    switch (voice.gender) {
+    case TtsGender::Male:    tags << tr("Male"); break;
+    case TtsGender::Female:  tags << tr("Female"); break;
+    case TtsGender::Multi:   tags << tr("Multiple speakers"); break;
+    case TtsGender::Unknown: break;
+    }
+    // Piper 的质量档写在包名末尾，medium 是常态不标
+    if (voice.id.endsWith(QLatin1String("-high"))) tags << tr("High quality");
+    else if (voice.id.endsWith(QLatin1String("low"))) tags << tr("Basic quality");
+    return tags.join(QStringLiteral(" · "));
 }
 
 int VoiceOutputCard::currentVoiceIndex() const
@@ -357,12 +372,16 @@ void VoiceOutputCard::retranslateUi()
     m_engineCombo->setItemText(0, tr("Local (offline)"));
     m_voiceLabel->setText(tr("Voice"));
     m_speedLabel->setText(tr("Speed"));
-    m_hintLabel->setText(tr("To let the other side of a call hear it, use the call scene buttons "
-                            "under Output Device in basic settings."));
+    m_hintLabel->setText(tr("To let the other side of a call hear it, choose Headphones + CABLE "
+                            "under Audio Preset in basic settings."));
     m_autoCheck->setToolTip(tr("Read translated dictation aloud. Requires translation to be on. "
                                "With speakers, the microphone may pick the speech up again."));
     m_downloadBtn->setText(tr("Download"));
     m_previewBtn->setText(m_previewing ? tr("Stop") : tr("Try"));
     if (m_device && m_device->count() > 0) m_device->setItemText(0, tr("System default"));
+    for (const TtsVoice& v : TtsVoices::all()) {
+        const int i = m_voice->findData(v.id);
+        if (i >= 0) m_voice->setItemText(i, voiceLabel(v));
+    }
     if (m_installer && !m_installer->isBusy()) updateVoiceState();
 }

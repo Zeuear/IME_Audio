@@ -1,5 +1,6 @@
 #include "MainWin.h"
 #include "ui_MainWin.h"
+#include "ui/controls/AudioPresetWidget.h"
 
 #include <QMenu>
 #include <QToolButton>
@@ -27,8 +28,8 @@
 #include "services/RecorderService.h"
 #include "services/call/CallSceneController.h"
 #include "services/eou/EouClassifier.h"
-#include <QFutureWatcher>
 #include "services/eou/EouModelManager.h"
+#include <QFutureWatcher>
 #include <QtConcurrent/QtConcurrentRun>
 #include "services/TranscriptionService.h"
 #include "services/TextPolishService.h"
@@ -2453,9 +2454,9 @@ void MainWin::onQuitApplication()
 
 void MainWin::loadEouClassifier()
 {
-    const QString dir = AppPaths::eouModelDir();
     if (m_eouLoading || !EouModelManager::isReady()) return;
     m_eouLoading = true;
+    const QString dir = AppPaths::eouModelDir();
     auto* watcher = new QFutureWatcher<std::shared_ptr<EouClassifier>>(this);
     connect(watcher, &QFutureWatcherBase::finished, this, [this, watcher]() {
         const std::shared_ptr<EouClassifier> classifier = watcher->result();
@@ -2482,15 +2483,12 @@ void MainWin::setupCallSceneUi()
     connect(m_callScene, &CallSceneController::errorOccurred, this,
             [this](const QString& title, const QString& cause) { notify(NotifyLevel::Error, title, cause); });
     connect(m_callScene, &CallSceneController::sceneChanged, this, &MainWin::applyCallScene);
-    connect(ui->scene_daily_btn, &QPushButton::clicked, this, [this]() { switchCallScene(CallScene::Daily); });
-    connect(ui->scene_translation_btn, &QPushButton::clicked, this,
-            [this]() { switchCallScene(CallScene::TranslationOnly); });
-    connect(ui->scene_voice_btn, &QPushButton::clicked, this,
-            [this]() { switchCallScene(CallScene::VoiceAndTranslation); });
-    if (!CallSceneController::supported()) {
-        ui->scene_translation_btn->setEnabled(false);
-        ui->scene_voice_btn->setEnabled(false);
-    }
+    ui->audio_preset_widget->setServices(m_callScene, ui->recording_equ_comb);
+    connect(ui->audio_preset_widget, &AudioPresetWidget::sceneRequested, this, &MainWin::switchCallScene);
+    connect(ui->audio_preset_widget, &AudioPresetWidget::errorOccurred, this,
+            [this](const QString& title, const QString& cause) { notify(NotifyLevel::Error, title, cause); });
+    ui->audio_preset_label->setVisible(CallSceneController::supported());
+    ui->audio_preset_widget->setVisible(CallSceneController::supported());
 }
 
 void MainWin::switchCallScene(CallScene scene)
@@ -2512,9 +2510,6 @@ void MainWin::switchCallScene(CallScene scene)
 void MainWin::applyCallScene(CallScene scene)
 {
     const bool inCall = scene != CallScene::Daily;
-    ui->scene_daily_btn->setChecked(!inCall);
-    ui->scene_translation_btn->setChecked(scene == CallScene::TranslationOnly);
-    ui->scene_voice_btn->setChecked(scene == CallScene::VoiceAndTranslation);
 
     const bool wasInCall = !ui->output_equ_comb->isEnabled();
     ui->output_equ_comb->setEnabled(!inCall);

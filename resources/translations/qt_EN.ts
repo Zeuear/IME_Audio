@@ -2035,6 +2035,10 @@
 <context>
     <name>MainWin</name>
     <message>
+        <source>Audio Preset</source>
+        <translation>Audio Preset</translation>
+    </message>
+    <message>
         <location filename="../../src/app/MainWin.ui" line="855"/>
         <source>Hold Time</source>
         <translation type="unfinished">Hold Time</translation>
@@ -4533,8 +4537,8 @@ May output empty or wrong-language text</translation>
     </message>
     <message>
         <location filename="../../src/ui/controls/VoiceOutputCard.cpp" line="375"/>
-        <source>To let the other side of a call hear it, use the call scene buttons under Output Device in basic settings.</source>
-        <translation>To let the other side of a call hear it, use the call scene buttons under Output Device in basic settings.</translation>
+        <source>To let the other side of a call hear it, choose Headphones + CABLE under Audio Preset in basic settings.</source>
+        <translation>To let the other side of a call hear it, choose Headphones + CABLE under Audio Preset in basic settings.</translation>
     </message>
     <message>
         <location filename="../../src/ui/controls/VoiceOutputCard.cpp" line="377"/>
@@ -4589,6 +4593,61 @@ May output empty or wrong-language text</translation>
         <location filename="../../src/services/media/YtDlpManager.cpp" line="254"/>
         <source>Downloading media component... %1%</source>
         <translation>Downloading media component... %1%</translation>
+    </message>
+</context>
+<context>
+    <name>AudioPresetWidget</name>
+    <message>
+        <source>For: calls in your own voice, music, videos.
+The other side hears your microphone.</source>
+        <translation>For: calls in your own voice, music, videos.
+The other side hears your microphone.</translation>
+    </message>
+    <message>
+        <source>For: calls with translation.
+The other side hears only the translation read aloud, not your voice. Translation turns on. Needs VB-CABLE and a downloaded voice.</source>
+        <translation>For: calls with translation.
+The other side hears only the translation read aloud, not your voice. Translation turns on. Needs VB-CABLE and a downloaded voice.</translation>
+    </message>
+    <message>
+        <source>For: stereo mixing.
+Sound goes through Voicemeeter, which must be running.</source>
+        <translation>For: stereo mixing.
+Sound goes through Voicemeeter, which must be running.</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <source>Calls in your own voice, music, videos</source>
+        <translation>Calls in your own voice, music, videos</translation>
+    </message>
+    <message>
+        <source>Headphones + CABLE</source>
+        <translation>Headphones + CABLE</translation>
+    </message>
+    <message>
+        <source>The other side should hear only what this app sends</source>
+        <translation>The other side should hear only what this app sends</translation>
+    </message>
+    <message>
+        <source>Voicemeeter</source>
+        <translation>Voicemeeter</translation>
+    </message>
+    <message>
+        <source>Stereo mixing. Voicemeeter must be running</source>
+        <translation>Stereo mixing. Voicemeeter must be running</translation>
+    </message>
+    <message>
+        <source>Output: %1
+Input: %2</source>
+        <translation>Output: %1
+Input: %2</translation>
+    </message>
+    <message>
+        <source>Device not found</source>
+        <translation>Device not found</translation>
     </message>
 </context>
 </TS>

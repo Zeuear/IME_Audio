@@ -45,7 +45,12 @@ bool SherpaTtsEngine::load(const QString& modelDir)
     // 缺文件时 sherpa 会直接结束进程，必须自己先查
     if (models.isEmpty() || !dir.exists("tokens.txt")) return false;
 
-    const QByteArray model = dir.filePath(models.first()).toUtf8();
+    // 有 fp32 就不用 int8：部分包里的 model.int8.onnx 只是占位文件，加载它会让进程崩溃
+    QString modelFile = models.first();
+    for (const QString& f : models) {
+        if (!f.contains(QLatin1String("int8"))) { modelFile = f; break; }
+    }
+    const QByteArray model = dir.filePath(modelFile).toUtf8();
     const QByteArray tokens = dir.filePath("tokens.txt").toUtf8();
     const QByteArray dataDir = dir.exists("espeak-ng-data") ? dir.filePath("espeak-ng-data").toUtf8() : QByteArray();
     const QByteArray lexicon = dir.exists("lexicon.txt") ? dir.filePath("lexicon.txt").toUtf8() : QByteArray();
