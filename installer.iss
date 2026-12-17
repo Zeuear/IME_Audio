@@ -1,6 +1,6 @@
 [Setup]
 AppName=ImeAudio
-AppVersion=2.0.5
+AppVersion=2.0.6
 DefaultDirName={userpf}\IME Audio
 DefaultGroupName=IME Audio
 OutputDir=dist\Installer

@@ -26,8 +26,11 @@ public:
     void synthesize(const Request& request);
     // 丢弃排队中和正在合成的请求，它们不再发信号
     void cancel();
+    // 排在已有请求之后释放模型，下次合成时自动重新加载
+    void releaseModel();
 
 signals:
+    // 每合成完一句就发一次；samples 为空表示这个请求的音频已全部发完
     void synthesized(qint64 tag, const std::vector<float>& samples, int sampleRate, int speakerCount);
     void failed(qint64 tag, const QString& cause);
 

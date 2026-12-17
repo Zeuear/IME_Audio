@@ -79,7 +79,7 @@ def main() -> int:
         if (sb.RAW / f"{lang}__{key}.jsonl").exists():
             print(f"{lang:10s} {mi.display[:34]:34s}  本机已有实测，跳过")
             continue
-        e = langs.get(lang, {}).get(mi.repo)
+        e = langs.get(lang, {}).get(sb.APP_IDS.get(key, mi.repo))
         if e is None or r["score"] is None:
             print(f"{lang:10s} {mi.display[:34]:34s}  json 里没有这一项，跳过", file=sys.stderr)
             continue

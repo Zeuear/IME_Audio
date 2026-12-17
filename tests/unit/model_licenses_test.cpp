@@ -52,7 +52,7 @@ TEST(ModelLicensesTest, MalformedCommercialFieldIsUnverified) {
 TEST(ModelLicensesTest, BundledEntriesAreWellFormed) {
     const QJsonObject all = bundled();
     ASSERT_FALSE(all.isEmpty());
-    static const QRegularExpression repo(QStringLiteral("^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"));
+    static const QRegularExpression repo(QStringLiteral("^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(@[a-z]+)?$"));
     for (auto it = all.begin(); it != all.end(); ++it) {
         EXPECT_TRUE(repo.match(it.key()).hasMatch()) << it.key().toStdString();
         const auto e = ModelLicenses::find(all, it.key());

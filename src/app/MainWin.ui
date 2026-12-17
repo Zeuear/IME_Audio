@@ -1140,7 +1140,7 @@
                    </item>
                    <item row="0" column="3">
                     <widget class="QWidget" name="ai_model_row">
-                     <layout class="QHBoxLayout" name="ai_model_row_layout" stretch="1,0">
+                     <layout class="QHBoxLayout" name="ai_model_row_layout">
                       <property name="spacing">
                        <number>6</number>
                       </property>
@@ -1157,10 +1157,7 @@
                        <number>0</number>
                       </property>
                       <item>
-                       <widget class="QComboBox" name="ai_model_comb"/>
-                      </item>
-                      <item>
-                       <widget class="OllamaModelButton" name="ollama_model_btn"/>
+                       <widget class="ModelComboBox" name="ai_model_comb"/>
                       </item>
                      </layout>
                     </widget>
@@ -1329,32 +1326,15 @@
                     </widget>
                    </item>
                    <item row="1" column="1">
-                    <widget class="QComboBox" name="translate_language_comb"/>
+                    <widget class="ModelComboBox" name="translate_language_comb"/>
                    </item>
-                   <item row="1" column="2">
-                    <widget class="QLabel" name="translate_source_label">
-                     <property name="text">
-                      <string>Source language</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="1" column="3">
-                    <widget class="QComboBox" name="translate_source_comb"/>
-                   </item>
-                   <item row="2" column="0" colspan="3">
+                   <item row="2" column="0" colspan="4">
                     <widget class="QLabel" name="translate_model_status_label">
                      <property name="text">
                       <string></string>
                      </property>
                      <property name="wordWrap">
                       <bool>true</bool>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="2" column="3" alignment="Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter">
-                    <widget class="QPushButton" name="translate_model_download_btn">
-                     <property name="text">
-                      <string>Download</string>
                      </property>
                     </widget>
                    </item>
@@ -1390,25 +1370,15 @@
                      </property>
                     </widget>
                    </item>
-                   <item row="5" column="0">
+                   <item row="1" column="2">
                     <widget class="QLabel" name="translate_model_label">
                      <property name="text">
                       <string>Translation model</string>
                      </property>
                     </widget>
                    </item>
-                   <item row="5" column="1" colspan="3">
-                    <layout class="QHBoxLayout" name="translate_model_row" stretch="1,0">
-                     <property name="spacing">
-                      <number>6</number>
-                     </property>
-                     <item>
-                      <widget class="QComboBox" name="translate_model_comb"/>
-                     </item>
-                     <item>
-                      <widget class="OllamaModelButton" name="ollama_translate_btn"/>
-                     </item>
-                    </layout>
+                   <item row="1" column="3">
+                    <widget class="ModelComboBox" name="translate_model_comb"/>
                    </item>
                   </layout>
                  </widget>
@@ -1726,6 +1696,11 @@
  <layoutdefault spacing="6" margin="11"/>
  <customwidgets>
   <customwidget>
+   <class>ModelComboBox</class>
+   <extends>QComboBox</extends>
+   <header>ui/controls/ModelComboBox.h</header>
+  </customwidget>
+  <customwidget>
    <class>AudioPresetWidget</class>
    <extends>QWidget</extends>
    <header>ui/controls/AudioPresetWidget.h</header>
@@ -1745,11 +1720,6 @@
    <class>SecretLineEdit</class>
    <extends>QLineEdit</extends>
    <header>ui/controls/SecretLineEdit.h</header>
-  </customwidget>
-  <customwidget>
-   <class>OllamaModelButton</class>
-   <extends>QPushButton</extends>
-   <header>ui/controls/OllamaModelButton.h</header>
   </customwidget>
   <customwidget>
    <class>AnimatedCheckBox</class>

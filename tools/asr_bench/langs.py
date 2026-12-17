@@ -441,6 +441,8 @@ _INDIC_MULTI = "parismitaglobalsolutions/indicconformer-sherpa-onnx"
 for _code in ("hi", "as", "bn", "gu", "kn", "ml", "mr", "ne", "pa", "sa", "sd", "ta", "te", "ur"):
     MODELS[f"indic-multi-{_code}"] = Model(_INDIC_MULTI, "nemo_ctc", {"model": f"{_code}/model.int8.onnx", "tokens": "tokens.txt"},
                                            4, f"IndicConformer multi {_code}", in_app=_code == "hi")
+# 软件里的 id 与 HF 仓库名不同的模型：导出 model_benchmarks.json 时用软件的 id
+APP_IDS = {"indic-multi-hi": _INDIC_MULTI + "@hi"}
 
 
 # Cohere Transcribe 支持的语种 -> 语言代码（与 SherpaConfig.cpp 的 cohereLanguageCode 一致）

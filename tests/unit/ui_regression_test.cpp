@@ -9,6 +9,7 @@
 #include <QScrollBar>
 #include <QEnterEvent>
 #include <QComboBox>
+#include <QLineEdit>
 #include <QListView>
 #include <QMouseEvent>
 #include <QPlainTextEdit>
@@ -451,6 +452,32 @@ TEST(LiveTranscriptLayout, VoiceStateLandsOnTheSentenceItBelongsTo) {
     EXPECT_EQ(m->index(0, 0).data(TranscriptLineModel::VoiceRole).toInt(), int(VoiceState::None));
     EXPECT_EQ(m->index(1, 0).data(TranscriptLineModel::VoiceRole).toInt(), int(VoiceState::Playing));
 }
+
+TEST(LiveTranscriptLayout, SpeakPanelIsHiddenUntilOpenedAndEmitsTrimmedText) {
+    LiveFixture f;
+    auto* handle = f.live.findChild<QAbstractButton*>("live_speak_handle");
+    auto* panel = f.live.findChild<QWidget*>("live_speak_panel");
+    auto* edit = f.live.findChild<QLineEdit*>("live_speak_edit");
+    ASSERT_TRUE(handle && panel && edit);
+    EXPECT_FALSE(panel->isVisible());
+    handle->click();
+    pumpUntil([&] { return panel->height() > 20; }, 1000);
+    EXPECT_TRUE(panel->isVisible());
+    QStringList spoken;
+    QObject::connect(&f.live, &LiveTranscriptWidget::speakRequested, [&](const QString& t) { spoken << t; });
+    edit->setText("   ");
+    emit edit->returnPressed();
+    edit->setText("  hello  ");
+    emit edit->returnPressed();
+    EXPECT_EQ(spoken, QStringList{ "hello" });
+    f.live.editThenSpeak(2);
+    EXPECT_EQ(edit->text(), QStringLiteral("译文 2"));
+    EXPECT_EQ(spoken, QStringList{ "hello" });   // 只填入，等用户改完回车
+    handle->click();
+    pumpUntil([&] { return !panel->isVisible(); }, 1000);
+    EXPECT_FALSE(panel->isVisible());
+}
+
 
 TEST(LiveSelection, ClickOnTextSelectsOnlyThatRowLikeAFileManager) {
     LiveFixture f;

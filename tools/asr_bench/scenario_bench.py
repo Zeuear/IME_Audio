@@ -19,7 +19,7 @@ import numpy as np
 
 import bench
 import scenarios as sc
-from langs import LANGS, MODELS, NOT_IN_APP, create_recognizer
+from langs import APP_IDS, LANGS, MODELS, NOT_IN_APP, create_recognizer
 
 HERE = Path(__file__).parent
 RAW = HERE / "results" / "scenario_raw"
@@ -369,9 +369,9 @@ def cmd_export(args) -> None:
             mi = MODELS[key]
             if not mi.in_app or (lang, key) in NOT_IN_APP or m["gate"] is None:
                 continue
-            e = langs.get(lang, {}).get(mi.repo)
+            e = langs.get(lang, {}).get(APP_IDS.get(key, mi.repo))
             if e is None:
-                e = langs.setdefault(lang, {})[mi.repo] = {"rtf": m["rtf"] or 0.0, "metric": m["metric"]}
+                e = langs.setdefault(lang, {})[APP_IDS.get(key, mi.repo)] = {"rtf": m["rtf"] or 0.0, "metric": m["metric"]}
             legacy = e.get("legacy_score", e.get("score"))
             before = e.get("score")
             e["legacy_score"] = legacy                      # 旧的 FLEURS 长句分，留作对照

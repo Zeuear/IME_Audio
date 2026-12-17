@@ -197,8 +197,8 @@ set(TEST_DEPS
     # Ollama 模型下载：流式进度解析 + 卡片列表状态（Q_OBJECT，.h 交给 AUTOMOC）
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/ollama/OllamaClient.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/services/ollama/OllamaClient.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/OllamaModelButton.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/OllamaModelButton.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/ModelComboBox.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/ModelComboBox.h
     # ProcessManager.h holds Q_OBJECT classes (BaseTask / TaskQueueManager /
     # ExtractTask) and must be fed to AUTOMOC so the moc code is generated + linked.
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/utils/ProcessManager.h
@@ -230,6 +230,8 @@ set(TEST_DEPS
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/LiveOverlay.h
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/HoverMenuButton.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/HoverMenuButton.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/RevealHandle.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/RevealHandle.h
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/pages/LiveTranscriptWidget.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/pages/LiveTranscriptWidget.h
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/ThemedIcon.cpp

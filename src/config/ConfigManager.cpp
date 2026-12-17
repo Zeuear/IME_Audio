@@ -66,7 +66,6 @@ void ConfigManager::applyDefaults() {
     m_config.polish.aiStyle = "智慧预设";
     m_config.polish.targetLang = "不翻译";
     m_config.polish.translateEnabled = false;
-    m_config.polish.translateSourceLang = "auto";
     m_config.polish.allowSelfSigned = true;
 
     m_config.hotkey = kDefaultHotkey;
@@ -157,7 +156,6 @@ bool ConfigManager::load() {
     m_config.polish.translateEnabled = s.contains("translateEnabled")
         ? s.value("translateEnabled").toBool()
         : (!target.isEmpty() && target != "不翻译");
-    m_config.polish.translateSourceLang = s.value("translateSourceLang", "auto").toString();
     current.translateModel = s.value("translateModel", "").toString();
     m_config.polish.allowSelfSigned = s.value("allowSelfSigned", true).toBool();
     s.endGroup();
@@ -239,7 +237,6 @@ bool ConfigManager::save() {
     s.setValue("aiStyle", m_config.polish.aiStyle);
     s.setValue("targetLang", m_config.polish.targetLang);
     s.setValue("translateEnabled", m_config.polish.translateEnabled);
-    s.setValue("translateSourceLang", m_config.polish.translateSourceLang);
     s.setValue("translateModel", current.translateModel);
     s.setValue("allowSelfSigned", m_config.polish.allowSelfSigned);
     s.endGroup();

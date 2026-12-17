@@ -28,9 +28,22 @@ bool TtsVoiceInstaller::isInstalled(const QString& id)
     return dir.exists("tokens.txt") && !dir.entryList({ "*.onnx" }, QDir::Files).isEmpty();
 }
 
+bool TtsVoiceInstaller::isPending(const QString& id) const
+{
+    if (m_busyId == id) return true;
+    for (const TtsVoice& v : m_queue) {
+        if (v.id == id) return true;
+    }
+    return false;
+}
+
 void TtsVoiceInstaller::install(const TtsVoice& voice)
 {
-    if (isBusy()) return;
+    if (isPending(voice.id)) return;
+    if (isBusy()) {
+        m_queue.append(voice);
+        return;
+    }
     m_busyId = voice.id;
 
     const QString archive = voiceDir(voice.id) + ".tar.bz2";
@@ -76,4 +89,5 @@ void TtsVoiceInstaller::finish(bool ok, const QString& cause)
     const QString id = m_busyId;
     m_busyId.clear();
     emit finished(id, ok, cause);
+    if (!isBusy() && !m_queue.isEmpty()) install(m_queue.takeFirst());
 }

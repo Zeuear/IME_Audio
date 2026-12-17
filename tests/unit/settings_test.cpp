@@ -37,7 +37,7 @@ TEST(ConfigRoundTrip, EveryUserSettingSurvivesSaveAndLoad) {
     w.sherpa.useGpu = true; w.sherpa.threads = 7; w.sherpa.languageModel = "Spanish"; w.sherpa.localModelRepoId = "a/b";
     w.polish.engine = AiEngine::Ollama; w.polish.enableAiEnhancement = true; w.polish.editCurrent().key = "k"; w.polish.editCurrent().url = "u";
     w.polish.editCurrent().model = "m"; w.polish.prompt = "p"; w.polish.aiStyle = "s"; w.polish.targetLang = "t";
-    w.polish.translateEnabled = true; w.polish.translateSourceLang = "ja";
+    w.polish.translateEnabled = true;
     w.injectToForeground = false;   // 默认是开，设成关才能证明读写了这一项
     w.barAlwaysOnTop = false;
     w.barMode = true;               // 默认是设置窗口，设成横条才能证明读写了这一项
@@ -59,7 +59,7 @@ TEST(ConfigRoundTrip, EveryUserSettingSurvivesSaveAndLoad) {
     EXPECT_EQ(r.polish.engine, AiEngine::Ollama); EXPECT_TRUE(r.polish.enableAiEnhancement);
     EXPECT_EQ(r.polish.current().key, "k"); EXPECT_EQ(r.polish.current().url, "u"); EXPECT_EQ(r.polish.current().model, "m");
     EXPECT_EQ(r.polish.prompt, "p"); EXPECT_EQ(r.polish.aiStyle, "s"); EXPECT_EQ(r.polish.targetLang, "t");
-    EXPECT_TRUE(r.polish.translateEnabled); EXPECT_EQ(r.polish.translateSourceLang, "ja");
+    EXPECT_TRUE(r.polish.translateEnabled);
     EXPECT_FALSE(r.injectToForeground);
     EXPECT_FALSE(r.barAlwaysOnTop);
     EXPECT_TRUE(r.barMode);

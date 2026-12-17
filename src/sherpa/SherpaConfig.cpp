@@ -64,7 +64,8 @@ QString ModelConfigFactory::getSherpaModel()
 
 
 QUrl ModelConfigFactory::getHfUrl(const QString& repoId, const QString& subfolder, const QString& filename) {
-    QString path = repoId + "/resolve/main";
+    // "@后缀" 只用于区分同一仓库里的多份权重（各自的 id 与安装目录），不属于 HF 地址
+    QString path = repoId.section('@', 0, 0) + "/resolve/main";
     if (!subfolder.isEmpty() && subfolder != ".") {
         path += "/" + subfolder;
     }
@@ -1088,7 +1089,7 @@ const std::vector<std::pair<QString, ModelDescriptor>>& HindiModels() {
         {"Sporer/sherpa-onnx-indic-conformer-600m-ctc-hi-int8",
             {ModelArch::NemoCtc, SingleFileModelFiles{.modelFile = "model.int8.onnx"}, "IndicConformer CTC (Hindi)"}},
         // 多语言版逐语种导出的仓库，只下载印地语子目录和共用的 tokens.txt
-        {"parismitaglobalsolutions/indicconformer-sherpa-onnx",
+        {"parismitaglobalsolutions/indicconformer-sherpa-onnx@hi",
             {ModelArch::NemoCtc, SingleFileModelFiles{.modelFile = "hi/model.int8.onnx"}, "IndicConformer multilingual (Hindi)"}},
         {"daxpatel235/sherpa-onnx-indicconformer-hi-ctc-int8",
             {ModelArch::NemoCtc, SingleFileModelFiles{.modelFile = "model.int8.onnx"}, "IndicConformer large (Hindi)"}},

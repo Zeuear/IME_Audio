@@ -3,7 +3,7 @@
 
 #include "services/ollama/OllamaCatalog.h"
 #include "services/ollama/OllamaClient.h"
-#include "ui/controls/OllamaModelButton.h"
+#include "ui/controls/ModelComboBox.h"
 
 TEST(OllamaPullStream, ParsesCompleteLinesAndKeepsPartialTail) {
     QByteArray buf = R"({"status":"pulling manifest"}
@@ -51,26 +51,39 @@ TEST(OllamaCatalog, SplitsRecommendationsByPurpose) {
     EXPECT_EQ(ollamaCatalogSize("hf.co/IndexTeam/Index-Translate-2B-GGUF:Q4_K_M"), QStringLiteral("1.3 GB"));
 }
 
-// 按钮只在 Ollama 引擎、服务已检测、所选模型没装时出现
-TEST(OllamaModelButtonState, HiddenUnlessActiveAndModelMissing) {
-    OllamaModelButton btn;
-    btn.setModel("hf.co/IndexTeam/Index-Translate-9B-GGUF:Q4_K_M");
-    EXPECT_TRUE(btn.isHidden());   // 不是 Ollama 引擎
+TEST(ModelComboBoxBadge, ReflectsDownloadState) {
+    using State = ModelComboBox::Badge::State;
+    OllamaClient client(nullptr);
+    ModelComboBox combo;
+    combo.setClient(&client);
+    combo.setActive(true);
+    const QString model = QStringLiteral("hf.co/IndexTeam/Index-Translate-2B-GGUF:Q4_K_M");
+    EXPECT_EQ(combo.badgeFor(model).state, State::None);
 
-    btn.setActive(true);
-    EXPECT_TRUE(btn.isHidden());   // 还没检测到服务
+    combo.setInstalled({ "qwen3:8b" });
+    EXPECT_EQ(combo.badgeFor("qwen3:8b").state, State::Installed);
+    EXPECT_EQ(combo.badgeFor(model).state, State::Missing);
+    EXPECT_EQ(combo.badgeFor(model).text, QStringLiteral("1.3 GB"));
 
-    btn.setInstalled({ "qwen3:8b" });
-    EXPECT_FALSE(btn.isHidden());  // 所选模型没装：显示下载
-    EXPECT_FALSE(btn.text().isEmpty());
+    emit client.pullProgress(model, 62, 100, {});
+    EXPECT_EQ(combo.badgeFor(model).state, State::Busy);
+    EXPECT_EQ(combo.badgeFor(model).text, QStringLiteral("62%"));
+    emit client.pullFinished(model, true, false, {});
+    EXPECT_EQ(combo.badgeFor(model).state, State::Installed);
 
-    btn.setModel("qwen3:8b");
-    EXPECT_TRUE(btn.isHidden());   // 已装
+    emit client.serviceChecked(false, {});
+    EXPECT_EQ(combo.badgeFor(model).state, State::None);
+}
 
-    btn.setModel({});
-    EXPECT_TRUE(btn.isHidden());   // "跟随润色模型"
+TEST(ModelComboBoxBadge, FinishUnderAnotherSpellingClearsProgress) {
+    using State = ModelComboBox::Badge::State;
+    OllamaClient client(nullptr);
+    ModelComboBox combo;
+    combo.setClient(&client);
+    combo.setActive(true);
+    combo.setInstalled({});
 
-    btn.setActive(false);
-    btn.setModel("not-installed:1b");
-    EXPECT_TRUE(btn.isHidden());
+    emit client.pullProgress(QStringLiteral("foo"), 10, 100, {});
+    emit client.pullFinished(QStringLiteral("foo:latest"), false, true, {});
+    EXPECT_EQ(combo.badgeFor(QStringLiteral("foo")).state, State::Missing);
 }

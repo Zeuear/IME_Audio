@@ -2,6 +2,7 @@
 
 #include <QFile>
 #include <QJsonDocument>
+#include <QRegularExpression>
 
 #include "sherpa/ModelBenchmarks.h"
 
@@ -74,4 +75,22 @@ TEST(ModelBenchmarksTest, ReadsScenarioScoresAndFlags) {
     const auto o = ModelBenchmarks::find(langs, "French", "old");
     ASSERT_TRUE(o.has_value());
     EXPECT_FALSE(o->hasScenarios());
+}
+
+// 注册表按 repoId 查描述符、按 repoId 定安装目录：同一 id 配不同模型文件时只有一条生效，
+// 曾导致印地语多语言版加载尼泊尔语权重。同仓库多份权重要用 "@后缀" 区分 id
+TEST(ModelBenchmarksTest, OneModelFilePerRegisteredRepoId) {
+    QFile f(QStringLiteral(IME_AUDIO_RESOURCES_DIR "/../src/sherpa/SherpaConfig.cpp"));
+    ASSERT_TRUE(f.open(QIODevice::ReadOnly));
+    static const QRegularExpression row(QStringLiteral(
+        R"re(\{"([^"]+)",\s*\{ModelArch::\w+,\s*SingleFileModelFiles\{\.modelFile = "([^"]+)")re"));
+    QHash<QString, QString> fileOf;
+    auto it = row.globalMatch(QString::fromUtf8(f.readAll()));
+    while (it.hasNext()) {
+        const auto m = it.next();
+        const QString id = m.captured(1), file = m.captured(2);
+        if (fileOf.contains(id)) EXPECT_EQ(fileOf[id].toStdString(), file.toStdString()) << id.toStdString();
+        else fileOf.insert(id, file);
+    }
+    EXPECT_GT(fileOf.size(), 10);
 }

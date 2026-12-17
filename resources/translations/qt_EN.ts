@@ -1918,6 +1918,22 @@
 <context>
     <name>LiveTranscriptWidget</name>
     <message>
+        <source>Edit and Read Aloud</source>
+        <translation>Edit and Read Aloud</translation>
+    </message>
+    <message>
+        <source>Type text to read aloud</source>
+        <translation>Type text to read aloud</translation>
+    </message>
+    <message>
+        <source>Type text in the voice&apos;s language, press Enter to read it aloud</source>
+        <translation>Type text in the voice&apos;s language, press Enter to read it aloud</translation>
+    </message>
+    <message>
+        <source>Read aloud</source>
+        <translation>Read aloud</translation>
+    </message>
+    <message>
         <source>Side by side</source>
         <translation>Side by side</translation>
     </message>
@@ -2175,6 +2191,26 @@
         <location filename="../../src/app/MainWin.cpp" line="2330"/>
         <source>AI Enhancement</source>
         <translation type="unfinished">AI Enhancement</translation>
+    </message>
+    <message>
+        <source>Open Ollama</source>
+        <translation>Open Ollama</translation>
+    </message>
+    <message>
+        <source>Starting Ollama...</source>
+        <translation>Starting Ollama...</translation>
+    </message>
+    <message>
+        <source>Ollama is installed but not running. Click to start it.</source>
+        <translation>Ollama is installed but not running. Click to start it.</translation>
+    </message>
+    <message>
+        <source>Install Ollama</source>
+        <translation>Install Ollama</translation>
+    </message>
+    <message>
+        <source>Ollama not detected. Click to open the download page.</source>
+        <translation>Ollama not detected. Click to open the download page.</translation>
     </message>
     <message>
         <location filename="../../src/app/MainWin.ui" line="1195"/>
@@ -2505,11 +2541,6 @@
         <location filename="../../src/app/MainWin.cpp" line="789"/>
         <source>冲突</source>
         <translation>Conflict</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/MainWin.cpp" line="1303"/>
-        <source>Not downloaded yet</source>
-        <translation>Not downloaded yet</translation>
     </message>
     <message>
         <location filename="../../src/app/MainWin.cpp" line="1333"/>
@@ -2904,8 +2935,8 @@
     </message>
     <message>
         <location filename="../../src/app/MainWin.cpp" line="1692"/>
-        <source>Cannot detect the source language; choose one manually</source>
-        <translation>Cannot detect the source language; choose one manually</translation>
+        <source>Cannot detect the source language; choose a recognition language</source>
+        <translation>Cannot detect the source language; choose a recognition language</translation>
     </message>
     <message>
         <location filename="../../src/app/MainWin.cpp" line="1693"/>
@@ -3201,16 +3232,6 @@ May output empty or wrong-language text</translation>
 </context>
 <context>
     <name>OllamaModelButton</name>
-    <message>
-        <location filename="../../src/ui/controls/OllamaModelButton.cpp" line="117"/>
-        <source>Get Ollama</source>
-        <translation>Get Ollama</translation>
-    </message>
-    <message>
-        <location filename="../../src/ui/controls/OllamaModelButton.cpp" line="118"/>
-        <source>Ollama not detected. Install and start it, then check the connection again.</source>
-        <translation>Ollama not detected. Install and start it, then check the connection again.</translation>
-    </message>
     <message>
         <location filename="../../src/ui/controls/OllamaModelButton.cpp" line="128"/>
         <source>Cancel %1%</source>

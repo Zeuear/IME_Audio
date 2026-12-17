@@ -17,7 +17,7 @@ import numpy as np
 import soundfile as sf
 from opencc import OpenCC
 
-from langs import LANGS, MODELS, NOT_IN_APP, STREAMING, STREAMING_CURRENT, create_recognizer
+from langs import APP_IDS, LANGS, MODELS, NOT_IN_APP, STREAMING, STREAMING_CURRENT, create_recognizer
 
 HERE = Path(__file__).parent
 DATA = HERE / "data" / "fleurs"
@@ -261,7 +261,7 @@ def export_json(results: list[tuple[str, str, dict]]) -> Path:
         if not m.in_app or not LANGS[lang].in_app or (lang, key) in NOT_IN_APP:
             continue
         metric = LANGS[lang].metric
-        langs.setdefault(lang, {})[m.repo] = {
+        langs.setdefault(lang, {})[APP_IDS.get(key, m.repo)] = {
             "score": round(max(0.0, 100 * (1 - s[metric])), 1),
             "rtf": round(s["rtf"], 3),
             "metric": metric,

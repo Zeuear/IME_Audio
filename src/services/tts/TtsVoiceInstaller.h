@@ -6,7 +6,7 @@
 class DownloadManager;
 class QNetworkAccessManager;
 
-// @brief 音色按需下载解压。一次只装一个
+// @brief 音色按需下载解压。一次只装一个，其余排队
 class TtsVoiceInstaller : public QObject {
     Q_OBJECT
 public:
@@ -16,6 +16,8 @@ public:
     static bool isInstalled(const QString& id);
 
     bool isBusy() const { return !m_busyId.isEmpty(); }
+    bool isPending(const QString& id) const;
+    QString busyId() const { return m_busyId; }
     void install(const TtsVoice& voice);
 
 signals:
@@ -28,4 +30,5 @@ private:
 
     DownloadManager* m_downloads = nullptr;
     QString m_busyId;
+    QList<TtsVoice> m_queue;
 };

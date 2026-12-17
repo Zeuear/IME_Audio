@@ -10,6 +10,9 @@ class HoverMenuButton;
 class QAction;
 class QCheckBox;
 class QComboBox;
+class QLineEdit;
+class QVariantAnimation;
+class RevealHandle;
 class QFrame;
 class QLabel;
 class QPlainTextEdit;
@@ -49,6 +52,8 @@ public:
     // 语音输出开着时右侧多一列，逐句显示朗读进度
     void setVoiceColumnVisible(bool visible);
     void setVoiceState(quint64 seq, VoiceState state);
+    // 把这一句（有译文取译文）填进底部输入框，改完再读
+    void editThenSpeak(int row);
     // 宿主告知录音是否进行中，用来切换"开始/停止"按钮
     void setRecording(bool recording);
 
@@ -71,6 +76,8 @@ signals:
     // title/cause 为中文，由宿主统一弹出
     void errorOccurred(const QString& title, const QString& cause);
     void injectToggled(bool on);
+    // 底部输入框里手动输入、要求读出来的文字
+    void speakRequested(const QString& text);
     // 复制成功的提示，title 为中文，由宿主用全局的信息条（InforBar）弹出，和其它通知一致
     void copied(const QString& title);
 
@@ -85,6 +92,9 @@ private:
     void retranslateUi();
     void updateButtons();
     void refreshSwapIcon();
+    QWidget* createSpeakPanel();
+    void setSpeakPanelOpen(bool open);
+    void submitSpeakText();
     void positionLanguagePill();
     void pickSourceLanguage();
     void pickTargetLanguage();
@@ -108,6 +118,11 @@ private:
     AnimatedCheckBox* m_injectCheck = nullptr;
     AnimatedCheckBox* m_timestampCheck = nullptr;
     QComboBox* m_layoutCombo = nullptr;
+    RevealHandle* m_speakHandle = nullptr;
+    QWidget* m_speakPanel = nullptr;
+    QLineEdit* m_speakEdit = nullptr;
+    QPushButton* m_speakBtn = nullptr;
+    QVariantAnimation* m_speakAnim = nullptr;
     QString m_settingsFile;
     QFrame* m_langPill = nullptr;
     QPushButton* m_sourceBtn = nullptr;

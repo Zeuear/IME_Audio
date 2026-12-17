@@ -4625,7 +4625,7 @@
     "wer": 0.9267,
     "n": 102
    },
-   "parismitaglobalsolutions/indicconformer-sherpa-onnx": {
+   "parismitaglobalsolutions/indicconformer-sherpa-onnx@hi": {
     "score": 85.5,
     "rtf": 0.049,
     "metric": "wer",

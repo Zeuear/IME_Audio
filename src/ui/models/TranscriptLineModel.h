@@ -46,6 +46,10 @@ public:
     QString serialize() const;
     void restore(const QString& serialized);
 
+signals:
+    // 不走 dataChanged：QListView 收到它会整表重排，长稿子下一次上百毫秒
+    void voiceStateChanged();
+
 private:
     struct Entry {
         QTime time;

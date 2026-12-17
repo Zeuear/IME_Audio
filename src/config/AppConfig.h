@@ -71,7 +71,6 @@ struct PolishConfig {
     QString aiStyle;
     QString targetLang;
     bool translateEnabled = false;
-    QString translateSourceLang = "auto"; 
     bool allowSelfSigned = true;
 
 

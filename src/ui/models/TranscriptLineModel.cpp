@@ -45,7 +45,7 @@ void TranscriptLineModel::setVoiceState(quint64 key, VoiceState state)
         Entry& e = m_entries[row];
         if (!e.hasKey || e.key != key) continue;
         e.voice = state;
-        emit dataChanged(index(row), index(row), { VoiceRole });
+        emit voiceStateChanged();
         return;
     }
 }

@@ -16,6 +16,7 @@
 #include <QElapsedTimer>
 #include "services/WorkflowManager.h"
 #include "utils/DownloadText.h"
+#include "ui/controls/ModelComboBox.h"
 
 
 class UpdateManager;
@@ -145,6 +146,7 @@ private:
     // 按配置装上或摘掉鼠标钩子，并把按键与时长交给手势识别
     void syncMouseHold();
     void updateAiEngineUi();
+    void updateConnectionButton();
     void placeModelRow(bool inPolishCard);
     void placeUrlRow(bool alone);
     void onAiEngineChosen(AiEngine engine);
@@ -163,6 +165,7 @@ private:
     void updateTranslationUi();
     void updateVoiceLanguage();
     TranslationRoute currentTranslationRoute() const;
+    ModelComboBox::Badge translationBadge(const QString& key) const;
     QString recognitionLanguageCode() const;
     void refreshTranscriptLanguages();
     void applyDictionaryRules(bool full);
@@ -216,6 +219,9 @@ private:
 
     TextPolishService* m_textPolishService = nullptr;
     OllamaClient* m_ollamaClient = nullptr;
+    bool m_ollamaMissing = false;
+    bool m_ollamaStopped = false;
+    int m_ollamaStartChecks = 0;   // 点了"打开 Ollama"后还要轮询几次
     TranslationService* m_translationService = nullptr;
     TranslationModelInstaller* m_translationInstaller = nullptr;
     SherpaManager* m_sherpaManager = nullptr;

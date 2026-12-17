@@ -1,4 +1,5 @@
 #include "VoiceOutputCard.h"
+#include "ModelComboBox.h"
 #include "config/ConfigManager.h"
 #include "services/tts/PcmConvert.h"
 #include "services/tts/SherpaTtsEngine.h"
@@ -19,6 +20,12 @@
 #include <QPushButton>
 #include <QSettings>
 #include <QSignalBlocker>
+#include <QTimer>
+
+namespace {
+// 合成模型加载后占几百 MB，久不朗读就还给系统
+constexpr int kModelIdleMs = 5 * 60 * 1000;
+}
 
 VoiceOutputCard::VoiceOutputCard(QWidget* parent) : QFrame(parent)
 {
@@ -47,13 +54,11 @@ void VoiceOutputCard::setupUi()
 
     m_engineCombo = new QComboBox(this);
     m_engineCombo->addItem(QString());
-    m_voice = new QComboBox(this);
+    m_voice = new ModelComboBox(this);
     m_voice->setObjectName(QStringLiteral("tts_voice_combo"));
-    m_downloadBtn = new QPushButton(this);
     m_previewBtn = new QPushButton(this);
     auto* voiceRow = new QHBoxLayout;
     voiceRow->addWidget(m_voice, 1);
-    voiceRow->addWidget(m_downloadBtn);
     voiceRow->addWidget(m_previewBtn);
 
     m_speed = new QDoubleSpinBox(this);
@@ -90,15 +95,30 @@ void VoiceOutputCard::setServices(QNetworkAccessManager* networkManager, QComboB
     m_installer = new TtsVoiceInstaller(networkManager, this);
     loadSettings();
 
+    m_idleTimer = new QTimer(this);
+    m_idleTimer->setSingleShot(true);
+    m_idleTimer->setInterval(kModelIdleMs);
+    connect(m_idleTimer, &QTimer::timeout, this, [this]() {
+        if (m_pendingTags.isEmpty() && !m_sink) m_engine->releaseModel();
+        else m_idleTimer->start();
+    });
+    connect(this, &VoiceOutputCard::activeChanged, this, [this](bool active) {
+        if (!active) m_engine->releaseModel();
+    });
+
     connect(m_engine, &SherpaTtsEngine::synthesized, this, &VoiceOutputCard::onSynthesized);
     connect(m_engine, &SherpaTtsEngine::failed, this,
             [this](qint64 tag, const QString& cause) { fail(cause, tag); });
     connect(m_installer, &TtsVoiceInstaller::progress, this, [this](int percent) {
+        m_downloadPercent = percent;
+        m_voice->refreshBadges();
         m_statusLabel->setText(percent < 0 ? tr("Extracting...") : tr("Downloading %1%").arg(percent));
     });
     connect(m_installer, &TtsVoiceInstaller::finished, this,
             [this](const QString&, bool ok, const QString& cause) {
-                updateVoiceState();
+                m_downloadPercent = -1;
+                // 队列里的下一个在这个信号之后才启动
+                QTimer::singleShot(0, this, [this]() { updateVoiceState(); });
                 if (!ok) emit errorOccurred(QStringLiteral("音色下载失败"), cause);
             });
 
@@ -113,10 +133,21 @@ void VoiceOutputCard::setServices(QNetworkAccessManager* networkManager, QComboB
         saveSettings();
         emit activeChanged(isActive());
     });
-    connect(m_downloadBtn, &QPushButton::clicked, this, [this]() {
-        const int index = currentVoiceIndex();
-        if (index < 0) return;
-        m_installer->install(TtsVoices::all().at(index));
+    m_voice->setBadgeProvider([this](const QString& id) -> ModelComboBox::Badge {
+        using State = ModelComboBox::Badge::State;
+        if (id.isEmpty()) return {};
+        if (m_installer->isPending(id)) {
+            const bool active = m_installer->busyId() == id && m_downloadPercent >= 0;
+            return { State::Busy, active ? QStringLiteral("%1%").arg(m_downloadPercent) : QString() };
+        }
+        return { TtsVoiceInstaller::isInstalled(id) ? State::Installed : State::Missing, {} };
+    });
+    connect(m_voice, &ModelComboBox::downloadRequested, this, [this](const QString& id) {
+        for (const TtsVoice& v : TtsVoices::all()) {
+            if (v.id != id) continue;
+            m_installer->install(v);
+            break;
+        }
         updateVoiceState();
     });
     connect(m_previewBtn, &QPushButton::clicked, this, [this]() {
@@ -222,11 +253,9 @@ void VoiceOutputCard::updateVoiceState()
 {
     const bool installed = TtsVoiceInstaller::isInstalled(m_voice->currentData().toString());
     const bool busy = m_installer && m_installer->isBusy();
-    m_downloadBtn->setVisible(!installed);
-    m_downloadBtn->setEnabled(!busy);
+    m_voice->refreshBadges();
     m_previewBtn->setVisible(installed);
     const bool hasVoice = m_voice->count() > 0;
-    if (!hasVoice) m_downloadBtn->setVisible(false);
     if (busy) return;
     if (!hasVoice) m_statusLabel->setText(tr("No voice is available for this language"));
     else m_statusLabel->setText(installed ? QString() : tr("This voice is not downloaded yet"));
@@ -271,6 +300,11 @@ void VoiceOutputCard::speakTranslation(quint64 seq, const QString& source, const
     speak(translation, qint64(seq));
 }
 
+void VoiceOutputCard::speakText(const QString& text)
+{
+    speak(text, m_nextManualTag++);
+}
+
 void VoiceOutputCard::speak(const QString& text, qint64 tag)
 {
     if (!m_engine || text.trimmed().isEmpty()) return;
@@ -283,6 +317,7 @@ void VoiceOutputCard::speak(const QString& text, qint64 tag)
         fail(QStringLiteral("所选音色尚未下载，请在“语音设置”页里下载"), tag);
         return;
     }
+    m_idleTimer->start();
     m_engine->synthesize({ TtsVoiceInstaller::voiceDir(id), text.trimmed(), 0, float(m_speed->value()), tag });
 }
 
@@ -295,6 +330,7 @@ void VoiceOutputCard::stop()
     for (qint64 tag : std::as_const(m_pendingTags)) emit voiceStateChanged(quint64(tag), VoiceState::None);
     m_pendingTags.clear();
     m_playingTag = -1;
+    m_streaming = false;
 }
 
 void VoiceOutputCard::setPreviewing(bool on)
@@ -305,6 +341,8 @@ void VoiceOutputCard::setPreviewing(bool on)
 
 void VoiceOutputCard::onSynthesized(qint64 tag, const std::vector<float>& samples, int sampleRate, int)
 {
+    // 这一句已经被停掉或判失败，它后续的音频不再播
+    if (tag >= 0 ? !m_pendingTags.contains(tag) : !m_previewing) return;
     m_playQueue.append({ samples, sampleRate, tag });
     if (!m_sink) playNext();
 }
@@ -312,15 +350,21 @@ void VoiceOutputCard::onSynthesized(qint64 tag, const std::vector<float>& sample
 void VoiceOutputCard::playNext()
 {
     releaseSink();
-    if (m_playingTag >= 0) {
-        m_pendingTags.remove(m_playingTag);
-        emit voiceStateChanged(quint64(m_playingTag), VoiceState::Done);
+    while (!m_playQueue.isEmpty() && m_playQueue.first().samples.empty()) {
+        const qint64 finished = m_playQueue.takeFirst().tag;
+        m_streaming = false;
         m_playingTag = -1;
+        if (finished >= 0) {
+            m_pendingTags.remove(finished);
+            emit voiceStateChanged(quint64(finished), VoiceState::Done);
+        }
     }
     if (m_playQueue.isEmpty()) {
-        setPreviewing(false);
+        // 队列空但这句还没合成完时，等下一段音频
+        if (!m_streaming) setPreviewing(false);
         return;
     }
+    m_streaming = true;
 
     const QString wanted = m_callDevice.isEmpty() ? m_device->currentData().toString() : m_callDevice;
     QAudioDevice device;
@@ -381,6 +425,7 @@ void VoiceOutputCard::fail(const QString& cause, qint64 tag)
     m_playQueue.clear();
     releaseSink();
     setPreviewing(false);
+    m_streaming = false;
     for (qint64 t : std::as_const(dropped)) {
         if (t < 0) continue;
         m_pendingTags.remove(t);
@@ -407,7 +452,6 @@ void VoiceOutputCard::retranslateUi()
                             "under Audio Preset in basic settings."));
     m_autoCheck->setToolTip(tr("Read translated dictation aloud. Requires translation to be on. "
                                "With speakers, the microphone may pick the speech up again."));
-    m_downloadBtn->setText(tr("Download"));
     m_previewBtn->setText(m_previewing ? tr("Stop") : tr("Try"));
     if (m_device && m_device->count() > 0) m_device->setItemText(0, tr("System default"));
     for (const TtsVoice& v : TtsVoices::all()) {

@@ -184,10 +184,6 @@ void MainWin::registerSettings()
         [](const AppConfig& c) { return c.polish.translateEnabled; },
         [](AppConfig& c, bool v) { c.polish.translateEnabled = v; },
         Opt{ Apply::Instant });
-    s->bindData(ui->translate_source_comb,
-        [](const AppConfig& c) { return c.polish.translateSourceLang; },
-        [](AppConfig& c, const QString& v) { c.polish.translateSourceLang = v; },
-        Opt{ Apply::Instant });
     s->bind(ui->allow_self_signed_checkbox,
         [](const AppConfig& c) { return c.polish.allowSelfSigned; },
         [](AppConfig& c, bool v) { c.polish.allowSelfSigned = v; },

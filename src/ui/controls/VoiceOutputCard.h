@@ -15,6 +15,8 @@ class QGridLayout;
 class QLabel;
 class QNetworkAccessManager;
 class QPushButton;
+class QTimer;
+class ModelComboBox;
 class SherpaTtsEngine;
 class TtsVoiceInstaller;
 struct TtsVoice;
@@ -35,6 +37,8 @@ public:
     QGridLayout* grid() const { return m_grid; }
     void setVoiceLanguage(const QString& code);
     void speakTranslation(quint64 seq, const QString& source, const QString& translation);
+    // 读一段手动输入的文字，与自动朗读开关无关，排在正在播的内容之后
+    void speakText(const QString& text);
 
 signals:
     void errorOccurred(const QString& title, const QString& cause = {});
@@ -77,10 +81,10 @@ private:
     QLabel* m_speedLabel = nullptr;
     QLabel* m_hintLabel = nullptr;
     QLabel* m_statusLabel = nullptr;
-    QComboBox* m_voice = nullptr;
+    ModelComboBox* m_voice = nullptr;
+    int m_downloadPercent = -1;
     QDoubleSpinBox* m_speed = nullptr;
     QComboBox* m_device = nullptr;
-    QPushButton* m_downloadBtn = nullptr;
     QPushButton* m_previewBtn = nullptr;
     AnimatedCheckBox* m_autoCheck = nullptr;
 
@@ -91,6 +95,9 @@ private:
     };
     QSet<qint64> m_pendingTags;     // 已交给合成、还没播完的句子
     qint64 m_playingTag = -1;
+    qint64 m_nextManualTag = qint64(1) << 62;   // 与句子序号错开，状态列不会认错行
+    bool m_streaming = false;       // 当前这句还有后续音频没合成完
+    QTimer* m_idleTimer = nullptr;
     QList<Audio> m_playQueue;
     QAudioSink* m_sink = nullptr;
     QBuffer* m_buffer = nullptr;

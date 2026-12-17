@@ -129,6 +129,10 @@ QPushButton[segment] {
     min-height: 16px;
     border-radius: 0px;
 }
+QPushButton[segment]:checked {
+    background-color: #1b60d2;
+    border-color: #1b60d2;
+}
 QPushButton[segment="first"] {
     border-top-left-radius: 4px;
     border-bottom-left-radius: 4px;

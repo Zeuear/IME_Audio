@@ -429,7 +429,7 @@ void TranscriptionService::finish(const Ticket& t, bool success, const QString& 
                          .arg(processed.mid(m.pos, m.length), m.term).arg(m.exact));
     }
     const auto stage = decideTranslationStage(t.fileMode, m_config.polish.usesLocalTranslation(),
-                                              m_config.polish.translateSourceLang,
+                                              {},
                                               m_config.polish.activeTargetLang(),
                                               LanguageCatalog::codeOf(m_config.sherpa.languageModel));
     if (!stage.shouldTranslate || processed.isEmpty() || !m_translationService || !m_translationService->hasBackend()) {
@@ -589,7 +589,7 @@ void TranscriptionService::dispatchFileTranslation(const QString& text, Translat
     const PolishConfig& p = m_config.polish;
     if (p.usesLocalTranslation()) {
         // 复用听写的语言判定；fileMode 传 false，否则判定会直接跳过翻译
-        const auto stage = decideTranslationStage(false, true, p.translateSourceLang, p.activeTargetLang(),
+        const auto stage = decideTranslationStage(false, true, {}, p.activeTargetLang(),
                                                   LanguageCatalog::codeOf(m_config.sherpa.languageModel));
         if (!stage.shouldTranslate) {
             done(true, text, {});
