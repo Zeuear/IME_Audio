@@ -63,6 +63,8 @@ public:
     // 请求排队发出（同时在途数有上限）：整部视频、多个文件的句子一次涌进来时，不排队会让本地后端
     // 后面的请求在队列里等满 30 秒超时，云端则撞上限流，这些句子都会没有译文
     void translateForFile(const QString& text, TranslateCallback done);
+    // 译成指定语言（朗读框用），不受听写目标语言限制
+    void translateTo(const QString& text, const QString& target, TranslateCallback done);
 
 signals:
     void fileSegmentFinished(bool success, const QString &rawText,
@@ -138,7 +140,7 @@ private:
         TranslateCallback done;
     };
     void pumpFileTranslations();
-    void dispatchFileTranslation(const QString& text, TranslateCallback done);
+    void dispatchFileTranslation(const QString& text, const QString& target, TranslateCallback done);
     QQueue<FileTranslateJob> m_fileTranslateQueue;
     int m_fileTranslateInFlight = 0;
     QSet<quint64> m_pendingShown;     // 已经把原文先交给界面、还没发"翻译结束"的序号

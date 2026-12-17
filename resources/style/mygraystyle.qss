@@ -168,7 +168,7 @@ QToolButton:checked {
 
 /* ---------------- LineEdit / TextEdit ---------------- */
 QLineEdit {
-    background-color: rgb(210, 210, 210);
+    background-color: rgb(180, 180, 180);
     color: black;
     border: 1px solid rgb(120, 120, 120);
     border-radius: 3px;
@@ -186,7 +186,7 @@ QLineEdit:disabled {
 }
 
 QTextEdit, QPlainTextEdit {
-    background-color: rgb(210, 210, 210);
+    background-color: rgb(180, 180, 180);
     color: black;
     border: 1px solid rgb(120, 120, 120);
     font: 9pt "Microsoft YaHei";
@@ -211,7 +211,7 @@ QLabel#identification_log_header, QLabel#config_log_header {
 
 /* ---------------- ComboBox ---------------- */
 QComboBox {
-    background-color: rgb(210, 210, 210);
+    background-color: rgb(180, 180, 180);
     color: black;
     border: 1px solid rgb(120, 120, 120);
     border-radius: 3px;
@@ -241,7 +241,7 @@ QComboBox::down-arrow:on {
     top: 1px;
 }
 QComboBox QAbstractItemView {
-    background-color: rgb(210, 210, 210);
+    background-color: rgb(180, 180, 180);
     color: black;
     border: 1px solid rgb(120, 120, 120);
     selection-background-color: palette(highlight);
@@ -260,7 +260,7 @@ QCheckBox::indicator, QRadioButton::indicator {
     width: 15px;
     height: 15px;
     border: 1px solid rgb(120, 120, 120);
-    background-color: rgb(210, 210, 210);
+    background-color: rgb(180, 180, 180);
 }
 QCheckBox::indicator {
     border-radius: 3px;
@@ -278,7 +278,7 @@ QCheckBox::indicator:hover, QRadioButton::indicator:hover {
 
 /* ---------------- SpinBox ---------------- */
 QSpinBox, QDoubleSpinBox {
-    background-color: rgb(210, 210, 210);
+    background-color: rgb(180, 180, 180);
     color: black;
     border: 1px solid rgb(120, 120, 120);
     border-radius: 3px;
@@ -359,7 +359,7 @@ QSlider::handle:vertical {
 
 /* ---------------- ProgressBar ---------------- */
 QProgressBar {
-    background-color: rgb(210, 210, 210);
+    background-color: rgb(180, 180, 180);
     border: 1px solid rgb(120, 120, 120);
     border-radius: 3px;
     text-align: center;
@@ -622,14 +622,14 @@ QToolTip {
 }
 
 #gpu_backend_widget{
-    background-color:#504d4d4d;
+    background-color:#304d4d4d;
     border: 1px solid #4d4d4d;
     border-radius: 12px;
 }
 
 /* 设置页分组卡片：与 GPU 后端卡片同色；卡片内自绘控件不能沿用页面底色 */
 QFrame[card="true"] {
-    background-color: #504d4d4d;
+    background-color: #304d4d4d;
     border: 1px solid #4d4d4d;
     border-radius: 12px;
 }
@@ -643,10 +643,10 @@ QFrame[card="true"] ShortcutEdit {
 /* 卡片里的自绘输入类控件、输出位置分段按钮：底色与 QLineEdit / QSpinBox 一致 */
 QFrame[card="true"] ShortcutEdit,
 QFrame[card="true"] CaptionPositionPicker {
-    qproperty-fieldColor: rgb(210, 210, 210);
+    qproperty-fieldColor: rgb(180, 180, 180);
 }
 QWidget#output_seg QPushButton {
-    background-color: rgb(210, 210, 210);
+    background-color: rgb(180, 180, 180);
 }
 
 /* ==========================================================================
@@ -654,16 +654,16 @@ QWidget#output_seg QPushButton {
    ========================================================================== */
 
 QScrollArea#download_list_container {
-    border: 1px solid #d1d1d6;
+    border: 1px solid rgb(120, 120, 120);
     background: transparent;
 }
 QWidget#download_list_viewport {
-    background-color: rgb(210, 210, 210);
+    background-color: rgb(180, 180, 180);
 }
 
 #download_list_widget #projectGroupCard {
-    background-color: #ffffff;
-    border: 1px solid #d1d1d6;
+    background-color: rgb(172, 172, 172);
+    border: 1px solid rgb(120, 120, 120);
     border-radius: 12px;
 }
 
@@ -673,11 +673,11 @@ QWidget#download_list_viewport {
     font-weight: 600;
 }
 #download_list_widget #overallLabel {
-    color: #636366;
+    color: #2c2c2e;
 }
 
 #download_list_widget #overallBar {
-    background-color: #e5e5e7;
+    background-color: rgb(146, 146, 146);
 }
 #download_list_widget #overallBar::chunk {
     background-color: palette(highlight);
@@ -687,11 +687,11 @@ QWidget#download_list_viewport {
     color: #3a3a3c;
 }
 #download_list_widget #fileStatusLabel {
-    color: #636366;
+    color: #2c2c2e;
 }
 
 #download_list_widget #fileProgressBar {
-    background-color: #e5e5e7;
+    background-color: rgb(146, 146, 146);
 }
 #download_list_widget #fileProgressBar::chunk {
     background-color: palette(highlight);
@@ -703,7 +703,7 @@ QWidget#download_list_viewport {
    NavListWidget
    ========================================================================== */
 #nav_list_widget{
-    background-color: #f2f2f7;
+    background-color: rgb(150, 150, 150);
 }
 
 #navListWidget {
@@ -716,10 +716,10 @@ QWidget#download_list_viewport {
     margin: 3px 0px;
 }
 #nav_list_widget::item:selected {
-    background-color: #e5e5e7;
+    background-color: rgb(180, 180, 180);
 }
 #nav_list_widget::item:hover:!selected {
-    background-color: #ececf0;
+    background-color: rgb(168, 168, 168);
 }
 
 #navItemContainer {
@@ -727,21 +727,21 @@ QWidget#download_list_viewport {
     border-radius: 8px;
 }
 #navItemContainer:hover {
-    background-color: #e5e5e7;
+    background-color: rgb(168, 168, 168);
 }
 
 #navItemIcon {
-    color: #636366;
+    color: #2c2c2e;
 }
 #navItemText {
-    color: #636366;
+    color: #2c2c2e;
     font-size: 11px;
 }
 
 /* AI 页的说明文字：次要信息，比正文小一号、颜色更淡 */
 #pipeline_hint_label,
 #translate_hint_label {
-    color: #636366;
+    color: #2c2c2e;
     font-size: 11px;
 }
 #navItemText[active="true"] {
@@ -750,7 +750,7 @@ QWidget#download_list_viewport {
 
 #navItemIndicator {
     border-radius: 3px;
-    background-color: #c7c7cc;
+    background-color: rgb(120, 120, 120);
 }
 #navItemIndicator[active="true"] {
     background-color: #34c759;

@@ -2,6 +2,8 @@
 #include "ui_MainWin.h"
 #include "ui/controls/AudioPresetWidget.h"
 
+#include <QMediaDevices>
+#include <QAudioDevice>
 #include <QMenu>
 #include <QToolButton>
 #include <QClipboard>
@@ -56,6 +58,7 @@
 #include "utils/Logger.h"
 #include "utils/AppPaths.h"
 #include "sherpa/SherpaManager.h"
+#include "services/call/ListenChannel.h"
 #include "sherpa/GpuRuntime.h"
 #include "installers/CudaInstaller.h"
 #include "sherpa/LanguageCatalog.h"
@@ -152,9 +155,19 @@ void MainWin::alignSettingsCards()
 }
 
 void MainWin::initialize() {
-    ui->recording_equ_comb->clear();
-    auto items = AudioRecorderService::availableMicrophones();
-    ui->recording_equ_comb->addItems(items);
+    const auto fillMicrophones = [this]() {
+        QComboBox* combo = ui->recording_equ_comb;
+        const QSignalBlocker blocker(combo);
+        const QString current = combo->currentText();
+        combo->clear();
+        combo->addItems(AudioRecorderService::availableMicrophones());
+        if (current.isEmpty()) return;
+        // 所选设备暂时不在（驱动重启中）也保留选择
+        if (combo->findText(current) < 0) combo->addItem(current);
+        combo->setCurrentText(current);
+    };
+    fillMicrophones();
+    connect(new QMediaDevices(this), &QMediaDevices::audioInputsChanged, this, fillMicrophones);
 
     setupLanguageCombo();
     ui->model_list_widget->setLanguage(currentLanguageKey());
@@ -334,7 +347,10 @@ void MainWin::setupUiConnections(){
         for (const auto& r : keyRows) {
             for (QWidget* w : r.row) w->setVisible(r.kind == backend);
         }
-        ui->local_model_panel->setVisible(backend == AsrBackendKind::Sherpa);
+        for (QWidget* w : std::initializer_list<QWidget*>{ ui->local_model_panel, ui->label_9, ui->language_comb,
+                                                          ui->open_path_btn, ui->uninstall_sherpa_btn }) {
+            w->setVisible(backend == AsrBackendKind::Sherpa);
+        }
         QCoreApplication::sendPostedEvents(nullptr, QEvent::LayoutRequest);
         page->setUpdatesEnabled(true);
     });
@@ -598,7 +614,22 @@ void MainWin::setupUiConnections(){
     connect(ui->voice_card, &VoiceOutputCard::voiceStateChanged, m_transcriptWidget, &LiveTranscriptWidget::setVoiceState);
     connect(ui->voice_card, &VoiceOutputCard::activeChanged, m_transcriptWidget, &LiveTranscriptWidget::setVoiceColumnVisible);
     m_transcriptWidget->setVoiceColumnVisible(ui->voice_card->isActive());
-    connect(m_transcriptWidget, &LiveTranscriptWidget::speakRequested, ui->voice_card, &VoiceOutputCard::speakText);
+    connect(m_transcriptWidget, &LiveTranscriptWidget::speakRequested, this, [this](const QString& text, const QString& targetKey) {
+        if (targetKey.isEmpty()) {
+            ui->voice_card->speakText(text);
+            return;
+        }
+        const QString title = QStringLiteral("无法翻译后朗读");
+        if (!m_transcriptionService->fileTranslationActive()) {
+            notify(NotifyLevel::Error, title, QStringLiteral("翻译不可用，请检查目标语言和翻译引擎设置"));
+            return;
+        }
+        const QString code = languageCodeForStored(targetKey);
+        m_transcriptionService->translateTo(text, targetKey, [this, title, code](bool ok, const QString& translated, const QString& error) {
+            if (ok) ui->voice_card->speakText(translated, code);
+            else notify(NotifyLevel::Error, title, error);
+        });
+    });
     connect(ui->voice_card, &VoiceOutputCard::errorOccurred, this,
             [this](const QString& title, const QString& cause) { notify(NotifyLevel::Error, title, cause); });
     connect(m_workflow, &WorkflowManager::transcriptionResultReady,
@@ -609,8 +640,9 @@ void MainWin::setupUiConnections(){
                 if (!alreadyShown) m_transcriptWidget->appendUtterance(text);
             });
 
-    connect(m_transcriptWidget, &LiveTranscriptWidget::startRequested, this, [this]() { startDictation(); });
-    connect(m_transcriptWidget, &LiveTranscriptWidget::stopRequested, this, [this]() { stopDictation(); });
+    connect(m_transcriptWidget, &LiveTranscriptWidget::startRequested, this, &MainWin::startLive);
+    connect(m_transcriptWidget, &LiveTranscriptWidget::stopRequested, this, &MainWin::stopLive);
+    setupListenChannel();
     connect(m_transcriptWidget, &LiveTranscriptWidget::copied, this,
             [this](const QString& title) { notify(NotifyLevel::Success, title); });
     connect(m_transcriptWidget, &LiveTranscriptWidget::errorOccurred, this,
@@ -1353,12 +1385,15 @@ void MainWin::rebuildPolishModelCombo(const QStringList& installed, bool listed)
     PolishConfig& polish = ConfigManager::instance().config().polish;
     const QString saved = polish.current().model;
     QStringList items = ollama ? withOllamaCatalog(installed, OllamaPurpose::Polish) : installed;
+    // 翻译专用模型不会润色
+    if (ollama) items.removeIf([](const QString& m) { return TextPolishPrompts::isTranslationModel(m); });
     // 服务没开、列表为空时保留已保存的模型，不能因为暂时连不上就把设置冲掉。
     // 非 Ollama 的服务端（Open WebUI 等）列表只含此刻在线的后端，模型暂时不在列表里也照样保留；
     // Ollama 列表就是本机已装的模型，不在列表里说明已删除，仍按原逻辑换成可用项
     QString unlisted;
     if ((!listed || !ollama) && !saved.isEmpty() && !items.contains(saved)
-        && !(ollama && saved.startsWith(QStringLiteral("gemini-"), Qt::CaseInsensitive))) {
+        && !(ollama && (saved.startsWith(QStringLiteral("gemini-"), Qt::CaseInsensitive)
+                        || TextPolishPrompts::isTranslationModel(saved)))) {
         items << saved;
         if (!ollama) unlisted = saved;
     }
@@ -1387,11 +1422,10 @@ void MainWin::rebuildTranslateModelCombo(const QStringList& models) {
     const QSignalBlocker blocker(ui->translate_model_comb);
     ui->translate_model_comb->clear();
     for (const QString& m : items) {
-        const QString label = TextPolishPrompts::isTranslationModel(m) ? tr("%1 (translation model)").arg(m) : m;
-        ui->translate_model_comb->addItem(label, m);
+        ui->translate_model_comb->addItem(ollamaDisplayName(m), m);
     }
     if (!saved.isEmpty() && ui->translate_model_comb->findData(saved) < 0) {
-        ui->translate_model_comb->addItem(saved, saved);
+        ui->translate_model_comb->addItem(ollamaDisplayName(saved), saved);
     }
     // 没选过翻译模型（旧配置为空 = 跟随润色）时沿用润色模型；不在列表里则挑翻译专用模型，再取第一项
     QString chosen = saved;
@@ -1638,6 +1672,65 @@ void MainWin::refreshTranscriptLanguages() {
     m_transcriptWidget->setTargetChoices(targets, targetKey);
     m_transcriptWidget->setLanguagePair(LanguageCatalog::plainName(sourceKey),
                                         targetText(ui->translate_language_comb->currentText(), targetKey));
+}
+
+void MainWin::setupListenChannel() {
+    m_listen = new ListenChannel(m_networkManager, m_textPolishService, m_translationService, this);
+    connect(m_listen, &ListenChannel::pending, m_transcriptWidget, &LiveTranscriptWidget::appendListenPending);
+    connect(m_listen, &ListenChannel::translated, m_transcriptWidget, &LiveTranscriptWidget::completeListenPending);
+    connect(m_listen, &ListenChannel::resultReady, m_transcriptWidget, &LiveTranscriptWidget::appendListenResult);
+    connect(m_listen, &ListenChannel::errorOccurred, this,
+            [this](const QString& title, const QString& cause) { notify(NotifyLevel::Error, title, cause); });
+    connect(m_listen, &ListenChannel::activeChanged, this, [this](bool active) {
+        m_transcriptWidget->setRecording(active || m_workflow->state() != WorkflowState::Idle);
+    });
+
+    const auto fillDevices = [this]() {
+        QStringList names;
+        QString preferred;
+        for (const QAudioDevice& d : QMediaDevices::audioInputs()) {
+            names << d.description();
+            if (preferred.isEmpty() && d.description().startsWith(QLatin1String("Voicemeeter Out B"))) preferred = d.description();
+        }
+        const QSettings s(ConfigManager::configFilePath(), QSettings::IniFormat);
+        m_transcriptWidget->setListenDevices(names, s.value("liveTranscript/listenDevice", preferred).toString());
+    };
+    fillDevices();
+    connect(new QMediaDevices(this), &QMediaDevices::audioInputsChanged, this, fillDevices);
+    connect(m_transcriptWidget, &LiveTranscriptWidget::listenDeviceChosen, this, [this](const QString& device) {
+        m_listen->stop();
+        QSettings(ConfigManager::configFilePath(), QSettings::IniFormat).setValue("liveTranscript/listenDevice", device);
+    });
+
+    connect(ui->translate_enabled_checkbox, &QCheckBox::toggled, this, &MainWin::updateLiveMode);
+    connect(ui->voice_card, &VoiceOutputCard::activeChanged, this, &MainWin::updateLiveMode);
+    // 语言变了，通道里加载的模型和翻译方向都作废
+    for (QComboBox* combo : { static_cast<QComboBox*>(ui->language_comb), static_cast<QComboBox*>(ui->translate_language_comb) })
+        connect(combo, &QComboBox::currentIndexChanged, m_listen, &ListenChannel::stop);
+    updateLiveMode();
+}
+
+void MainWin::updateLiveMode() {
+    using Mode = LiveTranscriptWidget::Mode;
+    const Mode mode = !ui->translate_enabled_checkbox->isChecked() ? Mode::Single
+                    : ui->voice_card->isActive() ? Mode::Dual : Mode::ListenOnly;
+    if (mode == m_transcriptWidget->mode()) return;
+    m_listen->stop();
+    m_transcriptWidget->setMode(mode);
+}
+
+void MainWin::startLive() {
+    using Mode = LiveTranscriptWidget::Mode;
+    const Mode mode = m_transcriptWidget->mode();
+    if (mode != Mode::ListenOnly && !startDictation()) return;
+    if (mode == Mode::Single) return;
+    if (m_fileWidget->isBusy()) return;
+    m_listen->start(ConfigManager::instance().config(), m_transcriptWidget->listenDevice());
+}
+
+void MainWin::stopLive() {
+    m_listen->stop();
+    if (m_workflow->state() != WorkflowState::Idle) stopDictation();
 }
 
 void MainWin::swapRecognitionAndTarget() {
@@ -2115,7 +2208,7 @@ void MainWin::stopDictation() {
 void MainWin::onStateChanged(WorkflowState state)
 {
     setSettingsLocked(state != WorkflowState::Idle);
-    m_transcriptWidget->setRecording(state != WorkflowState::Idle);
+    m_transcriptWidget->setRecording(state != WorkflowState::Idle || (m_listen && m_listen->isActive()));
     m_controlBar->setWorkflowState(state);
 
     switch (state) {
@@ -2543,7 +2636,7 @@ void MainWin::setupCallSceneUi()
     connect(m_callScene, &CallSceneController::errorOccurred, this,
             [this](const QString& title, const QString& cause) { notify(NotifyLevel::Error, title, cause); });
     connect(m_callScene, &CallSceneController::sceneChanged, this, &MainWin::applyCallScene);
-    ui->audio_preset_widget->setServices(m_callScene, ui->recording_equ_comb);
+    ui->audio_preset_widget->setServices(m_callScene, ui->recording_equ_comb, ui->output_equ_comb);
     connect(ui->audio_preset_widget, &AudioPresetWidget::sceneRequested, this, &MainWin::switchCallScene);
     connect(ui->audio_preset_widget, &AudioPresetWidget::errorOccurred, this,
             [this](const QString& title, const QString& cause) { notify(NotifyLevel::Error, title, cause); });

@@ -14,7 +14,7 @@ class AudioPresetWidget : public QWidget {
 public:
     explicit AudioPresetWidget(QWidget* parent = nullptr);
 
-    void setServices(CallSceneController* callScene, QComboBox* microphoneCombo);
+    void setServices(CallSceneController* callScene, QComboBox* microphoneCombo, QComboBox* outputCombo);
 
 signals:
     void sceneRequested(CallScene scene);
@@ -28,10 +28,12 @@ private:
     void setupUi();
     void retranslateUi();
     void refresh();
+    void selectAppDevices(AudioPreset preset, const AudioPresetDevices& devices);
     void apply(AudioPreset preset);
     AudioPresetDevices resolve(AudioPreset preset) const;
 
     std::array<QPushButton*, 3> m_buttons{};
     CallSceneController* m_callScene = nullptr;
     QComboBox* m_microphone = nullptr;
+    QComboBox* m_output = nullptr;
 };

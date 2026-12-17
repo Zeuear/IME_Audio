@@ -576,7 +576,7 @@ void TranscriptionService::pumpFileTranslations() {
         FileTranslateJob job = m_fileTranslateQueue.dequeue();
         ++m_fileTranslateInFlight;
         // 回调可能同步触发（源语言与目标语言相同），所以先计数再发；结束时补位继续发下一条
-        dispatchFileTranslation(job.text, [this, done = std::move(job.done)](bool ok, const QString& result,
+        dispatchFileTranslation(job.text, m_config.polish.activeTargetLang(), [this, done = std::move(job.done)](bool ok, const QString& result,
                                                                           const QString& error) {
             --m_fileTranslateInFlight;
             done(ok, result, error);
@@ -585,12 +585,19 @@ void TranscriptionService::pumpFileTranslations() {
     }
 }
 
-void TranscriptionService::dispatchFileTranslation(const QString& text, TranslateCallback done) {
+void TranscriptionService::translateTo(const QString& text, const QString& target, TranslateCallback done) {
+    dispatchFileTranslation(text, target, std::move(done));
+}
+
+void TranscriptionService::dispatchFileTranslation(const QString& text, const QString& target, TranslateCallback done) {
     const PolishConfig& p = m_config.polish;
     if (p.usesLocalTranslation()) {
         // 复用听写的语言判定；fileMode 传 false，否则判定会直接跳过翻译
-        const auto stage = decideTranslationStage(false, true, {}, p.activeTargetLang(),
-                                                  LanguageCatalog::codeOf(m_config.sherpa.languageModel));
+        const QString recognition = LanguageCatalog::codeOf(m_config.sherpa.languageModel);
+        QString from = resolveSourceCode({}, recognition);
+        // 译成识别语言时，输入的是语言对里的另一边
+        if (from == languageCodeForStored(target)) from = languageCodeForStored(p.targetLang);
+        const auto stage = decideTranslationStage(false, true, from, target, recognition);
         if (!stage.shouldTranslate) {
             done(true, text, {});
             return;
@@ -606,7 +613,7 @@ void TranscriptionService::dispatchFileTranslation(const QString& text, Translat
 
     TextPolishService::RequestParams params = TextPolishService::paramsFor(p);
     params.model = p.effectiveTranslateModel();
-    params.targetLang = p.activeTargetLang();
+    params.targetLang = target;
     params.translateOnly = true;
     if (m_glossaryProvider && p.sendsGlossaryToTranslator()) params.glossary = m_glossaryProvider(params.targetLang);
 

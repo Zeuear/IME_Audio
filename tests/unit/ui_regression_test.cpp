@@ -464,14 +464,23 @@ TEST(LiveTranscriptLayout, SpeakPanelIsHiddenUntilOpenedAndEmitsTrimmedText) {
     pumpUntil([&] { return panel->height() > 20; }, 1000);
     EXPECT_TRUE(panel->isVisible());
     QStringList spoken;
-    QObject::connect(&f.live, &LiveTranscriptWidget::speakRequested, [&](const QString& t) { spoken << t; });
+    QStringList targets;
+    QObject::connect(&f.live, &LiveTranscriptWidget::speakRequested,
+                     [&](const QString& t, const QString& key) { spoken << t; targets << key; });
+    f.live.setTargetChoices({ { "Hindi", "hi" } }, "hi");
+    auto* target = f.live.findChild<QComboBox*>("live_speak_target");
+    ASSERT_TRUE(target);
+    target->setCurrentIndex(target->findData("hi"));
     edit->setText("   ");
     emit edit->returnPressed();
     edit->setText("  hello  ");
     emit edit->returnPressed();
     EXPECT_EQ(spoken, QStringList{ "hello" });
+    EXPECT_EQ(targets, QStringList{ "hi" });
     f.live.editThenSpeak(2);
     EXPECT_EQ(edit->text(), QStringLiteral("译文 2"));
+    // 填进来的已经是译文，不能再翻一次
+    EXPECT_TRUE(target->currentData().toString().isEmpty());
     EXPECT_EQ(spoken, QStringList{ "hello" });   // 只填入，等用户改完回车
     handle->click();
     pumpUntil([&] { return !panel->isVisible(); }, 1000);
@@ -952,15 +961,11 @@ TEST(SettingsWindowLayout, TabBarStaysOutsideScrollAreas) {
         EXPECT_TRUE(scrolledPages.contains(QLatin1String(page))) << page;
 }
 
-TEST(LiveTranscriptLayout, LanguagePillSitsOnTheColumnDivider) {
+TEST(LiveTranscriptLayout, LanguagePillIsCentered) {
     if (!nativeDesktopTests()) GTEST_SKIP() << "像素布局依赖真实平台字体度量，仅 IMEAUDIO_TEST_NATIVE=1 时运行";
     LiveFixture f;
     auto* pill = f.live.findChild<QFrame*>("lang_pill");
     ASSERT_NE(pill, nullptr);
-    auto* d = static_cast<TranscriptLineDelegate*>(f.list->itemDelegate());
-    const int divider = f.list->viewport()->mapTo(&f.live, QPoint(d->dividerX(f.list->viewport()->width()), 0)).x();
-    const int center = pill->mapTo(&f.live, pill->rect().center()).x();
-    EXPECT_NEAR(center, divider, 1);
     const QRect pillRect(pill->mapTo(&f.live, QPoint(0, 0)), pill->size());
     for (QPushButton* b : f.live.findChildren<QPushButton*>()) {
         if (!b->isVisible() || pill->isAncestorOf(b)) continue;
@@ -969,7 +974,5 @@ TEST(LiveTranscriptLayout, LanguagePillSitsOnTheColumnDivider) {
 
     f.live.resize(1200, 520);
     pump(80);
-    const int divider2 = f.list->viewport()->mapTo(&f.live, QPoint(d->dividerX(f.list->viewport()->width()), 0)).x();
-    EXPECT_NEAR(pill->mapTo(&f.live, pill->rect().center()).x(), divider2, 1);
-    EXPECT_GT(divider2, divider);
+    EXPECT_NEAR(pill->mapTo(&f.live, pill->rect().center()).x(), f.live.width() / 2, 1);
 }

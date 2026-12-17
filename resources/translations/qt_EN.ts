@@ -1930,6 +1930,18 @@
         <translation>Type text in the voice&apos;s language, press Enter to read it aloud</translation>
     </message>
     <message>
+        <source>Type in your language, press Enter to translate and read it aloud</source>
+        <translation>Type in your language, press Enter to translate and read it aloud</translation>
+    </message>
+    <message>
+        <source>Read as is</source>
+        <translation>Read as is</translation>
+    </message>
+    <message>
+        <source>Translate to %1</source>
+        <translation>Translate to %1</translation>
+    </message>
+    <message>
         <source>Read aloud</source>
         <translation>Read aloud</translation>
     </message>
@@ -2066,6 +2078,22 @@
         <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="369"/>
         <source>Clear the whole transcript? The saved copy is deleted too.</source>
         <translation>Clear the whole transcript? The saved copy is deleted too.</translation>
+    </message>
+    <message>
+        <source>They say</source>
+        <translation>They say</translation>
+    </message>
+    <message>
+        <source>I say</source>
+        <translation>I say</translation>
+    </message>
+    <message>
+        <source>Choose the other side&apos;s audio</source>
+        <translation>Choose the other side&apos;s audio</translation>
+    </message>
+    <message>
+        <source>Input device that carries the other side&apos;s voice</source>
+        <translation>Input device that carries the other side&apos;s voice</translation>
     </message>
 </context>
 <context>
@@ -2551,11 +2579,6 @@
         <location filename="../../src/app/MainWin.cpp" line="1792"/>
         <source>Model name</source>
         <translation>Model name</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/MainWin.cpp" line="1352"/>
-        <source>%1 (translation model)</source>
-        <translation>%1 (translation model)</translation>
     </message>
     <message>
         <location filename="../../src/app/MainWin.cpp" line="1387"/>

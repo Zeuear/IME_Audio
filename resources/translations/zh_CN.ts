@@ -1930,6 +1930,18 @@
         <translation>输入与音色语言一致的文字，回车朗读</translation>
     </message>
     <message>
+        <source>Type in your language, press Enter to translate and read it aloud</source>
+        <translation>输入你的语言，回车翻译成对方语言并朗读</translation>
+    </message>
+    <message>
+        <source>Read as is</source>
+        <translation>原样朗读</translation>
+    </message>
+    <message>
+        <source>Translate to %1</source>
+        <translation>译成%1</translation>
+    </message>
+    <message>
         <source>Read aloud</source>
         <translation>朗读</translation>
     </message>
@@ -2066,6 +2078,22 @@
         <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="369"/>
         <source>Clear the whole transcript? The saved copy is deleted too.</source>
         <translation>清空整份稿子吗？磁盘上的备份也会删除。</translation>
+    </message>
+    <message>
+        <source>They say</source>
+        <translation>对方说</translation>
+    </message>
+    <message>
+        <source>I say</source>
+        <translation>我说</translation>
+    </message>
+    <message>
+        <source>Choose the other side&apos;s audio</source>
+        <translation>选择对方声音的来源</translation>
+    </message>
+    <message>
+        <source>Input device that carries the other side&apos;s voice</source>
+        <translation>能录到对方声音的输入设备</translation>
     </message>
 </context>
 <context>
@@ -2551,11 +2579,6 @@
         <location filename="../../src/app/MainWin.cpp" line="1792"/>
         <source>Model name</source>
         <translation>模型名称</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/MainWin.cpp" line="1352"/>
-        <source>%1 (translation model)</source>
-        <translation>%1（翻译模型）</translation>
     </message>
     <message>
         <location filename="../../src/app/MainWin.cpp" line="1387"/>

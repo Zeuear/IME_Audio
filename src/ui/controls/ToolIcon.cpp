@@ -52,6 +52,7 @@ QImage renderTile(const QString& path, int size, const QPalette& palette,
     const qreal radius = 8 * s;
     const bool colored = accent.isValid();
     const bool dark = palette.color(QPalette::Window).lightness() < 128;
+    const bool gray = !dark && palette.color(QPalette::Window).lightness() < 225;
 
     p.setPen(Qt::NoPen);
     p.setBrush(QColor(0, 0, 0, dark ? 90 : 38));
@@ -64,6 +65,9 @@ QImage renderTile(const QString& path, int size, const QPalette& palette,
     } else if (dark) {
         top = QColor(255, 255, 255, hover ? 58 : 40);
         bottom = QColor(255, 255, 255, hover ? 30 : 14);
+    } else if (gray) {
+        top = hover ? QColor(196, 196, 196) : QColor(186, 186, 186);
+        bottom = hover ? QColor(176, 176, 176) : QColor(166, 166, 166);
     } else {
         top = QColor(255, 255, 255, 255);
         bottom = hover ? QColor(236, 238, 242) : QColor(224, 227, 232);
@@ -76,7 +80,7 @@ QImage renderTile(const QString& path, int size, const QPalette& palette,
 
     const qreal edgeInset = 1.0 * s;
     QLinearGradient edge(tile.topLeft(), tile.bottomLeft());
-    edge.setColorAt(0.0, colored ? QColor(255, 255, 255, 110) : QColor(255, 255, 255, dark ? 60 : 255));
+    edge.setColorAt(0.0, colored ? QColor(255, 255, 255, 110) : QColor(255, 255, 255, dark ? 60 : gray ? 90 : 255));
     edge.setColorAt(0.4, QColor(255, 255, 255, 0));
     edge.setColorAt(0.65, QColor(0, 0, 0, 0));
     edge.setColorAt(1.0, QColor(0, 0, 0, colored ? 55 : (dark ? 70 : 22)));

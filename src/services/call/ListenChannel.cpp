@@ -1,0 +1,104 @@
+#include "ListenChannel.h"
+
+#include "services/RecorderService.h"
+#include "services/TranscriptionService.h"
+#include "services/WorkflowManager.h"
+#include "sherpa/LanguageCatalog.h"
+#include "sherpa/SherpaConfig.h"
+#include "sherpa/SherpaManager.h"
+#include "translation/LanguageRouting.h"
+
+#include <QMediaDevices>
+#include <QAudioDevice>
+
+ListenChannel::ListenChannel(QNetworkAccessManager* networkManager, TextPolishService* polish,
+                             TranslationService* translation, QObject* parent)
+    : QObject(parent)
+{
+    m_sherpa = new SherpaManager(this);
+    m_recorder = new AudioRecorderService(m_config, this);
+    m_transcription = new TranscriptionService(networkManager, m_sherpa, polish, translation, m_config, this);
+    m_workflow = new WorkflowManager(m_config, this);
+    m_workflow->initialize(m_recorder, m_transcription, m_sherpa);
+    m_workflow->setInjectEnabled(false);
+
+    connect(m_workflow, &WorkflowManager::utterancePending, this, &ListenChannel::pending);
+    connect(m_workflow, &WorkflowManager::utteranceTranslated, this, &ListenChannel::translated);
+    connect(m_workflow, &WorkflowManager::transcriptionResultReady, this, &ListenChannel::resultReady);
+    connect(m_workflow, &WorkflowManager::errorOccurred, this, &ListenChannel::errorOccurred);
+    connect(m_sherpa, &SherpaManager::loadFailed, this, &ListenChannel::errorOccurred);
+    connect(m_workflow, &WorkflowManager::stateChanged, this,
+            [this](WorkflowState state) { emit activeChanged(state != WorkflowState::Idle); });
+}
+
+AppConfig ListenChannel::makeConfig(const AppConfig& base, const QString& device)
+{
+    AppConfig c = base;
+    QString theirs = languageCodeForStored(base.polish.targetLang);
+    if (theirs.startsWith(QLatin1String("zh-"))) theirs = QStringLiteral("zh");
+    c.sherpa.languageModel = LanguageCatalog::keyOfCode(theirs);
+    c.sherpa.localModelRepoId.clear();
+    c.sherpa.hotwords = {};
+
+    const QString mine = resolveSourceCode(QStringLiteral("auto"), LanguageCatalog::codeOf(base.sherpa.languageModel));
+    const QString display = displayNameForLanguageCode(mine);
+    c.polish.targetLang = base.polish.usesLocalTranslation() ? (display.isEmpty() ? mine : display)
+                                                            : promptNameForStored(mine);
+    c.polish.translateEnabled = true;
+    c.polish.enableAiEnhancement = false;
+    // 替换规则是为我的语言写的
+    c.replaceRules.clear();
+
+    c.audio.deviceName = device;
+    c.continuousMode = true;
+    c.autoStopEnabled = false;
+    c.injectToForeground = false;
+    return c;
+}
+
+bool ListenChannel::start(const AppConfig& base, const QString& device)
+{
+    if (isActive()) return true;
+    const QString title = QStringLiteral("无法听对方说话");
+
+    bool found = false;
+    for (const QAudioDevice& d : QMediaDevices::audioInputs()) found = found || d.description() == device;
+    if (!found) {
+        emit errorOccurred(title, QStringLiteral("请在实时转录页底部选择能录到对方声音的设备，例如 Voicemeeter Out B1"));
+        return false;
+    }
+    if (device == base.audio.deviceName) {
+        emit errorOccurred(title, QStringLiteral("听对方的设备和你的录音设备是同一个，请把基础设置里的录音设备改成真实麦克风"));
+        return false;
+    }
+
+    AppConfig config = makeConfig(base, device);
+    if (config.backend == AsrBackendKind::Sherpa) {
+        const QString& language = config.sherpa.languageModel;
+        for (const QString& name : ModelRegistry::GetModelsByLanguage(language)) {
+            const QString repoId = ModelRegistry::FindByDisplayName(language, name);
+            if (repoId.isEmpty() || !SherpaInstaller::isInstalled(repoId)) continue;
+            config.sherpa.localModelRepoId = name;
+            break;
+        }
+        if (config.sherpa.localModelRepoId.isEmpty()) {
+            emit errorOccurred(title, QStringLiteral("对方语言还没有已下载的识别模型，请先在转录设置里切到该语言下载一个"));
+            return false;
+        }
+    }
+
+    m_config = config;
+    m_workflow->applyRecorderConfig();
+    m_workflow->start();
+    return isActive();
+}
+
+void ListenChannel::stop()
+{
+    if (isActive()) m_workflow->stop();
+}
+
+bool ListenChannel::isActive() const
+{
+    return m_workflow->state() != WorkflowState::Idle;
+}

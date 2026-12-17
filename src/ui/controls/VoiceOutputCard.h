@@ -38,7 +38,8 @@ public:
     void setVoiceLanguage(const QString& code);
     void speakTranslation(quint64 seq, const QString& source, const QString& translation);
     // 读一段手动输入的文字，与自动朗读开关无关，排在正在播的内容之后
-    void speakText(const QString& text);
+    // languageCode 非空时用该语言已下载的音色
+    void speakText(const QString& text, const QString& languageCode = {});
 
 signals:
     void errorOccurred(const QString& title, const QString& cause = {});
@@ -60,7 +61,7 @@ private:
     int currentVoiceIndex() const;
     QString voiceLabel(const TtsVoice& voice) const;
 
-    void speak(const QString& text, qint64 tag = -1);
+    void speak(const QString& text, qint64 tag = -1, QString id = {});
     void stop();
     void setPreviewing(bool on);
     void onSynthesized(qint64 tag, const std::vector<float>& samples, int sampleRate, int speakerCount);

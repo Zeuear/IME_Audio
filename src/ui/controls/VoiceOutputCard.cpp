@@ -170,7 +170,7 @@ void VoiceOutputCard::loadSettings()
     m_loading = true;
     fillVoices();
     const int voice = m_voice->findData(s.value("voice"));
-    m_voice->setCurrentIndex(qMax(0, voice));
+    if (voice >= 0) m_voice->setCurrentIndex(voice);
     m_speed->setValue(s.value("speed", 1.0).toDouble());
     m_autoCheck->setChecked(s.value("speakTranslations", false).toBool());
 
@@ -219,6 +219,12 @@ void VoiceOutputCard::fillVoices()
         m_voice->clear();
         for (const TtsVoice& v : TtsVoices::all()) {
             if (v.language == language) m_voice->addItem(voiceLabel(v), v.id);
+        }
+        // 保存的音色不属于这个语言时不能落在没下载的第一项上
+        for (int i = 0; i < m_voice->count(); ++i) {
+            if (!TtsVoiceInstaller::isInstalled(m_voice->itemData(i).toString())) continue;
+            m_voice->setCurrentIndex(i);
+            break;
         }
     }
     updateVoiceState();
@@ -300,19 +306,33 @@ void VoiceOutputCard::speakTranslation(quint64 seq, const QString& source, const
     speak(translation, qint64(seq));
 }
 
-void VoiceOutputCard::speakText(const QString& text)
+void VoiceOutputCard::speakText(const QString& text, const QString& languageCode)
 {
-    speak(text, m_nextManualTag++);
+    const QString language = languageCode.section(QLatin1Char('-'), 0, 0);
+    QString id;
+    if (!language.isEmpty() && language != m_voiceLanguage) {
+        for (const TtsVoice& v : TtsVoices::all()) {
+            if (v.language != language || !TtsVoiceInstaller::isInstalled(v.id)) continue;
+            id = v.id;
+            break;
+        }
+        if (id.isEmpty()) {
+            emit errorOccurred(QStringLiteral("语音输出失败"),
+                               QStringLiteral("这个语言还没有已下载的音色，请在“语音设置”页里下载"));
+            return;
+        }
+    }
+    speak(text, m_nextManualTag++, id);
 }
 
-void VoiceOutputCard::speak(const QString& text, qint64 tag)
+void VoiceOutputCard::speak(const QString& text, qint64 tag, QString id)
 {
     if (!m_engine || text.trimmed().isEmpty()) return;
     if (tag >= 0) {
         m_pendingTags.insert(tag);
         emit voiceStateChanged(quint64(tag), VoiceState::Synthesizing);
     }
-    const QString id = m_voice->currentData().toString();
+    if (id.isEmpty()) id = m_voice->currentData().toString();
     if (!TtsVoiceInstaller::isInstalled(id)) {
         fail(QStringLiteral("所选音色尚未下载，请在“语音设置”页里下载"), tag);
         return;
@@ -418,7 +438,7 @@ void VoiceOutputCard::releaseSink()
 
 void VoiceOutputCard::fail(const QString& cause, qint64 tag)
 {
-    LOG_WARN("Voice output failed, playback queue cleared");
+    LOG_WARN(QStringLiteral("Voice output failed, playback queue cleared: %1").arg(cause));
     // 只标被丢掉的句子；还在合成队列里的稍后照常播放
     QSet<qint64> dropped{ tag, m_playingTag };
     for (const Audio& a : std::as_const(m_playQueue)) dropped.insert(a.tag);

@@ -11,7 +11,6 @@ class QAction;
 class QCheckBox;
 class QComboBox;
 class QLineEdit;
-class QVariantAnimation;
 class RevealHandle;
 class QFrame;
 class QLabel;
@@ -33,6 +32,17 @@ public:
         QString text;
         QString key;
     };
+
+    // Single：只有听写；ListenOnly：一栏，显示对方说的话；Dual：左栏听对方，右栏我说
+    enum class Mode { Single, ListenOnly, Dual };
+    void setMode(Mode mode);
+    Mode mode() const { return m_mode; }
+    void setListenDevices(const QStringList& devices, const QString& current);
+    QString listenDevice() const;
+    // 对方说的句子，总是进左栏
+    void appendListenPending(quint64 seq, const QString& sourceText);
+    void completeListenPending(quint64 seq, const QString& sourceText, const QString& finalText);
+    void appendListenResult(const QString& text);
 
     explicit LiveTranscriptWidget(QWidget* parent = nullptr);
     ~LiveTranscriptWidget() override;
@@ -77,7 +87,9 @@ signals:
     void errorOccurred(const QString& title, const QString& cause);
     void injectToggled(bool on);
     // 底部输入框里手动输入、要求读出来的文字
-    void speakRequested(const QString& text);
+    // targetKey 为空表示原样读，否则先译成该语言
+    void speakRequested(const QString& text, const QString& targetKey);
+    void listenDeviceChosen(const QString& device);
     // 复制成功的提示，title 为中文，由宿主用全局的信息条（InforBar）弹出，和其它通知一致
     void copied(const QString& title);
 
@@ -89,12 +101,18 @@ protected:
 
 private:
     void setupUi();
+    QWidget* createPanes();
+    void applyLayoutMode();
+    TranscriptLineModel* dictationModel() const;
+    QListView* dictationList() const;
     void retranslateUi();
     void updateButtons();
     void refreshSwapIcon();
     QWidget* createSpeakPanel();
     void setSpeakPanelOpen(bool open);
     void submitSpeakText();
+    void updateSpeakPlaceholder();
+    void fillSpeakTargets();
     void positionLanguagePill();
     void pickSourceLanguage();
     void pickTargetLanguage();
@@ -122,7 +140,7 @@ private:
     QWidget* m_speakPanel = nullptr;
     QLineEdit* m_speakEdit = nullptr;
     QPushButton* m_speakBtn = nullptr;
-    QVariantAnimation* m_speakAnim = nullptr;
+    QComboBox* m_speakTargetCombo = nullptr;
     QString m_settingsFile;
     QFrame* m_langPill = nullptr;
     QPushButton* m_sourceBtn = nullptr;
@@ -139,6 +157,18 @@ private:
     QPushButton* m_exportBtn = nullptr;
     QPushButton* m_clearBtn = nullptr;
     QListView* m_list = nullptr;
+    Mode m_mode = Mode::Single;
+    // m_list / m_model 是左栏（对方说，会保存）；m_mine* 是翻译打开后我说的话
+    QWidget* m_listPane = nullptr;
+    QWidget* m_minePane = nullptr;
+    QLabel* m_mineTitle = nullptr;
+    QLabel* m_listenTitle = nullptr;
+    QListView* m_mineList = nullptr;
+    TranscriptLineModel* m_mineModel = nullptr;
+    TranscriptLineDelegate* m_mineDelegate = nullptr;
+    QComboBox* m_listenCombo = nullptr;
+    QString m_listenShownText;
+    bool m_listenShownValid = false;
     QLabel* m_placeholder = nullptr;
     TranscriptLineModel* m_model = nullptr;
     TranscriptLineDelegate* m_delegate = nullptr;

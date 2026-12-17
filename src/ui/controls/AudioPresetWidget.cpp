@@ -64,8 +64,9 @@ void AudioPresetWidget::setupUi()
     connect(devices, &QMediaDevices::audioOutputsChanged, this, &AudioPresetWidget::refresh);
 }
 
-void AudioPresetWidget::setServices(CallSceneController* callScene, QComboBox* microphoneCombo)
+void AudioPresetWidget::setServices(CallSceneController* callScene, QComboBox* microphoneCombo, QComboBox* outputCombo)
 {
+    m_output = outputCombo;
     m_callScene = callScene;
     m_microphone = microphoneCombo;
     connect(m_callScene, &CallSceneController::sceneChanged, this, &AudioPresetWidget::refresh);
@@ -126,8 +127,8 @@ void AudioPresetWidget::apply(AudioPreset preset)
         return;
     }
 
-    // 系统默认变成虚拟声卡后，听写若还跟随系统默认就录不到人声
-    if (preset != AudioPreset::Normal && m_microphone) {
+    // 通话场景下听写仍要录真实麦克风
+    if (preset == AudioPreset::Cable && m_microphone) {
         const int index = m_microphone->findText(resolve(AudioPreset::Normal).input);
         if (index >= 0) m_microphone->setCurrentIndex(index);
     }
@@ -147,7 +148,23 @@ void AudioPresetWidget::apply(AudioPreset preset)
     }
     ok = SystemAudioInput::setAll(idOf(QMediaDevices::audioOutputs(), d.output)) && ok;
     if (!ok) emit errorOccurred(title, QStringLiteral("无法修改系统默认声音设备"));
+    else if (preset != AudioPreset::Cable) selectAppDevices(preset, d);
     refresh();
+}
+
+void AudioPresetWidget::selectAppDevices(AudioPreset preset, const AudioPresetDevices& devices)
+{
+    const bool normal = preset == AudioPreset::Normal;
+    if (m_microphone && (!normal || isVirtualCableDevice(m_microphone->currentText()))) {
+        const int index = m_microphone->findText(devices.input);
+        if (index >= 0) m_microphone->setCurrentIndex(index);
+    }
+    if (m_output && (!normal || isVirtualCableDevice(m_output->currentData().toString()))) {
+        const int index = normal ? 0 : m_output->findData(devices.output);
+        if (index < 0) return;
+        m_output->setCurrentIndex(index);
+        emit m_output->activated(index);   // 朗读设备只在 activated 时保存
+    }
 }
 
 void AudioPresetWidget::changeEvent(QEvent* event)

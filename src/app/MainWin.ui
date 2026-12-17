@@ -156,7 +156,7 @@
                     </widget>
                    </item>
                    <item row="1" column="1" colspan="4">
-                    <widget class="QComboBox" name="recording_equ_comb">
+                    <widget class="LevelComboBox" name="recording_equ_comb">
                      <property name="sizePolicy">
                       <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
                        <horstretch>0</horstretch>
@@ -844,7 +844,65 @@
                      </property>
                     </widget>
                    </item>
-                   <item row="4" column="0">
+                   <item row="1" column="0">
+                      <widget class="QLabel" name="label_9">
+                       <property name="maximumSize">
+                        <size>
+                         <width>16777215</width>
+                         <height>16777215</height>
+                        </size>
+                       </property>
+                       <property name="text">
+                        <string>Language Model</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="1" column="1" colspan="4">
+<layout class="QHBoxLayout" name="language_row_layout">
+<property name="spacing"><number>15</number></property>
+<item>
+                      <widget class="SearchableComboBox" name="language_comb">
+                       <property name="sizePolicy">
+                        <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
+                         <horstretch>0</horstretch>
+                         <verstretch>0</verstretch>
+                        </sizepolicy>
+                       </property>
+                       <property name="minimumSize">
+                        <size>
+                         <width>0</width>
+                         <height>0</height>
+                        </size>
+                       </property>
+                       <property name="sizeAdjustPolicy">
+                        <enum>QComboBox::SizeAdjustPolicy::AdjustToContentsOnFirstShow</enum>
+                       </property>
+                      </widget>
+                     </item>
+<item>
+                      <layout class="QHBoxLayout" name="model_path_buttons_layout">
+                       <property name="spacing">
+                        <number>6</number>
+                       </property>
+                       <item>
+                        <widget class="QPushButton" name="open_path_btn">
+                         <property name="text">
+                          <string>Open Path</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="uninstall_sherpa_btn">
+                         <property name="text">
+                          <string>Uninstall All</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+</layout>
+</item>
+<item row="4" column="0">
                     <widget class="QLabel" name="grop_key_label">
                      <property name="text">
                       <string>Grop Key</string>
@@ -935,63 +993,10 @@
                      <property name="verticalSpacing">
                       <number>6</number>
                      </property>
-                     <item row="1" column="0">
-                      <widget class="QLabel" name="label_9">
-                       <property name="maximumSize">
-                        <size>
-                         <width>16777215</width>
-                         <height>16777215</height>
-                        </size>
-                       </property>
-                       <property name="text">
-                        <string>Language Model</string>
-                       </property>
-                      </widget>
-                     </item>
                      <item row="2" column="0" colspan="4">
                       <widget class="ModelListWidget" name="model_list_widget" native="true"/>
                      </item>
-                     <item row="1" column="3">
-                      <layout class="QHBoxLayout" name="model_path_buttons_layout">
-                       <property name="spacing">
-                        <number>6</number>
-                       </property>
-                       <item>
-                        <widget class="QPushButton" name="open_path_btn">
-                         <property name="text">
-                          <string>Open Path</string>
-                         </property>
-                        </widget>
-                       </item>
-                       <item>
-                        <widget class="QPushButton" name="uninstall_sherpa_btn">
-                         <property name="text">
-                          <string>Uninstall All</string>
-                         </property>
-                        </widget>
-                       </item>
-                      </layout>
-                     </item>
-                     <item row="1" column="1" colspan="2">
-                      <widget class="SearchableComboBox" name="language_comb">
-                       <property name="sizePolicy">
-                        <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
-                         <horstretch>0</horstretch>
-                         <verstretch>0</verstretch>
-                        </sizepolicy>
-                       </property>
-                       <property name="minimumSize">
-                        <size>
-                         <width>0</width>
-                         <height>0</height>
-                        </size>
-                       </property>
-                       <property name="sizeAdjustPolicy">
-                        <enum>QComboBox::SizeAdjustPolicy::AdjustToContentsOnFirstShow</enum>
-                       </property>
-                      </widget>
-                     </item>
-                    </layout>
+                     </layout>
                    </item>
                    <item>
                     <layout class="QGridLayout" name="gridLayout_4">
@@ -1140,6 +1145,12 @@
                    </item>
                    <item row="0" column="3">
                     <widget class="QWidget" name="ai_model_row">
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
                      <layout class="QHBoxLayout" name="ai_model_row_layout">
                       <property name="spacing">
                        <number>6</number>
@@ -1250,7 +1261,14 @@
                     </widget>
                    </item>
                    <item row="1" column="1">
-                    <widget class="QComboBox" name="ai_style_comb"/>
+                    <widget class="QComboBox" name="ai_style_comb">
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                    </widget>
                    </item>
                    <item row="2" column="0">
                     <widget class="QLabel" name="label_20">
@@ -1326,7 +1344,14 @@
                     </widget>
                    </item>
                    <item row="1" column="1">
-                    <widget class="ModelComboBox" name="translate_language_comb"/>
+                    <widget class="ModelComboBox" name="translate_language_comb">
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                    </widget>
                    </item>
                    <item row="2" column="0" colspan="4">
                     <widget class="QLabel" name="translate_model_status_label">
@@ -1378,7 +1403,14 @@
                     </widget>
                    </item>
                    <item row="1" column="3">
-                    <widget class="ModelComboBox" name="translate_model_comb"/>
+                    <widget class="ModelComboBox" name="translate_model_comb">
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                    </widget>
                    </item>
                   </layout>
                  </widget>
@@ -1699,6 +1731,11 @@
    <class>ModelComboBox</class>
    <extends>QComboBox</extends>
    <header>ui/controls/ModelComboBox.h</header>
+  </customwidget>
+  <customwidget>
+   <class>LevelComboBox</class>
+   <extends>QComboBox</extends>
+   <header>ui/controls/LevelComboBox.h</header>
   </customwidget>
   <customwidget>
    <class>AudioPresetWidget</class>

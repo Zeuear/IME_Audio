@@ -47,8 +47,11 @@ TEST(OllamaCatalog, SplitsRecommendationsByPurpose) {
     EXPECT_EQ(ollamaCatalogSize("hf.co/IndexTeam/Index-Translate-9B-GGUF:Q4_K_M"), QStringLiteral("5.8 GB"));
     EXPECT_TRUE(translate.contains("hf.co/IndexTeam/Index-Translate-9B-GGUF:Q3_K_M"));
     EXPECT_EQ(ollamaCatalogSize("hf.co/IndexTeam/Index-Translate-9B-GGUF:Q3_K_M"), QStringLiteral("4.7 GB"));
-    EXPECT_TRUE(translate.contains("hf.co/IndexTeam/Index-Translate-2B-GGUF:Q4_K_M"));
-    EXPECT_EQ(ollamaCatalogSize("hf.co/IndexTeam/Index-Translate-2B-GGUF:Q4_K_M"), QStringLiteral("1.3 GB"));
+}
+
+TEST(OllamaCatalog, DisplayNameComesFromTheCatalog) {
+    EXPECT_EQ(ollamaDisplayName("hf.co/IndexTeam/Index-Translate-9B-GGUF:Q4_K_M"), QStringLiteral("Index Translate 9B Q4"));
+    EXPECT_EQ(ollamaDisplayName("qwen3:8b"), QStringLiteral("qwen3:8b"));
 }
 
 TEST(ModelComboBoxBadge, ReflectsDownloadState) {
@@ -57,13 +60,13 @@ TEST(ModelComboBoxBadge, ReflectsDownloadState) {
     ModelComboBox combo;
     combo.setClient(&client);
     combo.setActive(true);
-    const QString model = QStringLiteral("hf.co/IndexTeam/Index-Translate-2B-GGUF:Q4_K_M");
+    const QString model = QStringLiteral("hf.co/IndexTeam/Index-Translate-9B-GGUF:Q3_K_M");
     EXPECT_EQ(combo.badgeFor(model).state, State::None);
 
     combo.setInstalled({ "qwen3:8b" });
     EXPECT_EQ(combo.badgeFor("qwen3:8b").state, State::Installed);
     EXPECT_EQ(combo.badgeFor(model).state, State::Missing);
-    EXPECT_EQ(combo.badgeFor(model).text, QStringLiteral("1.3 GB"));
+    EXPECT_EQ(combo.badgeFor(model).text, QStringLiteral("4.7 GB"));
 
     emit client.pullProgress(model, 62, 100, {});
     EXPECT_EQ(combo.badgeFor(model).state, State::Busy);

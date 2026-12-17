@@ -233,6 +233,7 @@ set(TEST_DEPS
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/RevealHandle.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/RevealHandle.h
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/pages/LiveTranscriptWidget.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/LevelComboBox.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/pages/LiveTranscriptWidget.h
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/ThemedIcon.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/ui/controls/ThemedIcon.h

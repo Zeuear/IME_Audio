@@ -1,0 +1,42 @@
+#pragma once
+#include <QObject>
+#include <QString>
+
+#include "config/AppConfig.h"
+
+class AudioRecorderService;
+class QNetworkAccessManager;
+class SherpaManager;
+class TextPolishService;
+class TranscriptionService;
+class TranslationService;
+class WorkflowManager;
+
+// @brief
+// "听对方"通道：独立的录音、识别模型和转录服务，与听写通道并行运行。
+// 方向与听写相反（对方语言 → 我的语言），结果只给界面，从不输入前台窗口。
+class ListenChannel : public QObject {
+    Q_OBJECT
+public:
+    ListenChannel(QNetworkAccessManager* networkManager, TextPolishService* polish,
+                  TranslationService* translation, QObject* parent = nullptr);
+    bool start(const AppConfig& base, const QString& device);
+    void stop();
+    bool isActive() const;
+
+signals:
+    void pending(quint64 seq, const QString& sourceText);
+    void translated(quint64 seq, const QString& sourceText, const QString& finalText);
+    void resultReady(const QString& text);
+    void activeChanged(bool active);
+    void errorOccurred(const QString& title, const QString& cause);
+
+private:
+    static AppConfig makeConfig(const AppConfig& base, const QString& device);
+
+    AppConfig m_config;
+    SherpaManager* m_sherpa = nullptr;
+    AudioRecorderService* m_recorder = nullptr;
+    TranscriptionService* m_transcription = nullptr;
+    WorkflowManager* m_workflow = nullptr;
+};

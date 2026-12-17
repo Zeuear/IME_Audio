@@ -32,6 +32,7 @@ class TermsLibraryManager;
 class DictionaryProfiles;
 class SherpaInstaller;
 class SherpaManager;
+class ListenChannel;
 class LiveOverlay;
 class ControlBar;
 class LiveTranscriptWidget;
@@ -250,6 +251,11 @@ private:
     void switchCallScene(CallScene scene);
     void applyCallScene(CallScene scene);
     TranscriptionService *m_transcriptionService = nullptr;
+    ListenChannel* m_listen = nullptr;
+    void setupListenChannel();
+    void updateLiveMode();
+    void startLive();
+    void stopLive();
 
     WorkflowManager *m_workflow = nullptr;
     SettingsBinder* m_settings = nullptr;
