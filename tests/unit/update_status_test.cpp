@@ -2,6 +2,7 @@
 
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QProcess>
 #include <QProcessEnvironment>
 #include <QStandardPaths>
@@ -217,6 +218,24 @@ void writeStub(const QString& dir, const QString& name, const QString& body)
     f.setPermissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
 }
 
+// Windows 上 PATH 里的 bash 常是 System32 下的 WSL，看不到 B:/ 这类路径，只认 Git for Windows 自带的
+QString findBash()
+{
+#ifdef Q_OS_WIN
+    const QString git = QStandardPaths::findExecutable("git");
+    if (git.isEmpty()) return {};
+    QDir root(QFileInfo(git).absolutePath());
+    root.cdUp();
+    for (const char* rel : { "bin/bash.exe", "usr/bin/bash.exe" }) {
+        const QString path = root.absoluteFilePath(rel);
+        if (QFileInfo::exists(path)) return path;
+    }
+    return {};
+#else
+    return QStandardPaths::findExecutable("bash");
+#endif
+}
+
 struct MacUpdateRun {
     QString targetVersion;   // 跑完后 .app 里的 VERSION 文件内容
     QString opened;          // open 被调用的参数（每行一次）
@@ -231,7 +250,7 @@ MacUpdateRun runMacUpdateScript(bool failMoveAside, bool* ran, bool appNeverExit
 {
     *ran = false;
     MacUpdateRun r;
-    const QString bash = QStandardPaths::findExecutable("bash");
+    const QString bash = findBash();
     if (bash.isEmpty()) return r;
 
     QTemporaryDir root;
