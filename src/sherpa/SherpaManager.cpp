@@ -337,7 +337,11 @@ bool SherpaManager::transcribeOffline(const std::vector<float>& samples, int sam
                 .arg(m_currentRepoId).arg(samples.size()));
         }
 
-        if (outText) *outText = QString::fromStdString(result.text).trimmed();
+        QString text = QString::fromStdString(result.text);
+        // LLM 型识别器偶尔越过结束符继续生成，其后都是幻觉
+        const qsizetype end = text.indexOf(QLatin1String("<|endoftext|>"));
+        if (end >= 0) text.truncate(end);
+        if (outText) *outText = text.trimmed();
         return true;
     }
     catch (const std::exception& e) {
