@@ -2,7 +2,9 @@
 #include <QByteArray>
 #include <QFrame>
 #include <QList>
+#include <QSet>
 #include <vector>
+#include "ui/models/TranscriptLineModel.h"
 
 class AnimatedCheckBox;
 class QAudioSink;
@@ -18,7 +20,7 @@ class TtsVoiceInstaller;
 struct TtsVoice;
 
 // @brief
-// AI 增强页的"语音输出"卡片：按语言选音色，把听写译文或试听示例句读到指定的播放设备。
+// 语音设置页的"语音输出"卡片：按语言选音色，把听写译文或试听示例句读到指定的播放设备。
 // 设备选虚拟声卡的输入端（如 CABLE Input）时，通话对方就能听到。
 class VoiceOutputCard : public QFrame {
     Q_OBJECT
@@ -28,13 +30,16 @@ public:
     void setServices(QNetworkAccessManager* networkManager, QComboBox* deviceCombo);
     void setCallDevice(const QString& name);
     bool isVoiceReady() const;
+    bool isActive() const;
 
     QGridLayout* grid() const { return m_grid; }
     void setVoiceLanguage(const QString& code);
-    void speakTranslation(const QString& source, const QString& translation);
+    void speakTranslation(quint64 seq, const QString& source, const QString& translation);
 
 signals:
     void errorOccurred(const QString& title, const QString& cause = {});
+    void activeChanged(bool active);
+    void voiceStateChanged(quint64 seq, VoiceState state);
 
 protected:
     void changeEvent(QEvent* event) override;
@@ -51,13 +56,13 @@ private:
     int currentVoiceIndex() const;
     QString voiceLabel(const TtsVoice& voice) const;
 
-    void speak(const QString& text);
+    void speak(const QString& text, qint64 tag = -1);
     void stop();
     void setPreviewing(bool on);
-    void onSynthesized(const std::vector<float>& samples, int sampleRate, int speakerCount);
+    void onSynthesized(qint64 tag, const std::vector<float>& samples, int sampleRate, int speakerCount);
     void playNext();
     void releaseSink();
-    void fail(const QString& cause);
+    void fail(const QString& cause, qint64 tag = -1);
 
     SherpaTtsEngine* m_engine = nullptr;
     TtsVoiceInstaller* m_installer = nullptr;
@@ -82,7 +87,10 @@ private:
     struct Audio {
         std::vector<float> samples;
         int sampleRate = 0;
+        qint64 tag = -1;
     };
+    QSet<qint64> m_pendingTags;     // 已交给合成、还没播完的句子
+    qint64 m_playingTag = -1;
     QList<Audio> m_playQueue;
     QAudioSink* m_sink = nullptr;
     QBuffer* m_buffer = nullptr;

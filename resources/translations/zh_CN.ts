@@ -699,6 +699,14 @@
 <context>
     <name>FileTranscribeWidget</name>
     <message>
+        <source>Timestamps</source>
+        <translation>时间戳</translation>
+    </message>
+    <message>
+        <source>Show the time of each line and include it when copying or exporting TXT</source>
+        <translation>显示每行的时间，复制和导出 TXT 时一并带上</translation>
+    </message>
+    <message>
         <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="340"/>
         <source>Add Files</source>
         <translation>添加文件</translation>
@@ -1910,6 +1918,18 @@
 <context>
     <name>LiveTranscriptWidget</name>
     <message>
+        <source>Side by side</source>
+        <translation>左右排列</translation>
+    </message>
+    <message>
+        <source>Stacked</source>
+        <translation>上下排列</translation>
+    </message>
+    <message>
+        <source>How the original and the translation of a sentence are arranged</source>
+        <translation>同一句原文和译文的排列方式</translation>
+    </message>
+    <message>
         <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="258"/>
         <source>Stop</source>
         <translation>停止</translation>
@@ -2034,6 +2054,18 @@
 </context>
 <context>
     <name>MainWin</name>
+    <message>
+        <source>Transcription Settings</source>
+        <translation>转录设置</translation>
+    </message>
+    <message>
+        <source>Polish &amp; Translation</source>
+        <translation>润色翻译</translation>
+    </message>
+    <message>
+        <source>Voice Settings</source>
+        <translation>语音设置</translation>
+    </message>
     <message>
         <source>Audio Preset</source>
         <translation>声音预设</translation>
@@ -2271,8 +2303,8 @@
     </message>
     <message>
         <location filename="../../src/app/MainWin.ui" line="551"/>
-        <source>Show the recognized text in the floating window while you speak. Languages with a streaming model show it as you speak (the model is downloaded together with the language model); other languages show the result after each sentence. Turn it off to keep only the status capsule. The caption language follows the language on the Local Recognition page.</source>
-        <translation>说话时在悬浮窗中显示识别的文字。有流式模型的语言边说边显示（模型会随语言模型一起下载），其它语言在每句说完后显示结果。关闭后悬浮窗只保留状态胶囊。字幕语言跟随本地识别页的语言设置。</translation>
+        <source>Show the recognized text in the floating window while you speak. Languages with a streaming model show it as you speak (the model is downloaded together with the language model); other languages show the result after each sentence. Turn it off to keep only the status capsule. The caption language follows the language on the Transcription Settings page.</source>
+        <translation>说话时在悬浮窗中显示识别的文字。有流式模型的语言边说边显示（模型会随语言模型一起下载），其它语言在每句说完后显示结果。关闭后悬浮窗只保留状态胶囊。字幕语言跟随转录设置页的语言设置。</translation>
     </message>
     <message>
         <location filename="../../src/app/MainWin.ui" line="72"/>
@@ -2938,8 +2970,8 @@
     </message>
     <message>
         <location filename="../../src/app/MainWin.cpp" line="2020"/>
-        <source>请先在&quot;本地识别&quot;页下载当前语言的模型</source>
-        <translation>请先在&quot;本地识别&quot;页下载当前语言的模型</translation>
+        <source>请先在&quot;转录设置&quot;页下载当前语言的模型</source>
+        <translation>请先在&quot;转录设置&quot;页下载当前语言的模型</translation>
     </message>
     <message>
         <location filename="../../src/app/MainWin.cpp" line="2026"/>
@@ -4648,6 +4680,25 @@ Input: %2</source>
     <message>
         <source>Device not found</source>
         <translation>未找到设备</translation>
+    </message>
+</context>
+<context>
+    <name>TranscriptLineDelegate</name>
+    <message>
+        <source>Synthesizing</source>
+        <translation>合成中</translation>
+    </message>
+    <message>
+        <source>Playing</source>
+        <translation>播放中</translation>
+    </message>
+    <message>
+        <source>Played</source>
+        <translation>已播放</translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation>失败</translation>
     </message>
 </context>
 </TS>

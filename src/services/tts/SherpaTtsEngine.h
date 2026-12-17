@@ -17,6 +17,7 @@ public:
         QString text;
         int speaker = 0;
         float speed = 1.0f;
+        qint64 tag = -1;    // 随结果信号带回，调用方据此对上是哪一句
     };
 
     explicit SherpaTtsEngine(QObject* parent = nullptr);
@@ -27,8 +28,8 @@ public:
     void cancel();
 
 signals:
-    void synthesized(const std::vector<float>& samples, int sampleRate, int speakerCount);
-    void failed(const QString& cause);
+    void synthesized(qint64 tag, const std::vector<float>& samples, int sampleRate, int speakerCount);
+    void failed(qint64 tag, const QString& cause);
 
 private:
     bool load(const QString& modelDir);

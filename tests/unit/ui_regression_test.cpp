@@ -8,6 +8,7 @@
 #include <QElapsedTimer>
 #include <QScrollBar>
 #include <QEnterEvent>
+#include <QComboBox>
 #include <QListView>
 #include <QMouseEvent>
 #include <QPlainTextEdit>
@@ -410,7 +411,8 @@ struct LiveFixture {
     }
     QPoint textPoint(int row, bool translation = false) const {
         auto* d = static_cast<TranscriptLineDelegate*>(list->itemDelegate());
-        return d->sideRect(list->visualRect(list->model()->index(row, 0)), translation).center();
+        const QModelIndex idx = list->model()->index(row, 0);
+        return d->sideRect(list->visualRect(idx), translation, idx).center();
     }
     QList<int> selected() const {
         QList<int> rows;
@@ -421,6 +423,34 @@ struct LiveFixture {
     QPoint blank() const { return QPoint(list->viewport()->width() / 2, list->viewport()->height() - 5); }
 };
 } // namespace
+
+TEST(LiveTranscriptLayout, StackedPutsTheTranslationBelowTheOriginal) {
+    LiveFixture f;
+    auto* combo = f.live.findChild<QComboBox*>("live_layout_combo");
+    ASSERT_NE(combo, nullptr);
+    EXPECT_LT(f.textPoint(0).x(), f.textPoint(0, true).x());
+    combo->setCurrentIndex(combo->findData(QStringLiteral("stacked")));
+    pump(80);
+    EXPECT_EQ(f.textPoint(0).x(), f.textPoint(0, true).x());
+    EXPECT_LT(f.textPoint(0).y(), f.textPoint(0, true).y());
+    auto* d = static_cast<TranscriptLineDelegate*>(f.list->itemDelegate());
+    const QModelIndex idx = f.list->model()->index(0, 0);
+    const QRect row = f.list->visualRect(idx);
+    EXPECT_EQ(d->hitTest(row, f.textPoint(0), idx), TranscriptLineDelegate::Hit::Original);
+    EXPECT_EQ(d->hitTest(row, f.textPoint(0, true), idx), TranscriptLineDelegate::Hit::Translation);
+}
+
+TEST(LiveTranscriptLayout, VoiceStateLandsOnTheSentenceItBelongsTo) {
+    LiveTranscriptWidget live;
+    live.appendPending(5, "one");
+    live.completePending(5, "one", "一");
+    live.completePending(6, "two", "二");   // 没有待补的行，走直接追加
+    live.setVoiceState(6, VoiceState::Playing);
+    auto* list = live.findChild<QListView*>("live_transcript_list");
+    auto* m = list->model();
+    EXPECT_EQ(m->index(0, 0).data(TranscriptLineModel::VoiceRole).toInt(), int(VoiceState::None));
+    EXPECT_EQ(m->index(1, 0).data(TranscriptLineModel::VoiceRole).toInt(), int(VoiceState::Playing));
+}
 
 TEST(LiveSelection, ClickOnTextSelectsOnlyThatRowLikeAFileManager) {
     LiveFixture f;
@@ -890,7 +920,7 @@ TEST(SettingsWindowLayout, TabBarStaysOutsideScrollAreas) {
     ASSERT_FALSE(xml.hasError()) << xml.errorString().toStdString();
     EXPECT_TRUE(foundTabs);
     // 内容较长的设置页各自滚动
-    for (const char* page : { "basic_settings_scroll", "local_recognition_scroll", "ai_anhancement_scroll",
+    for (const char* page : { "basic_settings_scroll", "local_recognition_scroll", "ai_anhancement_scroll", "voice_settings_scroll",
                               "appearance_scroll" })
         EXPECT_TRUE(scrolledPages.contains(QLatin1String(page))) << page;
 }

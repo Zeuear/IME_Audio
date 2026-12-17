@@ -699,6 +699,14 @@
 <context>
     <name>FileTranscribeWidget</name>
     <message>
+        <source>Timestamps</source>
+        <translation>Timestamps</translation>
+    </message>
+    <message>
+        <source>Show the time of each line and include it when copying or exporting TXT</source>
+        <translation>Show the time of each line and include it when copying or exporting TXT</translation>
+    </message>
+    <message>
         <location filename="../../src/ui/pages/FileTranscribeWidget.cpp" line="340"/>
         <source>Add Files</source>
         <translation>Add Files</translation>
@@ -1910,6 +1918,18 @@
 <context>
     <name>LiveTranscriptWidget</name>
     <message>
+        <source>Side by side</source>
+        <translation>Side by side</translation>
+    </message>
+    <message>
+        <source>Stacked</source>
+        <translation>Stacked</translation>
+    </message>
+    <message>
+        <source>How the original and the translation of a sentence are arranged</source>
+        <translation>How the original and the translation of a sentence are arranged</translation>
+    </message>
+    <message>
         <location filename="../../src/ui/pages/LiveTranscriptWidget.cpp" line="258"/>
         <source>Stop</source>
         <translation>Stop</translation>
@@ -2034,6 +2054,18 @@
 </context>
 <context>
     <name>MainWin</name>
+    <message>
+        <source>Transcription Settings</source>
+        <translation>Transcription Settings</translation>
+    </message>
+    <message>
+        <source>Polish &amp; Translation</source>
+        <translation>Polish &amp; Translation</translation>
+    </message>
+    <message>
+        <source>Voice Settings</source>
+        <translation>Voice Settings</translation>
+    </message>
     <message>
         <source>Audio Preset</source>
         <translation>Audio Preset</translation>
@@ -2271,8 +2303,8 @@
     </message>
     <message>
         <location filename="../../src/app/MainWin.ui" line="551"/>
-        <source>Show the recognized text in the floating window while you speak. Languages with a streaming model show it as you speak (the model is downloaded together with the language model); other languages show the result after each sentence. Turn it off to keep only the status capsule. The caption language follows the language on the Local Recognition page.</source>
-        <translation>Show the recognized text in the floating window while you speak. Languages with a streaming model show it as you speak (the model is downloaded together with the language model); other languages show the result after each sentence. Turn it off to keep only the status capsule. The caption language follows the language on the Local Recognition page.</translation>
+        <source>Show the recognized text in the floating window while you speak. Languages with a streaming model show it as you speak (the model is downloaded together with the language model); other languages show the result after each sentence. Turn it off to keep only the status capsule. The caption language follows the language on the Transcription Settings page.</source>
+        <translation>Show the recognized text in the floating window while you speak. Languages with a streaming model show it as you speak (the model is downloaded together with the language model); other languages show the result after each sentence. Turn it off to keep only the status capsule. The caption language follows the language on the Transcription Settings page.</translation>
     </message>
     <message>
         <location filename="../../src/app/MainWin.ui" line="72"/>
@@ -2938,7 +2970,7 @@
     </message>
     <message>
         <location filename="../../src/app/MainWin.cpp" line="2020"/>
-        <source>请先在&quot;本地识别&quot;页下载当前语言的模型</source>
+        <source>请先在&quot;转录设置&quot;页下载当前语言的模型</source>
         <translation>Download the model for the current language on the Local Recognition page first</translation>
     </message>
     <message>
@@ -4648,6 +4680,25 @@ Input: %2</translation>
     <message>
         <source>Device not found</source>
         <translation>Device not found</translation>
+    </message>
+</context>
+<context>
+    <name>TranscriptLineDelegate</name>
+    <message>
+        <source>Synthesizing</source>
+        <translation>Synthesizing</translation>
+    </message>
+    <message>
+        <source>Playing</source>
+        <translation>Playing</translation>
+    </message>
+    <message>
+        <source>Played</source>
+        <translation>Played</translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation>Failed</translation>
     </message>
 </context>
 </TS>

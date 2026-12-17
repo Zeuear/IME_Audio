@@ -89,6 +89,7 @@ private:
     void exportResults();
     void copyPreview();
     void copyTranslation();
+    QString plainOutput(const FileTask& task, bool translation) const;
     static bool writeTextFile(const QString& path, const QString& text);
     static QString uniqueExportBase(const QString& dir, const QString& base, const QStringList& exts);
 
@@ -114,6 +115,7 @@ private:
     AnimatedCheckBox* m_exportTxtCheck = nullptr;
     AnimatedCheckBox* m_exportSrtCheck = nullptr;
     AnimatedCheckBox* m_separateCheck = nullptr;
+    AnimatedCheckBox* m_timestampCheck = nullptr;
     AnimatedCheckBox* m_exportTranslationCheck = nullptr;
     QPushButton* m_copyBtn = nullptr;
     QPushButton* m_copyTranslationBtn = nullptr;

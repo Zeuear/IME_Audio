@@ -84,7 +84,7 @@ void SherpaTtsEngine::run(const Request& request, quint64 generation)
 
     if (!load(request.modelDir)) {
         LOG_ERROR(QString("TTS model load failed: %1").arg(request.modelDir));
-        emit failed(QStringLiteral("语音模型加载失败，请删除后重新下载（部分平台的运行库不含语音合成）"));
+        emit failed(request.tag, QStringLiteral("语音模型加载失败，请删除后重新下载（部分平台的运行库不含语音合成）"));
         return;
     }
 
@@ -111,9 +111,9 @@ void SherpaTtsEngine::run(const Request& request, quint64 generation)
     if (generation != m_generation.load()) return;
     if (samples.empty()) {
         LOG_WARN("TTS produced no audio");
-        emit failed(QStringLiteral("合成结果为空，请检查文字语言与音色是否一致"));
+        emit failed(request.tag, QStringLiteral("合成结果为空，请检查文字语言与音色是否一致"));
         return;
     }
     LOG_INFO(QString("TTS synthesized %1 chars in %2 ms").arg(request.text.size()).arg(timer.elapsed()));
-    emit synthesized(samples, sampleRate, speakers);
+    emit synthesized(request.tag, samples, sampleRate, speakers);
 }

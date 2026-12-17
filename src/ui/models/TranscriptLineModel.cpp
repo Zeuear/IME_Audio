@@ -27,6 +27,7 @@ QVariant TranscriptLineModel::data(const QModelIndex& index, int role) const
     if (role == Qt::DisplayRole) return e.text;
     if (role == TimeRole) return e.time.isValid() ? e.time.toString(kTimeFormat) : QString();
     if (role == TranslationRole) return e.translation;
+    if (role == VoiceRole) return static_cast<int>(e.voice);
     return {};
 }
 
@@ -38,13 +39,31 @@ QString TranscriptLineModel::singleLine(const QString& text)
     return t;
 }
 
-void TranscriptLineModel::add(const QString& text, const QTime& time, const QString& translation)
+void TranscriptLineModel::setVoiceState(quint64 key, VoiceState state)
+{
+    for (int row = m_entries.size() - 1; row >= 0; --row) {
+        Entry& e = m_entries[row];
+        if (!e.hasKey || e.key != key) continue;
+        e.voice = state;
+        emit dataChanged(index(row), index(row), { VoiceRole });
+        return;
+    }
+}
+
+void TranscriptLineModel::add(const QString& text, const QTime& time, const QString& translation,
+                              std::optional<quint64> key)
 {
     const QString t = singleLine(text);
     if (t.isEmpty()) return;
     const int row = m_entries.size();
     beginInsertRows({}, row, row);
-    m_entries.append({ time, t, singleLine(translation) });
+    Entry e;
+    e.time = time;
+    e.text = t;
+    e.translation = singleLine(translation);
+    e.key = key.value_or(0);
+    e.hasKey = key.has_value();
+    m_entries.append(e);
     endInsertRows();
 }
 
@@ -59,6 +78,7 @@ void TranscriptLineModel::addPending(quint64 key, const QString& text, const QTi
     e.time = time;
     e.text = t;
     e.key = key;
+    e.hasKey = true;
     e.waiting = true;
     e.pendingText = t;
     m_entries.insert(row, e);

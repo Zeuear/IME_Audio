@@ -136,6 +136,9 @@ void FileTranscribeWidget::setupUi()
     if (!AudioFileDecoder::isAvailable()) m_separateCheck->setEnabled(false);
     m_exportTranslationCheck = new AnimatedCheckBox(this);
     m_exportTranslationCheck->setChecked(true);
+    m_timestampCheck = new AnimatedCheckBox(this);
+    m_timestampCheck->setChecked(true);
+    connect(m_timestampCheck, &QCheckBox::toggled, this, [this]() { updatePreview(); });
 
     auto* toolbar = new QHBoxLayout;
     toolbar->addWidget(m_addBtn);
@@ -203,6 +206,7 @@ void FileTranscribeWidget::setupUi()
 
     auto* previewHeader = new QHBoxLayout;
     previewHeader->addWidget(m_previewTitle, 1);
+    previewHeader->addWidget(m_timestampCheck);
     previewHeader->addWidget(m_exportTxtCheck);
     previewHeader->addWidget(m_exportSrtCheck);
     previewHeader->addWidget(m_exportTranslationCheck);
@@ -343,6 +347,8 @@ void FileTranscribeWidget::retranslateUi()
     m_clearCacheBtn->setText(tr("Clear Cache"));
     m_clearCacheBtn->setToolTip(tr("Delete the audio downloaded from links and the temporary separated vocals. "
                                    "Finished transcriptions stay; links are downloaded again if you re-transcribe them"));
+    m_timestampCheck->setLabelText(tr("Timestamps"));
+    m_timestampCheck->setToolTip(tr("Show the time of each line and include it when copying or exporting TXT"));
     m_exportTxtCheck->setLabelText(tr("TXT"));
     m_exportSrtCheck->setLabelText(tr("SRT subtitles"));
     m_exportSrtCheck->setToolTip(tr("Timestamps follow speech pauses, one subtitle per detected sentence"));
@@ -607,8 +613,8 @@ void FileTranscribeWidget::updatePreview()
 
     const FileTask& t = m_model->task(idx.row());
     m_previewTitle->setText(t.displayName());
-    // 预览每行带时间戳便于对照音频；复制与导出 txt 用的是不带时间戳的 t.text
-    const QString text = t.state == FileTask::State::Failed ? t.error : buildTimestampedText(t.cues);
+    const QString text = t.state == FileTask::State::Failed ? t.error
+                         : m_timestampCheck->isChecked() ? buildTimestampedText(t.cues) : t.text;
     // 链接任务下载完成前没有路径，用链接区分"是不是同一条"
     const QString previewKey = t.path.isEmpty() ? t.url : t.path;
     const bool sameFile = previewKey == m_previewPath;
@@ -631,7 +637,7 @@ void FileTranscribeWidget::updateTranslationPreview(const FileTask* task, bool s
     m_copyTranslationBtn->setEnabled(task && task->hasTranslation());
 
     const QString text = task && task->state != FileTask::State::Failed
-                             ? buildTimestampedText(task->translatedCues()) : QString();
+                             ? plainOutput(*task, true) : QString();
     setPreviewText(m_translationPreview, text, sameFile);
 }
 
@@ -913,7 +919,7 @@ void FileTranscribeWidget::copyPreview()
 {
     const QModelIndex idx = m_list->currentIndex();
     if (!idx.isValid()) return;
-    QGuiApplication::clipboard()->setText(m_model->task(idx.row()).text);
+    QGuiApplication::clipboard()->setText(plainOutput(m_model->task(idx.row()), false));
     m_statusLabel->setText(tr("Copied to clipboard"));
 }
 
@@ -921,8 +927,15 @@ void FileTranscribeWidget::copyTranslation()
 {
     const QModelIndex idx = m_list->currentIndex();
     if (!idx.isValid()) return;
-    QGuiApplication::clipboard()->setText(m_model->task(idx.row()).translatedText());
+    QGuiApplication::clipboard()->setText(plainOutput(m_model->task(idx.row()), true));
     m_statusLabel->setText(tr("Copied to clipboard"));
+}
+
+// 预览、复制、导出 txt 共用，时间戳跟随同一个勾选
+QString FileTranscribeWidget::plainOutput(const FileTask& task, bool translation) const
+{
+    if (m_timestampCheck->isChecked()) return buildTimestampedText(translation ? task.translatedCues() : task.cues);
+    return translation ? task.translatedText() : task.text;
 }
 
 bool FileTranscribeWidget::writeTextFile(const QString& path, const QString& text)
@@ -974,8 +987,8 @@ void FileTranscribeWidget::exportResults()
         for (const QString& ext : std::as_const(allExts)) {
             const bool isTranslation = ext.contains(QLatin1Char('.'));
             const bool srt = ext.endsWith(QLatin1String("srt"));
-            const QString text = isTranslation ? (srt ? buildSrt(t.translatedCues()) : t.translatedText())
-                                               : (srt ? buildSrt(t.cues) : t.text);
+            const QString text = srt ? buildSrt(isTranslation ? t.translatedCues() : t.cues)
+                                     : plainOutput(t, isTranslation);
             if (writeTextFile(QDir(dir).filePath(base + QLatin1Char('.') + ext), text)) ++written;
             else ++failed;
         }

@@ -6,6 +6,8 @@
 #include "ui/controls/ThemedIcon.h"
 #include <QAction>
 #include <QCheckBox>
+#include <QComboBox>
+#include <QSettings>
 #include "ui/controls/AnimatedCheckbox.h"
 #include <QClipboard>
 #include <QCoreApplication>
@@ -37,6 +39,7 @@ constexpr int kLanguageButtonWidth = 112;
 constexpr int kBarSideMargin = 12;   // 顶栏左右留白，按钮不贴窗口边
 constexpr int kBarGap = 10;          // 语言胶囊与左右两组按钮之间至少留的间隔
 constexpr int kSaveDelayMs = 2000;   // 说话时每句都在追加，合并成一次写入
+constexpr char kLayoutKey[] = "liveTranscript/layout";
 }
 
 LiveTranscriptWidget::LiveTranscriptWidget(QWidget* parent)
@@ -64,6 +67,11 @@ void LiveTranscriptWidget::setupUi()
     m_injectCheck = new AnimatedCheckBox(this);
     m_injectCheck->setChecked(true);
     m_timestampCheck = new AnimatedCheckBox(this);
+    m_layoutCombo = new QComboBox(this);
+    m_layoutCombo->setObjectName(QStringLiteral("live_layout_combo"));
+    m_layoutCombo->addItem(QString(), QStringLiteral("side"));
+    m_layoutCombo->addItem(QString(), QStringLiteral("stacked"));
+    m_layoutCombo->setSizeAdjustPolicy(QComboBox::AdjustToContents);
     m_copyBtn = new HoverMenuButton(this);
     m_copyBtn->setObjectName(QStringLiteral("live_copy_button"));
     m_copyOriginalAction = new QAction(this);
@@ -172,6 +180,12 @@ void LiveTranscriptWidget::setupUi()
 
     layout->addLayout(bar);
     layout->addWidget(m_list, 1);
+    // 放列表下方：顶栏在 820px 宽时已经排满，再加控件会压到语言胶囊
+    auto* footer = new QHBoxLayout;
+    footer->setContentsMargins(kBarSideMargin, 0, kBarSideMargin, 8);
+    footer->addStretch();
+    footer->addWidget(m_layoutCombo);
+    layout->addLayout(footer);
 
     connect(m_toggleBtn, &QPushButton::clicked, this, [this]() {
         if (m_recording) emit stopRequested();
@@ -183,6 +197,14 @@ void LiveTranscriptWidget::setupUi()
         m_list->doItemsLayout();
         m_list->viewport()->update();
         positionLanguagePill();
+    });
+    connect(m_layoutCombo, &QComboBox::currentIndexChanged, this, [this]() {
+        endEdit(true);
+        const QString mode = m_layoutCombo->currentData().toString();
+        m_delegate->setStacked(mode == QLatin1String("stacked"));
+        m_list->doItemsLayout();
+        m_list->viewport()->update();
+        if (!m_settingsFile.isEmpty()) QSettings(m_settingsFile, QSettings::IniFormat).setValue(kLayoutKey, mode);
     });
     connect(m_copyBtn, &QPushButton::clicked, this, &LiveTranscriptWidget::copyOriginal);
     connect(m_copyOriginalAction, &QAction::triggered, this, &LiveTranscriptWidget::copyOriginal);
@@ -207,6 +229,13 @@ void LiveTranscriptWidget::setupUi()
     updateButtons();
 }
 
+void LiveTranscriptWidget::setSettingsFile(const QString& path)
+{
+    const QString mode = QSettings(path, QSettings::IniFormat).value(kLayoutKey, QStringLiteral("stacked")).toString();
+    m_layoutCombo->setCurrentIndex(qMax(0, m_layoutCombo->findData(mode)));
+    m_settingsFile = path;
+}
+
 void LiveTranscriptWidget::appendUtterance(const QString& text, const QString& translation, const QDateTime& time)
 {
     // 滚动条已在底部才跟随新内容；用户往上翻看前文时不抢走位置
@@ -228,7 +257,25 @@ void LiveTranscriptWidget::completePending(quint64 seq, const QString& sourceTex
 {
     const QString translation = (!finalText.isEmpty() && finalText != sourceText) ? finalText : QString();
     if (m_model->completePending(seq, sourceText, translation)) return;
-    if (!sourceText.isEmpty()) appendUtterance(sourceText, translation);
+    if (sourceText.isEmpty()) return;
+    QScrollBar* bar = m_list->verticalScrollBar();
+    const bool atBottom = bar->value() >= bar->maximum() - 4;
+    m_model->add(sourceText, QTime::currentTime(), translation, seq);
+    if (atBottom) m_list->scrollToBottom();
+}
+
+void LiveTranscriptWidget::setVoiceColumnVisible(bool visible)
+{
+    endEdit(true);
+    m_delegate->setShowVoice(visible);
+    m_list->doItemsLayout();
+    m_list->viewport()->update();
+    positionLanguagePill();
+}
+
+void LiveTranscriptWidget::setVoiceState(quint64 seq, VoiceState state)
+{
+    m_model->setVoiceState(seq, state);
 }
 
 void LiveTranscriptWidget::setRecording(bool recording)
@@ -391,7 +438,7 @@ void LiveTranscriptWidget::beginEdit(int row, bool translation)
     m_editor->setFrameShape(QFrame::StyledPanel);
     m_editor->setPlainText(translation ? m_model->translationAt(row) : m_model->textAt(row));
     // 盖住这一栏；至少两行高，改长句时看得见
-    QRect r = m_delegate->sideRect(m_list->visualRect(idx), translation);
+    QRect r = m_delegate->sideRect(m_list->visualRect(idx), translation, idx);
     r.setHeight(qMax(r.height(), m_editor->fontMetrics().lineSpacing() * 2 + 16));
     m_editor->setGeometry(r.adjusted(-2, -4, 2, 4));
     m_editor->installEventFilter(this);
@@ -444,7 +491,7 @@ bool LiveTranscriptWidget::eventFilter(QObject* watched, QEvent* event)
     auto* me = static_cast<QMouseEvent*>(event);
     const QPoint pos = me->position().toPoint();
     const QModelIndex idx = m_list->indexAt(pos);
-    const auto hit = idx.isValid() ? m_delegate->hitTest(m_list->visualRect(idx), pos)
+    const auto hit = idx.isValid() ? m_delegate->hitTest(m_list->visualRect(idx), pos, idx)
                                    : TranscriptLineDelegate::Hit::None;
     const bool onText = hit == TranscriptLineDelegate::Hit::Original || hit == TranscriptLineDelegate::Hit::Translation;
 
@@ -563,6 +610,9 @@ void LiveTranscriptWidget::retranslateUi()
     m_injectCheck->setToolTip(tr("Turn off when you are typing yourself, so the transcript only goes here"));
     m_timestampCheck->setLabelText(tr("Timestamps"));
     m_timestampCheck->setToolTip(tr("Show the time of each line and include it when copying all or exporting"));
+    m_layoutCombo->setItemText(0, tr("Side by side"));
+    m_layoutCombo->setItemText(1, tr("Stacked"));
+    m_layoutCombo->setToolTip(tr("How the original and the translation of a sentence are arranged"));
     m_copyBtn->setToolTip(tr("Copy the original text of the selected lines, or of all lines when none are selected. Hover for the translation"));
     // 选中行数从 1 位变到 3 位，按钮名变长会把右侧按钮推着动，先按最长的名字撑出宽度
     m_copyBtn->setText(tr("Copy (%1)").arg(999) + QStringLiteral(" ▾"));

@@ -9,6 +9,7 @@
 class HoverMenuButton;
 class QAction;
 class QCheckBox;
+class QComboBox;
 class QFrame;
 class QLabel;
 class QPlainTextEdit;
@@ -18,6 +19,7 @@ class QTimer;
 class TranscriptLineDelegate;
 class TranscriptLineModel;
 class TranscriptStore;
+enum class VoiceState;
 
 // @brief 实时转录页
 class LiveTranscriptWidget : public QWidget
@@ -44,6 +46,9 @@ public:
     // 要翻译的句子：识别出来先放原文（左栏，右栏先空着），译文好了再补。
     void appendPending(quint64 seq, const QString& sourceText);
     void completePending(quint64 seq, const QString& sourceText, const QString& finalText);
+    // 语音输出开着时右侧多一列，逐句显示朗读进度
+    void setVoiceColumnVisible(bool visible);
+    void setVoiceState(quint64 seq, VoiceState state);
     // 宿主告知录音是否进行中，用来切换"开始/停止"按钮
     void setRecording(bool recording);
 
@@ -54,6 +59,8 @@ public:
 
     // 指定自动保存文件：立刻恢复上次稿子，内容变化约 2 秒后合并写入，退出前再写一次，清空时删除；不调用则不保存
     void setSessionFile(const QString& path);
+    // 排列方式存在这个 ini 里，没存过时用上下排列；不调用则为左右排列且不保存
+    void setSettingsFile(const QString& path);
 
 signals:
     void startRequested();
@@ -100,6 +107,8 @@ private:
     QPushButton* m_toggleBtn = nullptr;
     AnimatedCheckBox* m_injectCheck = nullptr;
     AnimatedCheckBox* m_timestampCheck = nullptr;
+    QComboBox* m_layoutCombo = nullptr;
+    QString m_settingsFile;
     QFrame* m_langPill = nullptr;
     QPushButton* m_sourceBtn = nullptr;
     QPushButton* m_swapBtn = nullptr;

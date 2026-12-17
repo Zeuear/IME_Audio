@@ -138,8 +138,7 @@ void MainWin::alignSettingsCards()
 
     alignColumns({ ui->device_card_layout, ui->recording_card_layout,
                    ui->live_caption_card_layout, ui->shortcut_card_layout, ui->mouse_hold_card_layout }, { 0 });
-    alignColumns({ ui->ai_service_card_layout, ui->polish_card_layout, ui->translate_card_layout,
-                     ui->voice_card->grid() }, { 0, 2 });
+    alignColumns({ ui->ai_service_card_layout, ui->polish_card_layout, ui->translate_card_layout }, { 0, 2 });
 }
 
 void MainWin::initialize() {
@@ -270,6 +269,7 @@ void MainWin::initialize() {
     m_fileWidget->setServices(m_networkManager, m_transcriptionService, m_sherpaManager,
                               &ConfigManager::instance().config());
     m_transcriptWidget->setSessionFile(AppPaths::transcriptFile());
+    m_transcriptWidget->setSettingsFile(ConfigManager::configFilePath());
 }
 
 void MainWin::setupUiConnections(){
@@ -324,6 +324,7 @@ void MainWin::setupUiConnections(){
         for (const auto& r : keyRows) {
             for (QWidget* w : r.row) w->setVisible(r.kind == backend);
         }
+        ui->local_model_panel->setVisible(backend == AsrBackendKind::Sherpa);
         QCoreApplication::sendPostedEvents(nullptr, QEvent::LayoutRequest);
         page->setUpdatesEnabled(true);
     });
@@ -560,9 +561,12 @@ void MainWin::setupUiConnections(){
     connect(m_eouModels, &EouModelManager::ready, this, &MainWin::loadEouClassifier);
     m_eouModels->ensure(LanguageCatalog::codeOf(currentLanguageKey()));
     connect(m_workflow, &WorkflowManager::utteranceTranslated, this,
-            [this](quint64, const QString& source, const QString& finalText) {
-                ui->voice_card->speakTranslation(source, finalText);
+            [this](quint64 seq, const QString& source, const QString& finalText) {
+                ui->voice_card->speakTranslation(seq, source, finalText);
             });
+    connect(ui->voice_card, &VoiceOutputCard::voiceStateChanged, m_transcriptWidget, &LiveTranscriptWidget::setVoiceState);
+    connect(ui->voice_card, &VoiceOutputCard::activeChanged, m_transcriptWidget, &LiveTranscriptWidget::setVoiceColumnVisible);
+    m_transcriptWidget->setVoiceColumnVisible(ui->voice_card->isActive());
     connect(ui->voice_card, &VoiceOutputCard::errorOccurred, this,
             [this](const QString& title, const QString& cause) { notify(NotifyLevel::Error, title, cause); });
     connect(m_workflow, &WorkflowManager::transcriptionResultReady,
@@ -2021,7 +2025,7 @@ bool MainWin::startDictation() {
                                                                 config.sherpa.localModelRepoId);
         if (!m_sherpaInstaller->isInstalled(repoId)) {
             LOG_ERROR("Current model is not installed, please install it first");
-            notify(NotifyLevel::Warning, tr("本地模型未安装"), tr("请先在\"本地识别\"页下载当前语言的模型"));
+            notify(NotifyLevel::Warning, tr("本地模型未安装"), tr("请先在\"转录设置\"页下载当前语言的模型"));
             m_liveOverlay->hideOverlay();
             return false;
         }
@@ -2330,8 +2334,9 @@ QList<QPair<QWidget*, QString>> MainWin::settingsPages() const
 {
     QList<QPair<QWidget*, QString>> pages = {
         { ui->basic_settings, tr("Basic Settings") },
-        { ui->local_recognition, tr("Local Recognition") },
-        { ui->ai_anhancement, tr("AI Enhancement") },
+        { ui->local_recognition, tr("Transcription Settings") },
+        { ui->ai_anhancement, tr("Polish & Translation") },
+        { ui->voice_settings, tr("Voice Settings") },
         { ui->snippets, tr("Command Settings") },
     };
     // 词典借给横条面板时不在主窗口
@@ -2495,7 +2500,7 @@ void MainWin::switchCallScene(CallScene scene)
 {
     if (scene != CallScene::Daily && !ui->voice_card->isVoiceReady()) {
         notify(NotifyLevel::Error, QStringLiteral("无法切换通话场景"),
-               QStringLiteral("请先在“AI 增强”页的“语音输出”里下载目标语言的音色"));
+               QStringLiteral("请先在“语音设置”页下载目标语言的音色"));
         applyCallScene(m_callScene->scene());
         return;
     }

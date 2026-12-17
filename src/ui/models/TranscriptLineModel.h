@@ -3,13 +3,17 @@
 #include <QList>
 #include <QString>
 #include <QTime>
+#include <optional>
+
+// 这一句译文的朗读进度，只在本次运行内显示，不存盘
+enum class VoiceState { None, Synthesizing, Playing, Done, Failed };
 
 // @brief 实时转录稿子：每句一行，按时间从早到晚追加，不设上限。
 class TranscriptLineModel : public QAbstractListModel
 {
     Q_OBJECT
 public:
-    enum Roles { TimeRole = Qt::UserRole + 1, TranslationRole };
+    enum Roles { TimeRole = Qt::UserRole + 1, TranslationRole, VoiceRole };
 
     explicit TranscriptLineModel(QObject* parent = nullptr);
 
@@ -17,7 +21,9 @@ public:
     QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;
 
     // translation 是同一句的译文（没开翻译时为空，右栏对应空行），随稿子一起存盘
-    void add(const QString& text, const QTime& time = QTime::currentTime(), const QString& translation = {});
+    void add(const QString& text, const QTime& time = QTime::currentTime(), const QString& translation = {},
+             std::optional<quint64> key = {});
+    void setVoiceState(quint64 key, VoiceState state);
     void clear();
     QString textAt(int row) const;
 
@@ -47,6 +53,8 @@ private:
         QString translation;
         // 等译文的句子的识别序号。序号从 0 开始，"是否在等待"必须单独记，不能拿 key == 0 当哨兵
         quint64 key = 0;
+        bool hasKey = false;      // 从存盘恢复的行没有序号
+        VoiceState voice = VoiceState::None;
         bool waiting = false;     // 不存盘
         QString pendingText;      // 先显示的原文；补译文时用户已手动改过原文就不再覆盖
     };

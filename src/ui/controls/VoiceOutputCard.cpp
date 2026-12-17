@@ -91,7 +91,8 @@ void VoiceOutputCard::setServices(QNetworkAccessManager* networkManager, QComboB
     loadSettings();
 
     connect(m_engine, &SherpaTtsEngine::synthesized, this, &VoiceOutputCard::onSynthesized);
-    connect(m_engine, &SherpaTtsEngine::failed, this, &VoiceOutputCard::fail);
+    connect(m_engine, &SherpaTtsEngine::failed, this,
+            [this](qint64 tag, const QString& cause) { fail(cause, tag); });
     connect(m_installer, &TtsVoiceInstaller::progress, this, [this](int percent) {
         m_statusLabel->setText(percent < 0 ? tr("Extracting...") : tr("Downloading %1%").arg(percent));
     });
@@ -110,6 +111,7 @@ void VoiceOutputCard::setServices(QNetworkAccessManager* networkManager, QComboB
     connect(m_autoCheck, &QCheckBox::toggled, this, [this](bool on) {
         if (!on) stop();
         saveSettings();
+        emit activeChanged(isActive());
     });
     connect(m_downloadBtn, &QPushButton::clicked, this, [this]() {
         const int index = currentVoiceIndex();
@@ -249,6 +251,12 @@ void VoiceOutputCard::setCallDevice(const QString& name)
     if (name == m_callDevice) return;
     stop();   // 正在读的内容不能换到另一个设备上继续
     m_callDevice = name;
+    emit activeChanged(isActive());
+}
+
+bool VoiceOutputCard::isActive() const
+{
+    return m_autoCheck->isChecked() || !m_callDevice.isEmpty();
 }
 
 bool VoiceOutputCard::isVoiceReady() const
@@ -256,22 +264,26 @@ bool VoiceOutputCard::isVoiceReady() const
     return TtsVoiceInstaller::isInstalled(m_voice->currentData().toString());
 }
 
-void VoiceOutputCard::speakTranslation(const QString& source, const QString& translation)
+void VoiceOutputCard::speakTranslation(quint64 seq, const QString& source, const QString& translation)
 {
-    if (!m_autoCheck->isChecked() && m_callDevice.isEmpty()) return;
+    if (!isActive()) return;
     if (translation.isEmpty() || translation == source) return;
-    speak(translation);
+    speak(translation, qint64(seq));
 }
 
-void VoiceOutputCard::speak(const QString& text)
+void VoiceOutputCard::speak(const QString& text, qint64 tag)
 {
     if (!m_engine || text.trimmed().isEmpty()) return;
+    if (tag >= 0) {
+        m_pendingTags.insert(tag);
+        emit voiceStateChanged(quint64(tag), VoiceState::Synthesizing);
+    }
     const QString id = m_voice->currentData().toString();
     if (!TtsVoiceInstaller::isInstalled(id)) {
-        fail(QStringLiteral("所选音色尚未下载，请在“AI 增强”页的“语音输出”里下载"));
+        fail(QStringLiteral("所选音色尚未下载，请在“语音设置”页里下载"), tag);
         return;
     }
-    m_engine->synthesize({ TtsVoiceInstaller::voiceDir(id), text.trimmed(), 0, float(m_speed->value()) });
+    m_engine->synthesize({ TtsVoiceInstaller::voiceDir(id), text.trimmed(), 0, float(m_speed->value()), tag });
 }
 
 void VoiceOutputCard::stop()
@@ -280,6 +292,9 @@ void VoiceOutputCard::stop()
     m_playQueue.clear();
     releaseSink();
     setPreviewing(false);
+    for (qint64 tag : std::as_const(m_pendingTags)) emit voiceStateChanged(quint64(tag), VoiceState::None);
+    m_pendingTags.clear();
+    m_playingTag = -1;
 }
 
 void VoiceOutputCard::setPreviewing(bool on)
@@ -288,15 +303,20 @@ void VoiceOutputCard::setPreviewing(bool on)
     m_previewBtn->setText(on ? tr("Stop") : tr("Try"));
 }
 
-void VoiceOutputCard::onSynthesized(const std::vector<float>& samples, int sampleRate, int)
+void VoiceOutputCard::onSynthesized(qint64 tag, const std::vector<float>& samples, int sampleRate, int)
 {
-    m_playQueue.append({ samples, sampleRate });
+    m_playQueue.append({ samples, sampleRate, tag });
     if (!m_sink) playNext();
 }
 
 void VoiceOutputCard::playNext()
 {
     releaseSink();
+    if (m_playingTag >= 0) {
+        m_pendingTags.remove(m_playingTag);
+        emit voiceStateChanged(quint64(m_playingTag), VoiceState::Done);
+        m_playingTag = -1;
+    }
     if (m_playQueue.isEmpty()) {
         setPreviewing(false);
         return;
@@ -319,6 +339,7 @@ void VoiceOutputCard::playNext()
     // 按设备自身格式播放，避免虚拟声卡两端采样率不一致时无声
     const QAudioFormat format = device.preferredFormat();
     const Audio audio = m_playQueue.takeFirst();
+    m_playingTag = audio.tag;   // 先记下：下面任何一步失败，都要算到这一句头上
     const QByteArray pcm = toDevicePcm(audio.samples, audio.sampleRate, format);
     if (pcm.isEmpty()) {
         fail(QStringLiteral("输出设备的音频格式不受支持"));
@@ -335,6 +356,7 @@ void VoiceOutputCard::playNext()
         else if (state == QAudio::StoppedState && sink->error() != QAudio::NoError)
             fail(QStringLiteral("无法打开输出设备，请检查是否被独占"));
     }, Qt::QueuedConnection);
+    if (audio.tag >= 0) emit voiceStateChanged(quint64(audio.tag), VoiceState::Playing);
     m_sink->start(m_buffer);
     if (m_sink->error() != QAudio::NoError) fail(QStringLiteral("无法打开输出设备，请检查是否被独占"));
 }
@@ -350,12 +372,21 @@ void VoiceOutputCard::releaseSink()
     m_buffer = nullptr;
 }
 
-void VoiceOutputCard::fail(const QString& cause)
+void VoiceOutputCard::fail(const QString& cause, qint64 tag)
 {
     LOG_WARN("Voice output failed, playback queue cleared");
+    // 只标被丢掉的句子；还在合成队列里的稍后照常播放
+    QSet<qint64> dropped{ tag, m_playingTag };
+    for (const Audio& a : std::as_const(m_playQueue)) dropped.insert(a.tag);
     m_playQueue.clear();
     releaseSink();
     setPreviewing(false);
+    for (qint64 t : std::as_const(dropped)) {
+        if (t < 0) continue;
+        m_pendingTags.remove(t);
+        emit voiceStateChanged(quint64(t), VoiceState::Failed);
+    }
+    m_playingTag = -1;
     emit errorOccurred(QStringLiteral("语音输出失败"), cause);
 }
 

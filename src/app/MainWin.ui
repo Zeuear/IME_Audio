@@ -148,26 +148,6 @@
                    <property name="verticalSpacing">
                     <number>10</number>
                    </property>
-                   <item row="0" column="0">
-                    <widget class="QLabel" name="label_6">
-                     <property name="text">
-                      <string>Identification Backend</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="0" column="1" colspan="4">
-                    <widget class="QComboBox" name="identification_backend_comb">
-                     <property name="sizePolicy">
-                      <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
-                       <horstretch>0</horstretch>
-                       <verstretch>0</verstretch>
-                      </sizepolicy>
-                     </property>
-                     <property name="sizeAdjustPolicy">
-                      <enum>QComboBox::SizeAdjustPolicy::AdjustToContentsOnFirstShow</enum>
-                     </property>
-                    </widget>
-                   </item>
                    <item row="1" column="0">
                     <widget class="QLabel" name="label">
                      <property name="text">
@@ -214,57 +194,6 @@
                    </item>
                    <item row="3" column="1" colspan="4">
                     <widget class="AudioPresetWidget" name="audio_preset_widget"/>
-                   </item>
-                   <item row="4" column="0">
-                    <widget class="QLabel" name="grop_key_label">
-                     <property name="text">
-                      <string>Grop Key</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="4" column="1" colspan="3">
-                    <widget class="SecretLineEdit" name="grop_key_edit"/>
-                   </item>
-                   <item row="4" column="4">
-                    <widget class="QPushButton" name="grop_key_test_btn">
-                     <property name="text">
-                      <string>Test Key</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="5" column="0">
-                    <widget class="QLabel" name="gladia_key_label">
-                     <property name="text">
-                      <string>Gladia Key</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="5" column="1" colspan="3">
-                    <widget class="SecretLineEdit" name="gladia_key_edit"/>
-                   </item>
-                   <item row="5" column="4">
-                    <widget class="QPushButton" name="gladia_key_test_btn">
-                     <property name="text">
-                      <string>Test Key</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="6" column="0">
-                    <widget class="QLabel" name="gemini_key_label">
-                     <property name="text">
-                      <string>Gemini Key</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="6" column="1" colspan="3">
-                    <widget class="SecretLineEdit" name="gemini_key_edit"/>
-                   </item>
-                   <item row="6" column="4">
-                    <widget class="QPushButton" name="gemini_key_test_btn">
-                     <property name="text">
-                      <string>Test Key</string>
-                     </property>
-                    </widget>
                    </item>
                   </layout>
                  </widget>
@@ -486,7 +415,7 @@
                       </sizepolicy>
                      </property>
                      <property name="toolTip">
-                      <string>Show the recognized text in the floating window while you speak. Languages with a streaming model show it as you speak (the model is downloaded together with the language model); other languages show the result after each sentence. Turn it off to keep only the status capsule. The caption language follows the language on the Local Recognition page.</string>
+                      <string>Show the recognized text in the floating window while you speak. Languages with a streaming model show it as you speak (the model is downloaded together with the language model); other languages show the result after each sentence. Turn it off to keep only the status capsule. The caption language follows the language on the Transcription Settings page.</string>
                      </property>
                      <property name="text">
                       <string/>
@@ -861,7 +790,7 @@
                  <number>5</number>
                 </property>
                 <item>
-                 <layout class="QGridLayout" name="gridLayout_2" columnstretch="0,1,1,1">
+                 <layout class="QVBoxLayout" name="backend_card_margin">
                   <property name="leftMargin">
                    <number>10</number>
                   </property>
@@ -871,94 +800,223 @@
                   <property name="rightMargin">
                    <number>10</number>
                   </property>
-                  <property name="bottomMargin">
-                   <number>10</number>
-                  </property>
-                  <property name="horizontalSpacing">
-                   <number>20</number>
-                  </property>
-                  <property name="verticalSpacing">
-                   <number>6</number>
-                  </property>
-                  <item row="1" column="0">
-                   <widget class="QLabel" name="label_9">
-                    <property name="maximumSize">
-                     <size>
-                      <width>16777215</width>
-                      <height>16777215</height>
-                     </size>
+                  <item>
+                   <widget class="QFrame" name="backend_card">
+                    <property name="card" stdset="0">
+                     <bool>true</bool>
                     </property>
-                    <property name="text">
-                     <string>Language Model</string>
-                    </property>
-                   </widget>
-                  </item>
-                  <item row="2" column="0" colspan="4">
-                   <widget class="ModelListWidget" name="model_list_widget" native="true"/>
-                  </item>
-                  <item row="1" column="3">
-                   <layout class="QHBoxLayout" name="model_path_buttons_layout">
-                    <property name="spacing">
-                     <number>6</number>
-                    </property>
-                    <item>
-                     <widget class="QPushButton" name="open_path_btn">
-                      <property name="text">
-                       <string>Open Path</string>
-                      </property>
-                     </widget>
-                    </item>
-                    <item>
-                     <widget class="QPushButton" name="uninstall_sherpa_btn">
-                      <property name="text">
-                       <string>Uninstall All</string>
-                      </property>
-                     </widget>
-                    </item>
-                   </layout>
-                  </item>
-                  <item row="1" column="1" colspan="2">
-                   <widget class="SearchableComboBox" name="language_comb">
-                    <property name="sizePolicy">
-                     <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
-                      <horstretch>0</horstretch>
-                      <verstretch>0</verstretch>
-                     </sizepolicy>
-                    </property>
-                    <property name="minimumSize">
-                     <size>
-                      <width>0</width>
-                      <height>0</height>
-                     </size>
-                    </property>
-                    <property name="sizeAdjustPolicy">
-                     <enum>QComboBox::SizeAdjustPolicy::AdjustToContentsOnFirstShow</enum>
-                    </property>
+                    <layout class="QGridLayout" name="backend_card_layout" columnstretch="0,1,0,0,1">
+                     <property name="leftMargin">
+                      <number>15</number>
+                     </property>
+                     <property name="topMargin">
+                      <number>12</number>
+                     </property>
+                     <property name="rightMargin">
+                      <number>15</number>
+                     </property>
+                     <property name="bottomMargin">
+                      <number>12</number>
+                     </property>
+                     <property name="horizontalSpacing">
+                      <number>15</number>
+                     </property>
+                     <property name="verticalSpacing">
+                      <number>10</number>
+                     </property>
+                   <item row="0" column="0">
+                    <widget class="QLabel" name="label_6">
+                     <property name="text">
+                      <string>Identification Backend</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="0" column="1" colspan="4">
+                    <widget class="QComboBox" name="identification_backend_comb">
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="sizeAdjustPolicy">
+                      <enum>QComboBox::SizeAdjustPolicy::AdjustToContentsOnFirstShow</enum>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="4" column="0">
+                    <widget class="QLabel" name="grop_key_label">
+                     <property name="text">
+                      <string>Grop Key</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="4" column="1" colspan="3">
+                    <widget class="SecretLineEdit" name="grop_key_edit"/>
+                   </item>
+                   <item row="4" column="4">
+                    <widget class="QPushButton" name="grop_key_test_btn">
+                     <property name="text">
+                      <string>Test Key</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="5" column="0">
+                    <widget class="QLabel" name="gladia_key_label">
+                     <property name="text">
+                      <string>Gladia Key</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="5" column="1" colspan="3">
+                    <widget class="SecretLineEdit" name="gladia_key_edit"/>
+                   </item>
+                   <item row="5" column="4">
+                    <widget class="QPushButton" name="gladia_key_test_btn">
+                     <property name="text">
+                      <string>Test Key</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="6" column="0">
+                    <widget class="QLabel" name="gemini_key_label">
+                     <property name="text">
+                      <string>Gemini Key</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="6" column="1" colspan="3">
+                    <widget class="SecretLineEdit" name="gemini_key_edit"/>
+                   </item>
+                   <item row="6" column="4">
+                    <widget class="QPushButton" name="gemini_key_test_btn">
+                     <property name="text">
+                      <string>Test Key</string>
+                     </property>
+                    </widget>
+                   </item>
+                    </layout>
                    </widget>
                   </item>
                  </layout>
                 </item>
                 <item>
-                 <layout class="QGridLayout" name="gridLayout_4">
-                  <property name="leftMargin">
-                   <number>10</number>
-                  </property>
-                  <property name="topMargin">
-                   <number>10</number>
-                  </property>
-                  <property name="rightMargin">
-                   <number>10</number>
-                  </property>
-                  <property name="bottomMargin">
-                   <number>10</number>
-                  </property>
-                  <property name="spacing">
-                   <number>10</number>
-                  </property>
-                  <item row="0" column="0">
-                   <widget class="GpuBackendWidget" name="gpu_backend_widget" native="true"/>
-                  </item>
-                 </layout>
+                 <widget class="QWidget" name="local_model_panel" native="true">
+                  <layout class="QVBoxLayout" name="local_model_panel_layout">
+                   <property name="leftMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>0</number>
+                   </property>
+                   <item>
+                    <layout class="QGridLayout" name="gridLayout_2" columnstretch="0,1,1,1">
+                     <property name="leftMargin">
+                      <number>10</number>
+                     </property>
+                     <property name="topMargin">
+                      <number>10</number>
+                     </property>
+                     <property name="rightMargin">
+                      <number>10</number>
+                     </property>
+                     <property name="bottomMargin">
+                      <number>10</number>
+                     </property>
+                     <property name="horizontalSpacing">
+                      <number>20</number>
+                     </property>
+                     <property name="verticalSpacing">
+                      <number>6</number>
+                     </property>
+                     <item row="1" column="0">
+                      <widget class="QLabel" name="label_9">
+                       <property name="maximumSize">
+                        <size>
+                         <width>16777215</width>
+                         <height>16777215</height>
+                        </size>
+                       </property>
+                       <property name="text">
+                        <string>Language Model</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="2" column="0" colspan="4">
+                      <widget class="ModelListWidget" name="model_list_widget" native="true"/>
+                     </item>
+                     <item row="1" column="3">
+                      <layout class="QHBoxLayout" name="model_path_buttons_layout">
+                       <property name="spacing">
+                        <number>6</number>
+                       </property>
+                       <item>
+                        <widget class="QPushButton" name="open_path_btn">
+                         <property name="text">
+                          <string>Open Path</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="uninstall_sherpa_btn">
+                         <property name="text">
+                          <string>Uninstall All</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+                     <item row="1" column="1" colspan="2">
+                      <widget class="SearchableComboBox" name="language_comb">
+                       <property name="sizePolicy">
+                        <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
+                         <horstretch>0</horstretch>
+                         <verstretch>0</verstretch>
+                        </sizepolicy>
+                       </property>
+                       <property name="minimumSize">
+                        <size>
+                         <width>0</width>
+                         <height>0</height>
+                        </size>
+                       </property>
+                       <property name="sizeAdjustPolicy">
+                        <enum>QComboBox::SizeAdjustPolicy::AdjustToContentsOnFirstShow</enum>
+                       </property>
+                      </widget>
+                     </item>
+                    </layout>
+                   </item>
+                   <item>
+                    <layout class="QGridLayout" name="gridLayout_4">
+                     <property name="leftMargin">
+                      <number>10</number>
+                     </property>
+                     <property name="topMargin">
+                      <number>10</number>
+                     </property>
+                     <property name="rightMargin">
+                      <number>10</number>
+                     </property>
+                     <property name="bottomMargin">
+                      <number>10</number>
+                     </property>
+                     <property name="spacing">
+                      <number>10</number>
+                     </property>
+                     <item row="0" column="0">
+                      <widget class="GpuBackendWidget" name="gpu_backend_widget" native="true"/>
+                     </item>
+                    </layout>
+                   </item>
+                  </layout>
+                 </widget>
                 </item>
                 <item>
                  <layout class="QHBoxLayout" name="horizontalLayout_12">
@@ -1356,13 +1414,6 @@
                  </widget>
                 </item>
                 <item>
-                 <widget class="VoiceOutputCard" name="voice_card">
-                  <property name="card" stdset="0">
-                   <bool>true</bool>
-                  </property>
-                 </widget>
-                </item>
-                <item>
                  <widget class="QLabel" name="pipeline_hint_label">
                   <property name="wordWrap">
                    <bool>true</bool>
@@ -1374,6 +1425,75 @@
                 </item>
                 <item>
                  <spacer name="verticalSpacer_8">
+                  <property name="orientation">
+                   <enum>Qt::Orientation::Vertical</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>20</width>
+                    <height>40</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </widget>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="voice_settings">
+         <layout class="QVBoxLayout" name="voice_settings_page_layout">
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <item>
+           <widget class="QScrollArea" name="voice_settings_scroll">
+            <property name="widgetResizable">
+             <bool>true</bool>
+            </property>
+            <property name="frameShape">
+             <enum>QFrame::NoFrame</enum>
+            </property>
+            <widget class="QWidget" name="voice_settings_contents">
+             <layout class="QVBoxLayout" name="voice_settings_contents_layout">
+              <item>
+               <layout class="QVBoxLayout" name="voice_settings_cards">
+                <property name="spacing">
+                 <number>10</number>
+                </property>
+                <property name="leftMargin">
+                 <number>10</number>
+                </property>
+                <property name="topMargin">
+                 <number>10</number>
+                </property>
+                <property name="rightMargin">
+                 <number>10</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>10</number>
+                </property>
+                <item>
+                 <widget class="VoiceOutputCard" name="voice_card">
+                  <property name="card" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <spacer name="voice_settings_spacer">
                   <property name="orientation">
                    <enum>Qt::Orientation::Vertical</enum>
                   </property>
