@@ -1417,8 +1417,14 @@ void MainWin::rebuildPolishModelCombo(const QStringList& installed, bool listed)
 
 void MainWin::rebuildTranslateModelCombo(const QStringList& models) {
     const bool ollama = selectedAiEngine() == AiEngine::Ollama;
-    const QString saved = ConfigManager::instance().config().polish.current().translateModel;
-    const QStringList items = ollama ? withOllamaCatalog(models, OllamaPurpose::Translate) : models;
+    QString saved = ConfigManager::instance().config().polish.current().translateModel;
+    QStringList items = ollama ? withOllamaCatalog(models, OllamaPurpose::Translate) : models;
+    if (ollama) {
+        // 2B 已不推荐，本机装着也不列出
+        const auto retired = [](const QString& m) { return m.contains(QStringLiteral("Index-Translate-2B"), Qt::CaseInsensitive); };
+        items.removeIf(retired);
+        if (retired(saved)) saved.clear();
+    }
     const QSignalBlocker blocker(ui->translate_model_comb);
     ui->translate_model_comb->clear();
     for (const QString& m : items) {

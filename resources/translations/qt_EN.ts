@@ -1942,6 +1942,26 @@
         <translation>Translate to %1</translation>
     </message>
     <message>
+        <source>Me: %1</source>
+        <translation>Me: %1</translation>
+    </message>
+    <message>
+        <source>Them: %1</source>
+        <translation>Them: %1</translation>
+    </message>
+    <message>
+        <source>The language you speak. What they say is translated into it</source>
+        <translation>The language you speak. What they say is translated into it</translation>
+    </message>
+    <message>
+        <source>Swap my language and their language</source>
+        <translation>Swap my language and their language</translation>
+    </message>
+    <message>
+        <source>The language they speak. What you say or type is translated into it</source>
+        <translation>The language they speak. What you say or type is translated into it</translation>
+    </message>
+    <message>
         <source>Read aloud</source>
         <translation>Read aloud</translation>
     </message>

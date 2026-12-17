@@ -141,6 +141,7 @@ private:
     QLineEdit* m_speakEdit = nullptr;
     QPushButton* m_speakBtn = nullptr;
     QComboBox* m_speakTargetCombo = nullptr;
+    bool m_translationEnabled = true;
     QString m_settingsFile;
     QFrame* m_langPill = nullptr;
     QPushButton* m_sourceBtn = nullptr;

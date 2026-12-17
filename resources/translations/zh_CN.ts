@@ -1942,6 +1942,26 @@
         <translation>译成%1</translation>
     </message>
     <message>
+        <source>Me: %1</source>
+        <translation>我：%1</translation>
+    </message>
+    <message>
+        <source>Them: %1</source>
+        <translation>对方：%1</translation>
+    </message>
+    <message>
+        <source>The language you speak. What they say is translated into it</source>
+        <translation>你说的语言。对方说的话会译成这种语言</translation>
+    </message>
+    <message>
+        <source>Swap my language and their language</source>
+        <translation>交换我和对方的语言</translation>
+    </message>
+    <message>
+        <source>The language they speak. What you say or type is translated into it</source>
+        <translation>对方说的语言。你说的、打的字会译成这种语言</translation>
+    </message>
+    <message>
         <source>Read aloud</source>
         <translation>朗读</translation>
     </message>

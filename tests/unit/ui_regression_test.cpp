@@ -470,7 +470,7 @@ TEST(LiveTranscriptLayout, SpeakPanelIsHiddenUntilOpenedAndEmitsTrimmedText) {
     f.live.setTargetChoices({ { "Hindi", "hi" } }, "hi");
     auto* target = f.live.findChild<QComboBox*>("live_speak_target");
     ASSERT_TRUE(target);
-    target->setCurrentIndex(target->findData("hi"));
+    EXPECT_EQ(target->currentData().toString(), QStringLiteral("hi"));   // 默认译成对方的语言
     edit->setText("   ");
     emit edit->returnPressed();
     edit->setText("  hello  ");

@@ -39,12 +39,12 @@
 #include <algorithm>
 
 namespace {
-constexpr int kLanguageButtonWidth = 112;
+constexpr int kLanguageButtonWidth = 140;
 constexpr int kBarSideMargin = 12;   // 顶栏左右留白，按钮不贴窗口边
 constexpr int kBarGap = 10;          // 语言胶囊与左右两组按钮之间至少留的间隔
 constexpr int kSaveDelayMs = 2000;   // 说话时每句都在追加，合并成一次写入
 constexpr char kLayoutKey[] = "liveTranscript/layout";
-constexpr char kSpeakTargetKey[] = "liveTranscript/speakTarget";
+constexpr char kSpeakTranslateKey[] = "liveTranscript/speakTranslate";
 }
 
 LiveTranscriptWidget::LiveTranscriptWidget(QWidget* parent)
@@ -380,7 +380,7 @@ QWidget* LiveTranscriptWidget::createSpeakPanel()
     connect(m_speakTargetCombo, &QComboBox::currentIndexChanged, this, &LiveTranscriptWidget::updateSpeakPlaceholder);
     connect(m_speakTargetCombo, &QComboBox::activated, this, [this]() {
         if (m_settingsFile.isEmpty()) return;
-        QSettings(m_settingsFile, QSettings::IniFormat).setValue(kSpeakTargetKey, m_speakTargetCombo->currentData());
+        QSettings(m_settingsFile, QSettings::IniFormat).setValue(kSpeakTranslateKey, !m_speakTargetCombo->currentData().toString().isEmpty());
     });
     row->addWidget(m_speakEdit, 1);
     row->addWidget(m_speakTargetCombo);
@@ -415,17 +415,19 @@ void LiveTranscriptWidget::setSpeakPanelOpen(bool open)
 
 void LiveTranscriptWidget::fillSpeakTargets()
 {
-    QString saved;
-    if (!m_settingsFile.isEmpty()) saved = QSettings(m_settingsFile, QSettings::IniFormat).value(kSpeakTargetKey).toString();
+    const bool translate = m_settingsFile.isEmpty()
+        || QSettings(m_settingsFile, QSettings::IniFormat).value(kSpeakTranslateKey, true).toBool();
     {
+        // 只译成对方的语言：它就是语言胶囊右边那一项
         const QSignalBlocker blocker(m_speakTargetCombo);
         m_speakTargetCombo->clear();
-        m_speakTargetCombo->addItem(tr("Read as is"), QString());
         for (const LanguageChoice& choice : std::as_const(m_targetChoices)) {
-            if (choice.key.isEmpty() || choice.key == QStringLiteral("不翻译")) continue;
+            if (!m_translationEnabled || choice.key != m_targetKey || choice.key == QStringLiteral("不翻译")) continue;
             m_speakTargetCombo->addItem(tr("Translate to %1").arg(choice.text), choice.key);
+            break;
         }
-        m_speakTargetCombo->setCurrentIndex(qMax(0, m_speakTargetCombo->findData(saved)));
+        m_speakTargetCombo->addItem(tr("Read as is"), QString());
+        m_speakTargetCombo->setCurrentIndex(translate ? 0 : m_speakTargetCombo->count() - 1);
     }
     updateSpeakPlaceholder();
 }
@@ -441,7 +443,7 @@ void LiveTranscriptWidget::editThenSpeak(int row)
 {
     const QString translation = m_model->translationAt(row);
     m_speakEdit->setText(translation.isEmpty() ? m_model->textAt(row) : translation);
-    if (!translation.isEmpty()) m_speakTargetCombo->setCurrentIndex(0);
+    if (!translation.isEmpty()) m_speakTargetCombo->setCurrentIndex(m_speakTargetCombo->findData(QString()));
     m_speakHandle->setChecked(true);
     m_speakEdit->setFocus();
 }
@@ -779,15 +781,22 @@ void LiveTranscriptWidget::setTranslationEnabled(bool enabled)
     m_targetBtn->setEnabled(enabled);
     m_swapBtn->setEnabled(enabled);
     refreshSwapIcon();
+    if (m_translationEnabled == enabled) return;
+    m_translationEnabled = enabled;
+    fillSpeakTargets();
 }
 
 void LiveTranscriptWidget::setLanguagePair(const QString& source, const QString& target)
 {
     const QString arrow = QStringLiteral(" \u25BE");
     const QFontMetrics fm(m_sourceBtn->font());
-    const int room = kLanguageButtonWidth - 24 - fm.horizontalAdvance(arrow);
-    m_sourceBtn->setText(fm.elidedText(source, Qt::ElideRight, room) + arrow);
-    m_targetBtn->setText(fm.elidedText(target, Qt::ElideRight, room) + arrow);
+    // 只省略语言名，「我 / 对方」要始终看得见
+    const auto label = [&](const QString& pattern, const QString& name) {
+        const int room = kLanguageButtonWidth - 24 - fm.horizontalAdvance(pattern.arg(QString()) + arrow);
+        return pattern.arg(fm.elidedText(name, Qt::ElideRight, room)) + arrow;
+    };
+    m_sourceBtn->setText(label(tr("Me: %1"), source));
+    m_targetBtn->setText(label(tr("Them: %1"), target));
 }
 
 void LiveTranscriptWidget::setSourceChoices(const QList<LanguageChoice>& choices, const QString& currentKey)
@@ -831,9 +840,9 @@ void LiveTranscriptWidget::pickTargetLanguage()
 
 void LiveTranscriptWidget::retranslateUi()
 {
-    m_sourceBtn->setToolTip(tr("Recognition language (switches the local recognition model)"));
-    m_swapBtn->setToolTip(tr("Swap recognition and target languages"));
-    m_targetBtn->setToolTip(tr("Target language"));
+    m_sourceBtn->setToolTip(tr("The language you speak. What they say is translated into it"));
+    m_swapBtn->setToolTip(tr("Swap my language and their language"));
+    m_targetBtn->setToolTip(tr("The language they speak. What you say or type is translated into it"));
     m_injectCheck->setLabelText(tr("Also type into the foreground window"));
     m_injectCheck->setToolTip(tr("Turn off when you are typing yourself, so the transcript only goes here"));
     m_timestampCheck->setLabelText(tr("Timestamps"));
