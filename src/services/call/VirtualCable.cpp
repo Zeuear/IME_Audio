@@ -28,7 +28,9 @@ AudioPresetDevices resolveAudioPreset(AudioPreset preset, const QStringList& out
                                       const QStringList& inputs, const QString& preferredMic)
 {
     if (preset == AudioPreset::Voicemeeter) {
-        QString input = startingWith(inputs, "Voicemeeter Out B");
+        // B1 才是标准版唯一的输出，B2/B3 属于 Banana/Potato，枚举顺序又不固定
+        QString input = startingWith(inputs, "Voicemeeter Out B1");
+        if (input.isEmpty()) input = startingWith(inputs, "Voicemeeter Out B");
         if (input.isEmpty()) input = startingWith(inputs, "Voicemeeter Output");
         return { startingWith(outputs, "Voicemeeter Input"), input };
     }

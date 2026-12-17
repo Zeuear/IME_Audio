@@ -45,3 +45,10 @@ TEST(AudioPreset, ResolvesDevices)
 
     EXPECT_TRUE(resolveAudioPreset(AudioPreset::Cable, { "Speaker" }, { "Mic" }, {}).input.isEmpty());
 }
+
+TEST(AudioPresetTest, VoicemeeterPrefersB1WhateverTheEnumerationOrder) {
+    const auto d = resolveAudioPreset(AudioPreset::Voicemeeter, { "Voicemeeter Input (VB-Audio Voicemeeter VAIO)" },
+                                      { "Voicemeeter Out B2 (VB-Audio Voicemeeter VAIO)",
+                                        "Voicemeeter Out B1 (VB-Audio Voicemeeter VAIO)" }, {});
+    EXPECT_EQ(d.input, QStringLiteral("Voicemeeter Out B1 (VB-Audio Voicemeeter VAIO)"));
+}
